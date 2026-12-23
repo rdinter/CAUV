@@ -35,12 +35,22 @@ The pipeline runs as numbered stages. [automated.R](automated.R) runs them in or
 
 ## Setup
 
+`renv.lock` pins the package versions the pipeline was last run with (R 4.6.2, 149 packages, `usdarnass` 0.1.2 from GitHub). To install exactly those versions:
+
+```r
+renv::restore()
+```
+
+The project doesn't activate a separate renv library, so scripts use your normal R library. After updating packages and checking that the pipeline still runs, refresh the lockfile with `renv::snapshot(library = .libPaths(), type = "implicit")`.
+
+Or install the packages directly:
+
 ```r
 devtools::install_github("rdinter/usdarnass")   # not on CRAN
 install.packages(c("tidyverse", "httr", "readxl", "rvest", "zoo", "scales",
                    "ggrepel", "viridis", "lubridate", "broom", "knitr",
                    "kableExtra", "gganimate", "maps", "car", "soilDB",
-                   "plyr", "gdata", "bookdown", "revealjs"))
+                   "plyr", "gdata", "bookdown", "revealjs", "ggrepel"))
 ```
 
 `usdarnass` needs a NASS Quick Stats API key (free from https://quickstats.nass.usda.gov/api) in the `NASS_KEY` environment variable. Put it in `~/.Renviron` as `NASS_KEY='...'`, and never commit it. Avoid `usdarnass::nass_set_key(key, overwrite = TRUE)`: when `~/.Renviron` exists but has no `NASS_KEY` line, it overwrites the whole file.
@@ -80,7 +90,7 @@ The latest published tax year is 2026, so the next projections cover 2027–2029
 
 ## Plan for bringing it up to date
 
-1. **Environment.** Install the missing packages (done, December 2026). Pin versions with `{renv}`.
+1. **Environment (done).** All packages are installed, and the versions are pinned in `renv.lock`.
 2. **Data sources.** ODT links fixed, the 2024–2026 soil values and explainers downloaded, and NASS data refreshed through 2026 (done).
 3. **ODT official figures.** Extract tax years 2021–2026 from the explainer PDFs into `odt_values_used.csv` and `capitalization_rate.csv` (done).
 4. **Validation (done).** `tests/validate-odt.R` applies the formula in `R/cauv-formula.R` to ODT's official inputs and compares the result with ODT's published soil values. Every tax year from 2010 to 2026 matches exactly for 97–99.7% of soils, and essentially all are within $10. The script fails if any year drops below 95%. Rerun it after changing the formula code or `odt_values_used.csv`.
