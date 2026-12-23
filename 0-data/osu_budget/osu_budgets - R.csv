@@ -190,7 +190,7 @@ year,category,item,crop,level,val,id
 2025,production,yield,wheat,l3_high,97.8,productionyieldwheatl3_high
 2025,variable cost,chemicals,corn,cost,45,variable costchemicalscorncost
 2025,variable cost,chemicals,soy,cost,50,variable costchemicalssoycost
-2025,variable cost,chemicals,wheat,cost,11,variable costchemicalswheatcost
+2025,variable cost,chemicals,wheat,cost,11.5,variable costchemicalswheatcost
 2025,variable cost,crop_insurance,corn,l1_low,20.2,variable costcrop_insurancecornl1_low
 2025,variable cost,crop_insurance,corn,l2_med,22.9,variable costcrop_insurancecornl2_med
 2025,variable cost,crop_insurance,corn,l3_high,25.6,variable costcrop_insurancecornl3_high
@@ -606,7 +606,7 @@ year,category,item,crop,level,val,id
 2022,fixed costs,labor,soy,cost,19.8,fixed costslaborsoycost
 2022,fixed costs,labor,wheat,cost,24.3,fixed costslaborwheatcost
 2022,fixed costs,machine,corn,cost,99.8706,fixed costsmachinecorncost
-2022,fixed costs,machine,soy,cost,69.1611,fixed costsmachinesoycost
+2022,fixed costs,machine,soy,cost,62.1611,fixed costsmachinesoycost
 2022,fixed costs,machine,wheat,cost,50.5668,fixed costsmachinewheatcost
 2022,fixed costs,machine_new,corn,cost,77.6706,fixed costsmachine_newcorncost
 2022,fixed costs,machine_new,soy,cost,62.1611,fixed costsmachine_newsoycost

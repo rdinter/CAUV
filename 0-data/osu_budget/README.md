@@ -79,26 +79,33 @@ Each ODT explainer's Exhibit D lists the per-unit costs ODT took from each of th
 
 | Budget year | Item | ODT | OSU spreadsheet | Row in the CSV |
 |---|---|---|---|---|
-| 2022 | soybean machinery | $62.16 | $62.16 + $7.00 custom work | $69.16 (2018 rule) |
-| 2025 | wheat chemicals | $11.50 | $11.00 | $11.00 |
+| 2022 | soybean machinery | $62.16 | $62.16 + $7.00 custom work | $62.16 (ODT) |
+| 2025 | wheat chemicals | $11.50 | $11.00 | $11.50 (ODT) |
 | 2026 | corn and soybean labor | $50.88, $32.56 | $49.52, $31.20 | spreadsheet |
 | 2026 | machinery (corn, soybeans, wheat) | $156.11, $141.84, $118.84 | $154.53, $140.26, $118.05 | spreadsheet |
 
-ODT left the custom work out of 2022 soybean machinery only. It included custom work for corn and wheat, and for soybeans in other years. The 2026 labor and machinery figures are the highest of their seven years, so the Olympic average drops them and they don't change ODT's 2026 costs. ODT probably used a slightly different revision of the 2026 corn and soybean sheets.
+Where ODT and the spreadsheet disagree on a 2022–2025 line, the CSV follows ODT, since the goal is to reproduce ODT's values; the OSU figure is the one in the table above. ODT left the custom work out of 2022 soybean machinery only (the `hired_custom_work` rows still record OSU's $7). It included custom work for corn and wheat, and for soybeans in other years. The 2026 labor and machinery figures are the highest of their seven years, so the Olympic average drops them and they don't change ODT's 2026 costs. ODT probably used a slightly different revision of the 2026 corn and soybean sheets.
 
-**The existing 2021 rows are from OSU's preliminary 2021 budget** (`*-2021-first.xlsx`). ODT used the final May 19 version, and 92 of the 147 values differ. Examples are corn N at $0.27 against $0.375 a pound, and corn crop insurance at $11–15 against $19–26. The 2021 rows were left unchanged. `raw/*/consistent/*-2021.xlsx` holds the final version, and `extract_osu_budget.R 2021` reads it.
+**The 2021 rows are OSU's final 2021 budget** (May 19, `raw/*/consistent/*-2021.xlsx`, read by `extract_osu_budget.R 2021`), which is the version ODT used. They replaced rows from OSU's preliminary budget (`*-2021-first.xlsx`), in which 92 of the 147 values differed; for example, corn N was $0.27 instead of $0.375 a pound.
 
-`2-calc/2-calc-nonland.R` runs unchanged on the updated CSV. Here is how close its expected base cost per acre comes to ODT's published base cost (calculated − ODT):
+Here is how close `2-calc/2-calc-nonland.R` comes to ODT's published base cost per acre (calculated − ODT), with the current CSV:
 
-| Tax year | Corn, CSV as is | Soybeans, CSV as is | Wheat, CSV as is | Corn, final 2021 | Soybeans, final 2021 | Wheat, final 2021 |
-|---|---|---|---|---|---|---|
-| 2022 | −7.08 | −3.38 | −4.41 | −0.32 | +1.48 | −0.64 |
-| 2023 | −8.32 | −3.76 | −3.46 | −0.22 | +1.16 | +0.09 |
-| 2024 | −8.05 | −2.57 | −1.76 | +0.68 | +2.30 | +0.55 |
-| 2025 | −8.64 | −3.18 | −4.85 | +0.08 | +1.22 | −2.52 |
-| 2026 | −3.61 | −4.18 | −8.38 | +5.00 | −0.35 | −6.15 |
+| Tax year | Corn | Soybeans | Wheat |
+|---|---|---|---|
+| 2015 | −0.74 | +0.71 | −1.16 |
+| 2016 | −0.11 | +0.03 | −1.01 |
+| 2017 | +0.41 | −0.39 | −0.34 |
+| 2018 | +2.16 | +0.26 | −0.42 |
+| 2019 | +0.49 | +0.21 | −1.32 |
+| 2020 | 0.00 | +0.03 | +0.90 |
+| 2021 | −0.23 | −0.45 | +0.33 |
+| 2022 | −0.32 | +0.08 | −0.64 |
+| 2023 | −0.22 | −0.24 | +0.09 |
+| 2024 | +0.68 | +0.90 | +0.55 |
+| 2025 | +0.08 | −0.18 | −2.41 |
+| 2026 | +5.00 | −1.08 | −6.04 |
 
-With the final 2021 budget, the 2022–2025 soybean gap of about +$1.40 is ODT's omission of the 2022 custom work: $7 spread over the five averaged years. The remaining gaps come from how `2-calc-nonland.R` computes costs, not from the budget rows:
+The remaining gaps come from how `2-calc-nonland.R` computes costs, not from the budget rows:
 
 - The 7-year averages are rounded to cents, so the interest rate becomes 6%. ODT used 6.32% in 2026.
 - `fixed_miscellaneous` still uses the 6-year rolling mean it needed when the item was new, where ODT uses the Olympic average. For 2026 corn, that's $22.72 against ODT's $22.16.
