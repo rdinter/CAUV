@@ -2417,9 +2417,9 @@ year,corn_cost_odt,soy_cost_odt,wheat_cost_odt,hay_cost_odt,corn_cost_add_odt,so
 2020,503.44,331.48,303.88,NA,1.38,0.89,1.33,NA,132,40,58,NA,variable cost,variable_miscellaneous,soy,l1_low,3.4,variable costvariable_miscellaneoussoyl1_low
 2020,503.44,331.48,303.88,NA,1.38,0.89,1.33,NA,132,40,58,NA,variable cost,variable_miscellaneous,soy,l2_med,3.4,variable costvariable_miscellaneoussoyl2_med
 2020,503.44,331.48,303.88,NA,1.38,0.89,1.33,NA,132,40,58,NA,variable cost,variable_miscellaneous,soy,l3_high,3.4,variable costvariable_miscellaneoussoyl3_high
-2020,503.44,331.48,303.88,NA,1.38,0.89,1.33,NA,132,40,58,NA,variable cost,variable_miscellaneous,wheat,l1_low,10.7,variable costvariable_miscellaneouswheatl1_low
-2020,503.44,331.48,303.88,NA,1.38,0.89,1.33,NA,132,40,58,NA,variable cost,variable_miscellaneous,wheat,l2_med,10.7,variable costvariable_miscellaneouswheatl2_med
-2020,503.44,331.48,303.88,NA,1.38,0.89,1.33,NA,132,40,58,NA,variable cost,variable_miscellaneous,wheat,l3_high,10.7,variable costvariable_miscellaneouswheatl3_high
+2020,503.44,331.48,303.88,NA,1.38,0.89,1.33,NA,132,40,58,NA,variable cost,variable_miscellaneous,wheat,l1_low,3,variable costvariable_miscellaneouswheatl1_low
+2020,503.44,331.48,303.88,NA,1.38,0.89,1.33,NA,132,40,58,NA,variable cost,variable_miscellaneous,wheat,l2_med,3,variable costvariable_miscellaneouswheatl2_med
+2020,503.44,331.48,303.88,NA,1.38,0.89,1.33,NA,132,40,58,NA,variable cost,variable_miscellaneous,wheat,l3_high,3,variable costvariable_miscellaneouswheatl3_high
 2021,491.35,322.85,284.91,NA,1.34,0.89,1.29,NA,134,41,58,NA,finances,interest,corn,cost,0.04,financesinterestcorncost
 2021,491.35,322.85,284.91,NA,1.34,0.89,1.29,NA,134,41,58,NA,finances,interest,soy,cost,0.04,financesinterestsoycost
 2021,491.35,322.85,284.91,NA,1.34,0.89,1.29,NA,134,41,58,NA,finances,interest,wheat,cost,0.04,financesinterestwheatcost
