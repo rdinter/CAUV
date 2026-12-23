@@ -2,7 +2,7 @@
 
 Each year the Ohio Department of Taxation (ODT) publishes an "Explanation of the Calculation of Values" alongside the CAUV soil tables. That document is the only public record of the inputs behind the values. This page lists the places where it contradicts itself, contains miscalculations or typos, restates earlier years' figures without saying so, or applies rounding it does not describe. Each item cites the PDF in [0-data/odt/explainers/](0-data/odt/explainers) and the PDF page number (the page as counted in the file, not the printed footer).
 
-The review covers the explainers for tax years 2018–2026, which have searchable text. Every figure on this page was checked against ODT's own numbers in the same documents. Recomputations are noted where used. The 2009–2017 explainers are scanned images and have not been reviewed yet (see the TODO below).
+The review covers the explainers for tax years 2009–2026. Those for 2009–2019 are scanned images; their text was read with OCR (see [0-data/odt/explainers/ocr/](0-data/odt/explainers/ocr)), and every figure cited from them was checked against the page image. Every figure on this page was checked against ODT's own numbers in the same documents. Recomputations are noted where used.
 
 Items are grouped by whether they could change a CAUV value.
 
@@ -15,6 +15,7 @@ Items are grouped by whether they could change a CAUV value.
 | 2022–2024 | Crop rotation shares | Exhibit B prints five-year average acres beside the rotation shares, but the shares are not those acres' shares of the total. In TY2022, 3,132,000 corn acres out of 8,428,000 is **37.2%**; ODT prints **37.1%**. TY2023 is the same (37.2% computed, 37.1% printed). In TY2024 the acres give 37.5/56.7/5.8 and ODT prints 37.4/56.8/5.8. | The explainer says the rotation is "the most recent five-year average of crop acres harvested". From TY2022 the printed shares instead match an average of the five yearly percentages. TY2020 used the share of total acres. The method changed without notice. In TY2022 and TY2023, averaging the yearly percentages gives 5.4% wheat, but ODT prints 5.5%, apparently so the shares sum to 100%. |
 | 2020 | Effective tax rate after the rollback | The TY2020 explainer (p.4) says 49.97 mills reduced by a 9.0% rollback gives **45.44 mills**. The next line uses **(.35 x 45.54)/1000**. Applying 9.0% to 49.97 gives **45.47**. | Three figures for one quantity. The tax additur rounds to 1.6% with any of them, so the 2020 values are unaffected. A fourth figure, 45.55, sits in this repository's `capitalization_rate.csv` for 2019; it came from another ODT table before the explainers were used. |
 | 2026 | Corn base yield | Sec. D (p.3) says the budgets are computed "at a base yield equal to the lowest yield reported". The corn budget (p.16) uses **145 bu**. The lowest OSU corn yield in 2020–2026 is 140 bu, the 2026 budget's lowest is 154 bu, and the Olympic average of the seven low yields is 147 bu. The N amount at the base, **159.9 lb**, likewise matches none of these (the Olympic average of OSU's low-yield N is 167.2 lb). | Sets the corn base cost and the yield above which the additional cost applies. This repository's calculation comes out $5.28 high on 2026 corn base cost and can't reproduce ODT's figure from the budgets. |
+| 2015 | Data windows | TY2014 averaged yields for 2003–2012 and prices for 2006–2012 (TY2014 pp.1–2). TY2015 averaged yields for 2005–2014 and prices for 2008–2014 (TY2015 pp.1–2). Every other year moves forward by one year. | The 2004–2013 yields and 2007–2013 prices were never used: TY2015 dropped a year of lag, as the OSU budgets did (no lag from 2015). The explainer does not mention the change. |
 | 2022 | Surface drainage conversion cost | TY2022 (p.5) uses **$445**. TY2021 and TY2023 use **$440**, and TY2023 says the 2020 Ohio Farm Custom Rates figure "has been retained". | Woodland values only. A one-off figure that disagrees with the stated source. |
 
 ## 2. Rounding and precision the explainers do not describe
@@ -30,6 +31,8 @@ Items are grouped by whether they could change a CAUV value.
 | 2024 | 0.0822 | 0.082 | +0.2% |
 | 2025 | 0.0838 | 0.084 | −0.2% |
 | 2026 | 0.0858 (0.0856 with the exact additur) | 0.086 | −0.2% (−0.4%) |
+
+**TY2012 cap rate: rounded parts are added.** The TY2012 block (p.3) rounds the rate before taxes to 6.0% (0.0597) and the tax additur to 1.5% ((0.35 × 41.46)/1000 = 0.0145), then adds them: **7.5%**. The unrounded sum is 0.0742, or **7.4%**. A 7.5% rate makes every formula value about 1.3% lower than 7.4% would. TY2010–2016 all add the two rounded parts this way. It also changes TY2010 (p.3), barely: 6.4% + 1.4% = **7.8%**, while the unrounded sum is 7.7497%, or **7.7%** (values about 1.3% lower than at 7.7%). In TY2011 and TY2013–2016 it makes no difference.
 
 **Precision changes from year to year.**
 
@@ -48,12 +51,17 @@ Items are grouped by whether they could change a CAUV value.
   - TY2021 soybean and wheat base costs as $323.11 and $284.98, against $322.85 and $284.91 used.
 - **TY2021 soybean base cost in later tables.** The TY2022–2024 comparison tables give it as **$323.17**, yet the TY2024 Sec. D table still prints **$322.85**. The year-over-year differences in those comparison tables are computed from $323.17.
 - **Farm Credit Services rates.** The 2021 rate is **4.42%** in TY2021 Exhibit E (p.14) and **4.27%** from TY2022 on. The 2024 rate is **8.36%** in TY2024 Exhibit E (p.18) and **8.55%** from TY2025 on. Neither revision is noted. Both enter later years' Olympic averages.
+- **TY2018 Farm Credit rate.** TY2018 used **5.52%** (TY2018 p.4; its mortgage constant 0.074695 implies 5.52%). The TY2019 comparison of inputs (p.22) gives TY2018 as **5.55%**, the TY2017 rate.
 - **USDA equity rates.** Exhibit E's equity series changes every year. For example, the 2019 rate is 2.68 (TY2021), 2.53 (TY2022), 2.54 (TY2023), 2.59 (TY2024), then 1.95 (TY2025). These probably reflect USDA data revisions, but the explainers do not say so or give a data vintage beyond a release date.
 
 ## 4. Typographical errors
 
 | Tax year | Page | Printed | Should be |
 |---|---|---|---|
+| 2009 | 3 | ".05 x 0.17165 = -0.00858" | 0.172165, the sinking fund factor on the line above (0.00861). The rate still rounds to 6.5% |
+| 2011 | 3 | "@ equity yield rate of .0743" | .073, as two lines above; the block's figures all use .073 |
+| 2017 | 22 | Comparison of inputs, TY2017 column: interest rate 7.73, equity rate 5.55 | Rows swapped: interest 5.55, equity 7.73 |
+| 2018 | 22 | Comparison of inputs, TY2017 and TY2018 columns: interest rate 7.73 / 7.73, equity rate 5.55 / 5.55 | Interest 5.55 / 5.52, equity 7.73 / 7.73 |
 | 2020 | 4 | "annual debt service of 0.75937" | 0.075937 (the line's own result, 0.0607, implies it) |
 | 2021 | 4 | "annual debt service of 0.74259" | 0.074259 |
 | 2021 | 4 | "equity yield rate of 0.721" | 0.0721 |
@@ -69,18 +77,16 @@ Items are grouped by whether they could change a CAUV value.
 
 ## How this repository handles them
 
-[0-data/odt/odt_values_used.csv](0-data/odt/odt_values_used.csv) and [0-data/cap_rate/capitalization_rate.csv](0-data/cap_rate/capitalization_rate.csv) record the value ODT actually applied in each year's calculation, and the sample calculation is used to decide where tables disagree. Earlier years keep the values as first published, not ODT's later restatements. Revised FCS rates are the exception: they use the latest published figure, because ODT's later averages are built from it. [0-data/odt/odt_values_sources.csv](0-data/odt/odt_values_sources.csv) gives the PDF page for every value from tax year 2021 on (and for the 2020 mills and tax additur), and [0-data/odt/odt_values_notes.md](0-data/odt/odt_values_notes.md) explains each judgment call.
+[0-data/odt/odt_values_used.csv](0-data/odt/odt_values_used.csv) and [0-data/cap_rate/capitalization_rate.csv](0-data/cap_rate/capitalization_rate.csv) record the value ODT actually applied in each year's calculation, and the sample calculation is used to decide where tables disagree. Earlier years keep the values as first published, not ODT's later restatements. Revised FCS rates are the exception: they use the latest published figure, because ODT's later averages are built from it. [0-data/odt/odt_values_sources.csv](0-data/odt/odt_values_sources.csv) gives the PDF page for every value (for 2009–2019, the sample calculation; for 2021 on, the tables; and the 2020 mills and tax additur), and [0-data/odt/odt_values_notes.md](0-data/odt/odt_values_notes.md) explains each judgment call.
 
 Please add to this page when a new explainer is published.
 
-## TODO: OCR and review the scanned explainers
+## Review of the scanned explainers (2009–2019)
 
-The 2009–2017 explainers in `0-data/odt/explainers/` have no text layer, and the 2018 and 2019 ones have a poor one (for example "$346 .26" and ".0_1~5~1"). The plan:
+The 2009–2019 explainers were read with Tesseract OCR (December 2026). The text is in [0-data/odt/explainers/ocr/](0-data/odt/explainers/ocr), one file a year with page markers; the README there says how it was made. OCR misreads digits, especially struck-through high and low years in Exhibit C, so every figure cited above was checked against the page image. The checks:
 
-1. **Digitize.** Run the PDFs through OCR (for example `ocrmypdf` with Tesseract, which are not installed yet). Keep the originals unchanged and write searchable copies and plain-text extracts next to them, such as `0-data/odt/explainers/ocr/`. Check OCR'd numbers against the page images, since misread digits would look like ODT errors.
-2. **Review.** Apply the checks used for 2018–2026 to each year:
-   - recompute the cap-rate block (mortgage constant, sinking fund factor, mills × rollback, additur, subtotals);
-   - recompute the Exhibit A yield averages, the Exhibit B rotation shares and the Exhibit C weighted Olympic prices;
-   - compare the summary tables with the crop budgets, the sample calculation and the comparison of inputs;
-   - compare each year's "previous years" columns with what those years originally published.
-3. **Cross-check the repository.** Compare the 2009–2019 rows of `odt_values_used.csv` and `capitalization_rate.csv` with the OCR'd explainers, cite pages in `odt_values_sources.csv`, and list every discrepancy here. Those rows were originally entered from other ODT tables.
+- **Sample calculations.** Every input (yield factor, price, base yield, base and added cost, rotation, cap rate) matches the 2009–2019 rows of `odt_values_used.csv`, and each block's arithmetic is consistent. The final values differ from the rounded rotational returns by a few cents only because ODT carries unrounded sums. `odt_values_sources.csv` now cites the page for each of these values.
+- **Cap-rate blocks, TY2010–2019.** Mortgage constants, annuity factors and sinking fund factors all reproduce to six decimals from the printed rates, and each printed rate follows from its parts (TY2012's rounding is noted above). TY2009 used the same Akerson method with a 60% loan for 15 years. The 25-year equity averages for TY2017 and TY2018 are both 7.73% (7.735 and 7.726).
+- **Exhibits A–C.** The yield averages and factors, the rotation shares and the weighted prices were recomputed where the OCR kept the table layout (mainly 2015–2019). Every difference found traced to an OCR misread. The 2009–2014 tables did not keep their layout and were checked only through the summary tables and sample calculations.
+
+Not yet done: a cell-by-cell check of the 2009–2014 exhibits against the page images, and a comparison of each year's "previous years" columns with what those years first published.
