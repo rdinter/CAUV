@@ -17,6 +17,6 @@ Each year ODT presents the proposed CAUV values at a public hearing, which doubl
 
 No deck for 2012 or 2017 is linked from the page or held by the archive. `2015 news release.pdf` is ODT's May 28, 2015 release on that year's hearing.
 
-`text/` holds the text of each deck: `pdftotext -layout` for the PDFs and for the `.ppt`/`.pps` files (converted with LibreOffice), and the slide XML for the `.pptx`/`.ppsx` files. The tables in the 2022 and 2023 decks are images and are missing from their text files. Check figures against the decks themselves.
+`text/` holds the text of each deck: `pdftotext -layout` for the PDFs and for the `.ppt`/`.pps` files (converted with LibreOffice), and the slide XML for the `.pptx`/`.ppsx` files. The 2022 and 2023 decks put their tables in images, so their text files are Tesseract OCR of the slides (200 dpi, `--psm 6`). Check figures against the decks themselves.
 
 The decks restate the explainers' inputs and sample calculations and add year-to-year comparisons. None of them explains how the corn base yield is chosen. Errors in the decks are listed on the [errata page](../../../errata.md).
