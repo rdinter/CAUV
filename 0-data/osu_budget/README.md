@@ -92,24 +92,28 @@ Here is how close `2-calc/2-calc-nonland.R` comes to ODT's published base cost p
 
 | Tax year | Corn | Soybeans | Wheat |
 |---|---|---|---|
-| 2015 | −0.74 | +0.71 | −1.16 |
-| 2016 | −0.11 | +0.03 | −1.01 |
+| 2015 | +0.15 | +1.07 | −0.67 |
+| 2016 | +0.19 | +0.03 | −0.85 |
 | 2017 | +0.41 | −0.39 | −0.34 |
-| 2018 | +2.16 | +0.26 | −0.42 |
-| 2019 | +0.49 | +0.21 | −1.32 |
-| 2020 | 0.00 | +0.03 | +0.90 |
-| 2021 | −0.23 | −0.45 | +0.33 |
-| 2022 | −0.32 | +0.08 | −0.64 |
-| 2023 | −0.22 | −0.24 | +0.09 |
-| 2024 | +0.68 | +0.90 | +0.55 |
-| 2025 | +0.08 | −0.18 | −2.41 |
-| 2026 | +5.00 | −1.08 | −6.04 |
+| 2018 | +1.57 | +0.08 | +0.22 |
+| 2019 | −0.08 | +0.03 | −0.70 |
+| 2020 | 0.00 | +0.03 | +0.28 |
+| 2021 | +0.10 | −0.24 | −0.44 |
+| 2022 | −0.09 | +0.24 | −0.76 |
+| 2023 | +0.06 | −0.20 | −0.56 |
+| 2024 | +0.09 | +0.50 | +0.60 |
+| 2025 | −0.01 | −0.09 | +1.33 |
+| 2026 | +5.28 | −0.08 | −0.57 |
 
-The remaining gaps come from how `2-calc-nonland.R` computes costs, not from the budget rows:
+Getting this close took four changes to how `2-calc-nonland.R` follows ODT's Exhibit D (December 2026):
 
-- The 7-year averages are rounded to cents, so the interest rate becomes 6%. ODT used 6.32% in 2026.
-- `fixed_miscellaneous` still uses the 6-year rolling mean it needed when the item was new, where ODT uses the Olympic average. For 2026 corn, that's $22.72 against ODT's $22.16.
-- ODT's fertilizer amounts at the base yield are lower than the Olympic average of OSU's low-yield rates. For 2026 corn N, it's 159.9 lb against 167.2 lb. That gap is worth about $4 of the 2026 corn difference.
-- Base yields match ODT except corn in 2022 (136 against 137) and 2026 (147 against 145). With the CSV as is, soybeans also run 1 bushel low in 2022–2025.
+- **One interest rate.** ODT applies the corn budget's interest rate to all three crops.
+- **Interest not rounded to cents.** The averaged rate is kept to hundredths of a percent (6.32% in 2026), not rounded to 6%.
+- **Fixed miscellaneous.** It uses the 7-year Olympic average from tax year 2021, when seven years of it exist (wheat has no 2015 value, so its 2021 figure stays the 6-year mean).
+- **Seed prices** per 1,000 seeds are rounded to cents through tax year 2024 and to tenths of a cent from 2025, as ODT does (wheat seed: 1,400 × $0.03 through 2024, then 1,400 × $0.032 and $0.034).
+
+The CSV's 2020 wheat variable miscellaneous was also corrected from $10.70 (the fixed miscellaneous figure) to $3.00, as in OSU's 2020 sheet and ODT's 2025 table.
+
+**Corn 2026 is the one gap left** (+$5.28). ODT's base yield is 145 bushels, where the Olympic average of OSU's low-yield levels gives 147. ODT's fertilizer amounts at that base are also lower: 159.9 lb of N against 167.2 lb. Neither follows from the budget rows, and ODT's 2026 explainer doesn't say how it got them, so `3-projection.R` still shifts projected corn costs by the 2026 gap (wheat and soybeans are now shifted by under $0.60). Corn base yields otherwise match ODT except 2022 (136 against 137).
 
 Add-on costs per bushel for 2022–2026 come within these amounts of ODT's. With the CSV as is: corn $0.07, soybeans $0.11 and wheat $0.08. With the final 2021 budget: corn $0.06, soybeans $0.05 and wheat $0.10. Wheat was already off by up to $0.08 in 2018–2021.
