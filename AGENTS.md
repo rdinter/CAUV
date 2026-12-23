@@ -50,7 +50,7 @@ devtools::install_github("rdinter/usdarnass")   # not on CRAN
 install.packages(c("tidyverse", "httr", "readxl", "rvest", "zoo", "scales",
                    "ggrepel", "viridis", "lubridate", "broom", "knitr",
                    "kableExtra", "gganimate", "maps", "car", "soilDB",
-                   "plyr", "gdata", "bookdown", "revealjs", "ggrepel"))
+                   "plyr", "gdata", "bookdown", "revealjs"))
 ```
 
 `usdarnass` needs a NASS Quick Stats API key (free from https://quickstats.nass.usda.gov/api) in the `NASS_KEY` environment variable. Put it in `~/.Renviron` as `NASS_KEY='...'`, and never commit it. Avoid `usdarnass::nass_set_key(key, overwrite = TRUE)`: when `~/.Renviron` exists but has no `NASS_KEY` line, it overwrites the whole file.
@@ -62,7 +62,7 @@ Quick Stats sits behind a gateway that blocks bursts of requests with HTTP 403, 
 1. **ODT files live on the state asset server.** The old `tax.ohio.gov/static/...` URLs return 404. Files are now served from `https://dam.assets.ohio.gov/raw/upload/tax.ohio.gov/<folder>/<file>` for spreadsheets and from `.../image/upload/...` for PDFs. `0-ohio-cauv.R` and `0-odt-explanations.R` use these addresses. The 2016–2019 soil tables are no longer hosted, so the copies in `0-data/soils/raw/` are the only source. The CAUV page (https://tax.ohio.gov/government/real-state/cauv) blocks scripted requests, so find each new year's filename in a browser and add it to the scripts. The scripts skip files that already exist.
    - Starting with the 2024 tables, ODT writes blank cells as "No Value" and adds a "Total" row. The 2024 table also drops the spaces inside some soil names. `0-ohio-cauv.R` corrects all three, so each soil keeps one `id` across years. After adding a year, check that the new year has the same number of soils (3,517 as of 2026) and no new `id`s.
    - Three soils added in 2021 (`HENNEPIN-ALEXANDRIA` SIL 18-25, `MINSTER` SICL 0-1, and `MINSTER,T-SUBST` SICL 0-1) have no productivity index in any year.
-2. **Years are hard-coded.** Examples: `next_year = 2020` in `3-proj/3-projection-2020.R`, separate scripts for each projection year (`3-projection-2019.R`, `3-projection-2020.R`), and the unadjusted values in `0-ohio-cauv.R` built only for 2017–2019. These should become a single script that takes the year as an input.
+2. **Projection years (fixed).** `R/cauv-years.R` sets the projected tax years: the three after the latest ODT tax year in `odt_values_used.csv`, or the `CAUV_PROJ_YEARS` environment variable. The `2-calc/` scripts project through the last of them, and `3-proj/3-projection.R` builds the soil projections. The older `3-projection-2019.R`/`3-projection-2020.R` and the unadjusted 2017–2019 values in `0-ohio-cauv.R` are kept for reference.
 3. **OSU budgets are only partly automated.** The row layout of the budget spreadsheets changes from year to year. `0-data/osu_budget/extract_osu_budget.R` reads the 2021–2026 layout by row label, but each new year's output must be checked against ODT's Exhibit D before it goes into `osu_budgets - R.csv`. In December 2026, the Farm Office's enterprise budgets page and its spreadsheet links downloaded with plain scripted requests. Earlier, the site had refused them.
 4. **Cap-rate years are offset.** ODT's tax year does not line up with the year of the source data. For example, the tax-year-2019 rollbacks come from ODT's 2018 values. See the notes at the top of `0-cap-rate.R` and [caprate.md](caprate.md).
 5. **The formula has changed in small ways since 2017.** The core cropland formula is unchanged through 2026. Since 2022 the tax additur is no longer rounded to 1.6%, and the 2026 sample calculation uses unrounded prices and a $1.59 wheat add-on cost that the published soil values do not (they use the rounded prices and $1.62). Woodland conversion costs and the treatment of permanent pasture also changed in 2024–2026. See `0-data/odt/odt_values_notes.md`, and check each new explainer.
@@ -83,8 +83,8 @@ Quick Stats sits behind a gateway that blocks bursts of requests with HTTP 403, 
 | ODT official figures (`odt_values_used.csv`) | Tax year 2026 |
 | Capitalization rate (`capitalization_rate.csv`) | ODT columns: tax year 2026 (mills: 2025). ERS equity: 2025 (2026 is the ERS forecast, December 2026 release). Chicago Fed: 2026 Q1. Dallas/KC Fed: 2019–2020 |
 | Cap-rate projection (`2-calc/cap/ohio_forecast_caprate.csv`) | Tax years 2027–2029 (made December 2026) |
-| OSU budgets (`osu_budgets - R.csv`) | 2026. The 2021 rows are OSU's preliminary budget; ODT used the final one (see `0-data/osu_budget/README.md`) |
-| Projections | 2020–2022 (made May 2020) |
+| OSU budgets (`osu_budgets - R.csv`) | 2026 (2021 replaced by OSU's final budget, the one ODT used) |
+| Projections (`3-proj/future/`) | Tax years 2027–2029 (made December 2026) |
 
 The latest published tax year is 2026, so the next projections cover 2027–2029.
 
@@ -94,11 +94,11 @@ The latest published tax year is 2026, so the next projections cover 2027–2029
 2. **Data sources.** ODT links fixed, the 2024–2026 soil values and explainers downloaded, and NASS data refreshed through 2026 (done).
 3. **ODT official figures.** Extract tax years 2021–2026 from the explainer PDFs into `odt_values_used.csv` and `capitalization_rate.csv` (done).
 4. **Validation (done).** `tests/validate-odt.R` applies the formula in `R/cauv-formula.R` to ODT's official inputs and compares the result with ODT's published soil values. Every tax year from 2010 to 2026 matches exactly for at least 99.4% of soils (14 of the 17 years match every soil), and all are within $20. The script fails if any year drops below 99%. Rerun it after changing the formula code or `odt_values_used.csv`.
-5. **Year as an input.** Replace the year-specific projection scripts with one script that takes the target year. Consider `{targets}` in place of `automated.R`, so only the stages whose inputs changed get rerun.
-6. **OSU budgets (done for 2022–2026).** The rows come from OSU's spreadsheets and match the per-year figures in ODT's Exhibit D, with four exceptions listed in `0-data/osu_budget/README.md`. Still open: the 2021 rows are OSU's preliminary budget and should probably be replaced by the final one. Also, `2-calc/2-calc-nonland.R` departs from ODT's method in a few places (interest rounding, `fixed_miscellaneous`, fertilizer amounts at the base yield). With both of these as they are, it runs $2–9 below ODT's 2022–2026 base costs.
-7. **Projections.** Cap-rate projections for 2027–2029 are done (`2-calc/2-calc-caprate.R`). Build the 2027–2029 soil-value projections and update the README, the site and the figures.
+5. **Year as an input (done).** One projection script and a shared horizon (`R/cauv-years.R`) replace the per-year scripts. Still optional: `{targets}` in place of `automated.R`, so only the stages whose inputs changed get rerun.
+6. **OSU budgets (done).** 2022–2026 come from OSU's spreadsheets (`0-data/osu_budget/extract_osu_budget.R`), and the 2021 rows were replaced with OSU's final 2021 budget. `2-calc/2-calc-nonland.R` reproduces ODT's 2015–2025 base costs within about $2, but in 2026 it is $5 high for corn and $6 low for wheat, because ODT changed some treatments (per-bushel repairs, fertilizer at the base yield, interest not rounded). `3-projection.R` therefore anchors projected costs to ODT's latest published values. Matching ODT's 2026 method exactly is still open.
+7. **Projections (done).** `3-proj/3-projection.R` projects 2027–2029 under low, expected and high scenarios. The README shows the results, and the component pages (`prices.md`, `yields.md`, `rotation.md`, `nonland.md`, `caprate.md`) were re-rendered. Rerun everything with `automated.R` when ODT publishes tax year 2027 (usually July–August).
 
-Work on new data happens on the `data-update-2026` branch.
+Work on new data happened on the `data-update-2026` branch and the branches stacked on it; `projections-2027` contains all of it.
 
 ## Validation
 

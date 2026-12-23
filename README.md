@@ -1,12 +1,29 @@
 # CAUV
 
-The purpose of this repository is to have open source documentation of the calculation for Ohio's Current Agricultural Use Value (CAUV) Program. Secondarily, this repository produces projections for future CAUV values for soil types in Ohio. Likely of most interest is the [current projections](3-proj/) for CAUV that you can find by clicking that link. A more dynamic version with descriptions is available at [Ohio CAUV Value projections for 2020, 2021, and 2020](4-presentations/4-projection-may-2020) -- with the [PDF version also available](4-presentations/4-projection-may-2020.pdf). There is an accompanying slideshow for the [projections for 2020, 2021, and 2020](4-presentations/4-projection-may-2020-presentation). Previous versions for the [Ohio CAUV Value Projections for 2019 and 2020](4-presentations/4-projections-2019-2020) and its [PDF version also available](4-presentations/4-projections-2019-2020.pdf).
+The purpose of this repository is to have open source documentation of the calculation for Ohio's Current Agricultural Use Value (CAUV) Program. Secondarily, this repository produces projections for future CAUV values for soil types in Ohio.
 
-The calculations and projections for each soil type in Ohio are based on the [2017 formulation](https://ofbf.org/2017/08/24/cauv-reform-passed/) which substantially changed the methodology for CAUV values from previous years. The Ohio Department of Taxation (ODT) provides an [overview of the caclulation for CAUV values](https://www.tax.ohio.gov/real_property/cauv.aspx) which are used within this repository.
+The calculations and projections for each soil type in Ohio are based on the [2017 formulation](https://ofbf.org/2017/08/24/cauv-reform-passed/) which substantially changed the methodology for CAUV values from previous years. The Ohio Department of Taxation (ODT) provides an [overview of the calculation for CAUV values](https://tax.ohio.gov/government/real-state/cauv) which are used within this repository. Applied to ODT's own inputs, the formula code here reproduces ODT's published value for at least 99.4% of soils in every tax year from 2010 to 2026 ([tests/validate-odt.R](tests/validate-odt.R)).
 
-Current projections:
+## Current projections: tax years 2027 to 2029
+
+Made December 2026, with data through tax year 2026. Average value per acre of cropland across Ohio's soils:
+
+| Tax year | Low | Expected | High |
+|---------:|----:|---------:|-----:|
+| 2026 (published) | | $1,354 | |
+| 2027 | $977 | $1,176 | $1,832 |
+| 2028 | $821 | $1,007 | $1,603 |
+| 2029 | $631 | $739 | $1,240 |
+
+Under the expected scenario, values keep falling from their 2024 peak. Non-land costs rise as the high-cost 2022-2026 OSU budgets replace earlier years in the seven-year averages, prices fall as strong years such as 2022 drop out, and the capitalization rate rises from 8.6% to about 9.2%. The low and high scenarios bracket each unknown future input; see [3-proj/3-projection.R](3-proj/3-projection.R). The projections assume the budgets, interest rates and equity returns stay at their latest values, so they will move as new data come out.
+
+- Projections for each soil: [3-proj/future/projections_2027-2029.csv](3-proj/future/projections_2027-2029.csv)
+- Averages by soil productivity index, published and projected: [3-proj/future/projections_summary.csv](3-proj/future/projections_summary.csv)
+- Inputs used for each scenario: [3-proj/future/projections_inputs_2027-2029.csv](3-proj/future/projections_inputs_2027-2029.csv)
 
 [![](3-proj/figures/cauv_expected_projections_currently.png)](3-proj/figures/cauv_expected_projections_currently.png)
+
+Earlier projections: [Ohio CAUV Value projections for 2020, 2021, and 2022](4-presentations/4-projection-may-2020) ([PDF](4-presentations/4-projection-may-2020.pdf), [slides](4-presentations/4-projection-may-2020-presentation)) and [Ohio CAUV Value Projections for 2019 and 2020](4-presentations/4-projections-2019-2020) ([PDF](4-presentations/4-projections-2019-2020.pdf)).
 
 Recommendations for altering the calculation procedure for CAUV calculations presented on 2020-01-08:
 

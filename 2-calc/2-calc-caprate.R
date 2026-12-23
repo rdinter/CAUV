@@ -169,3 +169,19 @@ ohio |>
          expected = cap_rate_cauv, low_value = cap_rate_cauv_l,
          high_value = cap_rate_cauv_h) |>
   print()
+
+# ---- values -------------------------------------------------------------
+
+# Table for the caprate page: ODT's published rate and the expected, low
+#  and high projections ("Low" is the low-value scenario, a higher rate).
+#  Reads the saved output, since the page runs this chunk on its own.
+read_rds("2-calc/cap/ohio_forecast_caprate.rds") |>
+  filter(year >= 2010) |>
+  transmute(Year = year,
+            `ODT Value` = cap_rate_odt,
+            Expected = cap_rate_cauv,
+            Low = cap_rate_cauv_l,
+            High = cap_rate_cauv_h) |>
+  mutate(across(-Year, ~ replace(scales::percent(.x, accuracy = 0.1),
+                                 is.na(.x), "-"))) |>
+  knitr::kable()
