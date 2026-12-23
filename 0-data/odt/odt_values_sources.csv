@@ -1,0 +1,182 @@
+tax_year,file,column,value,pdf,pdf_page,printed_as,note
+2020,capitalization_rate.csv,mills_post_reduction_odt,49.11,Explanation of 2021 calculations.pdf,4,49.11 mills for tax year 2020,from TY2021 explainer
+2020,capitalization_rate.csv,rollback_odt,0.088,Explanation of 2021 calculations.pdf,4,8.8 percent non-business credit,from TY2021 explainer; non-business credit rollback
+2020,capitalization_rate.csv,mills_post_rollback_odt,44.8,Explanation of 2021 calculations.pdf,4,further to 44.80 mills,from TY2021 explainer
+2020,capitalization_rate.csv,tax_additur_odt,0.016,Explanation of 2020 calculations.pdf,4,Tax Additur Adjustment + 0.0160,Sec. E Tax Additur Adjustment line used in this tax year's formula
+2021,odt_values_used.csv,corn_yield_odt,163.4,Explanation of 2021 calculations.pdf,2,163.4 bu,Sec. A yield table
+2021,odt_values_used.csv,soy_yield_odt,50.8,Explanation of 2021 calculations.pdf,2,50.8 bu,Sec. A yield table
+2021,odt_values_used.csv,wheat_yield_odt,69.2,Explanation of 2021 calculations.pdf,2,69.2 bu,Sec. A yield table
+2021,odt_values_used.csv,corn_rotate_odt,0.371,Explanation of 2021 calculations.pdf,2,37.1%,Sec. B cropping pattern
+2021,odt_values_used.csv,soy_rotate_odt,0.573,Explanation of 2021 calculations.pdf,2,57.3%,Sec. B cropping pattern
+2021,odt_values_used.csv,wheat_rotate_odt,0.056,Explanation of 2021 calculations.pdf,2,5.6%,Sec. B cropping pattern
+2021,odt_values_used.csv,corn_price_odt,3.59,Explanation of 2021 calculations.pdf,2,$3.59,Sec. C price table (after 5% mgmt allowance)
+2021,odt_values_used.csv,soy_price_odt,9.1,Explanation of 2021 calculations.pdf,2,$9.10,Sec. C price table (after 5% mgmt allowance)
+2021,odt_values_used.csv,wheat_price_odt,4.76,Explanation of 2021 calculations.pdf,2,$4.76,Sec. C price table (after 5% mgmt allowance)
+2021,odt_values_used.csv,corn_cost_odt,491.35,Explanation of 2021 calculations.pdf,3,$491.35,"Sec. D non-land cost table, base cost"
+2021,odt_values_used.csv,soy_cost_odt,322.85,Explanation of 2021 calculations.pdf,3,$322.85,"Sec. D non-land cost table, base cost"
+2021,odt_values_used.csv,wheat_cost_odt,284.91,Explanation of 2021 calculations.pdf,3,$284.91,"Sec. D non-land cost table, base cost"
+2021,odt_values_used.csv,corn_cost_add_odt,1.34,Explanation of 2021 calculations.pdf,3,$1.34,"Sec. D non-land cost table, additional cost per unit"
+2021,odt_values_used.csv,soy_cost_add_odt,0.89,Explanation of 2021 calculations.pdf,3,$0.89,"Sec. D non-land cost table, additional cost per unit"
+2021,odt_values_used.csv,wheat_cost_add_odt,1.29,Explanation of 2021 calculations.pdf,3,$1.29,"Sec. D non-land cost table, additional cost per unit"
+2021,odt_values_used.csv,corn_base_odt,134,Explanation of 2021 calculations.pdf,3,134,Sec. D base yield / crop budget
+2021,odt_values_used.csv,soy_base_odt,41,Explanation of 2021 calculations.pdf,3,41,Sec. D base yield / crop budget
+2021,odt_values_used.csv,wheat_base_odt,58,Explanation of 2021 calculations.pdf,3,58,Sec. D base yield / crop budget
+2021,odt_values_used.csv,cap_rate_odt,0.078,Explanation of 2021 calculations.pdf,4,0.0780 or 7.8%,Sec. E capitalization rate
+2021,capitalization_rate.csv,mortgage_pct_odt,0.8,Explanation of 2021 calculations.pdf,4,80% loan,Sec. E
+2021,capitalization_rate.csv,mortgage_years_odt,25,Explanation of 2021 calculations.pdf,4,25-year loan,Sec. E mortgage constant footnote
+2021,capitalization_rate.csv,sinking_years_odt,25,Explanation of 2021 calculations.pdf,4,equity buildup for 25 years,Sec. E
+2021,capitalization_rate.csv,interest_rate_odt,0.0546,Explanation of 2021 calculations.pdf,4,5.46%,Sec. E FCS rate (Olympic 5-of-7 average)
+2021,capitalization_rate.csv,equity_rate_odt,0.0721,Explanation of 2021 calculations.pdf,4,7.21%,Sec. E equity rate (25-yr USDA average)
+2021,capitalization_rate.csv,cap_rate_odt,0.078,Explanation of 2021 calculations.pdf,4,0.0780 or 7.8%,Sec. E capitalization rate
+2021,capitalization_rate.csv,tax_additur_odt,0.016,Explanation of 2021 calculations.pdf,4,0.0160,Sec. E Tax Additur Adjustment line used in this tax year's formula
+2021,capitalization_rate.csv,interest_rate_25_odt,0.0427,Explanation of 2022 calculations.pdf,17,4.27,"Exhibit E of TY2022 (p17); TY2021 Exhibit E (p14) first printed 4.42, revised in TY2022-2026"
+2021,capitalization_rate.csv,mills_post_reduction_odt,48.54,Explanation of 2022 calculations.pdf,4,48.54 mills for tax year 2021,from TY2022 explainer
+2021,capitalization_rate.csv,rollback_odt,0.087,Explanation of 2022 calculations.pdf,4,8.7,from TY2022 explainer; non-business credit rollback
+2021,capitalization_rate.csv,mills_post_rollback_odt,44.33,Explanation of 2022 calculations.pdf,4,44.33 mills,from TY2022 explainer
+2022,odt_values_used.csv,corn_yield_odt,167.4,Explanation of 2022 calculations.pdf,2,167.4 bu,Sec. A yield table
+2022,odt_values_used.csv,soy_yield_odt,51.8,Explanation of 2022 calculations.pdf,2,51.8 bu,Sec. A yield table
+2022,odt_values_used.csv,wheat_yield_odt,72.0,Explanation of 2022 calculations.pdf,2,72.0 bu,Sec. A yield table
+2022,odt_values_used.csv,corn_rotate_odt,0.371,Explanation of 2022 calculations.pdf,2,37.1%,Sec. B cropping pattern
+2022,odt_values_used.csv,soy_rotate_odt,0.574,Explanation of 2022 calculations.pdf,2,57.4%,Sec. B cropping pattern
+2022,odt_values_used.csv,wheat_rotate_odt,0.055,Explanation of 2022 calculations.pdf,2,5.5%,Sec. B cropping pattern
+2022,odt_values_used.csv,corn_price_odt,3.77,Explanation of 2022 calculations.pdf,2,$3.77,Sec. C price table (after 5% mgmt allowance)
+2022,odt_values_used.csv,soy_price_odt,9.32,Explanation of 2022 calculations.pdf,2,$9.32,Sec. C price table (after 5% mgmt allowance)
+2022,odt_values_used.csv,wheat_price_odt,4.75,Explanation of 2022 calculations.pdf,2,$4.75,Sec. C price table (after 5% mgmt allowance)
+2022,odt_values_used.csv,corn_cost_odt,491.16,Explanation of 2022 calculations.pdf,3,$491.16,"Sec. D non-land cost table, base cost"
+2022,odt_values_used.csv,soy_cost_odt,317.57,Explanation of 2022 calculations.pdf,3,$317.57,"Sec. D non-land cost table, base cost"
+2022,odt_values_used.csv,wheat_cost_odt,269.72,Explanation of 2022 calculations.pdf,3,$269.72,"Sec. D non-land cost table, base cost"
+2022,odt_values_used.csv,corn_cost_add_odt,1.3,Explanation of 2022 calculations.pdf,3,$1.30,"Sec. D non-land cost table, additional cost per unit"
+2022,odt_values_used.csv,soy_cost_add_odt,0.91,Explanation of 2022 calculations.pdf,3,$0.91,"Sec. D non-land cost table, additional cost per unit"
+2022,odt_values_used.csv,wheat_cost_add_odt,1.27,Explanation of 2022 calculations.pdf,3,$1.27,"Sec. D non-land cost table, additional cost per unit"
+2022,odt_values_used.csv,corn_base_odt,137,Explanation of 2022 calculations.pdf,3,137,Sec. D base yield / crop budget
+2022,odt_values_used.csv,soy_base_odt,42,Explanation of 2022 calculations.pdf,3,42,Sec. D base yield / crop budget
+2022,odt_values_used.csv,wheat_base_odt,59,Explanation of 2022 calculations.pdf,3,59,Sec. D base yield / crop budget
+2022,odt_values_used.csv,cap_rate_odt,0.078,Explanation of 2022 calculations.pdf,4,0.0780 or 7.8%,Sec. E capitalization rate
+2022,capitalization_rate.csv,mortgage_pct_odt,0.8,Explanation of 2022 calculations.pdf,4,80% loan,Sec. E
+2022,capitalization_rate.csv,mortgage_years_odt,25,Explanation of 2022 calculations.pdf,4,25-year loan,Sec. E mortgage constant footnote
+2022,capitalization_rate.csv,sinking_years_odt,25,Explanation of 2022 calculations.pdf,4,equity buildup for 25 years,Sec. E
+2022,capitalization_rate.csv,interest_rate_odt,0.0555,Explanation of 2022 calculations.pdf,4,5.55%,Sec. E FCS rate (Olympic 5-of-7 average)
+2022,capitalization_rate.csv,equity_rate_odt,0.072,Explanation of 2022 calculations.pdf,4,7.20%,Sec. E equity rate (25-yr USDA average)
+2022,capitalization_rate.csv,cap_rate_odt,0.078,Explanation of 2022 calculations.pdf,4,0.0780 or 7.8%,Sec. E capitalization rate
+2022,capitalization_rate.csv,tax_additur_odt,0.015516,Explanation of 2022 calculations.pdf,4,0.015516,Sec. E Tax Additur Adjustment line used in this tax year's formula
+2022,capitalization_rate.csv,interest_rate_25_odt,0.0619,Explanation of 2022 calculations.pdf,17,6.19,Exhibit E
+2022,capitalization_rate.csv,mills_post_reduction_odt,47.9,Explanation of 2023 calculations.pdf,3,47.90 mills for tax year 2022,from TY2023 explainer
+2022,capitalization_rate.csv,rollback_odt,0.086,Explanation of 2023 calculations.pdf,3,8.6,from TY2023 explainer; non-business credit rollback
+2022,capitalization_rate.csv,mills_post_rollback_odt,43.78,Explanation of 2023 calculations.pdf,3,43.78 mills,from TY2023 explainer
+2023,odt_values_used.csv,corn_yield_odt,174.1,Explanation of 2023 calculations.pdf,2,174.1 bu,Sec. A yield table
+2023,odt_values_used.csv,soy_yield_odt,52.9,Explanation of 2023 calculations.pdf,2,52.9 bu,Sec. A yield table
+2023,odt_values_used.csv,wheat_yield_odt,73.1,Explanation of 2023 calculations.pdf,2,73.1 bu,Sec. A yield table
+2023,odt_values_used.csv,corn_rotate_odt,0.371,Explanation of 2023 calculations.pdf,2,37.1%,Sec. B cropping pattern
+2023,odt_values_used.csv,soy_rotate_odt,0.574,Explanation of 2023 calculations.pdf,2,57.4%,Sec. B cropping pattern
+2023,odt_values_used.csv,wheat_rotate_odt,0.055,Explanation of 2023 calculations.pdf,2,5.5%,Sec. B cropping pattern
+2023,odt_values_used.csv,corn_price_odt,4.21,Explanation of 2023 calculations.pdf,2,$4.21,Sec. C price table (after 5% mgmt allowance)
+2023,odt_values_used.csv,soy_price_odt,10.22,Explanation of 2023 calculations.pdf,2,$10.22,Sec. C price table (after 5% mgmt allowance)
+2023,odt_values_used.csv,wheat_price_odt,5.2,Explanation of 2023 calculations.pdf,2,$5.20,Sec. C price table (after 5% mgmt allowance)
+2023,odt_values_used.csv,corn_cost_odt,509.17,Explanation of 2023 calculations.pdf,3,$509.17,"Sec. D non-land cost table, base cost"
+2023,odt_values_used.csv,soy_cost_odt,323.41,Explanation of 2023 calculations.pdf,3,$323.41,"Sec. D non-land cost table, base cost"
+2023,odt_values_used.csv,wheat_cost_odt,264.36,Explanation of 2023 calculations.pdf,3,$264.36,"Sec. D non-land cost table, base cost"
+2023,odt_values_used.csv,corn_cost_add_odt,1.31,Explanation of 2023 calculations.pdf,3,$1.31,"Sec. D non-land cost table, additional cost per unit"
+2023,odt_values_used.csv,soy_cost_add_odt,1.03,Explanation of 2023 calculations.pdf,3,$1.03,"Sec. D non-land cost table, additional cost per unit"
+2023,odt_values_used.csv,wheat_cost_add_odt,1.37,Explanation of 2023 calculations.pdf,3,$1.37,"Sec. D non-land cost table, additional cost per unit"
+2023,odt_values_used.csv,corn_base_odt,139,Explanation of 2023 calculations.pdf,3,139,Sec. D base yield / crop budget
+2023,odt_values_used.csv,soy_base_odt,43,Explanation of 2023 calculations.pdf,3,43,Sec. D base yield / crop budget
+2023,odt_values_used.csv,wheat_base_odt,59,Explanation of 2023 calculations.pdf,3,59,Sec. D base yield / crop budget
+2023,odt_values_used.csv,cap_rate_odt,0.08,Explanation of 2023 calculations.pdf,4,0.0800 or 8.0%,Sec. E capitalization rate
+2023,capitalization_rate.csv,mortgage_pct_odt,0.8,Explanation of 2023 calculations.pdf,4,80% loan,Sec. E
+2023,capitalization_rate.csv,mortgage_years_odt,25,Explanation of 2023 calculations.pdf,4,25-year loan,Sec. E mortgage constant footnote
+2023,capitalization_rate.csv,sinking_years_odt,25,Explanation of 2023 calculations.pdf,4,equity buildup for 25 years,Sec. E
+2023,capitalization_rate.csv,interest_rate_odt,0.0576,Explanation of 2023 calculations.pdf,3,5.76%,Sec. E FCS rate (Olympic 5-of-7 average)
+2023,capitalization_rate.csv,equity_rate_odt,0.0745,Explanation of 2023 calculations.pdf,3,7.45%,Sec. E equity rate (25-yr USDA average)
+2023,capitalization_rate.csv,cap_rate_odt,0.08,Explanation of 2023 calculations.pdf,4,0.0800 or 8.0%,Sec. E capitalization rate
+2023,capitalization_rate.csv,tax_additur_odt,0.015323,Explanation of 2023 calculations.pdf,4,0.015323,Sec. E Tax Additur Adjustment line used in this tax year's formula
+2023,capitalization_rate.csv,interest_rate_25_odt,0.0786,Explanation of 2023 calculations.pdf,16,7.86,Exhibit E
+2023,capitalization_rate.csv,mills_post_reduction_odt,44.58,Explanation of 2024 calculations.pdf,4,44.58 mills for tax year 2023,from TY2024 explainer
+2023,capitalization_rate.csv,rollback_odt,0.086,Explanation of 2024 calculations.pdf,4,8.6,from TY2024 explainer; non-business credit rollback
+2023,capitalization_rate.csv,mills_post_rollback_odt,40.75,Explanation of 2024 calculations.pdf,4,40.75 mills,from TY2024 explainer
+2024,odt_values_used.csv,corn_yield_odt,176.5,Explanation of 2024 calculations.pdf,2,176.5 bu,Sec. A yield table
+2024,odt_values_used.csv,soy_yield_odt,53.7,Explanation of 2024 calculations.pdf,2,53.7 bu,Sec. A yield table
+2024,odt_values_used.csv,wheat_yield_odt,75.1,Explanation of 2024 calculations.pdf,2,75.1 bu,Sec. A yield table
+2024,odt_values_used.csv,corn_rotate_odt,0.374,Explanation of 2024 calculations.pdf,2,37.4%,Sec. B cropping pattern
+2024,odt_values_used.csv,soy_rotate_odt,0.568,Explanation of 2024 calculations.pdf,2,56.8%,Sec. B cropping pattern
+2024,odt_values_used.csv,wheat_rotate_odt,0.058,Explanation of 2024 calculations.pdf,2,5.8%,Sec. B cropping pattern
+2024,odt_values_used.csv,corn_price_odt,4.4,Explanation of 2024 calculations.pdf,3,$4.40,Sec. C price table (after 5% mgmt allowance)
+2024,odt_values_used.csv,soy_price_odt,10.81,Explanation of 2024 calculations.pdf,3,$10.81,Sec. C price table (after 5% mgmt allowance)
+2024,odt_values_used.csv,wheat_price_odt,5.52,Explanation of 2024 calculations.pdf,3,$5.52,Sec. C price table (after 5% mgmt allowance)
+2024,odt_values_used.csv,corn_cost_odt,530.29,Explanation of 2024 calculations.pdf,4,$530.29,"Sec. D non-land cost table, base cost"
+2024,odt_values_used.csv,soy_cost_odt,333.03,Explanation of 2024 calculations.pdf,4,$333.03,"Sec. D non-land cost table, base cost"
+2024,odt_values_used.csv,wheat_cost_odt,272.17,Explanation of 2024 calculations.pdf,4,$272.17,"Sec. D non-land cost table, base cost"
+2024,odt_values_used.csv,corn_cost_add_odt,1.28,Explanation of 2024 calculations.pdf,4,$1.28,"Sec. D non-land cost table, additional cost per unit"
+2024,odt_values_used.csv,soy_cost_add_odt,1.13,Explanation of 2024 calculations.pdf,4,$1.13,"Sec. D non-land cost table, additional cost per unit"
+2024,odt_values_used.csv,wheat_cost_add_odt,1.45,Explanation of 2024 calculations.pdf,4,$1.45,"Sec. D non-land cost table, additional cost per unit"
+2024,odt_values_used.csv,corn_base_odt,142,Explanation of 2024 calculations.pdf,4,142,Sec. D base yield / crop budget
+2024,odt_values_used.csv,soy_base_odt,44,Explanation of 2024 calculations.pdf,16,44,Soybean budget D-2 and sample calc p19 use 44; Sec. D table on p4 prints 43 bu
+2024,odt_values_used.csv,wheat_base_odt,60,Explanation of 2024 calculations.pdf,17,60,Wheat budget D-3 and sample calc p19 use 60; Sec. D table on p4 prints 59 bu
+2024,odt_values_used.csv,cap_rate_odt,0.082,Explanation of 2024 calculations.pdf,5,0.0820 or 8.2%,Sec. E capitalization rate
+2024,capitalization_rate.csv,mortgage_pct_odt,0.8,Explanation of 2024 calculations.pdf,5,80% loan,Sec. E
+2024,capitalization_rate.csv,mortgage_years_odt,25,Explanation of 2024 calculations.pdf,5,25-year loan,Sec. E mortgage constant footnote
+2024,capitalization_rate.csv,sinking_years_odt,25,Explanation of 2024 calculations.pdf,5,equity buildup for 25 years,Sec. E
+2024,capitalization_rate.csv,interest_rate_odt,0.062,Explanation of 2024 calculations.pdf,4,6.20%,Sec. E FCS rate (Olympic 5-of-7 average)
+2024,capitalization_rate.csv,equity_rate_odt,0.0775,Explanation of 2024 calculations.pdf,4,7.75%,Sec. E equity rate (25-yr USDA average)
+2024,capitalization_rate.csv,cap_rate_odt,0.082,Explanation of 2024 calculations.pdf,5,0.0820 or 8.2%,Sec. E capitalization rate
+2024,capitalization_rate.csv,tax_additur_odt,0.014261,Explanation of 2024 calculations.pdf,5,0.014261,Sec. E Tax Additur Adjustment line used in this tax year's formula
+2024,capitalization_rate.csv,interest_rate_25_odt,0.0855,Explanation of 2025 calculations.pdf,17,8.55,"Exhibit E of TY2025 (p17); TY2024 Exhibit E (p18) first printed 8.36, revised in TY2025-2026"
+2024,capitalization_rate.csv,mills_post_reduction_odt,43.55,Explanation of 2025 calculations.pdf,4,43.55 mills for tax year 2024,from TY2025 explainer
+2024,capitalization_rate.csv,rollback_odt,0.085,Explanation of 2025 calculations.pdf,4,8.5,from TY2025 explainer; non-business credit rollback
+2024,capitalization_rate.csv,mills_post_rollback_odt,39.83,Explanation of 2025 calculations.pdf,4,39.83 mills,from TY2025 explainer
+2025,odt_values_used.csv,corn_yield_odt,176.6,Explanation of 2025 calculations.pdf,2,176.6 bu,Sec. A yield table
+2025,odt_values_used.csv,soy_yield_odt,53.5,Explanation of 2025 calculations.pdf,2,53.5 bu,Sec. A yield table
+2025,odt_values_used.csv,wheat_yield_odt,76.2,Explanation of 2025 calculations.pdf,2,76.2 bu,Sec. A yield table
+2025,odt_values_used.csv,corn_rotate_odt,0.377,Explanation of 2025 calculations.pdf,2,37.7%,Sec. B cropping pattern
+2025,odt_values_used.csv,soy_rotate_odt,0.565,Explanation of 2025 calculations.pdf,2,56.5%,Sec. B cropping pattern
+2025,odt_values_used.csv,wheat_rotate_odt,0.058,Explanation of 2025 calculations.pdf,2,5.8%,Sec. B cropping pattern
+2025,odt_values_used.csv,corn_price_odt,4.46,Explanation of 2025 calculations.pdf,3,$4.46,Sec. C price table (after 5% mgmt allowance)
+2025,odt_values_used.csv,soy_price_odt,10.9,Explanation of 2025 calculations.pdf,3,$10.90,Sec. C price table (after 5% mgmt allowance)
+2025,odt_values_used.csv,wheat_price_odt,5.53,Explanation of 2025 calculations.pdf,3,$5.53,Sec. C price table (after 5% mgmt allowance)
+2025,odt_values_used.csv,corn_cost_odt,563.52,Explanation of 2025 calculations.pdf,3,$563.52,"Sec. D non-land cost table, base cost"
+2025,odt_values_used.csv,soy_cost_odt,349.55,Explanation of 2025 calculations.pdf,3,$349.55,"Sec. D non-land cost table, base cost"
+2025,odt_values_used.csv,wheat_cost_odt,288.28,Explanation of 2025 calculations.pdf,3,$288.28,"Sec. D non-land cost table, base cost"
+2025,odt_values_used.csv,corn_cost_add_odt,1.26,Explanation of 2025 calculations.pdf,4,$1.26,"Sec. D non-land cost table, additional cost per unit"
+2025,odt_values_used.csv,soy_cost_add_odt,1.22,Explanation of 2025 calculations.pdf,4,$1.22,"Sec. D non-land cost table, additional cost per unit"
+2025,odt_values_used.csv,wheat_cost_add_odt,1.51,Explanation of 2025 calculations.pdf,4,$1.51,"Sec. D non-land cost table, additional cost per unit"
+2025,odt_values_used.csv,corn_base_odt,145,Explanation of 2025 calculations.pdf,3,145,Sec. D base yield / crop budget
+2025,odt_values_used.csv,soy_base_odt,45,Explanation of 2025 calculations.pdf,3,45,Sec. D base yield / crop budget
+2025,odt_values_used.csv,wheat_base_odt,60,Explanation of 2025 calculations.pdf,3,60,Sec. D base yield / crop budget
+2025,odt_values_used.csv,cap_rate_odt,0.084,Explanation of 2025 calculations.pdf,4,0.0840 or 8.4%,Sec. E capitalization rate
+2025,capitalization_rate.csv,mortgage_pct_odt,0.8,Explanation of 2025 calculations.pdf,4,80% loan,Sec. E
+2025,capitalization_rate.csv,mortgage_years_odt,25,Explanation of 2025 calculations.pdf,4,25-year loan,Sec. E mortgage constant footnote
+2025,capitalization_rate.csv,sinking_years_odt,25,Explanation of 2025 calculations.pdf,4,equity buildup for 25 years,Sec. E
+2025,capitalization_rate.csv,interest_rate_odt,0.0647,Explanation of 2025 calculations.pdf,4,6.47%,Sec. E FCS rate (Olympic 5-of-7 average)
+2025,capitalization_rate.csv,equity_rate_odt,0.0784,Explanation of 2025 calculations.pdf,4,7.84%,Sec. E equity rate (25-yr USDA average)
+2025,capitalization_rate.csv,cap_rate_odt,0.084,Explanation of 2025 calculations.pdf,4,0.0840 or 8.4%,Sec. E capitalization rate
+2025,capitalization_rate.csv,tax_additur_odt,0.013943,Explanation of 2025 calculations.pdf,4,0.013943,Sec. E Tax Additur Adjustment line used in this tax year's formula
+2025,capitalization_rate.csv,interest_rate_25_odt,0.074,Explanation of 2025 calculations.pdf,17,7.4,Exhibit E
+2025,capitalization_rate.csv,mills_post_reduction_odt,43.07,Explanation of 2026 calculations.pdf,4,43.07 mills for tax year 2025,from TY2026 explainer
+2025,capitalization_rate.csv,rollback_odt,0.085,Explanation of 2026 calculations.pdf,4,8.5,from TY2026 explainer; non-business credit rollback
+2025,capitalization_rate.csv,mills_post_rollback_odt,39.42,Explanation of 2026 calculations.pdf,4,39.42 mills,from TY2026 explainer
+2026,odt_values_used.csv,corn_yield_odt,179.8,Explanation of 2026 calculations.pdf,2,179.8 bu,Sec. A yield table
+2026,odt_values_used.csv,soy_yield_odt,53.8,Explanation of 2026 calculations.pdf,2,53.8 bu,Sec. A yield table
+2026,odt_values_used.csv,wheat_yield_odt,78.1,Explanation of 2026 calculations.pdf,2,78.1 bu,Sec. A yield table
+2026,odt_values_used.csv,corn_rotate_odt,0.374,Explanation of 2026 calculations.pdf,2,37.4%,Sec. B cropping pattern
+2026,odt_values_used.csv,soy_rotate_odt,0.567,Explanation of 2026 calculations.pdf,2,56.7%,Sec. B cropping pattern
+2026,odt_values_used.csv,wheat_rotate_odt,0.059,Explanation of 2026 calculations.pdf,2,5.9%,Sec. B cropping pattern
+2026,odt_values_used.csv,corn_price_odt,4.49,Explanation of 2026 calculations.pdf,3,$4.49,Sec. C price table (after 5% mgmt allowance)
+2026,odt_values_used.csv,soy_price_odt,11.11,Explanation of 2026 calculations.pdf,3,$11.11,Sec. C price table (after 5% mgmt allowance)
+2026,odt_values_used.csv,wheat_price_odt,5.52,Explanation of 2026 calculations.pdf,3,$5.52,Sec. C price table (after 5% mgmt allowance)
+2026,odt_values_used.csv,corn_cost_odt,593.42,Explanation of 2026 calculations.pdf,3,$593.42,"Sec. D non-land cost table, base cost"
+2026,odt_values_used.csv,soy_cost_odt,363.81,Explanation of 2026 calculations.pdf,3,$363.81,"Sec. D non-land cost table, base cost"
+2026,odt_values_used.csv,wheat_cost_odt,305.4,Explanation of 2026 calculations.pdf,3,$305.40,"Sec. D non-land cost table, base cost"
+2026,odt_values_used.csv,corn_cost_add_odt,1.35,Explanation of 2026 calculations.pdf,4,$1.35,"Sec. D non-land cost table, additional cost per unit"
+2026,odt_values_used.csv,soy_cost_add_odt,1.29,Explanation of 2026 calculations.pdf,4,$1.29,"Sec. D non-land cost table, additional cost per unit"
+2026,odt_values_used.csv,wheat_cost_add_odt,1.62,Explanation of 2026 calculations.pdf,18,$1.62,Wheat budget D-3 (p18) and comparison table (p27); ODT's 2026 soil table reproduces only with $1.62. Sec. D table (p4) and sample calc (p20) use $1.59
+2026,odt_values_used.csv,corn_base_odt,145,Explanation of 2026 calculations.pdf,3,145,Sec. D base yield / crop budget
+2026,odt_values_used.csv,soy_base_odt,45,Explanation of 2026 calculations.pdf,3,45,Sec. D base yield / crop budget
+2026,odt_values_used.csv,wheat_base_odt,61,Explanation of 2026 calculations.pdf,3,61,Sec. D base yield / crop budget
+2026,odt_values_used.csv,cap_rate_odt,0.086,Explanation of 2026 calculations.pdf,4,0.0860 or 8.6%,Sec. E capitalization rate
+2026,capitalization_rate.csv,mortgage_pct_odt,0.8,Explanation of 2026 calculations.pdf,4,80% loan,Sec. E
+2026,capitalization_rate.csv,mortgage_years_odt,25,Explanation of 2026 calculations.pdf,4,25-year loan,Sec. E mortgage constant footnote
+2026,capitalization_rate.csv,sinking_years_odt,25,Explanation of 2026 calculations.pdf,4,equity buildup for 25 years,Sec. E
+2026,capitalization_rate.csv,interest_rate_odt,0.068,Explanation of 2026 calculations.pdf,4,6.8%,Sec. E FCS rate (Olympic 5-of-7 average)
+2026,capitalization_rate.csv,equity_rate_odt,0.0781,Explanation of 2026 calculations.pdf,4,7.81%,Sec. E equity rate (25-yr USDA average)
+2026,capitalization_rate.csv,cap_rate_odt,0.086,Explanation of 2026 calculations.pdf,4,0.0860 or 8.6%,Sec. E capitalization rate
+2026,capitalization_rate.csv,tax_additur_odt,0.014,Explanation of 2026 calculations.pdf,4,0.0140,Sec. E Tax Additur Adjustment line used in this tax year's formula
+2026,capitalization_rate.csv,interest_rate_25_odt,0.0767,Explanation of 2026 calculations.pdf,19,7.67,Exhibit E; additur printed as 0.0140 although (0.35 x 39.42)/1000 = 0.0138
