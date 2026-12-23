@@ -41,6 +41,8 @@ An oversimplified description of how to calculate the CAUV value for a particula
 4. [Non-Land Costs](nonland)
 5. [Capitalization Rate](caprate)
 
+ODT's yearly explainers contain a number of typos, miscalculations and unannounced changes. They are documented on the [errata page](errata).
+
 # Running the pipeline
 
 [`automated.R`](automated.R) runs everything from the repository root: it downloads the data, tidies it, projects each component, checks that the formula reproduces ODT's published values, and builds the projections for the three tax years after the latest one ODT has published. [`AGENTS.md`](AGENTS.md) describes the workflow, which inputs are updated by hand, and known issues.

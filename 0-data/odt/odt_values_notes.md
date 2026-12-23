@@ -1,5 +1,7 @@
 # ODT official values: sources and notes (tax years 2021–2026)
 
+Errors and inconsistencies found in ODT's explainers are collected on [the errata page](../../errata.md).
+
 Tax years 2021–2026 in `odt_values_used.csv` and the ODT columns of `../cap_rate/capitalization_rate.csv` come from the explainer PDFs in `explainers/`. `odt_values_sources.csv` lists every value (plus the 2020 mills and additur) with its PDF, its page (the PDF page number, not the printed one), and the text as printed there.
 
 ## Column mapping
@@ -30,7 +32,7 @@ The mapping follows the 2019 and 2020 rows and their PDFs.
 - **TY2021 soybean base cost:** $322.85 as published in TY2021 (pp.3, 12). Later PDFs restate TY2021 as $323.11 (TY2022 Sec. D) or $323.17 (TY2022–2024 comparison tables). TY2022 also restates TY2020 corn as $504.73 against $503.44 used in 2020. The as-published values are kept.
 - **Revised FCS rates.** 2021 was first printed as 4.42% (TY2021) and became 4.27% from TY2022 on. 2024 was first printed as 8.36% (TY2024) and became 8.55% from TY2025 on. The CSV uses 4.27% and 8.55%, which are the figures ODT's later Olympic averages use.
 - **TY2026 tax additur:** printed as 0.0140, although (0.35 × 39.42)/1000 = 0.0138. Either value gives the 8.6% rate.
-- **Typos in the PDFs, not used:** the TY2021 equity yield is printed ".721" (meaning 0.0721); the TY2025 formula text says "(0.35 x 39.84)" next to 39.83 mills; TY2026 says "in 2025" in the pasture exception.
+- **Typos in the PDFs** (for example, the TY2021 equity yield printed as ".721") are listed on the [errata page](../../errata.md) and were not used.
 
 ## Check
 

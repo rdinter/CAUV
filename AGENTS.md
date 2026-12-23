@@ -72,6 +72,7 @@ Quick Stats sits behind a gateway that blocks bursts of requests with HTTP 403, 
 9. **Some cap-rate sources are gone.** ERS now publishes its farm income and wealth data as dated release zips (`/media/NNNNN/<month>-<d>-<yyyy>-release.zip`), and `0-cap-rate.R` picks the newest one linked from the data page. The Dallas Fed `agrates.xlsx` and the Kansas City Fed databook files return 404, so those columns stop in 2019–2020, and `capitalization_rate_alt.csv` (used by `4-presentations/`) is a static 2019 snapshot. ERS revises its return-on-equity series, so the equity rate from the current release differs from ODT's published figure by up to about 0.0007. `2-calc-caprate.R` therefore reproduces ODT's cap rates from ODT's own inputs (`2-calc/cap/caprate_check.csv`), and it stops if any year 2017–2026 fails to match.
 10. **Cap-rate projections assume flat inputs.** Projected years use the last observed FCS rate, equity rate and tax additur, with low and high scenarios that shift them by ±1 point (FCS), ±5 points (equity) and ±0.1 point (additur). The real 2027 FCS rate and the 2026 ERS equity rate will replace these as they come out.
 11. **The R code mixes old and new styles** (`%>%`/`spread`/`gather`/`mutate_at` alongside the native pipe `|>`). Expect deprecation warnings.
+12. **ODT's explainers contain errors.** These include typos, internal contradictions, undocumented rounding and silently restated history. Record every one found on [errata.md](errata.md), a public site page, with the PDF and page. When tables disagree, use the value ODT's sample calculation actually applies.
 
 ## Status (December 2026)
 
@@ -97,6 +98,7 @@ The latest published tax year is 2026, so the next projections cover 2027–2029
 5. **Year as an input (done).** One projection script and a shared horizon (`R/cauv-years.R`) replace the per-year scripts. Still optional: `{targets}` in place of `automated.R`, so only the stages whose inputs changed get rerun.
 6. **OSU budgets (done).** 2022–2026 come from OSU's spreadsheets (`0-data/osu_budget/extract_osu_budget.R`), and the 2021 rows were replaced with OSU's final 2021 budget. `2-calc/2-calc-nonland.R` reproduces ODT's 2015–2025 base costs within about $2, but in 2026 it is $5 high for corn and $6 low for wheat, because ODT changed some treatments (per-bushel repairs, fertilizer at the base yield, interest not rounded). `3-projection.R` therefore anchors projected costs to ODT's latest published values. Matching ODT's 2026 method exactly is still open.
 7. **Projections (done).** `3-proj/3-projection.R` projects 2027–2029 under low, expected and high scenarios. The README shows the results, and the component pages (`prices.md`, `yields.md`, `rotation.md`, `nonland.md`, `caprate.md`) were re-rendered. Rerun everything with `automated.R` when ODT publishes tax year 2027 (usually July–August).
+8. **ODT errata, all years.** OCR the scanned 2009–2019 explainers, review them, and cross-check the older CSV rows. The steps are in the TODO at the end of [errata.md](errata.md).
 
 Work on new data happened on the `data-update-2026` branch and the branches stacked on it; `projections-2027` contains all of it.
 
