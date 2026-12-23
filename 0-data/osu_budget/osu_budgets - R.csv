@@ -1,4 +1,739 @@
 year,category,item,crop,level,val,id
+2026,finances,interest,corn,cost,0.07,financesinterestcorncost
+2026,finances,interest,soy,cost,0.07,financesinterestsoycost
+2026,finances,interest,wheat,cost,0.07,financesinterestwheatcost
+2026,finances,months,corn,cost,7,financesmonthscorncost
+2026,finances,months,soy,cost,6,financesmonthssoycost
+2026,finances,months,wheat,cost,9,financesmonthswheatcost
+2026,fixed costs,fixed_miscellaneous,corn,l1_low,21,fixed costsfixed_miscellaneouscornl1_low
+2026,fixed costs,fixed_miscellaneous,corn,l2_med,21,fixed costsfixed_miscellaneouscornl2_med
+2026,fixed costs,fixed_miscellaneous,corn,l3_high,21,fixed costsfixed_miscellaneouscornl3_high
+2026,fixed costs,fixed_miscellaneous,soy,l1_low,12.02,fixed costsfixed_miscellaneoussoyl1_low
+2026,fixed costs,fixed_miscellaneous,soy,l2_med,12.02,fixed costsfixed_miscellaneoussoyl2_med
+2026,fixed costs,fixed_miscellaneous,soy,l3_high,12.02,fixed costsfixed_miscellaneoussoyl3_high
+2026,fixed costs,fixed_miscellaneous,wheat,l1_low,13.12,fixed costsfixed_miscellaneouswheatl1_low
+2026,fixed costs,fixed_miscellaneous,wheat,l2_med,13.12,fixed costsfixed_miscellaneouswheatl2_med
+2026,fixed costs,fixed_miscellaneous,wheat,l3_high,13.12,fixed costsfixed_miscellaneouswheatl3_high
+2026,fixed costs,labor,corn,cost,49.5183,fixed costslaborcorncost
+2026,fixed costs,labor,soy,cost,31.2033,fixed costslaborsoycost
+2026,fixed costs,labor,wheat,cost,27.4725,fixed costslaborwheatcost
+2026,fixed costs,machine,corn,cost,154.5301,fixed costsmachinecorncost
+2026,fixed costs,machine,soy,cost,140.2572,fixed costsmachinesoycost
+2026,fixed costs,machine,wheat,cost,118.0531,fixed costsmachinewheatcost
+2026,fixed costs,machine_new,corn,cost,136.0101,fixed costsmachine_newcorncost
+2026,fixed costs,machine_new,soy,cost,135.8972,fixed costsmachine_newsoycost
+2026,fixed costs,machine_new,wheat,cost,105.2731,fixed costsmachine_newwheatcost
+2026,production,seed,corn,l1_low,28,productionseedcornl1_low
+2026,production,seed,corn,l2_med,32,productionseedcornl2_med
+2026,production,seed,corn,l3_high,34,productionseedcornl3_high
+2026,production,seed,soy,l1_low,160,productionseedsoyl1_low
+2026,production,seed,soy,l2_med,160,productionseedsoyl2_med
+2026,production,seed,soy,l3_high,160,productionseedsoyl3_high
+2026,production,seed,wheat,l1_low,1400,productionseedwheatl1_low
+2026,production,seed,wheat,l2_med,1400,productionseedwheatl2_med
+2026,production,seed,wheat,l3_high,1400,productionseedwheatl3_high
+2026,production,yield,corn,l1_low,154,productionyieldcornl1_low
+2026,production,yield,corn,l2_med,192.5,productionyieldcornl2_med
+2026,production,yield,corn,l3_high,240.625,productionyieldcornl3_high
+2026,production,yield,soy,l1_low,45.44,productionyieldsoyl1_low
+2026,production,yield,soy,l2_med,56.8,productionyieldsoyl2_med
+2026,production,yield,soy,l3_high,71,productionyieldsoyl3_high
+2026,production,yield,wheat,l1_low,70.16,productionyieldwheatl1_low
+2026,production,yield,wheat,l2_med,87.7,productionyieldwheatl2_med
+2026,production,yield,wheat,l3_high,109.625,productionyieldwheatl3_high
+2026,variable cost,chemicals,corn,cost,45,variable costchemicalscorncost
+2026,variable cost,chemicals,soy,cost,46,variable costchemicalssoycost
+2026,variable cost,chemicals,wheat,cost,9.4,variable costchemicalswheatcost
+2026,variable cost,crop_insurance,corn,l1_low,10.1,variable costcrop_insurancecornl1_low
+2026,variable cost,crop_insurance,corn,l2_med,11,variable costcrop_insurancecornl2_med
+2026,variable cost,crop_insurance,corn,l3_high,12.2,variable costcrop_insurancecornl3_high
+2026,variable cost,crop_insurance,soy,l1_low,6.85,variable costcrop_insurancesoyl1_low
+2026,variable cost,crop_insurance,soy,l2_med,7.55,variable costcrop_insurancesoyl2_med
+2026,variable cost,crop_insurance,soy,l3_high,8.55,variable costcrop_insurancesoyl3_high
+2026,variable cost,crop_insurance,wheat,l1_low,12,variable costcrop_insurancewheatl1_low
+2026,variable cost,crop_insurance,wheat,l2_med,13.5,variable costcrop_insurancewheatl2_med
+2026,variable cost,crop_insurance,wheat,l3_high,15,variable costcrop_insurancewheatl3_high
+2026,variable cost,drying,corn,cost,0.05,variable costdryingcorncost
+2026,variable cost,drying,soy,cost,0,variable costdryingsoycost
+2026,variable cost,drying,wheat,cost,0,variable costdryingwheatcost
+2026,variable cost,fuel_oil_grease,corn,l1_low,34.7491,variable costfuel_oil_greasecornl1_low
+2026,variable cost,fuel_oil_grease,corn,l2_med,34.7491,variable costfuel_oil_greasecornl2_med
+2026,variable cost,fuel_oil_grease,corn,l3_high,35.7655,variable costfuel_oil_greasecornl3_high
+2026,variable cost,fuel_oil_grease,soy,l1_low,30.6228,variable costfuel_oil_greasesoyl1_low
+2026,variable cost,fuel_oil_grease,soy,l2_med,30.6228,variable costfuel_oil_greasesoyl2_med
+2026,variable cost,fuel_oil_grease,soy,l3_high,31.6392,variable costfuel_oil_greasesoyl3_high
+2026,variable cost,fuel_oil_grease,wheat,l1_low,18.139,variable costfuel_oil_greasewheatl1_low
+2026,variable cost,fuel_oil_grease,wheat,l2_med,19.1554,variable costfuel_oil_greasewheatl2_med
+2026,variable cost,fuel_oil_grease,wheat,l3_high,19.1554,variable costfuel_oil_greasewheatl3_high
+2026,variable cost,hired_custom_work,corn,l1_low,18.52,variable costhired_custom_workcornl1_low
+2026,variable cost,hired_custom_work,corn,l2_med,18.52,variable costhired_custom_workcornl2_med
+2026,variable cost,hired_custom_work,corn,l3_high,18.52,variable costhired_custom_workcornl3_high
+2026,variable cost,hired_custom_work,soy,l1_low,4.36,variable costhired_custom_worksoyl1_low
+2026,variable cost,hired_custom_work,soy,l2_med,4.36,variable costhired_custom_worksoyl2_med
+2026,variable cost,hired_custom_work,soy,l3_high,4.36,variable costhired_custom_worksoyl3_high
+2026,variable cost,hired_custom_work,wheat,l1_low,12.78,variable costhired_custom_workwheatl1_low
+2026,variable cost,hired_custom_work,wheat,l2_med,12.78,variable costhired_custom_workwheatl2_med
+2026,variable cost,hired_custom_work,wheat,l3_high,12.78,variable costhired_custom_workwheatl3_high
+2026,variable cost,k2o,corn,cost,0.375,variable costk2ocorncost
+2026,variable cost,k2o,corn,l1_low,30.8,variable costk2ocornl1_low
+2026,variable cost,k2o,corn,l2_med,38.5,variable costk2ocornl2_med
+2026,variable cost,k2o,corn,l3_high,48.125,variable costk2ocornl3_high
+2026,variable cost,k2o,soy,cost,0.375,variable costk2osoycost
+2026,variable cost,k2o,soy,l1_low,52.256,variable costk2osoyl1_low
+2026,variable cost,k2o,soy,l2_med,65.32,variable costk2osoyl2_med
+2026,variable cost,k2o,soy,l3_high,81.65,variable costk2osoyl3_high
+2026,variable cost,k2o,wheat,cost,0.375,variable costk2owheatcost
+2026,variable cost,k2o,wheat,l1_low,17.54,variable costk2owheatl1_low
+2026,variable cost,k2o,wheat,l2_med,21.925,variable costk2owheatl2_med
+2026,variable cost,k2o,wheat,l3_high,27.4062,variable costk2owheatl3_high
+2026,variable cost,lime,corn,cost,44.5,variable costlimecorncost
+2026,variable cost,lime,corn,l1_low,0.25,variable costlimecornl1_low
+2026,variable cost,lime,corn,l2_med,0.25,variable costlimecornl2_med
+2026,variable cost,lime,corn,l3_high,0.25,variable costlimecornl3_high
+2026,variable cost,lime,soy,cost,44.5,variable costlimesoycost
+2026,variable cost,lime,soy,l1_low,0.25,variable costlimesoyl1_low
+2026,variable cost,lime,soy,l2_med,0.25,variable costlimesoyl2_med
+2026,variable cost,lime,soy,l3_high,0.25,variable costlimesoyl3_high
+2026,variable cost,lime,wheat,cost,44.5,variable costlimewheatcost
+2026,variable cost,lime,wheat,l1_low,0.25,variable costlimewheatl1_low
+2026,variable cost,lime,wheat,l2_med,0.25,variable costlimewheatl2_med
+2026,variable cost,lime,wheat,l3_high,0.25,variable costlimewheatl3_high
+2026,variable cost,n,corn,cost,0.7589,variable costncorncost
+2026,variable cost,n,corn,l1_low,145,variable costncornl1_low
+2026,variable cost,n,corn,l2_med,160,variable costncornl2_med
+2026,variable cost,n,corn,l3_high,175,variable costncornl3_high
+2026,variable cost,n,soy,cost,0,variable costnsoycost
+2026,variable cost,n,soy,l1_low,0,variable costnsoyl1_low
+2026,variable cost,n,soy,l2_med,0,variable costnsoyl2_med
+2026,variable cost,n,soy,l3_high,0,variable costnsoyl3_high
+2026,variable cost,n,wheat,cost,0.7589,variable costnwheatcost
+2026,variable cost,n,wheat,l1_low,80.3128,variable costnwheatl1_low
+2026,variable cost,n,wheat,l2_med,103.641,variable costnwheatl2_med
+2026,variable cost,n,wheat,l3_high,132.8013,variable costnwheatl3_high
+2026,variable cost,p2o5,corn,cost,0.8173,variable costp2o5corncost
+2026,variable cost,p2o5,corn,l1_low,53.9,variable costp2o5cornl1_low
+2026,variable cost,p2o5,corn,l2_med,67.375,variable costp2o5cornl2_med
+2026,variable cost,p2o5,corn,l3_high,84.2188,variable costp2o5cornl3_high
+2026,variable cost,p2o5,soy,cost,0.8173,variable costp2o5soycost
+2026,variable cost,p2o5,soy,l1_low,36.352,variable costp2o5soyl1_low
+2026,variable cost,p2o5,soy,l2_med,45.44,variable costp2o5soyl2_med
+2026,variable cost,p2o5,soy,l3_high,56.8,variable costp2o5soyl3_high
+2026,variable cost,p2o5,wheat,cost,0.8173,variable costp2o5wheatcost
+2026,variable cost,p2o5,wheat,l1_low,35.08,variable costp2o5wheatl1_low
+2026,variable cost,p2o5,wheat,l2_med,43.85,variable costp2o5wheatl2_med
+2026,variable cost,p2o5,wheat,l3_high,54.8125,variable costp2o5wheatl3_high
+2026,variable cost,repairs,corn,l1_low,33.6198,variable costrepairscornl1_low
+2026,variable cost,repairs,corn,l2_med,33.6198,variable costrepairscornl2_med
+2026,variable cost,repairs,corn,l3_high,35.8598,variable costrepairscornl3_high
+2026,variable cost,repairs,soy,l1_low,26.8715,variable costrepairssoyl1_low
+2026,variable cost,repairs,soy,l2_med,26.8715,variable costrepairssoyl2_med
+2026,variable cost,repairs,soy,l3_high,29.1115,variable costrepairssoyl3_high
+2026,variable cost,repairs,wheat,l1_low,19.9341,variable costrepairswheatl1_low
+2026,variable cost,repairs,wheat,l2_med,22.1741,variable costrepairswheatl2_med
+2026,variable cost,repairs,wheat,l3_high,22.1741,variable costrepairswheatl3_high
+2026,variable cost,seed,corn,cost,3.8625,variable costseedcorncost
+2026,variable cost,seed,soy,cost,0.4489,variable costseedsoycost
+2026,variable cost,seed,wheat,cost,0.0361,variable costseedwheatcost
+2026,variable cost,trucking,corn,cost,0.17,variable costtruckingcorncost
+2026,variable cost,trucking,soy,cost,0.17,variable costtruckingsoycost
+2026,variable cost,trucking,wheat,cost,0.17,variable costtruckingwheatcost
+2026,variable cost,variable_miscellaneous,corn,l1_low,5.56,variable costvariable_miscellaneouscornl1_low
+2026,variable cost,variable_miscellaneous,corn,l2_med,5.56,variable costvariable_miscellaneouscornl2_med
+2026,variable cost,variable_miscellaneous,corn,l3_high,5.56,variable costvariable_miscellaneouscornl3_high
+2026,variable cost,variable_miscellaneous,soy,l1_low,3.47,variable costvariable_miscellaneoussoyl1_low
+2026,variable cost,variable_miscellaneous,soy,l2_med,3.47,variable costvariable_miscellaneoussoyl2_med
+2026,variable cost,variable_miscellaneous,soy,l3_high,3.47,variable costvariable_miscellaneoussoyl3_high
+2026,variable cost,variable_miscellaneous,wheat,l1_low,4.66,variable costvariable_miscellaneouswheatl1_low
+2026,variable cost,variable_miscellaneous,wheat,l2_med,4.66,variable costvariable_miscellaneouswheatl2_med
+2026,variable cost,variable_miscellaneous,wheat,l3_high,4.66,variable costvariable_miscellaneouswheatl3_high
+2025,finances,interest,corn,cost,0.071,financesinterestcorncost
+2025,finances,interest,soy,cost,0.071,financesinterestsoycost
+2025,finances,interest,wheat,cost,0.071,financesinterestwheatcost
+2025,finances,months,corn,cost,7,financesmonthscorncost
+2025,finances,months,soy,cost,6,financesmonthssoycost
+2025,finances,months,wheat,cost,9,financesmonthswheatcost
+2025,fixed costs,fixed_miscellaneous,corn,l1_low,25.52,fixed costsfixed_miscellaneouscornl1_low
+2025,fixed costs,fixed_miscellaneous,corn,l2_med,25.52,fixed costsfixed_miscellaneouscornl2_med
+2025,fixed costs,fixed_miscellaneous,corn,l3_high,25.52,fixed costsfixed_miscellaneouscornl3_high
+2025,fixed costs,fixed_miscellaneous,soy,l1_low,16.4,fixed costsfixed_miscellaneoussoyl1_low
+2025,fixed costs,fixed_miscellaneous,soy,l2_med,16.4,fixed costsfixed_miscellaneoussoyl2_med
+2025,fixed costs,fixed_miscellaneous,soy,l3_high,16.4,fixed costsfixed_miscellaneoussoyl3_high
+2025,fixed costs,fixed_miscellaneous,wheat,l1_low,13.88,fixed costsfixed_miscellaneouswheatl1_low
+2025,fixed costs,fixed_miscellaneous,wheat,l2_med,13.88,fixed costsfixed_miscellaneouswheatl2_med
+2025,fixed costs,fixed_miscellaneous,wheat,l3_high,13.88,fixed costsfixed_miscellaneouswheatl3_high
+2025,fixed costs,labor,corn,cost,43.875,fixed costslaborcorncost
+2025,fixed costs,labor,soy,cost,21.45,fixed costslaborsoycost
+2025,fixed costs,labor,wheat,cost,26.325,fixed costslaborwheatcost
+2025,fixed costs,machine,corn,cost,131.6453,fixed costsmachinecorncost
+2025,fixed costs,machine,soy,cost,92.7503,fixed costsmachinesoycost
+2025,fixed costs,machine,wheat,cost,71.2159,fixed costsmachinewheatcost
+2025,fixed costs,machine_new,corn,cost,108.8453,fixed costsmachine_newcorncost
+2025,fixed costs,machine_new,soy,cost,88.3903,fixed costsmachine_newsoycost
+2025,fixed costs,machine_new,wheat,cost,58.4359,fixed costsmachine_newwheatcost
+2025,production,seed,corn,l1_low,28,productionseedcornl1_low
+2025,production,seed,corn,l2_med,32,productionseedcornl2_med
+2025,production,seed,corn,l3_high,34,productionseedcornl3_high
+2025,production,seed,soy,l1_low,160,productionseedsoyl1_low
+2025,production,seed,soy,l2_med,160,productionseedsoyl2_med
+2025,production,seed,soy,l3_high,160,productionseedsoyl3_high
+2025,production,seed,wheat,l1_low,1400,productionseedwheatl1_low
+2025,production,seed,wheat,l2_med,1400,productionseedwheatl2_med
+2025,production,seed,wheat,l3_high,1400,productionseedwheatl3_high
+2025,production,yield,corn,l1_low,152.08,productionyieldcornl1_low
+2025,production,yield,corn,l2_med,190.1,productionyieldcornl2_med
+2025,production,yield,corn,l3_high,228.12,productionyieldcornl3_high
+2025,production,yield,soy,l1_low,45.44,productionyieldsoyl1_low
+2025,production,yield,soy,l2_med,56.8,productionyieldsoyl2_med
+2025,production,yield,soy,l3_high,68.16,productionyieldsoyl3_high
+2025,production,yield,wheat,l1_low,65.2,productionyieldwheatl1_low
+2025,production,yield,wheat,l2_med,81.5,productionyieldwheatl2_med
+2025,production,yield,wheat,l3_high,97.8,productionyieldwheatl3_high
+2025,variable cost,chemicals,corn,cost,45,variable costchemicalscorncost
+2025,variable cost,chemicals,soy,cost,50,variable costchemicalssoycost
+2025,variable cost,chemicals,wheat,cost,11,variable costchemicalswheatcost
+2025,variable cost,crop_insurance,corn,l1_low,20.2,variable costcrop_insurancecornl1_low
+2025,variable cost,crop_insurance,corn,l2_med,22.9,variable costcrop_insurancecornl2_med
+2025,variable cost,crop_insurance,corn,l3_high,25.6,variable costcrop_insurancecornl3_high
+2025,variable cost,crop_insurance,soy,l1_low,12.5,variable costcrop_insurancesoyl1_low
+2025,variable cost,crop_insurance,soy,l2_med,14,variable costcrop_insurancesoyl2_med
+2025,variable cost,crop_insurance,soy,l3_high,15.35,variable costcrop_insurancesoyl3_high
+2025,variable cost,crop_insurance,wheat,l1_low,8.5,variable costcrop_insurancewheatl1_low
+2025,variable cost,crop_insurance,wheat,l2_med,10,variable costcrop_insurancewheatl2_med
+2025,variable cost,crop_insurance,wheat,l3_high,12,variable costcrop_insurancewheatl3_high
+2025,variable cost,drying,corn,cost,0.05,variable costdryingcorncost
+2025,variable cost,drying,soy,cost,0,variable costdryingsoycost
+2025,variable cost,drying,wheat,cost,0,variable costdryingwheatcost
+2025,variable cost,fuel_oil_grease,corn,l1_low,19.7604,variable costfuel_oil_greasecornl1_low
+2025,variable cost,fuel_oil_grease,corn,l2_med,19.7604,variable costfuel_oil_greasecornl2_med
+2025,variable cost,fuel_oil_grease,corn,l3_high,19.7604,variable costfuel_oil_greasecornl3_high
+2025,variable cost,fuel_oil_grease,soy,l1_low,16.6716,variable costfuel_oil_greasesoyl1_low
+2025,variable cost,fuel_oil_grease,soy,l2_med,16.6716,variable costfuel_oil_greasesoyl2_med
+2025,variable cost,fuel_oil_grease,soy,l3_high,16.6716,variable costfuel_oil_greasesoyl3_high
+2025,variable cost,fuel_oil_grease,wheat,l1_low,11.6424,variable costfuel_oil_greasewheatl1_low
+2025,variable cost,fuel_oil_grease,wheat,l2_med,11.6424,variable costfuel_oil_greasewheatl2_med
+2025,variable cost,fuel_oil_grease,wheat,l3_high,11.6424,variable costfuel_oil_greasewheatl3_high
+2025,variable cost,hired_custom_work,corn,l1_low,22.8,variable costhired_custom_workcornl1_low
+2025,variable cost,hired_custom_work,corn,l2_med,22.8,variable costhired_custom_workcornl2_med
+2025,variable cost,hired_custom_work,corn,l3_high,22.8,variable costhired_custom_workcornl3_high
+2025,variable cost,hired_custom_work,soy,l1_low,4.36,variable costhired_custom_worksoyl1_low
+2025,variable cost,hired_custom_work,soy,l2_med,4.36,variable costhired_custom_worksoyl2_med
+2025,variable cost,hired_custom_work,soy,l3_high,4.36,variable costhired_custom_worksoyl3_high
+2025,variable cost,hired_custom_work,wheat,l1_low,12.78,variable costhired_custom_workwheatl1_low
+2025,variable cost,hired_custom_work,wheat,l2_med,12.78,variable costhired_custom_workwheatl2_med
+2025,variable cost,hired_custom_work,wheat,l3_high,12.78,variable costhired_custom_workwheatl3_high
+2025,variable cost,k2o,corn,cost,0.3583,variable costk2ocorncost
+2025,variable cost,k2o,corn,l1_low,30.416,variable costk2ocornl1_low
+2025,variable cost,k2o,corn,l2_med,38.02,variable costk2ocornl2_med
+2025,variable cost,k2o,corn,l3_high,45.624,variable costk2ocornl3_high
+2025,variable cost,k2o,soy,cost,0.3583,variable costk2osoycost
+2025,variable cost,k2o,soy,l1_low,52.256,variable costk2osoyl1_low
+2025,variable cost,k2o,soy,l2_med,65.32,variable costk2osoyl2_med
+2025,variable cost,k2o,soy,l3_high,78.384,variable costk2osoyl3_high
+2025,variable cost,k2o,wheat,cost,0.375,variable costk2owheatcost
+2025,variable cost,k2o,wheat,l1_low,16.3,variable costk2owheatl1_low
+2025,variable cost,k2o,wheat,l2_med,20.375,variable costk2owheatl2_med
+2025,variable cost,k2o,wheat,l3_high,24.45,variable costk2owheatl3_high
+2025,variable cost,lime,corn,cost,25,variable costlimecorncost
+2025,variable cost,lime,corn,l1_low,0.25,variable costlimecornl1_low
+2025,variable cost,lime,corn,l2_med,0.25,variable costlimecornl2_med
+2025,variable cost,lime,corn,l3_high,0.25,variable costlimecornl3_high
+2025,variable cost,lime,soy,cost,25,variable costlimesoycost
+2025,variable cost,lime,soy,l1_low,0.25,variable costlimesoyl1_low
+2025,variable cost,lime,soy,l2_med,0.25,variable costlimesoyl2_med
+2025,variable cost,lime,soy,l3_high,0.25,variable costlimesoyl3_high
+2025,variable cost,lime,wheat,cost,25,variable costlimewheatcost
+2025,variable cost,lime,wheat,l1_low,0.25,variable costlimewheatl1_low
+2025,variable cost,lime,wheat,l2_med,0.25,variable costlimewheatl2_med
+2025,variable cost,lime,wheat,l3_high,0.25,variable costlimewheatl3_high
+2025,variable cost,n,corn,cost,0.4695,variable costncorncost
+2025,variable cost,n,corn,l1_low,170,variable costncornl1_low
+2025,variable cost,n,corn,l2_med,185,variable costncornl2_med
+2025,variable cost,n,corn,l3_high,200,variable costncornl3_high
+2025,variable cost,n,soy,cost,0,variable costnsoycost
+2025,variable cost,n,soy,l1_low,0,variable costnsoyl1_low
+2025,variable cost,n,soy,l2_med,0,variable costnsoyl2_med
+2025,variable cost,n,soy,l3_high,0,variable costnsoyl3_high
+2025,variable cost,n,wheat,cost,0.5893,variable costnwheatcost
+2025,variable cost,n,wheat,l1_low,73.716,variable costnwheatl1_low
+2025,variable cost,n,wheat,l2_med,95.395,variable costnwheatl2_med
+2025,variable cost,n,wheat,l3_high,117.074,variable costnwheatl3_high
+2025,variable cost,p2o5,corn,cost,0.7692,variable costp2o5corncost
+2025,variable cost,p2o5,corn,l1_low,53.228,variable costp2o5cornl1_low
+2025,variable cost,p2o5,corn,l2_med,66.535,variable costp2o5cornl2_med
+2025,variable cost,p2o5,corn,l3_high,79.842,variable costp2o5cornl3_high
+2025,variable cost,p2o5,soy,cost,0.7788,variable costp2o5soycost
+2025,variable cost,p2o5,soy,l1_low,36.352,variable costp2o5soyl1_low
+2025,variable cost,p2o5,soy,l2_med,45.44,variable costp2o5soyl2_med
+2025,variable cost,p2o5,soy,l3_high,54.528,variable costp2o5soyl3_high
+2025,variable cost,p2o5,wheat,cost,0.7692,variable costp2o5wheatcost
+2025,variable cost,p2o5,wheat,l1_low,32.6,variable costp2o5wheatl1_low
+2025,variable cost,p2o5,wheat,l2_med,40.75,variable costp2o5wheatl2_med
+2025,variable cost,p2o5,wheat,l3_high,48.9,variable costp2o5wheatl3_high
+2025,variable cost,repairs,corn,l1_low,36.0255,variable costrepairscornl1_low
+2025,variable cost,repairs,corn,l2_med,36.0255,variable costrepairscornl2_med
+2025,variable cost,repairs,corn,l3_high,36.0255,variable costrepairscornl3_high
+2025,variable cost,repairs,soy,l1_low,30.972,variable costrepairssoyl1_low
+2025,variable cost,repairs,soy,l2_med,30.972,variable costrepairssoyl2_med
+2025,variable cost,repairs,soy,l3_high,30.972,variable costrepairssoyl3_high
+2025,variable cost,repairs,wheat,l1_low,22.6927,variable costrepairswheatl1_low
+2025,variable cost,repairs,wheat,l2_med,22.6927,variable costrepairswheatl2_med
+2025,variable cost,repairs,wheat,l3_high,22.6927,variable costrepairswheatl3_high
+2025,variable cost,seed,corn,cost,3.75,variable costseedcorncost
+2025,variable cost,seed,soy,cost,0.4357,variable costseedsoycost
+2025,variable cost,seed,wheat,cost,0.0351,variable costseedwheatcost
+2025,variable cost,trucking,corn,cost,0.3,variable costtruckingcorncost
+2025,variable cost,trucking,soy,cost,0.3,variable costtruckingsoycost
+2025,variable cost,trucking,wheat,cost,0.3,variable costtruckingwheatcost
+2025,variable cost,variable_miscellaneous,corn,l1_low,5.8,variable costvariable_miscellaneouscornl1_low
+2025,variable cost,variable_miscellaneous,corn,l2_med,5.8,variable costvariable_miscellaneouscornl2_med
+2025,variable cost,variable_miscellaneous,corn,l3_high,5.8,variable costvariable_miscellaneouscornl3_high
+2025,variable cost,variable_miscellaneous,soy,l1_low,4.29,variable costvariable_miscellaneoussoyl1_low
+2025,variable cost,variable_miscellaneous,soy,l2_med,4.29,variable costvariable_miscellaneoussoyl2_med
+2025,variable cost,variable_miscellaneous,soy,l3_high,4.29,variable costvariable_miscellaneoussoyl3_high
+2025,variable cost,variable_miscellaneous,wheat,l1_low,4.9,variable costvariable_miscellaneouswheatl1_low
+2025,variable cost,variable_miscellaneous,wheat,l2_med,4.9,variable costvariable_miscellaneouswheatl2_med
+2025,variable cost,variable_miscellaneous,wheat,l3_high,4.9,variable costvariable_miscellaneouswheatl3_high
+2024,finances,interest,corn,cost,0.0825,financesinterestcorncost
+2024,finances,interest,soy,cost,0.0825,financesinterestsoycost
+2024,finances,interest,wheat,cost,0.0825,financesinterestwheatcost
+2024,finances,months,corn,cost,7,financesmonthscorncost
+2024,finances,months,soy,cost,6,financesmonthssoycost
+2024,finances,months,wheat,cost,9,financesmonthswheatcost
+2024,fixed costs,fixed_miscellaneous,corn,l1_low,24.66,fixed costsfixed_miscellaneouscornl1_low
+2024,fixed costs,fixed_miscellaneous,corn,l2_med,24.66,fixed costsfixed_miscellaneouscornl2_med
+2024,fixed costs,fixed_miscellaneous,corn,l3_high,24.66,fixed costsfixed_miscellaneouscornl3_high
+2024,fixed costs,fixed_miscellaneous,soy,l1_low,16,fixed costsfixed_miscellaneoussoyl1_low
+2024,fixed costs,fixed_miscellaneous,soy,l2_med,16,fixed costsfixed_miscellaneoussoyl2_med
+2024,fixed costs,fixed_miscellaneous,soy,l3_high,16,fixed costsfixed_miscellaneoussoyl3_high
+2024,fixed costs,fixed_miscellaneous,wheat,l1_low,15.3,fixed costsfixed_miscellaneouswheatl1_low
+2024,fixed costs,fixed_miscellaneous,wheat,l2_med,15.3,fixed costsfixed_miscellaneouswheatl2_med
+2024,fixed costs,fixed_miscellaneous,wheat,l3_high,15.3,fixed costsfixed_miscellaneouswheatl3_high
+2024,fixed costs,labor,corn,cost,43.875,fixed costslaborcorncost
+2024,fixed costs,labor,soy,cost,21.45,fixed costslaborsoycost
+2024,fixed costs,labor,wheat,cost,26.325,fixed costslaborwheatcost
+2024,fixed costs,machine,corn,cost,122.3701,fixed costsmachinecorncost
+2024,fixed costs,machine,soy,cost,88.2784,fixed costsmachinesoycost
+2024,fixed costs,machine,wheat,cost,71.3508,fixed costsmachinewheatcost
+2024,fixed costs,machine_new,corn,cost,99.9701,fixed costsmachine_newcorncost
+2024,fixed costs,machine_new,soy,cost,81.3784,fixed costsmachine_newsoycost
+2024,fixed costs,machine_new,wheat,cost,56.0508,fixed costsmachine_newwheatcost
+2024,production,seed,corn,l1_low,28,productionseedcornl1_low
+2024,production,seed,corn,l2_med,32,productionseedcornl2_med
+2024,production,seed,corn,l3_high,34,productionseedcornl3_high
+2024,production,seed,soy,l1_low,160,productionseedsoyl1_low
+2024,production,seed,soy,l2_med,160,productionseedsoyl2_med
+2024,production,seed,soy,l3_high,160,productionseedsoyl3_high
+2024,production,seed,wheat,l1_low,1400,productionseedwheatl1_low
+2024,production,seed,wheat,l2_med,1400,productionseedwheatl2_med
+2024,production,seed,wheat,l3_high,1400,productionseedwheatl3_high
+2024,production,yield,corn,l1_low,150.64,productionyieldcornl1_low
+2024,production,yield,corn,l2_med,188.3,productionyieldcornl2_med
+2024,production,yield,corn,l3_high,225.96,productionyieldcornl3_high
+2024,production,yield,soy,l1_low,45.68,productionyieldsoyl1_low
+2024,production,yield,soy,l2_med,57.1,productionyieldsoyl2_med
+2024,production,yield,soy,l3_high,68.52,productionyieldsoyl3_high
+2024,production,yield,wheat,l1_low,63.6,productionyieldwheatl1_low
+2024,production,yield,wheat,l2_med,79.5,productionyieldwheatl2_med
+2024,production,yield,wheat,l3_high,95.4,productionyieldwheatl3_high
+2024,variable cost,chemicals,corn,cost,41.75,variable costchemicalscorncost
+2024,variable cost,chemicals,soy,cost,45.8,variable costchemicalssoycost
+2024,variable cost,chemicals,wheat,cost,10.5,variable costchemicalswheatcost
+2024,variable cost,crop_insurance,corn,l1_low,17.5,variable costcrop_insurancecornl1_low
+2024,variable cost,crop_insurance,corn,l2_med,20.6,variable costcrop_insurancecornl2_med
+2024,variable cost,crop_insurance,corn,l3_high,22,variable costcrop_insurancecornl3_high
+2024,variable cost,crop_insurance,soy,l1_low,15.6,variable costcrop_insurancesoyl1_low
+2024,variable cost,crop_insurance,soy,l2_med,16,variable costcrop_insurancesoyl2_med
+2024,variable cost,crop_insurance,soy,l3_high,18.5,variable costcrop_insurancesoyl3_high
+2024,variable cost,crop_insurance,wheat,l1_low,8.5,variable costcrop_insurancewheatl1_low
+2024,variable cost,crop_insurance,wheat,l2_med,10,variable costcrop_insurancewheatl2_med
+2024,variable cost,crop_insurance,wheat,l3_high,12,variable costcrop_insurancewheatl3_high
+2024,variable cost,drying,corn,cost,0.042,variable costdryingcorncost
+2024,variable cost,drying,soy,cost,0,variable costdryingsoycost
+2024,variable cost,drying,wheat,cost,0,variable costdryingwheatcost
+2024,variable cost,fuel_oil_grease,corn,l1_low,23.0538,variable costfuel_oil_greasecornl1_low
+2024,variable cost,fuel_oil_grease,corn,l2_med,23.0538,variable costfuel_oil_greasecornl2_med
+2024,variable cost,fuel_oil_grease,corn,l3_high,23.0538,variable costfuel_oil_greasecornl3_high
+2024,variable cost,fuel_oil_grease,soy,l1_low,19.4502,variable costfuel_oil_greasesoyl1_low
+2024,variable cost,fuel_oil_grease,soy,l2_med,19.4502,variable costfuel_oil_greasesoyl2_med
+2024,variable cost,fuel_oil_grease,soy,l3_high,19.4502,variable costfuel_oil_greasesoyl3_high
+2024,variable cost,fuel_oil_grease,wheat,l1_low,13.5828,variable costfuel_oil_greasewheatl1_low
+2024,variable cost,fuel_oil_grease,wheat,l2_med,13.5828,variable costfuel_oil_greasewheatl2_med
+2024,variable cost,fuel_oil_grease,wheat,l3_high,13.5828,variable costfuel_oil_greasewheatl3_high
+2024,variable cost,hired_custom_work,corn,l1_low,22.4,variable costhired_custom_workcornl1_low
+2024,variable cost,hired_custom_work,corn,l2_med,22.4,variable costhired_custom_workcornl2_med
+2024,variable cost,hired_custom_work,corn,l3_high,22.4,variable costhired_custom_workcornl3_high
+2024,variable cost,hired_custom_work,soy,l1_low,6.9,variable costhired_custom_worksoyl1_low
+2024,variable cost,hired_custom_work,soy,l2_med,6.9,variable costhired_custom_worksoyl2_med
+2024,variable cost,hired_custom_work,soy,l3_high,6.9,variable costhired_custom_worksoyl3_high
+2024,variable cost,hired_custom_work,wheat,l1_low,15.3,variable costhired_custom_workwheatl1_low
+2024,variable cost,hired_custom_work,wheat,l2_med,15.3,variable costhired_custom_workwheatl2_med
+2024,variable cost,hired_custom_work,wheat,l3_high,15.3,variable costhired_custom_workwheatl3_high
+2024,variable cost,k2o,corn,cost,0.3917,variable costk2ocorncost
+2024,variable cost,k2o,corn,l1_low,30.128,variable costk2ocornl1_low
+2024,variable cost,k2o,corn,l2_med,37.66,variable costk2ocornl2_med
+2024,variable cost,k2o,corn,l3_high,45.192,variable costk2ocornl3_high
+2024,variable cost,k2o,soy,cost,0.3917,variable costk2osoycost
+2024,variable cost,k2o,soy,l1_low,52.532,variable costk2osoyl1_low
+2024,variable cost,k2o,soy,l2_med,65.665,variable costk2osoyl2_med
+2024,variable cost,k2o,soy,l3_high,78.798,variable costk2osoyl3_high
+2024,variable cost,k2o,wheat,cost,0.4,variable costk2owheatcost
+2024,variable cost,k2o,wheat,l1_low,15.9,variable costk2owheatl1_low
+2024,variable cost,k2o,wheat,l2_med,19.875,variable costk2owheatl2_med
+2024,variable cost,k2o,wheat,l3_high,23.85,variable costk2owheatl3_high
+2024,variable cost,lime,corn,cost,25,variable costlimecorncost
+2024,variable cost,lime,corn,l1_low,0.25,variable costlimecornl1_low
+2024,variable cost,lime,corn,l2_med,0.25,variable costlimecornl2_med
+2024,variable cost,lime,corn,l3_high,0.25,variable costlimecornl3_high
+2024,variable cost,lime,soy,cost,25,variable costlimesoycost
+2024,variable cost,lime,soy,l1_low,0.25,variable costlimesoyl1_low
+2024,variable cost,lime,soy,l2_med,0.25,variable costlimesoyl2_med
+2024,variable cost,lime,soy,l3_high,0.25,variable costlimesoyl3_high
+2024,variable cost,lime,wheat,cost,25,variable costlimewheatcost
+2024,variable cost,lime,wheat,l1_low,0.25,variable costlimewheatl1_low
+2024,variable cost,lime,wheat,l2_med,0.25,variable costlimewheatl2_med
+2024,variable cost,lime,wheat,l3_high,0.25,variable costlimewheatl3_high
+2024,variable cost,n,corn,cost,0.4787,variable costncorncost
+2024,variable cost,n,corn,l1_low,170,variable costncornl1_low
+2024,variable cost,n,corn,l2_med,185,variable costncornl2_med
+2024,variable cost,n,corn,l3_high,200,variable costncornl3_high
+2024,variable cost,n,soy,cost,0,variable costnsoycost
+2024,variable cost,n,soy,l1_low,0,variable costnsoyl1_low
+2024,variable cost,n,soy,l2_med,0,variable costnsoyl2_med
+2024,variable cost,n,soy,l3_high,0,variable costnsoyl3_high
+2024,variable cost,n,wheat,cost,0.625,variable costnwheatcost
+2024,variable cost,n,wheat,l1_low,71.588,variable costnwheatl1_low
+2024,variable cost,n,wheat,l2_med,92.735,variable costnwheatl2_med
+2024,variable cost,n,wheat,l3_high,113.882,variable costnwheatl3_high
+2024,variable cost,p2o5,corn,cost,0.7644,variable costp2o5corncost
+2024,variable cost,p2o5,corn,l1_low,52.724,variable costp2o5cornl1_low
+2024,variable cost,p2o5,corn,l2_med,65.905,variable costp2o5cornl2_med
+2024,variable cost,p2o5,corn,l3_high,79.086,variable costp2o5cornl3_high
+2024,variable cost,p2o5,soy,cost,0.7644,variable costp2o5soycost
+2024,variable cost,p2o5,soy,l1_low,36.544,variable costp2o5soyl1_low
+2024,variable cost,p2o5,soy,l2_med,45.68,variable costp2o5soyl2_med
+2024,variable cost,p2o5,soy,l3_high,54.816,variable costp2o5soyl3_high
+2024,variable cost,p2o5,wheat,cost,0.7692,variable costp2o5wheatcost
+2024,variable cost,p2o5,wheat,l1_low,31.8,variable costp2o5wheatl1_low
+2024,variable cost,p2o5,wheat,l2_med,39.75,variable costp2o5wheatl2_med
+2024,variable cost,p2o5,wheat,l3_high,47.7,variable costp2o5wheatl3_high
+2024,variable cost,repairs,corn,l1_low,34.1095,variable costrepairscornl1_low
+2024,variable cost,repairs,corn,l2_med,34.1095,variable costrepairscornl2_med
+2024,variable cost,repairs,corn,l3_high,34.1095,variable costrepairscornl3_high
+2024,variable cost,repairs,soy,l1_low,29.3297,variable costrepairssoyl1_low
+2024,variable cost,repairs,soy,l2_med,29.3297,variable costrepairssoyl2_med
+2024,variable cost,repairs,soy,l3_high,29.3297,variable costrepairssoyl3_high
+2024,variable cost,repairs,wheat,l1_low,22.1086,variable costrepairswheatl1_low
+2024,variable cost,repairs,wheat,l2_med,22.1086,variable costrepairswheatl2_med
+2024,variable cost,repairs,wheat,l3_high,22.1086,variable costrepairswheatl3_high
+2024,variable cost,seed,corn,cost,3.6875,variable costseedcorncost
+2024,variable cost,seed,soy,cost,0.4449,variable costseedsoycost
+2024,variable cost,seed,wheat,cost,0.0351,variable costseedwheatcost
+2024,variable cost,trucking,corn,cost,0.29,variable costtruckingcorncost
+2024,variable cost,trucking,soy,cost,0.29,variable costtruckingsoycost
+2024,variable cost,trucking,wheat,cost,0.29,variable costtruckingwheatcost
+2024,variable cost,variable_miscellaneous,corn,l1_low,5.79,variable costvariable_miscellaneouscornl1_low
+2024,variable cost,variable_miscellaneous,corn,l2_med,5.79,variable costvariable_miscellaneouscornl2_med
+2024,variable cost,variable_miscellaneous,corn,l3_high,5.79,variable costvariable_miscellaneouscornl3_high
+2024,variable cost,variable_miscellaneous,soy,l1_low,4.26,variable costvariable_miscellaneoussoyl1_low
+2024,variable cost,variable_miscellaneous,soy,l2_med,4.26,variable costvariable_miscellaneoussoyl2_med
+2024,variable cost,variable_miscellaneous,soy,l3_high,4.26,variable costvariable_miscellaneoussoyl3_high
+2024,variable cost,variable_miscellaneous,wheat,l1_low,5.67,variable costvariable_miscellaneouswheatl1_low
+2024,variable cost,variable_miscellaneous,wheat,l2_med,5.67,variable costvariable_miscellaneouswheatl2_med
+2024,variable cost,variable_miscellaneous,wheat,l3_high,5.67,variable costvariable_miscellaneouswheatl3_high
+2023,finances,interest,corn,cost,0.075,financesinterestcorncost
+2023,finances,interest,soy,cost,0.075,financesinterestsoycost
+2023,finances,interest,wheat,cost,0.06,financesinterestwheatcost
+2023,finances,months,corn,cost,7,financesmonthscorncost
+2023,finances,months,soy,cost,6,financesmonthssoycost
+2023,finances,months,wheat,cost,9,financesmonthswheatcost
+2023,fixed costs,fixed_miscellaneous,corn,l1_low,23.49,fixed costsfixed_miscellaneouscornl1_low
+2023,fixed costs,fixed_miscellaneous,corn,l2_med,23.49,fixed costsfixed_miscellaneouscornl2_med
+2023,fixed costs,fixed_miscellaneous,corn,l3_high,23.49,fixed costsfixed_miscellaneouscornl3_high
+2023,fixed costs,fixed_miscellaneous,soy,l1_low,15.21,fixed costsfixed_miscellaneoussoyl1_low
+2023,fixed costs,fixed_miscellaneous,soy,l2_med,15.21,fixed costsfixed_miscellaneoussoyl2_med
+2023,fixed costs,fixed_miscellaneous,soy,l3_high,15.21,fixed costsfixed_miscellaneoussoyl3_high
+2023,fixed costs,fixed_miscellaneous,wheat,l1_low,15.19,fixed costsfixed_miscellaneouswheatl1_low
+2023,fixed costs,fixed_miscellaneous,wheat,l2_med,15.19,fixed costsfixed_miscellaneouswheatl2_med
+2023,fixed costs,fixed_miscellaneous,wheat,l3_high,15.19,fixed costsfixed_miscellaneouswheatl3_high
+2023,fixed costs,labor,corn,cost,42.75,fixed costslaborcorncost
+2023,fixed costs,labor,soy,cost,20.9,fixed costslaborsoycost
+2023,fixed costs,labor,wheat,cost,25.65,fixed costslaborwheatcost
+2023,fixed costs,machine,corn,cost,110.1171,fixed costsmachinecorncost
+2023,fixed costs,machine,soy,cost,75.8724,fixed costsmachinesoycost
+2023,fixed costs,machine,wheat,cost,57.8558,fixed costsmachinewheatcost
+2023,fixed costs,machine_new,corn,cost,87.7171,fixed costsmachine_newcorncost
+2023,fixed costs,machine_new,soy,cost,68.9724,fixed costsmachine_newsoycost
+2023,fixed costs,machine_new,wheat,cost,42.5558,fixed costsmachine_newwheatcost
+2023,production,seed,corn,l1_low,28,productionseedcornl1_low
+2023,production,seed,corn,l2_med,32,productionseedcornl2_med
+2023,production,seed,corn,l3_high,34,productionseedcornl3_high
+2023,production,seed,soy,l1_low,160,productionseedsoyl1_low
+2023,production,seed,soy,l2_med,160,productionseedsoyl2_med
+2023,production,seed,soy,l3_high,160,productionseedsoyl3_high
+2023,production,seed,wheat,l1_low,1400,productionseedwheatl1_low
+2023,production,seed,wheat,l2_med,1400,productionseedwheatl2_med
+2023,production,seed,wheat,l3_high,1400,productionseedwheatl3_high
+2023,production,yield,corn,l1_low,145.44,productionyieldcornl1_low
+2023,production,yield,corn,l2_med,181.8,productionyieldcornl2_med
+2023,production,yield,corn,l3_high,218.16,productionyieldcornl3_high
+2023,production,yield,soy,l1_low,45.2,productionyieldsoyl1_low
+2023,production,yield,soy,l2_med,56.5,productionyieldsoyl2_med
+2023,production,yield,soy,l3_high,67.8,productionyieldsoyl3_high
+2023,production,yield,wheat,l1_low,60.32,productionyieldwheatl1_low
+2023,production,yield,wheat,l2_med,75.4,productionyieldwheatl2_med
+2023,production,yield,wheat,l3_high,90.48,productionyieldwheatl3_high
+2023,variable cost,chemicals,corn,cost,50,variable costchemicalscorncost
+2023,variable cost,chemicals,soy,cost,55.4,variable costchemicalssoycost
+2023,variable cost,chemicals,wheat,cost,13.18,variable costchemicalswheatcost
+2023,variable cost,crop_insurance,corn,l1_low,23,variable costcrop_insurancecornl1_low
+2023,variable cost,crop_insurance,corn,l2_med,30,variable costcrop_insurancecornl2_med
+2023,variable cost,crop_insurance,corn,l3_high,35,variable costcrop_insurancecornl3_high
+2023,variable cost,crop_insurance,soy,l1_low,16,variable costcrop_insurancesoyl1_low
+2023,variable cost,crop_insurance,soy,l2_med,19,variable costcrop_insurancesoyl2_med
+2023,variable cost,crop_insurance,soy,l3_high,22,variable costcrop_insurancesoyl3_high
+2023,variable cost,crop_insurance,wheat,l1_low,10,variable costcrop_insurancewheatl1_low
+2023,variable cost,crop_insurance,wheat,l2_med,11.5,variable costcrop_insurancewheatl2_med
+2023,variable cost,crop_insurance,wheat,l3_high,13,variable costcrop_insurancewheatl3_high
+2023,variable cost,drying,corn,cost,0.042,variable costdryingcorncost
+2023,variable cost,drying,soy,cost,0,variable costdryingsoycost
+2023,variable cost,drying,wheat,cost,0,variable costdryingwheatcost
+2023,variable cost,fuel_oil_grease,corn,l1_low,26.3472,variable costfuel_oil_greasecornl1_low
+2023,variable cost,fuel_oil_grease,corn,l2_med,26.3472,variable costfuel_oil_greasecornl2_med
+2023,variable cost,fuel_oil_grease,corn,l3_high,26.3472,variable costfuel_oil_greasecornl3_high
+2023,variable cost,fuel_oil_grease,soy,l1_low,20.8395,variable costfuel_oil_greasesoyl1_low
+2023,variable cost,fuel_oil_grease,soy,l2_med,20.8395,variable costfuel_oil_greasesoyl2_med
+2023,variable cost,fuel_oil_grease,soy,l3_high,20.8395,variable costfuel_oil_greasesoyl3_high
+2023,variable cost,fuel_oil_grease,wheat,l1_low,14.9985,variable costfuel_oil_greasewheatl1_low
+2023,variable cost,fuel_oil_grease,wheat,l2_med,14.9985,variable costfuel_oil_greasewheatl2_med
+2023,variable cost,fuel_oil_grease,wheat,l3_high,14.9985,variable costfuel_oil_greasewheatl3_high
+2023,variable cost,hired_custom_work,corn,l1_low,22.4,variable costhired_custom_workcornl1_low
+2023,variable cost,hired_custom_work,corn,l2_med,22.4,variable costhired_custom_workcornl2_med
+2023,variable cost,hired_custom_work,corn,l3_high,22.4,variable costhired_custom_workcornl3_high
+2023,variable cost,hired_custom_work,soy,l1_low,6.9,variable costhired_custom_worksoyl1_low
+2023,variable cost,hired_custom_work,soy,l2_med,6.9,variable costhired_custom_worksoyl2_med
+2023,variable cost,hired_custom_work,soy,l3_high,6.9,variable costhired_custom_worksoyl3_high
+2023,variable cost,hired_custom_work,wheat,l1_low,15.3,variable costhired_custom_workwheatl1_low
+2023,variable cost,hired_custom_work,wheat,l2_med,15.3,variable costhired_custom_workwheatl2_med
+2023,variable cost,hired_custom_work,wheat,l3_high,15.3,variable costhired_custom_workwheatl3_high
+2023,variable cost,k2o,corn,cost,0.4792,variable costk2ocorncost
+2023,variable cost,k2o,corn,l1_low,29.088,variable costk2ocornl1_low
+2023,variable cost,k2o,corn,l2_med,36.36,variable costk2ocornl2_med
+2023,variable cost,k2o,corn,l3_high,43.632,variable costk2ocornl3_high
+2023,variable cost,k2o,soy,cost,0.4792,variable costk2osoycost
+2023,variable cost,k2o,soy,l1_low,51.98,variable costk2osoyl1_low
+2023,variable cost,k2o,soy,l2_med,64.975,variable costk2osoyl2_med
+2023,variable cost,k2o,soy,l3_high,77.97,variable costk2osoyl3_high
+2023,variable cost,k2o,wheat,cost,0.7292,variable costk2owheatcost
+2023,variable cost,k2o,wheat,l1_low,15.08,variable costk2owheatl1_low
+2023,variable cost,k2o,wheat,l2_med,18.85,variable costk2owheatl2_med
+2023,variable cost,k2o,wheat,l3_high,22.62,variable costk2owheatl3_high
+2023,variable cost,lime,corn,cost,25,variable costlimecorncost
+2023,variable cost,lime,corn,l1_low,0.25,variable costlimecornl1_low
+2023,variable cost,lime,corn,l2_med,0.25,variable costlimecornl2_med
+2023,variable cost,lime,corn,l3_high,0.25,variable costlimecornl3_high
+2023,variable cost,lime,soy,cost,25,variable costlimesoycost
+2023,variable cost,lime,soy,l1_low,0.25,variable costlimesoyl1_low
+2023,variable cost,lime,soy,l2_med,0.25,variable costlimesoyl2_med
+2023,variable cost,lime,soy,l3_high,0.25,variable costlimesoyl3_high
+2023,variable cost,lime,wheat,cost,25,variable costlimewheatcost
+2023,variable cost,lime,wheat,l1_low,0.25,variable costlimewheatl1_low
+2023,variable cost,lime,wheat,l2_med,0.25,variable costlimewheatl2_med
+2023,variable cost,lime,wheat,l3_high,0.25,variable costlimewheatl3_high
+2023,variable cost,n,corn,cost,0.5488,variable costncorncost
+2023,variable cost,n,corn,l1_low,173,variable costncornl1_low
+2023,variable cost,n,corn,l2_med,186,variable costncornl2_med
+2023,variable cost,n,corn,l3_high,200,variable costncornl3_high
+2023,variable cost,n,soy,cost,0,variable costnsoycost
+2023,variable cost,n,soy,l1_low,0,variable costnsoyl1_low
+2023,variable cost,n,soy,l2_med,0,variable costnsoyl2_med
+2023,variable cost,n,soy,l3_high,0,variable costnsoyl3_high
+2023,variable cost,n,wheat,cost,0.7143,variable costnwheatcost
+2023,variable cost,n,wheat,l1_low,67.2256,variable costnwheatl1_low
+2023,variable cost,n,wheat,l2_med,87.282,variable costnwheatl2_med
+2023,variable cost,n,wheat,l3_high,107.3384,variable costnwheatl3_high
+2023,variable cost,p2o5,corn,cost,0.7692,variable costp2o5corncost
+2023,variable cost,p2o5,corn,l1_low,50.904,variable costp2o5cornl1_low
+2023,variable cost,p2o5,corn,l2_med,63.63,variable costp2o5cornl2_med
+2023,variable cost,p2o5,corn,l3_high,76.356,variable costp2o5cornl3_high
+2023,variable cost,p2o5,soy,cost,0.7692,variable costp2o5soycost
+2023,variable cost,p2o5,soy,l1_low,36.16,variable costp2o5soyl1_low
+2023,variable cost,p2o5,soy,l2_med,45.2,variable costp2o5soyl2_med
+2023,variable cost,p2o5,soy,l3_high,54.24,variable costp2o5soyl3_high
+2023,variable cost,p2o5,wheat,cost,0.9615,variable costp2o5wheatcost
+2023,variable cost,p2o5,wheat,l1_low,30.16,variable costp2o5wheatl1_low
+2023,variable cost,p2o5,wheat,l2_med,37.7,variable costp2o5wheatl2_med
+2023,variable cost,p2o5,wheat,l3_high,45.24,variable costp2o5wheatl3_high
+2023,variable cost,repairs,corn,l1_low,31.3157,variable costrepairscornl1_low
+2023,variable cost,repairs,corn,l2_med,31.3157,variable costrepairscornl2_med
+2023,variable cost,repairs,corn,l3_high,31.3157,variable costrepairscornl3_high
+2023,variable cost,repairs,soy,l1_low,26.1398,variable costrepairssoyl1_low
+2023,variable cost,repairs,soy,l2_med,26.1398,variable costrepairssoyl2_med
+2023,variable cost,repairs,soy,l3_high,26.1398,variable costrepairssoyl3_high
+2023,variable cost,repairs,wheat,l1_low,18.1902,variable costrepairswheatl1_low
+2023,variable cost,repairs,wheat,l2_med,18.1902,variable costrepairswheatl2_med
+2023,variable cost,repairs,wheat,l3_high,18.1902,variable costrepairswheatl3_high
+2023,variable cost,seed,corn,cost,3.6,variable costseedcorncost
+2023,variable cost,seed,soy,cost,0.434,variable costseedsoycost
+2023,variable cost,seed,wheat,cost,0.0342,variable costseedwheatcost
+2023,variable cost,trucking,corn,cost,0.29,variable costtruckingcorncost
+2023,variable cost,trucking,soy,cost,0.29,variable costtruckingsoycost
+2023,variable cost,trucking,wheat,cost,0.29,variable costtruckingwheatcost
+2023,variable cost,variable_miscellaneous,corn,l1_low,5.81,variable costvariable_miscellaneouscornl1_low
+2023,variable cost,variable_miscellaneous,corn,l2_med,5.81,variable costvariable_miscellaneouscornl2_med
+2023,variable cost,variable_miscellaneous,corn,l3_high,5.81,variable costvariable_miscellaneouscornl3_high
+2023,variable cost,variable_miscellaneous,soy,l1_low,4.1,variable costvariable_miscellaneoussoyl1_low
+2023,variable cost,variable_miscellaneous,soy,l2_med,4.1,variable costvariable_miscellaneoussoyl2_med
+2023,variable cost,variable_miscellaneous,soy,l3_high,4.1,variable costvariable_miscellaneoussoyl3_high
+2023,variable cost,variable_miscellaneous,wheat,l1_low,5.58,variable costvariable_miscellaneouswheatl1_low
+2023,variable cost,variable_miscellaneous,wheat,l2_med,5.58,variable costvariable_miscellaneouswheatl2_med
+2023,variable cost,variable_miscellaneous,wheat,l3_high,5.58,variable costvariable_miscellaneouswheatl3_high
+2022,finances,interest,corn,cost,0.05,financesinterestcorncost
+2022,finances,interest,soy,cost,0.05,financesinterestsoycost
+2022,finances,interest,wheat,cost,0.04,financesinterestwheatcost
+2022,finances,months,corn,cost,7,financesmonthscorncost
+2022,finances,months,soy,cost,6,financesmonthssoycost
+2022,finances,months,wheat,cost,9,financesmonthswheatcost
+2022,fixed costs,fixed_miscellaneous,corn,l1_low,21.17,fixed costsfixed_miscellaneouscornl1_low
+2022,fixed costs,fixed_miscellaneous,corn,l2_med,21.17,fixed costsfixed_miscellaneouscornl2_med
+2022,fixed costs,fixed_miscellaneous,corn,l3_high,21.17,fixed costsfixed_miscellaneouscornl3_high
+2022,fixed costs,fixed_miscellaneous,soy,l1_low,14.06,fixed costsfixed_miscellaneoussoyl1_low
+2022,fixed costs,fixed_miscellaneous,soy,l2_med,14.06,fixed costsfixed_miscellaneoussoyl2_med
+2022,fixed costs,fixed_miscellaneous,soy,l3_high,14.06,fixed costsfixed_miscellaneoussoyl3_high
+2022,fixed costs,fixed_miscellaneous,wheat,l1_low,12.99,fixed costsfixed_miscellaneouswheatl1_low
+2022,fixed costs,fixed_miscellaneous,wheat,l2_med,12.99,fixed costsfixed_miscellaneouswheatl2_med
+2022,fixed costs,fixed_miscellaneous,wheat,l3_high,12.99,fixed costsfixed_miscellaneouswheatl3_high
+2022,fixed costs,labor,corn,cost,40.5,fixed costslaborcorncost
+2022,fixed costs,labor,soy,cost,19.8,fixed costslaborsoycost
+2022,fixed costs,labor,wheat,cost,24.3,fixed costslaborwheatcost
+2022,fixed costs,machine,corn,cost,99.8706,fixed costsmachinecorncost
+2022,fixed costs,machine,soy,cost,69.1611,fixed costsmachinesoycost
+2022,fixed costs,machine,wheat,cost,50.5668,fixed costsmachinewheatcost
+2022,fixed costs,machine_new,corn,cost,77.6706,fixed costsmachine_newcorncost
+2022,fixed costs,machine_new,soy,cost,62.1611,fixed costsmachine_newsoycost
+2022,fixed costs,machine_new,wheat,cost,35.9668,fixed costsmachine_newwheatcost
+2022,production,seed,corn,l1_low,28,productionseedcornl1_low
+2022,production,seed,corn,l2_med,32,productionseedcornl2_med
+2022,production,seed,corn,l3_high,34,productionseedcornl3_high
+2022,production,seed,soy,l1_low,160,productionseedsoyl1_low
+2022,production,seed,soy,l2_med,160,productionseedsoyl2_med
+2022,production,seed,soy,l3_high,160,productionseedsoyl3_high
+2022,production,seed,wheat,l1_low,1400,productionseedwheatl1_low
+2022,production,seed,wheat,l2_med,1400,productionseedwheatl2_med
+2022,production,seed,wheat,l3_high,1400,productionseedwheatl3_high
+2022,production,yield,corn,l1_low,146.96,productionyieldcornl1_low
+2022,production,yield,corn,l2_med,183.7,productionyieldcornl2_med
+2022,production,yield,corn,l3_high,220.44,productionyieldcornl3_high
+2022,production,yield,soy,l1_low,45.2,productionyieldsoyl1_low
+2022,production,yield,soy,l2_med,56.5,productionyieldsoyl2_med
+2022,production,yield,soy,l3_high,67.8,productionyieldsoyl3_high
+2022,production,yield,wheat,l1_low,59.2,productionyieldwheatl1_low
+2022,production,yield,wheat,l2_med,74,productionyieldwheatl2_med
+2022,production,yield,wheat,l3_high,88.8,productionyieldwheatl3_high
+2022,variable cost,chemicals,corn,cost,51.03,variable costchemicalscorncost
+2022,variable cost,chemicals,soy,cost,78.07,variable costchemicalssoycost
+2022,variable cost,chemicals,wheat,cost,13.18,variable costchemicalswheatcost
+2022,variable cost,crop_insurance,corn,l1_low,27,variable costcrop_insurancecornl1_low
+2022,variable cost,crop_insurance,corn,l2_med,30,variable costcrop_insurancecornl2_med
+2022,variable cost,crop_insurance,corn,l3_high,40,variable costcrop_insurancecornl3_high
+2022,variable cost,crop_insurance,soy,l1_low,20,variable costcrop_insurancesoyl1_low
+2022,variable cost,crop_insurance,soy,l2_med,24,variable costcrop_insurancesoyl2_med
+2022,variable cost,crop_insurance,soy,l3_high,29,variable costcrop_insurancesoyl3_high
+2022,variable cost,crop_insurance,wheat,l1_low,12,variable costcrop_insurancewheatl1_low
+2022,variable cost,crop_insurance,wheat,l2_med,15,variable costcrop_insurancewheatl2_med
+2022,variable cost,crop_insurance,wheat,l3_high,18,variable costcrop_insurancewheatl3_high
+2022,variable cost,drying,corn,cost,0.047,variable costdryingcorncost
+2022,variable cost,drying,soy,cost,0,variable costdryingsoycost
+2022,variable cost,drying,wheat,cost,0,variable costdryingwheatcost
+2022,variable cost,fuel_oil_grease,corn,l1_low,26.125,variable costfuel_oil_greasecornl1_low
+2022,variable cost,fuel_oil_grease,corn,l2_med,26.125,variable costfuel_oil_greasecornl2_med
+2022,variable cost,fuel_oil_grease,corn,l3_high,26.125,variable costfuel_oil_greasecornl3_high
+2022,variable cost,fuel_oil_grease,soy,l1_low,21.9973,variable costfuel_oil_greasesoyl1_low
+2022,variable cost,fuel_oil_grease,soy,l2_med,21.9973,variable costfuel_oil_greasesoyl2_med
+2022,variable cost,fuel_oil_grease,soy,l3_high,21.9973,variable costfuel_oil_greasesoyl3_high
+2022,variable cost,fuel_oil_grease,wheat,l1_low,15.8318,variable costfuel_oil_greasewheatl1_low
+2022,variable cost,fuel_oil_grease,wheat,l2_med,15.8318,variable costfuel_oil_greasewheatl2_med
+2022,variable cost,fuel_oil_grease,wheat,l3_high,15.8318,variable costfuel_oil_greasewheatl3_high
+2022,variable cost,hired_custom_work,corn,l1_low,22.2,variable costhired_custom_workcornl1_low
+2022,variable cost,hired_custom_work,corn,l2_med,22.2,variable costhired_custom_workcornl2_med
+2022,variable cost,hired_custom_work,corn,l3_high,22.2,variable costhired_custom_workcornl3_high
+2022,variable cost,hired_custom_work,soy,l1_low,7,variable costhired_custom_worksoyl1_low
+2022,variable cost,hired_custom_work,soy,l2_med,7,variable costhired_custom_worksoyl2_med
+2022,variable cost,hired_custom_work,soy,l3_high,7,variable costhired_custom_worksoyl3_high
+2022,variable cost,hired_custom_work,wheat,l1_low,14.6,variable costhired_custom_workwheatl1_low
+2022,variable cost,hired_custom_work,wheat,l2_med,14.6,variable costhired_custom_workwheatl2_med
+2022,variable cost,hired_custom_work,wheat,l3_high,14.6,variable costhired_custom_workwheatl3_high
+2022,variable cost,k2o,corn,cost,0.6875,variable costk2ocorncost
+2022,variable cost,k2o,corn,l1_low,29.392,variable costk2ocornl1_low
+2022,variable cost,k2o,corn,l2_med,36.74,variable costk2ocornl2_med
+2022,variable cost,k2o,corn,l3_high,44.088,variable costk2ocornl3_high
+2022,variable cost,k2o,soy,cost,0.6875,variable costk2osoycost
+2022,variable cost,k2o,soy,l1_low,51.98,variable costk2osoyl1_low
+2022,variable cost,k2o,soy,l2_med,64.975,variable costk2osoyl2_med
+2022,variable cost,k2o,soy,l3_high,77.97,variable costk2osoyl3_high
+2022,variable cost,k2o,wheat,cost,0.5958,variable costk2owheatcost
+2022,variable cost,k2o,wheat,l1_low,14.8,variable costk2owheatl1_low
+2022,variable cost,k2o,wheat,l2_med,18.5,variable costk2owheatl2_med
+2022,variable cost,k2o,wheat,l3_high,22.2,variable costk2owheatl3_high
+2022,variable cost,lime,corn,cost,25,variable costlimecorncost
+2022,variable cost,lime,corn,l1_low,0.25,variable costlimecornl1_low
+2022,variable cost,lime,corn,l2_med,0.25,variable costlimecornl2_med
+2022,variable cost,lime,corn,l3_high,0.25,variable costlimecornl3_high
+2022,variable cost,lime,soy,cost,25,variable costlimesoycost
+2022,variable cost,lime,soy,l1_low,0.25,variable costlimesoyl1_low
+2022,variable cost,lime,soy,l2_med,0.25,variable costlimesoyl2_med
+2022,variable cost,lime,soy,l3_high,0.25,variable costlimesoyl3_high
+2022,variable cost,lime,wheat,cost,25,variable costlimewheatcost
+2022,variable cost,lime,wheat,l1_low,0.25,variable costlimewheatl1_low
+2022,variable cost,lime,wheat,l2_med,0.25,variable costlimewheatl2_med
+2022,variable cost,lime,wheat,l3_high,0.25,variable costlimewheatl3_high
+2022,variable cost,n,corn,cost,0.9146,variable costncorncost
+2022,variable cost,n,corn,l1_low,178,variable costncornl1_low
+2022,variable cost,n,corn,l2_med,194,variable costncornl2_med
+2022,variable cost,n,corn,l3_high,210,variable costncornl3_high
+2022,variable cost,n,soy,cost,0,variable costnsoycost
+2022,variable cost,n,soy,l1_low,0,variable costnsoyl1_low
+2022,variable cost,n,soy,l2_med,0,variable costnsoyl2_med
+2022,variable cost,n,soy,l3_high,0,variable costnsoyl3_high
+2022,variable cost,n,wheat,cost,1.0714,variable costnwheatcost
+2022,variable cost,n,wheat,l1_low,65.736,variable costnwheatl1_low
+2022,variable cost,n,wheat,l2_med,85.42,variable costnwheatl2_med
+2022,variable cost,n,wheat,l3_high,105.104,variable costnwheatl3_high
+2022,variable cost,p2o5,corn,cost,0.9135,variable costp2o5corncost
+2022,variable cost,p2o5,corn,l1_low,51.436,variable costp2o5cornl1_low
+2022,variable cost,p2o5,corn,l2_med,64.295,variable costp2o5cornl2_med
+2022,variable cost,p2o5,corn,l3_high,77.154,variable costp2o5cornl3_high
+2022,variable cost,p2o5,soy,cost,0.9135,variable costp2o5soycost
+2022,variable cost,p2o5,soy,l1_low,36.16,variable costp2o5soyl1_low
+2022,variable cost,p2o5,soy,l2_med,45.2,variable costp2o5soyl2_med
+2022,variable cost,p2o5,soy,l3_high,54.24,variable costp2o5soyl3_high
+2022,variable cost,p2o5,wheat,cost,0.8317,variable costp2o5wheatcost
+2022,variable cost,p2o5,wheat,l1_low,29.6,variable costp2o5wheatl1_low
+2022,variable cost,p2o5,wheat,l2_med,37,variable costp2o5wheatl2_med
+2022,variable cost,p2o5,wheat,l3_high,44.4,variable costp2o5wheatl3_high
+2022,variable cost,repairs,corn,l1_low,28.1242,variable costrepairscornl1_low
+2022,variable cost,repairs,corn,l2_med,28.1242,variable costrepairscornl2_med
+2022,variable cost,repairs,corn,l3_high,28.1242,variable costrepairscornl3_high
+2022,variable cost,repairs,soy,l1_low,23.9811,variable costrepairssoyl1_low
+2022,variable cost,repairs,soy,l2_med,23.9811,variable costrepairssoyl2_med
+2022,variable cost,repairs,soy,l3_high,23.9811,variable costrepairssoyl3_high
+2022,variable cost,repairs,wheat,l1_low,15.4656,variable costrepairswheatl1_low
+2022,variable cost,repairs,wheat,l2_med,15.4656,variable costrepairswheatl2_med
+2022,variable cost,repairs,wheat,l3_high,15.4656,variable costrepairswheatl3_high
+2022,variable cost,seed,corn,cost,3.4375,variable costseedcorncost
+2022,variable cost,seed,soy,cost,0.413,variable costseedsoycost
+2022,variable cost,seed,wheat,cost,0.0326,variable costseedwheatcost
+2022,variable cost,trucking,corn,cost,0.185,variable costtruckingcorncost
+2022,variable cost,trucking,soy,cost,0.185,variable costtruckingsoycost
+2022,variable cost,trucking,wheat,cost,0.185,variable costtruckingwheatcost
+2022,variable cost,variable_miscellaneous,corn,l1_low,5.69,variable costvariable_miscellaneouscornl1_low
+2022,variable cost,variable_miscellaneous,corn,l2_med,5.69,variable costvariable_miscellaneouscornl2_med
+2022,variable cost,variable_miscellaneous,corn,l3_high,5.69,variable costvariable_miscellaneouscornl3_high
+2022,variable cost,variable_miscellaneous,soy,l1_low,3.87,variable costvariable_miscellaneoussoyl1_low
+2022,variable cost,variable_miscellaneous,soy,l2_med,3.87,variable costvariable_miscellaneoussoyl2_med
+2022,variable cost,variable_miscellaneous,soy,l3_high,3.87,variable costvariable_miscellaneoussoyl3_high
+2022,variable cost,variable_miscellaneous,wheat,l1_low,4.46,variable costvariable_miscellaneouswheatl1_low
+2022,variable cost,variable_miscellaneous,wheat,l2_med,4.46,variable costvariable_miscellaneouswheatl2_med
+2022,variable cost,variable_miscellaneous,wheat,l3_high,4.46,variable costvariable_miscellaneouswheatl3_high
 2021,finances,interest,corn,cost,0.04,financesinterestcorncost
 2021,finances,interest,soy,cost,0.04,financesinterestsoycost
 2021,finances,interest,wheat,cost,0.04,financesinterestwheatcost

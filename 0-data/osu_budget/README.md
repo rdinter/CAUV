@@ -47,3 +47,62 @@ And lastly, here are the category-item combinations and descriptions (useful for
 
 
 
+
+## Budgets for 2022–2026 (added December 2026)
+
+The 2022–2026 rows were read from OSU's own spreadsheets with [`extract_osu_budget.R`](extract_osu_budget.R), which finds each line by its label rather than by cell position. The spreadsheets are on the Farm Office's [enterprise budgets page](https://farmoffice.osu.edu/farm-management/enterprise-budgets), and in December 2026 both the page and the files downloaded with ordinary scripted requests. Copies are in `raw/<crop>/consistent/` as `<crop>-<year>.xlsx`:
+
+| Year | Corn | Soybeans | Wheat |
+|---|---|---|---|
+| 2021 (final, raw file only) | `corn-con2021 May19.xlsx` | `soy-rr-no2021 May19.xlsx` | `wheat-con 2021 May19.xlsx` |
+| 2022 | `corn-con2022 May16.xlsx` | `soy-rr-no2022 May16.xlsx` | `wheat-con 2022 Oct31 May16.xlsx` |
+| 2023 | `corn-con2023 Final.xlsx` | `soy-rr-no2023 Final.xlsx` | `wheat-con 2023 Final.xlsx` |
+| 2024 | `corn-con2024 May8_0.xlsx` | `soy-rr-no2024 May8.xlsx` | `wheat-con 2024 Oct31 May8.xlsx` |
+| 2025 | `corn-con2025 May14_0.xlsx` | `soy-no2025 May14_0.xlsx` | `wheat-con 2025 May14_1.xlsx` |
+| 2026 | `corn-con2026 May27.xlsx` | `soy-con2026 May27.xlsx` | `wheat-con 2026 May27.xlsx` |
+
+Corn and wheat are conservation tillage and soybeans no-till, as before. For 2026, OSU published only a conservation-tillage soybean budget. ODT's 2026 explainer still labels its soybean budget "No-Tillage", but its 2026 soybean figures match this file.
+
+How each line was recorded, beyond the rules above:
+
+- Values are kept to 4 decimals instead of being rounded by hand.
+- `machine` = `machine_new` + the average `hired_custom_work`, following the 2018 rule.
+- `chemicals` is the sum of the herbicide, insecticide and fungicide lines.
+- `drying` is the cents-per-bushel-per-point figure (0.047 in 2022), as in earlier years. ODT uses the same number as its drying cost per bushel.
+- `labor` is the per-acre labor charge.
+- In 2026, OSU's fuel and repairs differ slightly between yield levels. They were recorded as given.
+- 2026 lime is $44.50 a ton (it was $25 in every earlier year).
+
+### Check against ODT
+
+Each ODT explainer's Exhibit D lists the per-unit costs ODT took from each of the seven budget years. The tax-year-2026 tables cover budget years 2020–2026. Rounded to cents, the extracted 2021–2026 values match them in every line except these:
+
+| Budget year | Item | ODT | OSU spreadsheet | Row in the CSV |
+|---|---|---|---|---|
+| 2022 | soybean machinery | $62.16 | $62.16 + $7.00 custom work | $69.16 (2018 rule) |
+| 2025 | wheat chemicals | $11.50 | $11.00 | $11.00 |
+| 2026 | corn and soybean labor | $50.88, $32.56 | $49.52, $31.20 | spreadsheet |
+| 2026 | machinery (corn, soybeans, wheat) | $156.11, $141.84, $118.84 | $154.53, $140.26, $118.05 | spreadsheet |
+
+ODT left the custom work out of 2022 soybean machinery only. It included custom work for corn and wheat, and for soybeans in other years. The 2026 labor and machinery figures are the highest of their seven years, so the Olympic average drops them and they don't change ODT's 2026 costs. ODT probably used a slightly different revision of the 2026 corn and soybean sheets.
+
+**The existing 2021 rows are from OSU's preliminary 2021 budget** (`*-2021-first.xlsx`). ODT used the final May 19 version, and 92 of the 147 values differ. Examples are corn N at $0.27 against $0.375 a pound, and corn crop insurance at $11–15 against $19–26. The 2021 rows were left unchanged. `raw/*/consistent/*-2021.xlsx` holds the final version, and `extract_osu_budget.R 2021` reads it.
+
+`2-calc/2-calc-nonland.R` runs unchanged on the updated CSV. Here is how close its expected base cost per acre comes to ODT's published base cost (calculated − ODT):
+
+| Tax year | Corn, CSV as is | Soybeans, CSV as is | Wheat, CSV as is | Corn, final 2021 | Soybeans, final 2021 | Wheat, final 2021 |
+|---|---|---|---|---|---|---|
+| 2022 | −7.08 | −3.38 | −4.41 | −0.32 | +1.48 | −0.64 |
+| 2023 | −8.32 | −3.76 | −3.46 | −0.22 | +1.16 | +0.09 |
+| 2024 | −8.05 | −2.57 | −1.76 | +0.68 | +2.30 | +0.55 |
+| 2025 | −8.64 | −3.18 | −4.85 | +0.08 | +1.22 | −2.52 |
+| 2026 | −3.61 | −4.18 | −8.38 | +5.00 | −0.35 | −6.15 |
+
+With the final 2021 budget, the 2022–2025 soybean gap of about +$1.40 is ODT's omission of the 2022 custom work: $7 spread over the five averaged years. The remaining gaps come from how `2-calc-nonland.R` computes costs, not from the budget rows:
+
+- The 7-year averages are rounded to cents, so the interest rate becomes 6%. ODT used 6.32% in 2026.
+- `fixed_miscellaneous` still uses the 6-year rolling mean it needed when the item was new, where ODT uses the Olympic average. For 2026 corn, that's $22.72 against ODT's $22.16.
+- ODT's fertilizer amounts at the base yield are lower than the Olympic average of OSU's low-yield rates. For 2026 corn N, it's 159.9 lb against 167.2 lb. That gap is worth about $4 of the 2026 corn difference.
+- Base yields match ODT except corn in 2022 (136 against 137) and 2026 (147 against 145). With the CSV as is, soybeans also run 1 bushel low in 2022–2025.
+
+Add-on costs per bushel for 2022–2026 come within these amounts of ODT's. With the CSV as is: corn $0.07, soybeans $0.11 and wheat $0.08. With the final 2021 budget: corn $0.06, soybeans $0.05 and wheat $0.10. Wheat was already off by up to $0.08 in 2018–2021.
