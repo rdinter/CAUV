@@ -65,14 +65,26 @@ if (length(future) > 0) {
     arrange(year)
 }
 
-non_exp <- nonland_proj %>% 
-  select(year, item, crop, level, val) %>% 
-  spread(item, val) %>% 
+non_exp <- nonland_proj %>%
+  select(year, item, crop, level, val) %>%
+  spread(item, val) %>%
+  # ODT applies the corn budget's interest rate to all three crops
+  #  (Exhibit D, "Interest - Variable Costs")
+  group_by(year, level) %>%
+  mutate(interest = interest[crop == "corn"][1]) %>%
+  ungroup() %>%
   group_by(crop, level) %>% 
   arrange(year) %>% 
-  # The fixed miscellaneous needs to be corrected?
-  mutate(fixed_miscellaneous1 = rollapplyr(fixed_miscellaneous, 6, mean,
-                                           na.rm = T, fill = NA),
+  # Fixed miscellaneous starts in the 2015 budgets. Until there are seven
+  #  years of it, use the mean of the years available; from tax year 2021,
+  #  the 7-year Olympic average like every other item (ODT Exhibit D).
+  #  Wheat has no 2015 value, so its 2021 average stays the 6-year mean.
+  mutate(fixed_miscellaneous1 = coalesce(
+           ifelse(year >= 2021,
+                  rollapplyr(fixed_miscellaneous, width = 7, FUN = mean,
+                             trim = 1/7, fill = NA),
+                  NA),
+           rollapplyr(fixed_miscellaneous, 6, mean, na.rm = T, fill = NA)),
          variable_miscellaneous = ifelse(level == "cost",
                                          1, variable_miscellaneous)) %>% 
   ungroup()
@@ -91,8 +103,15 @@ non_land_inter <- non_exp %>%
                                    trim = 1/7, na.rm = T, fill = NA),
                         rollapplyr(lag(.), width = 7, FUN =  mean,
                                    trim = 1/7, na.rm = T, fill = NA)))) %>% 
-  # Should round these to the nearest cent?
-  mutate_at(vars(-group_cols()), list(~round(., digits = 2))) %>% 
+  # Round the averages to the nearest cent, except the interest rate, which
+  #  ODT keeps to hundredths of a percent (6.32% in 2026). Seed prices per
+  #  1,000 seeds are rounded to cents through tax year 2024 (wheat:
+  #  1,400 x $0.03) and to tenths of a cent from 2025 (1,400 x $0.034).
+  mutate_at(vars(-group_cols(), -interest, -seed),
+            list(~round(., digits = 2))) %>%
+  mutate(interest = round(interest, digits = 4),
+         seed = ifelse(level == "cost" & year >= 2025,
+                       round(seed, digits = 3), round(seed, digits = 2))) %>%
   # And round the months/yields to the nearest full value
   mutate(yield = round(yield), months = round(months))
 

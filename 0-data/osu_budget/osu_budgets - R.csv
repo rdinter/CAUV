@@ -1025,9 +1025,9 @@ year,category,item,crop,level,val,id
 2020,variable cost,variable_miscellaneous,soy,l1_low,3.4,variable costvariable_miscellaneoussoyl1_low
 2020,variable cost,variable_miscellaneous,soy,l2_med,3.4,variable costvariable_miscellaneoussoyl2_med
 2020,variable cost,variable_miscellaneous,soy,l3_high,3.4,variable costvariable_miscellaneoussoyl3_high
-2020,variable cost,variable_miscellaneous,wheat,l1_low,10.7,variable costvariable_miscellaneouswheatl1_low
-2020,variable cost,variable_miscellaneous,wheat,l2_med,10.7,variable costvariable_miscellaneouswheatl2_med
-2020,variable cost,variable_miscellaneous,wheat,l3_high,10.7,variable costvariable_miscellaneouswheatl3_high
+2020,variable cost,variable_miscellaneous,wheat,l1_low,3,variable costvariable_miscellaneouswheatl1_low
+2020,variable cost,variable_miscellaneous,wheat,l2_med,3,variable costvariable_miscellaneouswheatl2_med
+2020,variable cost,variable_miscellaneous,wheat,l3_high,3,variable costvariable_miscellaneouswheatl3_high
 2019,finances,interest,corn,cost,0.055,financesinterestcorncost
 2019,finances,interest,soy,cost,0.055,financesinterestsoycost
 2019,finances,interest,wheat,cost,0.055,financesinterestwheatcost
