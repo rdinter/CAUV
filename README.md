@@ -43,7 +43,15 @@ An oversimplified description of how to calculate the CAUV value for a particula
 
 # Running the pipeline
 
-[`automated.R`](automated.R) runs everything from the repository root: it downloads the data, tidies it, projects each component, checks that the formula reproduces ODT's published values, and builds the projections for the three tax years after the latest one ODT has published. [`AGENTS.md`](AGENTS.md) describes the workflow, which inputs are updated by hand, and known issues.
+The pipeline is a [`{targets}`](https://docs.ropensci.org/targets/) pipeline, defined in [`_targets.R`](_targets.R). Run it from the repository root:
+
+``` r
+targets::tar_make()   # or, from a shell: Rscript automated.R
+```
+
+It tidies the data, projects each component, checks that the formula reproduces ODT's published values, and builds the projections for the three tax years after the latest one ODT has published. Only the stages whose scripts or input files changed are rerun, and `targets::tar_outdated()` lists them.
+
+Downloading fresh data from NASS, ODT and ERS is opt-in: `Rscript automated.R --download`, or `Sys.setenv(CAUV_DOWNLOAD = "true")` before `tar_make()`. [`AGENTS.md`](AGENTS.md) describes the workflow, which inputs are updated by hand, and known issues.
 
 Package versions are pinned in [`renv.lock`](renv.lock); `renv::restore()` installs them. The [usdarnass package](https://github.com/rdinter/usdarnass), which downloads USDA-NASS data, can also be installed with:
 

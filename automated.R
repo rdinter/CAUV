@@ -1,48 +1,38 @@
 # Run the whole CAUV pipeline, from the repository root.
 #
+#   Rscript automated.R              # rerun the stages whose inputs changed
+#   Rscript automated.R --download   # also refresh the downloaded data
+#
+# The pipeline is defined in _targets.R ({targets}). Only stages whose
+#  scripts, helpers (R/) or input files changed are rerun; everything else
+#  is skipped. Each stage script runs in its own R process, in this order:
+#
+#  0. Downloads (only with --download, or CAUV_DOWNLOAD=true): ODT soil
+#     tables and explainers, NASS data and cap-rate data. The NASS script
+#     needs a Quick Stats key in NASS_KEY and takes 5-10 minutes, because
+#     Quick Stats blocks bursts of requests.
+#     0-data/0-ohio-cauv.R, 0-odt-explanations.R, 0-ohio-nass.R,
+#     0-cap-rate.R
+#  1. 1-tidy/1-tidy-cauv.R: organizes the raw data
+#  2. 2-calc/2-calc-{caprate,nonland,prices,rot,yields}.R: calculates each
+#     component of CAUV and projects it forward
+#  3. 3-proj/3-organic.R and tests/validate-odt.R: which soils ODT values
+#     as organic, then a check that the formula reproduces ODT's published
+#     values (stops the pipeline if it doesn't)
+#  4. 3-proj/3-projection.R: low, expected and high projections for each
+#     soil, and the figure
+#
+# Manually updated inputs (see AGENTS.md):
+# - 0-data/odt/odt_values_used.csv (from the ODT explainer PDFs)
+# - 0-data/cap_rate/capitalization_rate.csv (ODT columns)
+# - 0-data/osu_budget/osu_budgets - R.csv (OSU Extension budgets)
+#
 # Projects the three tax years after the latest one ODT has published
 #  (R/cauv-years.R; set the environment variable CAUV_PROJ_YEARS, for
 #  example "2027:2029", to override).
 
-# ---- data ---------------------------------------------------------------
+if ("--download" %in% commandArgs(trailingOnly = TRUE)) {
+  Sys.setenv(CAUV_DOWNLOAD = "true")
+}
 
-# Manually updated files (see AGENTS.md):
-# - 0-data/odt/odt_values_used.csv (from the ODT explainer PDFs)
-# - 0-data/cap_rate/capitalization_rate.csv (ODT columns)
-# - 0-data/osu_budget/osu_budgets - R.csv (OSU Extension budgets)
-
-# Downloads ODT soil tables and explainers, NASS data and cap-rate data.
-#  The NASS script needs a Quick Stats key in NASS_KEY and takes 5-10
-#  minutes, because Quick Stats blocks bursts of requests.
-source("0-data/0-ohio-cauv.R")
-source("0-data/0-odt-explanations.R")
-source("0-data/0-ohio-nass.R")
-source("0-data/0-cap-rate.R")
-# Taxation Information is no longer a single file
-# source("0-data/0-ohio-taxation.R")
-
-# ---- tidy ---------------------------------------------------------------
-
-# Organizes the raw data into a consistent format
-source("1-tidy/1-tidy-cauv.R")
-
-# ---- calc ---------------------------------------------------------------
-
-# Calculates each component of CAUV and projects it forward
-source("2-calc/2-calc-caprate.R")
-source("2-calc/2-calc-nonland.R")
-source("2-calc/2-calc-prices.R")
-source("2-calc/2-calc-rot.R")
-source("2-calc/2-calc-yields.R")
-
-# ---- check --------------------------------------------------------------
-
-# Which soils ODT values as organic, then check that the formula
-#  reproduces ODT's published values (stops if it doesn't)
-source("3-proj/3-organic.R")
-source("tests/validate-odt.R")
-
-# ---- proj ---------------------------------------------------------------
-
-# Low, expected and high projections for each soil, and the figure
-source("3-proj/3-projection.R")
+targets::tar_make()

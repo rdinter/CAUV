@@ -12,7 +12,19 @@ The root `.md`/`.Rmd` files, together with `_config.yml`, `_layouts/` and `_incl
 
 ## Pipeline
 
-The pipeline runs as numbered stages. [automated.R](automated.R) runs them in order with `source()`, from the repository root (open `CAUV.Rproj`, or set the working directory to the root; every path is relative to it).
+The pipeline runs as numbered stages, defined as a [`{targets}`](https://docs.ropensci.org/targets/) pipeline in [_targets.R](_targets.R). Run it from the repository root (open `CAUV.Rproj`, or set the working directory to the root; every path is relative to it):
+
+```r
+targets::tar_make()       # or: Rscript automated.R
+targets::tar_outdated()   # what would rerun, without running it
+```
+
+- Each stage script runs unchanged in its own R process.
+- Every script, helper in `R/` and input or output file is a file target. A stage reruns only when one of these changes, and its dependents rerun only if its output files changed. For example, a change to `osu_budgets - R.csv` reruns `1-tidy`, then `2-calc-nonland.R`, then the projection, and skips everything else. A second `tar_make()` with nothing changed skips every stage.
+- Files are compared by content, so a timestamp-only change (`touch`) reruns nothing.
+- The download scripts (stage 0) call NASS, ODT and ERS, so they are left out unless you opt in with `Rscript automated.R --download` or `Sys.setenv(CAUV_DOWNLOAD = "true")`. With downloads on, they run on every `tar_make()`.
+- `tests/validate-odt.R` must pass before the projection runs.
+- The `{targets}` store and the stage logs are in `_targets/` (ignored by git; logs in `_targets/user/logs/`).
 
 | Stage | Folder | What it does |
 |---|---|---|
@@ -35,7 +47,7 @@ The pipeline runs as numbered stages. [automated.R](automated.R) runs them in or
 
 ## Setup
 
-`renv.lock` pins the package versions the pipeline was last run with (R 4.6.2, 149 packages, `usdarnass` 0.1.2 from GitHub). To install exactly those versions:
+`renv.lock` pins the package versions the pipeline was last run with (R 4.6.2, 155 packages, `usdarnass` 0.1.2 from GitHub). To install exactly those versions:
 
 ```r
 renv::restore()
@@ -50,7 +62,8 @@ devtools::install_github("rdinter/usdarnass")   # not on CRAN
 install.packages(c("tidyverse", "httr", "readxl", "rvest", "zoo", "scales",
                    "ggrepel", "viridis", "lubridate", "broom", "knitr",
                    "kableExtra", "gganimate", "maps", "car", "soilDB",
-                   "plyr", "gdata", "bookdown", "revealjs"))
+                   "plyr", "gdata", "bookdown", "revealjs", "targets",
+                   "tarchetypes"))
 ```
 
 `usdarnass` needs a NASS Quick Stats API key (free from https://quickstats.nass.usda.gov/api) in the `NASS_KEY` environment variable. Put it in `~/.Renviron` as `NASS_KEY='...'`, and never commit it. Avoid `usdarnass::nass_set_key(key, overwrite = TRUE)`: when `~/.Renviron` exists but has no `NASS_KEY` line, it overwrites the whole file.
@@ -94,9 +107,9 @@ The latest published tax year is 2026, so the next projections cover 2027–2029
 2. **Data sources.** ODT links fixed, the 2024–2026 soil values and explainers downloaded, and NASS data refreshed through 2026 (done).
 3. **ODT official figures.** Extract tax years 2021–2026 from the explainer PDFs into `odt_values_used.csv` and `capitalization_rate.csv` (done).
 4. **Validation (done).** `tests/validate-odt.R` applies the formula in `R/cauv-formula.R` to ODT's official inputs and compares the result with ODT's published soil values. Every tax year from 2010 to 2026 matches exactly for at least 99.4% of soils (14 of the 17 years match every soil), and all are within $20. The script fails if any year drops below 99%. Rerun it after changing the formula code or `odt_values_used.csv`.
-5. **Year as an input (done).** One projection script and a shared horizon (`R/cauv-years.R`) replace the per-year scripts. Still optional: `{targets}` in place of `automated.R`, so only the stages whose inputs changed get rerun.
+5. **Year as an input (done).** One projection script and a shared horizon (`R/cauv-years.R`) replace the per-year scripts. The pipeline now runs with `{targets}` (`_targets.R`), so only the stages whose inputs changed get rerun. `automated.R` is a thin wrapper around `tar_make()`.
 6. **OSU budgets (done).** 2022–2026 come from OSU's spreadsheets (`0-data/osu_budget/extract_osu_budget.R`), and the 2021 rows were replaced with OSU's final 2021 budget. `2-calc/2-calc-nonland.R` reproduces ODT's 2015–2025 base costs within about $2, but in 2026 it is $5 high for corn and $6 low for wheat, because ODT changed some treatments (per-bushel repairs, fertilizer at the base yield, interest not rounded). `3-projection.R` therefore anchors projected costs to ODT's latest published values. Matching ODT's 2026 method exactly is still open.
-7. **Projections (done).** `3-proj/3-projection.R` projects 2027–2029 under low, expected and high scenarios. The README shows the results, and the component pages (`prices.md`, `yields.md`, `rotation.md`, `nonland.md`, `caprate.md`) were re-rendered. Rerun everything with `automated.R` when ODT publishes tax year 2027 (usually July–August).
+7. **Projections (done).** `3-proj/3-projection.R` projects 2027–2029 under low, expected and high scenarios. The README shows the results, and the component pages (`prices.md`, `yields.md`, `rotation.md`, `nonland.md`, `caprate.md`) were re-rendered. When ODT publishes tax year 2027 (usually July–August), update the manual inputs and run `Rscript automated.R --download`.
 
 Work on new data happened on the `data-update-2026` branch and the branches stacked on it; `projections-2027` contains all of it.
 
