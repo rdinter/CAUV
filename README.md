@@ -24,38 +24,26 @@ An oversimplified description of how to calculate the CAUV value for a particula
 4. [Non-Land Costs](nonland)
 5. [Capitalization Rate](caprate)
 
-The [usdarnass package](https://cran.r-project.org/web/packages/usdarnass/) is used for updating official USDA data and is not on CRAN. To install, a user must run the following command in R:
+# Running the pipeline
+
+[`automated.R`](automated.R) runs everything from the repository root: it downloads the data, tidies it, projects each component, checks that the formula reproduces ODT's published values, and builds the projections for the three tax years after the latest one ODT has published. [`AGENTS.md`](AGENTS.md) describes the workflow, which inputs are updated by hand, and known issues.
+
+Package versions are pinned in [`renv.lock`](renv.lock); `renv::restore()` installs them. The [usdarnass package](https://github.com/rdinter/usdarnass), which downloads USDA-NASS data, can also be installed with:
 
 ``` r
 devtools::install_github("rdinter/usdarnass")
 ```
 
-Afterwards, the user must register a [NASS API Key](https://quickstats.nass.usda.gov/api) through USDA and install the key on their local machine with the `set_nass_key("YOUR_KEY_IN_QUOTATIONS")` command with the `nassR` library.
+It needs a free [NASS Quick Stats API key](https://quickstats.nass.usda.gov/api), stored in `~/.Renviron` as `NASS_KEY='your-key'`.
 
 # Organization:
 
-The structure of the repository is as follows:
-
-- [0-data/](0-data/)
-    - `0-data_source.R` - script to download data and create `.csv` and `.rds` files in an easy to read and uniform format. Some of these data are not online and cannot be downloaded. For those data that cannot be downloaded, they reside in this repository.
-    - data_source/ - most of this will be ignored via `.gitignore`.
-        - raw/
-            - All downloaded files from the `0-data_source.R` script.
-            - Some data cannot be downloaded and must be hosted elsewhere. They will also be in this folder for local use.
-        - `various_names.csv`
-        - `various_names.rds`
-    - `.gitignore` - any large files will not be loaded to GitHub.
-- [1-tidy/](1-tidy/)
-    - `1-tidy-cauv.R` - script to gather and format data in a usable way by each component
-    - `ohio_cauv_all` - as .csv and .rds but these are all of the components joined together which is a large amount of variables.
-    - component/
-        - Properly formatted and gathered data for further analysis on a particular component of the CAUV calculation (prices, yields, harvested acreage, capitalization rate, and non-land costs).
-- [2-calc/](2-calc/)
-    - component/ - projections for each component in the CAUV formula.
-        - `2-calc_component.R` - each component.
-- [3-proj/](3-proj/)
-    - project/ - depends on different calculation scenarios one wants to utilize in calculating CAUV.
-        - `3-project_proj.R` - projected calculation of CAUV based upon the project at play. These will include high and low based on the Olympic averaging component of the CAUV calculation. Other projections place restrictions on how one would anticipate trends in particular components.
+- [0-data/](0-data/) - one script per source (`0-ohio-cauv.R` for ODT's soil tables, `0-odt-explanations.R` for ODT's explainer PDFs, `0-ohio-nass.R` for USDA-NASS, `0-cap-rate.R` for ERS and Federal Reserve rates) and their outputs. Raw downloads go in `raw/` folders; data that cannot be downloaded lives in `offline/` folders. ODT's official formula inputs are in `odt/odt_values_used.csv`, with their sources in `odt/odt_values_sources.csv`; OSU Extension budgets are in `osu_budget/`.
+- [1-tidy/](1-tidy/) - `1-tidy-cauv.R` joins ODT's official values with the raw data for each component (prices, yields, rotation, non-land costs, capitalization rate).
+- [2-calc/](2-calc/) - one script per component that reproduces ODT's calculation and projects it forward, with low, expected and high cases.
+- [3-proj/](3-proj/) - `3-projection.R` projects each soil's value from the component projections; `3-organic.R` infers which soils ODT values as organic. Outputs are in `future/` and `figures/`. The older `3-projection-2019.R` and `3-projection-2020.R` are kept for reference.
+- [R/](R/) - code shared by the scripts: the per-soil formula (`cauv-formula.R`) and the projection years (`cauv-years.R`).
+- [tests/](tests/) - `validate-odt.R` checks that the formula, applied to ODT's own inputs, reproduces ODT's published value for each soil (97-99.7% exactly in every tax year 2010-2026).
 - [4-presentations/](4-presentations/)
     - [Recommendations](4-presentations/4-recommendations)
     - [Farm Science Review](4-presentations/4-FSR-2018)
@@ -84,6 +72,12 @@ All categories are Olympic averages with the exception of rotation and yields.
 |     2018|2012-2018           |2008-2017 |2011-2017 |2012-2018      |2013-2017 |
 |     2019|2013-2019           |2009-2018 |2012-2018 |2013-2019      |2014-2018 |
 |     2020|2014-2020           |2010-2019 |2013-2019 |2014-2020      |2015-2019 |
+|     2021|2015-2021           |2011-2020 |2014-2020 |2015-2021      |2016-2020 |
+|     2022|2016-2022           |2012-2021 |2015-2021 |2016-2022      |2017-2021 |
+|     2023|2017-2023           |2013-2022 |2016-2022 |2017-2023      |2018-2022 |
+|     2024|2018-2024           |2014-2023 |2017-2023 |2018-2024      |2019-2023 |
+|     2025|2019-2025           |2015-2024 |2018-2024 |2019-2025      |2020-2024 |
+|     2026|2020-2026           |2016-2025 |2019-2025 |2020-2026      |2021-2025 |
 | Future Years|current to 6 years ago |previous to 11 years ago |previous to 7 years ago |current to 6 years ago |previous to 5 years ago |
 | Averaging|7 Olympic |10 Average, lagged |7 Olympic, lagged |7 Olympic |5 Average, lagged |
 
