@@ -96,10 +96,10 @@ Here is how close `2-calc/2-calc-nonland.R` comes to ODT's published base cost p
 | 2016 | +0.19 | +0.03 | −0.85 |
 | 2017 | +0.41 | −0.39 | −0.34 |
 | 2018 | +1.57 | +0.08 | +0.22 |
-| 2019 | −0.08 | +0.03 | −0.70 |
-| 2020 | 0.00 | +0.03 | +0.28 |
-| 2021 | +0.10 | −0.24 | −0.44 |
-| 2022 | −0.09 | +0.24 | −0.76 |
+| 2019 | −0.08 | +0.03 | −0.75 |
+| 2020 | 0.00 | +0.03 | +0.20 |
+| 2021 | +0.10 | −0.24 | −0.55 |
+| 2022 | +0.11 | +0.24 | −0.76 |
 | 2023 | +0.06 | −0.20 | −0.56 |
 | 2024 | +0.09 | +0.50 | +0.60 |
 | 2025 | −0.01 | −0.09 | +1.33 |
@@ -112,8 +112,12 @@ Getting this close took four changes to how `2-calc-nonland.R` follows ODT's Exh
 - **Fixed miscellaneous.** It uses the 7-year Olympic average from tax year 2021, when seven years of it exist (wheat has no 2015 value, so its 2021 figure stays the 6-year mean).
 - **Seed prices** per 1,000 seeds are rounded to cents through tax year 2024 and to tenths of a cent from 2025, as ODT does (wheat seed: 1,400 × $0.03 through 2024, then 1,400 × $0.032 and $0.034).
 
+**Low yields keep OSU's decimals.** The CSV used to store 2013–2020 low yields as whole bushels (corn 2018: 133 for OSU's 133.3). They now hold OSU's figures, and `2-calc-nonland.R` applies ODT's recording: corn to OSU's decimals, soybeans and wheat in whole bushels through tax year 2021, and for 2017 wheat OSU's 2016 yields (58/73/88, as Exhibit D prints them; OSU's 2017 budget has 59/73.7/88.4). The Olympic average is then rounded half up. This fixed the 2022 corn base yield and the 2019–2021 wheat base yields (58, not 59).
+
+**2011 lacks one budget year.** ODT's 2011 figures average the 2004–2010 budgets, and the CSV starts in 2005, so 2011 costs are $7–$12 off and its corn and soybean base yields miss by 2 and 1 bushels. 2011 doesn't feed the projections.
+
 The CSV's 2020 wheat variable miscellaneous was also corrected from $10.70 (the fixed miscellaneous figure) to $3.00, as in OSU's 2020 sheet and ODT's 2025 table.
 
-**Corn 2026 is the one gap left** (+$5.28). ODT's base yield is 145 bushels, where the Olympic average of OSU's low-yield levels gives 147. ODT's fertilizer amounts at that base are also lower: 159.9 lb of N against 167.2 lb. Neither follows from the budget rows, and ODT's 2026 explainer doesn't say how it got them, so `3-projection.R` still shifts projected corn costs by the 2026 gap (wheat and soybeans are now shifted by under $0.60). Corn base yields otherwise match ODT except 2022 (136 against 137).
+**Corn 2026 is the one gap left** (+$5.28). ODT's base yield is 145 bushels, where the Olympic average of OSU's low-yield levels gives 147. ODT's fertilizer amounts at that base are also lower: 159.9 lb of N against 167.2 lb. Neither follows from the budget rows, and ODT's 2026 explainer doesn't say how it got them, so `3-projection.R` still shifts projected corn costs by the 2026 gap (wheat and soybeans are now shifted by under $0.60). Every other base yield from 2012 to 2026 matches ODT (2011 needs the 2004 budgets, which the CSV doesn't have).
 
 Add-on costs per bushel for 2022–2026 come within these amounts of ODT's. With the CSV as is: corn $0.07, soybeans $0.11 and wheat $0.08. With the final 2021 budget: corn $0.06, soybeans $0.05 and wheat $0.10. Wheat was already off by up to $0.08 in 2018–2021.

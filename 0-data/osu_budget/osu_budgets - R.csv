@@ -914,13 +914,13 @@ year,category,item,crop,level,val,id
 2020,production,seed,wheat,l1_low,1400,productionseedwheatl1_low
 2020,production,seed,wheat,l2_med,1400,productionseedwheatl2_med
 2020,production,seed,wheat,l3_high,1400,productionseedwheatl3_high
-2020,production,yield,corn,l1_low,140,productionyieldcornl1_low
+2020,production,yield,corn,l1_low,140.08,productionyieldcornl1_low
 2020,production,yield,corn,l2_med,175,productionyieldcornl2_med
 2020,production,yield,corn,l3_high,210,productionyieldcornl3_high
-2020,production,yield,soy,l1_low,43,productionyieldsoyl1_low
+2020,production,yield,soy,l1_low,43.36,productionyieldsoyl1_low
 2020,production,yield,soy,l2_med,54,productionyieldsoyl2_med
 2020,production,yield,soy,l3_high,65,productionyieldsoyl3_high
-2020,production,yield,wheat,l1_low,58,productionyieldwheatl1_low
+2020,production,yield,wheat,l1_low,57.52,productionyieldwheatl1_low
 2020,production,yield,wheat,l2_med,72,productionyieldwheatl2_med
 2020,production,yield,wheat,l3_high,86,productionyieldwheatl3_high
 2020,variable cost,chemicals,corn,cost,46.22,variable costchemicalscorncost
@@ -1061,13 +1061,13 @@ year,category,item,crop,level,val,id
 2019,production,seed,wheat,l1_low,1400,productionseedwheatl1_low
 2019,production,seed,wheat,l2_med,1400,productionseedwheatl2_med
 2019,production,seed,wheat,l3_high,1400,productionseedwheatl3_high
-2019,production,yield,corn,l1_low,136,productionyieldcornl1_low
+2019,production,yield,corn,l1_low,136.2,productionyieldcornl1_low
 2019,production,yield,corn,l2_med,170,productionyieldcornl2_med
 2019,production,yield,corn,l3_high,204,productionyieldcornl3_high
-2019,production,yield,soy,l1_low,41,productionyieldsoyl1_low
+2019,production,yield,soy,l1_low,41.2,productionyieldsoyl1_low
 2019,production,yield,soy,l2_med,52,productionyieldsoyl2_med
 2019,production,yield,soy,l3_high,62,productionyieldsoyl3_high
-2019,production,yield,wheat,l1_low,60,productionyieldwheatl1_low
+2019,production,yield,wheat,l1_low,60.2,productionyieldwheatl1_low
 2019,production,yield,wheat,l2_med,75,productionyieldwheatl2_med
 2019,production,yield,wheat,l3_high,89,productionyieldwheatl3_high
 2019,variable cost,chemicals,corn,cost,46.22,variable costchemicalscorncost
@@ -1208,13 +1208,13 @@ year,category,item,crop,level,val,id
 2018,production,seed,wheat,l1_low,1400,productionseedwheatl1_low
 2018,production,seed,wheat,l2_med,1400,productionseedwheatl2_med
 2018,production,seed,wheat,l3_high,1400,productionseedwheatl3_high
-2018,production,yield,corn,l1_low,133,productionyieldcornl1_low
+2018,production,yield,corn,l1_low,133.3,productionyieldcornl1_low
 2018,production,yield,corn,l2_med,167,productionyieldcornl2_med
 2018,production,yield,corn,l3_high,200,productionyieldcornl3_high
-2018,production,yield,soy,l1_low,40,productionyieldsoyl1_low
+2018,production,yield,soy,l1_low,40.2,productionyieldsoyl1_low
 2018,production,yield,soy,l2_med,50,productionyieldsoyl2_med
 2018,production,yield,soy,l3_high,60,productionyieldsoyl3_high
-2018,production,yield,wheat,l1_low,60,productionyieldwheatl1_low
+2018,production,yield,wheat,l1_low,59.6,productionyieldwheatl1_low
 2018,production,yield,wheat,l2_med,75,productionyieldwheatl2_med
 2018,production,yield,wheat,l3_high,89,productionyieldwheatl3_high
 2018,variable cost,chemicals,corn,cost,43.93,variable costchemicalscorncost
@@ -1355,7 +1355,7 @@ year,category,item,crop,level,val,id
 2017,production,yield,corn,l1_low,131,productionyieldcornl1_low
 2017,production,yield,corn,l2_med,164,productionyieldcornl2_med
 2017,production,yield,corn,l3_high,197,productionyieldcornl3_high
-2017,production,yield,soy,l1_low,40,productionyieldsoyl1_low
+2017,production,yield,soy,l1_low,39.8,productionyieldsoyl1_low
 2017,production,yield,soy,l2_med,50,productionyieldsoyl2_med
 2017,production,yield,soy,l3_high,60,productionyieldsoyl3_high
 2017,production,yield,wheat,l1_low,59,productionyieldwheatl1_low
@@ -1487,13 +1487,13 @@ year,category,item,crop,level,val,id
 2016,production,seed,wheat,l1_low,1400,productionseedwheatl1_low
 2016,production,seed,wheat,l2_med,1400,productionseedwheatl2_med
 2016,production,seed,wheat,l3_high,1400,productionseedwheatl3_high
-2016,production,yield,corn,l1_low,130,productionyieldcornl1_low
+2016,production,yield,corn,l1_low,129.9,productionyieldcornl1_low
 2016,production,yield,corn,l2_med,162,productionyieldcornl2_med
 2016,production,yield,corn,l3_high,195,productionyieldcornl3_high
-2016,production,yield,soy,l1_low,39,productionyieldsoyl1_low
+2016,production,yield,soy,l1_low,39.04,productionyieldsoyl1_low
 2016,production,yield,soy,l2_med,49,productionyieldsoyl2_med
 2016,production,yield,soy,l3_high,59,productionyieldsoyl3_high
-2016,production,yield,wheat,l1_low,58,productionyieldwheatl1_low
+2016,production,yield,wheat,l1_low,58.4,productionyieldwheatl1_low
 2016,production,yield,wheat,l2_med,73,productionyieldwheatl2_med
 2016,production,yield,wheat,l3_high,88,productionyieldwheatl3_high
 2016,variable cost,chemicals,corn,cost,56.08,variable costchemicalscorncost
@@ -1622,10 +1622,10 @@ year,category,item,crop,level,val,id
 2015,production,seed,wheat,l1_low,1400,productionseedwheatl1_low
 2015,production,seed,wheat,l2_med,1400,productionseedwheatl2_med
 2015,production,seed,wheat,l3_high,1400,productionseedwheatl3_high
-2015,production,yield,corn,l1_low,131,productionyieldcornl1_low
+2015,production,yield,corn,l1_low,130.5,productionyieldcornl1_low
 2015,production,yield,corn,l2_med,163,productionyieldcornl2_med
 2015,production,yield,corn,l3_high,196,productionyieldcornl3_high
-2015,production,yield,soy,l1_low,38,productionyieldsoyl1_low
+2015,production,yield,soy,l1_low,38.1,productionyieldsoyl1_low
 2015,production,yield,soy,l2_med,48,productionyieldsoyl2_med
 2015,production,yield,soy,l3_high,57,productionyieldsoyl3_high
 2015,production,yield,wheat,l1_low,58,productionyieldwheatl1_low
@@ -1760,7 +1760,7 @@ year,category,item,crop,level,val,id
 2014,production,yield,corn,l1_low,128,productionyieldcornl1_low
 2014,production,yield,corn,l2_med,160,productionyieldcornl2_med
 2014,production,yield,corn,l3_high,192,productionyieldcornl3_high
-2014,production,yield,soy,l1_low,37,productionyieldsoyl1_low
+2014,production,yield,soy,l1_low,37.3,productionyieldsoyl1_low
 2014,production,yield,soy,l2_med,47,productionyieldsoyl2_med
 2014,production,yield,soy,l3_high,56,productionyieldsoyl3_high
 2014,production,yield,wheat,l1_low,58,productionyieldwheatl1_low
@@ -1892,10 +1892,10 @@ year,category,item,crop,level,val,id
 2013,production,seed,wheat,l1_low,1400,productionseedwheatl1_low
 2013,production,seed,wheat,l2_med,1400,productionseedwheatl2_med
 2013,production,seed,wheat,l3_high,1400,productionseedwheatl3_high
-2013,production,yield,corn,l1_low,125,productionyieldcornl1_low
+2013,production,yield,corn,l1_low,125.2,productionyieldcornl1_low
 2013,production,yield,corn,l2_med,157,productionyieldcornl2_med
 2013,production,yield,corn,l3_high,188,productionyieldcornl3_high
-2013,production,yield,soy,l1_low,37,productionyieldsoyl1_low
+2013,production,yield,soy,l1_low,37.3,productionyieldsoyl1_low
 2013,production,yield,soy,l2_med,47,productionyieldsoyl2_med
 2013,production,yield,soy,l3_high,56,productionyieldsoyl3_high
 2013,production,yield,wheat,l1_low,56,productionyieldwheatl1_low

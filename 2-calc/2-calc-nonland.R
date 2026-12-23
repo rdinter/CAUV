@@ -4,6 +4,7 @@
 
 library("tidyverse")
 source("R/cauv-years.R")
+source("R/cauv-formula.R") # round_half_up()
 library("zoo")
 
 # Create a directory for the data
@@ -73,6 +74,19 @@ non_exp <- nonland_proj %>%
   group_by(year, level) %>%
   mutate(interest = interest[crop == "corn"][1]) %>%
   ungroup() %>%
+  # Yields as ODT recorded them (Exhibit D): corn to OSU's decimals,
+  #  soybeans and wheat in whole bushels through tax year 2021. For tax
+  #  year 2017 ODT used OSU's 2016 wheat yields (58/73/88, against
+  #  59/73.7/88.4 in OSU's 2017 budget). With these, the Olympic average
+  #  rounded half up gives every base yield ODT used from 2011 to 2026
+  #  except 2026 corn (147, where ODT used 145).
+  group_by(crop, level) %>%
+  arrange(year) %>%
+  mutate(yield = if_else(crop == "wheat" & year == 2017,
+                         yield[year == 2016][1], yield)) %>%
+  ungroup() %>%
+  mutate(yield = if_else(crop != "corn" & year <= 2021,
+                         round_half_up(yield), yield)) %>%
   group_by(crop, level) %>% 
   arrange(year) %>% 
   # Fixed miscellaneous starts in the 2015 budgets. Until there are seven
@@ -113,7 +127,7 @@ non_land_inter <- non_exp %>%
          seed = ifelse(level == "cost" & year >= 2025,
                        round(seed, digits = 3), round(seed, digits = 2))) %>%
   # And round the months/yields to the nearest full value
-  mutate(yield = round(yield), months = round(months))
+  mutate(yield = round_half_up(yield), months = round(months))
 
 # # And repeat for high and low projections
 
@@ -294,7 +308,7 @@ non_land_costs <- non_land %>%
   left_join(non_low) %>% 
   left_join(non_high) %>% 
   left_join(odt_nonland) %>% 
-  mutate_at(vars(contains("base")), round) %>% 
+  mutate_at(vars(contains("base")), round_half_up) %>% 
   mutate_at(vars(-group_cols()), round, 2)
 
 write.csv(non_land_costs, paste0(nonland, "/ohio_forecast_nonland.csv"),

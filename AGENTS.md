@@ -111,6 +111,11 @@ Run `Rscript tests/validate-odt.R` from the repository root. It uses the shared 
 - Organic soils use 50% corn and 50% soybeans. The list is inferred by `3-proj/3-organic.R`.
 - Phase-in (2017–2019): published value = formula value + half of any decrease from the previous year's published value. The half is rounded to $10 in 2018–2019 but not in 2017.
 - 2009 used an older formula, with hay in the rotation, and is not checked.
+
+The calculated inputs follow ODT's rounding too (ODT rounds halves up and doesn't truncate, apart from the cent truncation above):
+
+- Base yield (`2-calc/2-calc-nonland.R`): the 7-year Olympic average of OSU's low yields, rounded half up. Corn uses OSU's decimals; soybeans and wheat use whole bushels through tax year 2021, as Exhibit D prints them; 2017 wheat uses OSU's 2016 yields, as ODT did. This gives every base yield from 2012 to 2026 except 2026 corn (147, where ODT used 145).
+- Rotation (`2-calc/2-calc-rot.R`): whole percent of the 5-year average acres in 2017–2019, a tenth of a percent in 2020–2021. From 2022, the mean of the yearly shares rounded to a tenth (as ODT's table prints them), rounded to a tenth; if the three sum to 99.9, the crop that lost most in rounding gets 0.1, with ties going to wheat. This gives every rotation from 2017 to 2026 except 2025, because NASS has since revised the 2024 acres.
 - The 2026 wheat add-on cost is $1.62 (wheat budget and comparison table), not the $1.59 in the Sec. D table and sample calculation. See `0-data/odt/odt_values_notes.md`.
 
 ## Conventions
