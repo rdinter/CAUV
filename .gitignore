@@ -4,3 +4,6 @@
 .Ruserdata
 junk
 notes.md
+
+# Rebuilt by tests/validate-odt.R
+tests/validate-odt-soils.csv
