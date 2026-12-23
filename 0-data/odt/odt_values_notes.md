@@ -1,0 +1,50 @@
+# ODT official values: sources and notes (tax years 2021–2026)
+
+Tax years 2021–2026 in `odt_values_used.csv` and the ODT columns of `../cap_rate/capitalization_rate.csv` come from the explainer PDFs in `explainers/`. `odt_values_sources.csv` lists every value with its PDF, its page (the PDF page number, not the printed one), and the text as printed there.
+
+## Column mapping
+
+The mapping follows the 2019 and 2020 rows and their PDFs.
+
+| Column | Where in "Explanation of YYYY calculations.pdf" |
+|---|---|
+| `*_yield_odt` | Sec. A table, TY YYYY column (10-year average; same as the Exhibit A average) |
+| `*_rotate_odt` | Sec. B sentence "x% corn, y% beans, z% wheat" (same as the Exhibit B five-year average) |
+| `*_price_odt` | Sec. C table (after the 5% management allowance; same as Exhibit C) |
+| `*_cost_odt`, `*_cost_add_odt`, `*_base_odt` | Sec. D table (base cost, additional cost per unit, base yield); checked against budgets D-1 to D-3 and the sample calculation |
+| `cap_rate_odt` (both files) | Sec. E "Capitalization Rate … or x%", rounded value used in the sample calculation |
+| `interest_rate_odt`, `equity_rate_odt` | Sec. E Farm Credit Services rate and 25-year equity rate |
+| `mortgage_pct_odt`, `mortgage_years_odt`, `sinking_years_odt` | Sec. E (80% loan, 25-year loan, equity buildup over 25 years) |
+| `tax_additur_odt` | Sec. E "Tax Additur Adjustment" line in **that** tax year's formula |
+| `mills_post_reduction_odt`, `rollback_odt`, `mills_post_rollback_odt` | Row Y comes from the **TY Y+1** explainer ("… mills for tax year Y"). The TY2015 PDF (49.58 mills for TY2014 into row 2014) and the TY2018 PDF (49.89 mills for TY2017 into row 2017) confirm this. Row 2026 stays NA until the TY2027 explainer comes out. |
+| `interest_rate_25_odt` | Exhibit E annual FCS rate for calendar year Y. Where ODT later revised a rate, the latest published value is used (see below). |
+
+`equity_rate_usda_odt`, `equity_rate_bankrate` and `interest_rate_15_odt` stay NA from 2021 on, as they already were for 2018–2020. ODT revises its equity series every year, so Exhibit E of the latest PDF is the reference for those values.
+
+## Values that need a judgment call
+
+- **TY2020 mills (not entered).** The TY2021 PDF, p.4, gives 49.11 mills for TY2020, an 8.8% rollback, and 44.80 mills after the rollback. Under the convention above they belong in row 2020. They were left out because the 2009–2020 rows were kept unchanged.
+- **TY2024 soybean and wheat base yields:** 44 and 60. The Sec. D table (p.4) prints 43 and 59 bu. The soybean and wheat budgets (pp.16–17) and the sample calculation (p.19) use 44 and 60, and the sample value reproduces with them.
+- **TY2026 wheat additional cost:** $1.59. The wheat budget (p.18) and the comparison table (p.27) print $1.62, because the budget adds $0.03/bu for repairs. The Sec. D table (p.4) and the sample calculation (p.20, $84.40 / 53 bu = $1.5925) use $1.59.
+- **TY2021 soybean base cost:** $322.85 as published in TY2021 (pp.3, 12). Later PDFs restate TY2021 as $323.11 (TY2022 Sec. D) or $323.17 (TY2022–2024 comparison tables). TY2022 also restates TY2020 corn as $504.73 against $503.44 used in 2020. The as-published values are kept.
+- **Revised FCS rates.** 2021 was first printed as 4.42% (TY2021) and became 4.27% from TY2022 on. 2024 was first printed as 8.36% (TY2024) and became 8.55% from TY2025 on. The CSV uses 4.27% and 8.55%, which are the figures ODT's later Olympic averages use.
+- **TY2026 tax additur:** printed as 0.0140, although (0.35 × 39.42)/1000 = 0.0138. Either value gives the 8.6% rate.
+- **Typos in the PDFs, not used:** the TY2021 equity yield is printed ".721" (meaning 0.0721); the TY2025 formula text says "(0.35 x 39.84)" next to 39.83 mills; TY2026 says "in 2025" in the pasture exception.
+
+## Check
+
+With these rows, the Millgrove silt loam sample calculation (PI 100; 1984 yields 144/52/64) reproduces ODT's total rotational net return and unadjusted value to the cent for TY2021–2025. For TY2026 the result is $377.96 against ODT's $377.87. The 2026 sample carries unrounded prices ($4.4873, $11.1147, $5.525) and an unrounded wheat add-on cost ($1.5925).
+
+## Changes to the formula since the 2017 reform (H.B. 49)
+
+The core cropland formula has not changed. It still uses 10-year average yields indexed to 1984, a 5-year average rotation, Olympic 5-of-7 weighted prices with a 5% management allowance, Olympic 5-of-7 OSU budget costs, and a mortgage-equity cap rate (80/20, 25-year loan, 25-year USDA equity average, 25-year equity buildup, tax additur). The $350 cropland minimum is also unchanged. The changes are:
+
+1. **The tax additur is no longer rounded** (TY2022 on). Up to TY2021 it was rounded to 1.6%. From TY2022 the exact value enters the formula (0.015516, 0.015323, 0.014261, 0.013943, 0.0140). It has also fallen from 1.6% to 1.4%, because effective agricultural mills fell from 49.11 (TY2020) to 43.07 (TY2025). Most of the drop came in TY2023 (47.90 to 44.58).
+2. **The FCS interest-rate averaging is described explicitly as Olympic** (TY2021 on): seven years, dropping the highest and lowest. The TY2020 rate (5.69%) already equals that calculation, so only the description changed.
+3. **The 2026 calculation carries more precision.** The sample uses unrounded prices and costs (see the check above), and the budgets now show a per-bushel repairs cost.
+4. **Woodland conversion costs** (affects the woodland column only):
+   - Clearing was $1,000 through TY2023. It became $4,476 in TY2024 (the 2017 Ohio Forestry Association survey, $3,659.65, inflated by the GDP deflator) and $4,583 in TY2025. In TY2026 a new ODT survey of thirteen jobs set it at $3,738.
+   - Tile drainage went from $890 (TY2021–2023) to $1,030 (TY2024, the 2020 OSU custom rate inflated) and then $1,060 (TY2025–2026).
+   - Surface drainage went from $440–445 to $520 (TY2024) and then $530.
+5. **Permanent pasture** (TY2026, "Revised Final Values", July 29, 2026, Sec. H): permanent pasture is now valued from the **woodland** column, with a $230 minimum. Before TY2026 the explainers said pasture "should be valued as cropland".
+6. **Wording of the reform section.** The H.B. 49 "Formula Changes" section says the phase-in was completed with TY2022. The TY2025 and TY2026 PDFs drop that section and are restyled.
