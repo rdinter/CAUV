@@ -1,0 +1,93 @@
+           Public Hearing:
+Current Agricultural Use Value (CAUV)
+  Tax Year 2022 - Proposed Values
+          Division of Tax Equalization
+                 June 24, 2022
+       Meeting Purpose & Agenda
+Purpose: This is a public hearing before the Ohio Department
+of Taxation to present data on the proposed tax year 2022
+Current Agricultural Use Values (CAUV).
+Agenda:
+ o Data Sources
+ o CAUV Formula
+ o Formula Inputs
+ o Sample Calculations
+ o Year-to-Year Comparisons
+ o Questions & Comments
+            CAUV Formula
+GOI = Crop Yield x Average Crop Price
+NOI = GOI – Non-land Production Costs
+Value = NOI/Capitalization Rate
+  Formula Inputs & Proposed Values
+Factors used in the CAUV Calculation
+ ◦ Income Factors - Crop yields, crop prices, & cropping patterns
+ ◦ Expense Factors - Non-land production costs
+ ◦ Capitalization rate for net income
+2022 Proposed Soil Values
+ ◦ Average Cropland Values & Woodland Values
+ ◦ Final HB 49 phase in for counties undergoing 2022 revaluations
+ ◦ Comparative Charts
+Crop Yields & Cropping Patterns
+• Soil yields from 1984:
+   – adjusted by 10-year average of
+     actual yields per acre for 2012-21.
+• Single crop pattern for most soils
+  based on five-year average of acres
+  harvested, 2017-2021:
+   o Corn         37%
+   o Soybeans     57%
+   o Wheat         6%
+• Maintain 50% corn & 50% soybeans
+  for organic and frequently flooded
+  soils.
+Crop Prices Used in Five Year Average
+      USDA, National Agricultural Statistics Service
+       Crop Values, 2021 Summary, February 2022
+Adjusted Crop Prices in the Formula, 2019-2022
+        USDA, National Agricultural Statistics Service
+              2021 Summary, February 2022
+Non-Land Production Costs Base & Add’l Unit, 2019-2022
+                OSU, Ohio Crop Production Budgets
+                   Five Year Average, May 2022
+Capitalization Rate TY 2019 & 2022
+       Farm Credit Services, Jan-June 2022
+  USDA Farm sector financial ratios, February 2022
+ HB 49 Phase-In Completion
+The formula changes made in HB 49 (132nd G.A., 2017) have
+been phased in over two revaluation cycles.
+New values were phased in with counties undergoing
+reappraisal or update in 2017-2019:
+◦ For counties undergoing revaluation in 2022, values were the
+  sum of the new “formula values” for 2019 and half the
+  decrease between the “formula values” and the values for
+  2018.
+Counties performing revaluations in 2022 will have values
+based on the full phase-in of HB 49.
+2022 Sample Calculations – Miami & Millgrove
+Cropland, Simple Average CAUV Value by
+     Productivity Index 2014-2021
+Average CAUV (Formula) & Ohio Cropland Value – USDA
+            Dollars per Acre, 2006-2021
+Average Woodland Value – CAUV Formula
+HB 49 – Land Conservation
+Land used for conservation practices (25%) under
+a qualifying retirement or conservation contract
+with the federal government.
+◦ Receives lowest value in the Table ($230).
+◦ If use changes sooner than 36 months after
+  initial certification, auditor recoups extra tax
+  savings.
+              CAUV Information (2009-2021) Online
+                •   https://tax.ohio.gov/government/real-state/cauv
+
+
+ Questions,
+Comments,
+and How to
+   Obtain     Contact the Department
+ Additional     • DTE@tax.state.oh.us; 614-466-5744
+   CAUV         • stephanie.stultz-wynkoop@tax.state.oh.us;
+                  614-752-8613
+Information     • andrew.winkel@tax.state.oh;
+                  614-466-6316
+
