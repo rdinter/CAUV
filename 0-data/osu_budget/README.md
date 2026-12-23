@@ -94,7 +94,7 @@ The goal is to reproduce ODT's numbers, so the **odt** section of the script mak
 
 - **2004.** OSU published no field-crop budgets for 2004 (none are on the server or in the Wayback Machine). ODT's exhibits give 2004 the same values as 2003, apart from corn drying, so 2004 is a copy of 2003.
 - **2003–2005 whole dollars.** ODT rounded these years' per-acre chemical, crop insurance, fuel, machinery and repair costs to whole dollars, halves up (2005 corn fuel is $9.00 in ODT's exhibits and $8.71 in OSU's budget). Labor isn't rounded.
-- **[`osu_budgets - odt adjustments.csv`](osu_budgets%20-%20odt%20adjustments.csv)** lists every other value taken from ODT's exhibits, with OSU's figure (`osu`) and the exhibit it came from (`source`). These are mostly cases where ODT used an earlier version of a budget: 2008 crop insurance, 2016 and 2017 wheat, 2018 wheat repairs, 2022 soybean machinery (without custom work) and 2025 wheat chemicals. They also include 2003–2007 corn drying and the 2003/2004 seed rows.
+- **[`osu_budgets - odt adjustments.csv`](osu_budgets%20-%20odt%20adjustments.csv)** lists every other value taken from ODT's exhibits, with OSU's figure (`osu`) and the exhibit it came from (`source`). These are mostly cases where ODT used an earlier version of a budget: 2008 crop insurance and soybean K2O (inferred from ODT's TY2011–2014 soybean sheets), 2016 and 2017 wheat, 2018 wheat repairs, 2022 soybean machinery (without custom work) and 2025 wheat chemicals. They also include 2003–2007 corn drying and the 2003/2004 seed rows.
 
 Two differences are left as OSU has them, because the Olympic average drops them: 2026 corn and soybean labor ($50.88 and $32.56 in ODT, $49.52 and $31.20 in OSU) and 2026 machinery for all three crops. ODT probably used a slightly different revision of the 2026 sheets.
 
@@ -102,15 +102,19 @@ Compared with the hand-entered CSV it replaces, the rebuilt CSV also fixes these
 
 ## ODT's rules in `2-calc-nonland.R`
 
-ODT's explainers print the per-unit values it took from each budget (Exhibit D). Reproducing them takes these rules, on top of the 7-year Olympic average:
+ODT's explainers print the per-unit values it took from each budget (Exhibit D) and a budget sheet for each crop (Exhibits D-1 to D-3). Reproducing them takes these rules, on top of the 7-year Olympic average:
 
 - **One interest rate**, the corn budget's, for all three crops. The average is kept to hundredths of a percent (6.32% in 2026).
+- **Interest base.** Through tax year 2017, the rate × months/12, unrounded, on the whole variable-cost subtotal. From 2018, the rate rounded to a tenth of a percent, on variable costs except drying, hauling and crop insurance.
+- **Crop insurance** at the low (base) yield through tax year 2015, at the middle yield from 2016. None before tax year 2012 ("For 2012, crop insurance costs are included").
 - **One lime price and one set of P2O5 and K2O prices**, from the corn budget. Wheat has its own P2O5 and K2O prices from budget year 2014; before that it uses corn's.
 - **Yearly prices rounded to cents before averaging** for N, P2O5, K2O and lime. Seed prices are too, from tax year 2012. Tax year 2011 used unrounded seed prices.
 - **Averages rounded to cents**, except soybean and wheat averages from tax year 2025, which ODT leaves unrounded (wheat seed 1,400 × $0.034).
-- **No crop insurance before tax year 2012** ("For 2012, crop insurance costs are included").
+- **Fertilizer amounts rounded**: corn to tenths of a pound, wheat to whole pounds through tax year 2019, soybeans to whole pounds in 2016–2019.
 - **Fixed miscellaneous** uses the Olympic average from tax year 2021, when seven years of it exist.
 - **Base yield** is the Olympic average of the low yields, rounded half up. Corn uses OSU's decimals; soybeans and wheat use whole bushels through tax year 2021, as Exhibit D prints them.
+
+A few of ODT's averaged values don't follow from any rule, usually a cell ODT didn't update; for example, its corn budgets kept TY2012's seeding rate of 27.6 thousand through TY2018. [`0-data/odt/odt_nonland_overrides.csv`](../odt/odt_nonland_overrides.csv) lists each one by tax year, with the value calculated here and the exhibit it comes from, and `2-calc-nonland.R` uses ODT's figure. The ODT errors among them are on the errata page.
 
 ### Check against ODT
 
@@ -118,25 +122,25 @@ Calculated base cost per acre minus ODT's:
 
 | Tax year | Corn | Soybeans | Wheat |
 |---|---|---|---|
-| 2011 | −1.37 | −1.10 | −0.49 |
-| 2012 | −1.66 | −1.47 | +0.07 |
-| 2013 | −0.65 | −1.27 | −0.68 |
-| 2014 | −0.81 | −1.32 | −0.82 |
-| 2015 | +0.17 | +1.08 | −0.14 |
-| 2016 | +0.19 | +0.03 | −0.85 |
-| 2017 | +0.40 | −0.38 | −0.36 |
-| 2018 | +1.56 | +0.09 | +0.22 |
-| 2019 | −0.10 | +0.04 | −0.33 |
-| 2020 | −0.02 | +0.02 | +0.20 |
-| 2021 | +0.09 | −0.24 | −0.56 |
-| 2022 | +0.10 | +0.25 | −0.77 |
-| 2023 | +0.07 | −0.20 | −0.56 |
+| 2011 | +0.01 | 0.00 | 0.00 |
+| 2012 | +0.02 | +0.01 | +0.01 |
+| 2013 | 0.00 | −0.01 | 0.00 |
+| 2014 | 0.00 | −0.01 | 0.00 |
+| 2015 | 0.00 | +0.01 | 0.00 |
+| 2016 | 0.00 | 0.00 | −0.41 |
+| 2017 | 0.00 | +0.01 | −0.02 |
+| 2018 | +0.16 | +0.42 | −0.05 |
+| 2019 | −0.12 | +0.11 | −0.72 |
+| 2020 | 0.00 | +0.02 | +0.20 |
+| 2021 | +0.12 | −0.24 | −0.56 |
+| 2022 | +0.11 | +0.25 | −0.77 |
+| 2023 | +0.05 | −0.20 | −0.56 |
 | 2024 | +0.10 | +0.51 | +0.59 |
-| 2025 | −0.03 | −0.03 | −0.04 |
-| 2026 | +5.73 | +0.05 | −0.10 |
+| 2025 | −0.05 | −0.03 | −0.04 |
+| 2026 | +5.72 | +0.05 | −0.10 |
 
-The mean absolute gap for 2011–2026 fell from $1.74, $1.58 and $1.34 (corn, soybeans, wheat) with the hand-entered CSV to $1.45, $0.66 and $0.52. Add-on costs per bushel are within $0.13 of ODT's in every year.
+The mean absolute gap for 2011–2026 is $0.40, $0.12 and $0.25 (corn, soybeans, wheat); it was $1.74, $1.58 and $1.34 with the hand-entered CSV and the earlier rules. Every year from 2011 to 2017 is within $0.02, except wheat 2016 (−$0.41). Add-on costs per bushel are within $0.14 of ODT's in every year; ODT's add-on columns use fertilizer amounts per bushel that don't change from year to year (soybean K2O is 1.4 lb in every sheet from 2011 to 2014).
 
 Every base yield from 2011 to 2026 matches ODT's except 2026 corn. Tax year 2010 doesn't: ODT then used the lowest yield of the latest budget (117 bushels for corn), not an Olympic average, and the script doesn't model that.
 
-**Corn 2026 is the largest gap left** (+$5.73). ODT's base yield is 145 bushels, where the Olympic average of OSU's low yields gives 147. ODT's fertilizer amounts at that base are also lower: 159.9 lb of N against 167.2 lb. Neither follows from the budgets, and ODT's 2026 explainer doesn't say how it got them, so `3-projection.R` anchors projected costs to ODT's latest published values.
+**Corn 2026 is the largest gap left** (+$5.72). ODT's base yield is 145 bushels, where the Olympic average of OSU's low yields gives 147. ODT's fertilizer amounts at that base are also lower: 159.9 lb of N against 167.2 lb. Neither follows from the budgets, and ODT's 2026 explainer doesn't say how it got them, so `3-projection.R` anchors projected costs to ODT's latest published values. The other gaps of $0.10 or more (2018–2024) haven't been traced line by line yet; TY2018's printed P2O5 average ($0.54, where its own yearly prices give $0.546) explains part of 2018.

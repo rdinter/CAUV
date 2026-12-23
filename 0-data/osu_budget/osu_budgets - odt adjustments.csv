@@ -26,6 +26,7 @@ year,category,item,crop,level,val,osu,source
 2008,variable cost,crop_insurance,soy,l1_low,7,14,TY2012 Exhibit D
 2008,variable cost,crop_insurance,soy,l2_med,7.5,14.5,TY2012 Exhibit D
 2008,variable cost,crop_insurance,soy,l3_high,8,15.5,TY2012 Exhibit D
+2008,variable cost,k2o,soy,l1_low,69,50.4,"Inferred: ODT's base-yield K2O for soybeans (TY2011 63 lb, TY2012 62 lb, TY2013 $23.71, TY2014 $25.61, Exhibits D-2) is the Olympic average only if budget year 2008 has 69 lb, the 2007 figure"
 2013,variable cost,n,corn,cost,0.56,0.5549,TY2018 Exhibit D
 2016,variable cost,variable_miscellaneous,wheat,l1_low,1.5,3.2,TY2018 Exhibit D
 2016,variable cost,variable_miscellaneous,wheat,l2_med,1.5,3.2,TY2018 Exhibit D

@@ -2539,7 +2539,7 @@ year,category,item,crop,level,val,id
 2008,variable cost,k2o,corn,l2_med,40.5,variable costk2ocornl2_med
 2008,variable cost,k2o,corn,l3_high,48.87,variable costk2ocornl3_high
 2008,variable cost,k2o,soy,cost,0.4842,variable costk2osoycost
-2008,variable cost,k2o,soy,l1_low,50.4,variable costk2osoyl1_low
+2008,variable cost,k2o,soy,l1_low,69,variable costk2osoyl1_low
 2008,variable cost,k2o,soy,l2_med,64.4,variable costk2osoyl2_med
 2008,variable cost,k2o,soy,l3_high,78.4,variable costk2osoyl3_high
 2008,variable cost,k2o,wheat,cost,0.4842,variable costk2owheatcost
