@@ -13,7 +13,9 @@
 #     Quick Stats blocks bursts of requests.
 #     0-data/0-ohio-cauv.R, 0-odt-explanations.R, 0-ohio-nass.R,
 #     0-cap-rate.R
-#  1. 1-tidy/1-tidy-cauv.R: organizes the raw data
+#  1. 0-data/0-osu-budgets.R: reads OSU's crop budgets (downloading any
+#     missing from 0-data/osu_budget/raw/) into osu_budgets - R.csv
+#     1-tidy/1-tidy-cauv.R: organizes the raw data
 #  2. 2-calc/2-calc-{caprate,nonland,prices,rot,yields}.R: calculates each
 #     component of CAUV and projects it forward
 #  3. 3-proj/3-organic.R and tests/validate-odt.R: which soils ODT values
@@ -25,7 +27,9 @@
 # Manually updated inputs (see AGENTS.md):
 # - 0-data/odt/odt_values_used.csv (from the ODT explainer PDFs)
 # - 0-data/cap_rate/capitalization_rate.csv (ODT columns)
-# - 0-data/osu_budget/osu_budgets - R.csv (OSU Extension budgets)
+# - budget_files in 0-data/0-osu-budgets.R (add each new year's OSU final
+#   budget file names) and 0-data/osu_budget/osu_budgets - odt adjustments.csv
+# - 0-data/odt/odt_nonland_overrides.csv (ODT budget-sheet values)
 #
 # Projects the three tax years after the latest one ODT has published
 #  (R/cauv-years.R; set the environment variable CAUV_PROJ_YEARS, for

@@ -99,7 +99,12 @@ downloads <- if (download) list(
 inputs <- list(
   # Manually maintained (see AGENTS.md)
   input_file("odt_values", "0-data/odt/odt_values_used.csv"),
-  input_file("osu_budgets", "0-data/osu_budget/osu_budgets - R.csv"),
+  input_file("osu_adjustments",
+             "0-data/osu_budget/osu_budgets - odt adjustments.csv"),
+  input_file("nonland_overrides", "0-data/odt/odt_nonland_overrides.csv"),
+  # OSU's budget spreadsheets (0-osu-budgets.R downloads any that are
+  #  missing; the folder is hashed as a whole)
+  input_file("osu_raw", "0-data/osu_budget/raw"),
   input_file("cap_rate", "0-data/cap_rate/capitalization_rate.csv",
              "download_caprate"),
   input_file("cauv_index_history", "0-data/soils/offline/cauv_index_avg.csv"),
@@ -116,6 +121,7 @@ inputs <- list(
   # Scripts and helpers
   tar_target(cauv_years_r, "R/cauv-years.R", format = "file"),
   tar_target(cauv_formula_r, "R/cauv-formula.R", format = "file"),
+  tar_target(budgets_script, "0-data/0-osu-budgets.R", format = "file"),
   tar_target(tidy_script, "1-tidy/1-tidy-cauv.R", format = "file"),
   tar_target(caprate_script, "2-calc/2-calc-caprate.R", format = "file"),
   tar_target(nonland_script, "2-calc/2-calc-nonland.R", format = "file"),
@@ -133,6 +139,17 @@ inputs <- list(
     Sys.setenv(CAUV_PROJ_YEARS = override)
     cauv_proj_years()
   }, list(override = Sys.getenv("CAUV_PROJ_YEARS"))))
+)
+
+# ---- budgets ------------------------------------------------------------
+
+# OSU's crop budgets, read from the spreadsheets into one CSV
+budgets <- list(
+  tar_target(osu_budgets,
+             run_script(budgets_script,
+                        "0-data/osu_budget/osu_budgets - R.csv",
+                        osu_raw, osu_adjustments),
+             format = "file")
 )
 
 # ---- tidy ---------------------------------------------------------------
@@ -170,7 +187,8 @@ calc <- list(
   tar_target(calc_nonland,
              run_script(nonland_script,
                         both("2-calc/nonland/ohio_forecast_nonland"),
-                        tidy_nonland, cauv_years_r, proj_years),
+                        tidy_nonland, nonland_overrides, cauv_years_r,
+                        cauv_formula_r, proj_years),
              format = "file"),
   tar_target(calc_prices,
              run_script(prices_script,
@@ -181,7 +199,7 @@ calc <- list(
   tar_target(calc_rot,
              run_script(rot_script,
                         both("2-calc/rot/ohio_forecast_rotate"),
-                        tidy_rot, cauv_years_r, proj_years),
+                        tidy_rot, cauv_years_r, cauv_formula_r, proj_years),
              format = "file"),
   tar_target(calc_yields,
              run_script(yields_script,
@@ -224,4 +242,4 @@ proj <- list(
     format = "file")
 )
 
-c(downloads, inputs, tidy_stage, calc, check, proj)
+c(downloads, inputs, budgets, tidy_stage, calc, check, proj)
