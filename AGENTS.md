@@ -55,7 +55,7 @@ Quick Stats sits behind a gateway that blocks bursts of requests with HTTP 403, 
 2. **Years are hard-coded.** Examples: `next_year = 2020` in `3-proj/3-projection-2020.R`, separate scripts for each projection year (`3-projection-2019.R`, `3-projection-2020.R`), and the unadjusted values in `0-ohio-cauv.R` built only for 2017–2019. These should become a single script that takes the year as an input.
 3. **OSU budgets can't be parsed automatically.** The row layout of the budget spreadsheets changes every year, so `osu_budgets - R.csv` is maintained by hand. The OSU site also refuses scripted requests.
 4. **Cap-rate years are offset.** ODT's tax year does not line up with the year of the source data. For example, the tax-year-2019 rollbacks come from ODT's 2018 values. See the notes at the top of `0-cap-rate.R` and [caprate.md](caprate.md).
-5. **The formula has changed in small ways since 2017.** The core cropland formula is unchanged through 2026. Since 2022 the tax additur is no longer rounded to 1.6%, and the 2026 calculation carries unrounded prices. Woodland conversion costs and the treatment of permanent pasture also changed in 2024–2026. See `0-data/odt/odt_values_notes.md`, and check each new explainer.
+5. **The formula has changed in small ways since 2017.** The core cropland formula is unchanged through 2026. Since 2022 the tax additur is no longer rounded to 1.6%, and the 2026 sample calculation uses unrounded prices and a $1.59 wheat add-on cost that the published soil values do not (they use the rounded prices and $1.62). Woodland conversion costs and the treatment of permanent pasture also changed in 2024–2026. See `0-data/odt/odt_values_notes.md`, and check each new explainer.
 6. **Organic soil flags (fixed).** ODT doesn't publish which soils it values as organic (50% corn, 50% soybeans). `3-proj/3-organic.R` infers the list from ODT's published values for 2010–2016 and 2020–2026, and finds 128 organic soils. The old flags came from 2017–2018 alone; they included 24 mineral soils (such as Fox and Xenia) and missed 17 flooded or pothole phases. Rerun `3-organic.R` when a new tax year is added.
 7. **Large outputs are committed.** The repository is about 230 MB, mostly generated `.csv`/`.rds` files, Excel files, PDFs and rendered HTML. Every rerun adds to the history.
 8. **The 2022 Census of Agriculture added new breakdowns.** Owned and rented acres now come with an all-farm total and a female-principal-producer breakdown. `0-ohio-nass.R` keeps the part-owner series used in earlier years. Other Census items may need the same kind of filter.
@@ -83,7 +83,7 @@ The latest published tax year is 2026, so the next projections cover 2027–2029
 1. **Environment.** Install the missing packages (done, December 2026). Pin versions with `{renv}`.
 2. **Data sources.** ODT links fixed, the 2024–2026 soil values and explainers downloaded, and NASS data refreshed through 2026 (done).
 3. **ODT official figures.** Extract tax years 2021–2026 from the explainer PDFs into `odt_values_used.csv` and `capitalization_rate.csv` (done).
-4. **Validation (done).** `tests/validate-odt.R` applies the formula in `R/cauv-formula.R` to ODT's official inputs and compares the result with ODT's published soil values. Every tax year from 2010 to 2026 matches exactly for 97–99.7% of soils, and essentially all are within $10. The script fails if any year drops below 95%. Rerun it after changing the formula code or `odt_values_used.csv`.
+4. **Validation (done).** `tests/validate-odt.R` applies the formula in `R/cauv-formula.R` to ODT's official inputs and compares the result with ODT's published soil values. Every tax year from 2010 to 2026 matches exactly for at least 99.4% of soils (14 of the 17 years match every soil), and all are within $20. The script fails if any year drops below 99%. Rerun it after changing the formula code or `odt_values_used.csv`.
 5. **Year as an input.** Replace the year-specific projection scripts with one script that takes the target year. Consider `{targets}` in place of `automated.R`, so only the stages whose inputs changed get rerun.
 6. **OSU budgets.** Add 2022–2026 to `osu_budgets - R.csv`, following `0-data/osu_budget/README.md`.
 7. **Projections.** Cap-rate projections for 2027–2029 are done (`2-calc/2-calc-caprate.R`). Build the 2027–2029 soil-value projections and update the README, the site and the figures.
@@ -95,12 +95,14 @@ Work on new data happens on the `data-update-2026` branch.
 Run `Rscript tests/validate-odt.R` from the repository root. It uses the shared formula in `R/cauv-formula.R`, the same code the projections use, and writes `tests/validate-odt-summary.csv` (match rates by year) and `tests/validate-odt-soils.csv` (every soil and year; ignored by git). Getting the rules to match ODT required these details:
 
 - Adjusted yield = the soil's 1984 yield × (10-year statewide average ÷ ODT's 1984 base of 118 / 36.5 / 44), rounded to whole bushels.
-- ODT rounds halves up. R's `round()` rounds halves to even, so use `floor(x + 0.5)`.
-- Minimum value: $200 in 2010, $300 in 2011, $350 from 2012. Soils with a productivity index of 55 or less get the minimum.
+- ODT rounds halves up. R's `round()` rounds halves to even, so `round_half_up()` uses `floor(x + 0.5)` with a small epsilon against floating-point noise.
+- Each crop's share of the rotational net return (share × net return, and 0.5 × net return for organic soils) is truncated to whole cents before the shares are added. The explainers don't say this.
+- Minimum value: $200 in 2010, $300 in 2011, $350 from 2012. From 2011, soils with a productivity index of 55 or less get the minimum. In 2010 all 987 such soils were valued by the formula.
 - Organic soils use 50% corn and 50% soybeans. The list is inferred by `3-proj/3-organic.R`.
 - Phase-in (2017–2019): published value = formula value + half of any decrease from the previous year's published value. The half is rounded to $10 in 2018–2019 but not in 2017.
 - 2009 used an older formula, with hay in the rotation, and is not checked.
-- The remaining misses are almost all $10 off. They are most common in 2026 (2.9% of soils), when ODT used unrounded prices and costs that the PDFs print rounded.
+- The 2026 wheat add-on cost is $1.62 (wheat budget and comparison table), not the $1.59 in the Sec. D table and sample calculation. See `0-data/odt/odt_values_notes.md`.
+- The remaining misses, 20 soils in 2012, 8 in 2018 and 6 in 2021, are all $10–20 too high. They look like rounding edges in ODT's spreadsheets, and no rule found so far explains them.
 
 ## Conventions
 

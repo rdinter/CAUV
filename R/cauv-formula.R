@@ -4,14 +4,23 @@
 #
 # The rules follow ODT's "Explanation of YYYY calculations" PDFs; see
 #  formula.md and the Validation section of AGENTS.md. Applied to ODT's
-#  own inputs, this reproduces 96-99% of ODT's published values exactly
+#  own inputs, this reproduces 99.4-100% of ODT's published values exactly
 #  in every tax year 2010-2026.
 
 library("dplyr")
 
-# ODT rounds halves up; R's round() rounds halves to even
+# ODT rounds halves up (away from zero); R's round() rounds halves to
+#  even. The small epsilon stops floating-point noise (e.g. 54.99999999
+#  for an exact 55) from rounding a half down.
 round_half_up <- function(x, digits = 0) {
-  floor(x * 10^digits + 0.5) / 10^digits
+  sign(x) * floor(abs(x) * 10^digits + 0.5 + 1e-9) / 10^digits
+}
+
+# ODT's spreadsheets truncate each crop's share of the rotational net
+#  return to whole cents before adding them up (not stated in the
+#  explainers; found by matching the published values)
+trunc_cents <- function(x) {
+  trunc(x * 100 + sign(x) * 1e-9) / 100
 }
 
 # ODT's 1984 statewide base yields (Exhibit A of each explainer)
@@ -70,17 +79,21 @@ cauv_values <- function(soils, inputs, by = "year") {
       net_wheat = wheat_yield * in_wheat_price -
         (in_wheat_cost + in_wheat_cost_add * (wheat_yield - in_wheat_base)),
 
-      # Organic soils use 50% corn and 50% soybeans
-      net_rotation = in_corn_rotate * net_corn + in_soy_rotate * net_soy +
-        in_wheat_rotate * net_wheat,
-      net_organic  = 0.5 * net_corn + 0.5 * net_soy,
+      # Each crop's share is truncated to cents. Organic soils use 50%
+      #  corn and 50% soybeans
+      net_rotation = trunc_cents(in_corn_rotate * net_corn) +
+        trunc_cents(in_soy_rotate * net_soy) +
+        trunc_cents(in_wheat_rotate * net_wheat),
+      net_organic  = trunc_cents(0.5 * net_corn) + trunc_cents(0.5 * net_soy),
       net_return   = if_else(org_soil, net_organic, net_rotation),
 
       value_raw = round_half_up(net_return / in_cap_rate, -1),
-      # Minimum value, and soils with a productivity index of 55 or less
-      #  are assumed to be pasture and get the minimum
+      # Minimum value, and from 2011 soils with a productivity index of
+      #  55 or less are assumed to be pasture and get the minimum (in
+      #  2010 all 987 such soils were valued by the formula)
       minimum = cauv_minimum(year),
-      value = if_else(prod_index <= 55, minimum, pmax(value_raw, minimum))
+      value = if_else(prod_index <= 55 & year >= 2011, minimum,
+                      pmax(value_raw, minimum))
     ) |>
     select(-starts_with("in_"))
 }
