@@ -10,7 +10,7 @@
 #
 # Outputs: tests/validate-odt-summary.csv (match rates by year),
 #  tests/validate-odt-soils.csv (every soil and year; ignored by git).
-#  Fails if any year reproduces fewer than 95% of ODT's values exactly.
+#  Fails if any year reproduces fewer than 99% of ODT's values exactly.
 #  Run from the repository root.
 
 library("tidyverse")
@@ -57,8 +57,8 @@ summary <- calc |>
 print(summary, n = Inf)
 write_csv(summary, "tests/validate-odt-summary.csv")
 
-# Fail if any year reproduces fewer than 95% of ODT's values exactly
-threshold <- 0.95
+# Fail if any year reproduces fewer than 99% of ODT's values exactly
+threshold <- 0.99
 failing <- filter(summary, exact < threshold)
 if (nrow(failing) > 0) {
   stop("Formula reproduces fewer than ", threshold * 100,
