@@ -1,0 +1,96 @@
+# The CAUV cropland formula for each soil, shared by the projections
+#  (3-proj/), the organic-soil flags (3-proj/3-organic.R) and the check
+#  against ODT's published values (tests/validate-odt.R).
+#
+# The rules follow ODT's "Explanation of YYYY calculations" PDFs; see
+#  formula.md and the Validation section of AGENTS.md. Applied to ODT's
+#  own inputs, this reproduces 96-99% of ODT's published values exactly
+#  in every tax year 2010-2026.
+
+library("dplyr")
+
+# ODT rounds halves up; R's round() rounds halves to even
+round_half_up <- function(x, digits = 0) {
+  floor(x * 10^digits + 0.5) / 10^digits
+}
+
+# ODT's 1984 statewide base yields (Exhibit A of each explainer)
+cauv_base_1984 <- c(corn = 118, soy = 36.5, wheat = 44)
+
+# Minimum cropland value per acre for a tax year
+cauv_minimum <- function(year) {
+  case_when(year <= 2010 ~ 200, year == 2011 ~ 300, TRUE ~ 350)
+}
+
+# Compute each soil's unadjusted CAUV cropland value.
+#
+# soils:  one row per soil (and year, if inputs vary by year) with
+#         corn_base, soy_base, wheat_base (the soil's 1984 yields),
+#         prod_index, org_soil (TRUE for organic soils) and the columns
+#         of `inputs` or the column given by `by`.
+# inputs: one row per year (or scenario) with the formula inputs, named
+#         as in 0-data/odt/odt_values_used.csv after removing the
+#         suffix: corn_yield, corn_price, corn_cost, corn_cost_add,
+#         corn_base, corn_rotate (and the same for soy and wheat), and
+#         cap_rate. corn_base here is the budget base yield; the soil's
+#         1984 yield is renamed internally.
+# by:     columns shared by soils and inputs (default "year"). The
+#         result must have a year column, for the minimum value.
+#
+# Returns soils with the adjusted yields, net returns per crop, the
+#  rotational net return, the rounded value (value_raw) and the value
+#  after the minimum and the low-productivity rule (value).
+cauv_values <- function(soils, inputs, by = "year") {
+  inputs <- rename_with(inputs, ~ paste0("in_", .x), -all_of(by))
+  soils |>
+    inner_join(inputs, by = by, relationship = "many-to-many") |>
+    mutate(
+      # Each soil's 1984 yield, scaled by the statewide 10-year average
+      corn_yield  = round_half_up(corn_base * in_corn_yield /
+                                    cauv_base_1984[["corn"]]),
+      soy_yield   = round_half_up(soy_base * in_soy_yield /
+                                    cauv_base_1984[["soy"]]),
+      wheat_yield = round_half_up(wheat_base * in_wheat_yield /
+                                    cauv_base_1984[["wheat"]]),
+
+      # Revenue less the base cost and the cost of yield above the base
+      net_corn  = corn_yield * in_corn_price -
+        (in_corn_cost + in_corn_cost_add * (corn_yield - in_corn_base)),
+      net_soy   = soy_yield * in_soy_price -
+        (in_soy_cost + in_soy_cost_add * (soy_yield - in_soy_base)),
+      net_wheat = wheat_yield * in_wheat_price -
+        (in_wheat_cost + in_wheat_cost_add * (wheat_yield - in_wheat_base)),
+
+      # Organic soils use 50% corn and 50% soybeans
+      net_rotation = in_corn_rotate * net_corn + in_soy_rotate * net_soy +
+        in_wheat_rotate * net_wheat,
+      net_organic  = 0.5 * net_corn + 0.5 * net_soy,
+      net_return   = if_else(org_soil, net_organic, net_rotation),
+
+      value_raw = round_half_up(net_return / in_cap_rate, -1),
+      # Minimum value, and soils with a productivity index of 55 or less
+      #  are assumed to be pasture and get the minimum
+      minimum = cauv_minimum(year),
+      value = if_else(prod_index <= 55, minimum, pmax(value_raw, minimum))
+    ) |>
+    select(-starts_with("in_"))
+}
+
+# ODT's official inputs by tax year, renamed for cauv_values()
+odt_inputs <- function(path = "0-data/odt/odt_values_used.csv") {
+  readr::read_csv(path, show_col_types = FALSE) |>
+    filter(!is.na(corn_yield_odt)) |>
+    select(year = tax_year, ends_with("_odt"), -starts_with("hay")) |>
+    rename_with(~ sub("_odt$", "", .x))
+}
+
+# The phase-in of the 2017 reform (H.B. 49) for 2017-2019: ODT published
+#  the new formula value plus half of any decrease from the previous
+#  year's published value. The half is rounded to $10 in 2018-2019 but
+#  not in 2017, when ODT published values ending in $5.
+cauv_phase_in <- function(value, previous, year) {
+  half <- 0.5 * pmax(previous - value, 0)
+  case_when(year == 2017 ~ value + half,
+            year %in% 2018:2019 ~ value + round_half_up(half, -1),
+            TRUE ~ value)
+}
