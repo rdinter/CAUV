@@ -6,6 +6,28 @@ library("usdarnass")
 library("tidyverse")
 # nass_set_key("YOUR API HERE")
 
+# Quick Stats blocks a key/IP (HTTP 403, which usdarnass reports as
+#  "Parameter entered is not valid") after a burst of requests. Each
+#  nass_data() call makes two requests (a count, then the data), so pause
+#  between calls. do.call() passes evaluated arguments, which nass_data()
+#  needs because it rebuilds its own call with match.call().
+#  The block lifts after a while, so retry with a growing wait.
+nass_pause <- 5
+nass_waits <- c(60, 120, 240, 480)
+nass_data <- function(...) {
+  args <- list(...)
+  for (wait in c(nass_waits, NA)) {
+    Sys.sleep(nass_pause)
+    out <- tryCatch(do.call(usdarnass::nass_data, args),
+                    error = function(e) e)
+    if (!inherits(out, "error")) return(out)
+    if (is.na(wait)) stop(out)
+    message("NASS request failed (", conditionMessage(out), "); retrying in ",
+            wait, " seconds")
+    Sys.sleep(wait)
+  }
+}
+
 # Create a directory for the data
 local_dir    <- "0-data/ohio"
 data_source <- paste0(local_dir, "/raw")
@@ -321,9 +343,15 @@ ohio_rent <- map(c("AG LAND, OWNED, IN FARMS - ACRES",
                              short_desc = x, numeric_vals = T)
                  })
 
-ohio_rent <- ohio_rent %>% 
-  bind_rows() %>% 
-  filter(domain_desc != "IRRIGATION STATUS") %>% 
+ohio_rent <- ohio_rent %>%
+  bind_rows() %>%
+  filter(domain_desc != "IRRIGATION STATUS") %>%
+  # Owned and rented acres are for part owners. Through 2017 the Census
+  #  only reports those as TENURE: (PART OWNER); 2022 adds an all-farm total
+  #  and a female-principal-producer breakdown, which would duplicate rows.
+  filter(if_else(grepl("OWNED|RENTED", short_desc),
+                 domaincat_desc == "TENURE: (PART OWNER)",
+                 domain_desc == "TOTAL")) %>%
   mutate(year = as.numeric(year),
          short_desc = plyr::mapvalues(short_desc,
                                       from = c("AG LAND, OWNED, IN FARMS - ACRES",

@@ -39,10 +39,13 @@ The pipeline runs as numbered stages. [automated.R](automated.R) runs them in or
 devtools::install_github("rdinter/usdarnass")   # not on CRAN
 install.packages(c("tidyverse", "httr", "readxl", "rvest", "zoo", "scales",
                    "ggrepel", "viridis", "lubridate", "broom", "knitr",
-                   "kableExtra", "gganimate", "maps", "car", "soilDB"))
+                   "kableExtra", "gganimate", "maps", "car", "soilDB",
+                   "plyr", "gdata", "bookdown", "revealjs"))
 ```
 
 `usdarnass` needs a NASS Quick Stats API key (free from https://quickstats.nass.usda.gov/api) in the `NASS_KEY` environment variable. Put it in `~/.Renviron` as `NASS_KEY='...'`, and never commit it. Avoid `usdarnass::nass_set_key(key, overwrite = TRUE)`: when `~/.Renviron` exists but has no `NASS_KEY` line, it overwrites the whole file.
+
+Quick Stats sits behind a gateway that blocks bursts of requests with HTTP 403, which `usdarnass` reports as "Parameter entered is not valid". A block can last up to about 20 minutes. `0-ohio-nass.R` therefore wraps `nass_data()` so it pauses between calls and retries after 1, 2, 4 and 8 minutes. A full run takes about 5–10 minutes.
 
 ## Known issues
 
@@ -55,13 +58,14 @@ install.packages(c("tidyverse", "httr", "readxl", "rvest", "zoo", "scales",
 5. **The formula may have changed since 2017.** Confirm the current method in ODT's latest explainer PDF before trusting new projections.
 6. **Nothing checks the results.** Nothing tests whether the pipeline reproduces ODT's published values, although ODT's actual figures for 2009–2023 are already in the repository.
 7. **Large outputs are committed.** The repository is about 230 MB, mostly generated `.csv`/`.rds` files, Excel files, PDFs and rendered HTML. Every rerun adds to the history.
-8. **The R code mixes old and new styles** (`%>%`/`spread`/`gather`/`mutate_at` alongside the native pipe `|>`). Expect deprecation warnings.
+8. **The 2022 Census of Agriculture added new breakdowns.** Owned and rented acres now come with an all-farm total and a female-principal-producer breakdown. `0-ohio-nass.R` keeps the part-owner series used in earlier years. Other Census items may need the same kind of filter.
+9. **The R code mixes old and new styles** (`%>%`/`spread`/`gather`/`mutate_at` alongside the native pipe `|>`). Expect deprecation warnings.
 
 ## Status (December 2026)
 
 | Input | Latest year in the repository |
 |---|---|
-| NASS prices and yields | 2020 crop year |
+| NASS yields and prices | State yields 2026; annual prices and county yields 2025 (2026 county figures come out in February) |
 | ODT soil values (`0-data/soils/cauv_soils.*`) | Tax year 2026 |
 | ODT explainer PDFs (`0-data/odt/explainers/`) | Tax year 2026 |
 | ODT official figures (`odt_values_used.csv`) | Tax year 2020 |
@@ -74,7 +78,7 @@ The latest published tax year is 2026, so the next projections cover 2027–2029
 ## Plan for bringing it up to date
 
 1. **Environment.** Install the missing packages (done, December 2026). Pin versions with `{renv}`.
-2. **Data sources.** ODT links fixed, and the 2024–2026 soil values and explainers downloaded (done). Next, rerun `0-ohio-nass.R`.
+2. **Data sources.** ODT links fixed, the 2024–2026 soil values and explainers downloaded, and NASS data refreshed through 2026 (done).
 3. **ODT official figures.** Extract tax years 2021–2026 from the explainer PDFs into `odt_values_used.csv` and `capitalization_rate.csv`.
 4. **Validation.** Add a check that the pipeline reproduces ODT's published values for past years. This is the most valuable test the repository can have.
 5. **Year as an input.** Replace the year-specific projection scripts with one script that takes the target year. Consider `{targets}` in place of `automated.R`, so only the stages whose inputs changed get rerun.
