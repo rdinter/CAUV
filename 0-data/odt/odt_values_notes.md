@@ -1,6 +1,6 @@
 # ODT official values: sources and notes (tax years 2021–2026)
 
-Tax years 2021–2026 in `odt_values_used.csv` and the ODT columns of `../cap_rate/capitalization_rate.csv` come from the explainer PDFs in `explainers/`. `odt_values_sources.csv` lists every value with its PDF, its page (the PDF page number, not the printed one), and the text as printed there.
+Tax years 2021–2026 in `odt_values_used.csv` and the ODT columns of `../cap_rate/capitalization_rate.csv` come from the explainer PDFs in `explainers/`. `odt_values_sources.csv` lists every value (plus the 2020 mills and additur) with its PDF, its page (the PDF page number, not the printed one), and the text as printed there.
 
 ## Column mapping
 
@@ -16,14 +16,14 @@ The mapping follows the 2019 and 2020 rows and their PDFs.
 | `interest_rate_odt`, `equity_rate_odt` | Sec. E Farm Credit Services rate and 25-year equity rate |
 | `mortgage_pct_odt`, `mortgage_years_odt`, `sinking_years_odt` | Sec. E (80% loan, 25-year loan, equity buildup over 25 years) |
 | `tax_additur_odt` | Sec. E "Tax Additur Adjustment" line in **that** tax year's formula |
-| `mills_post_reduction_odt`, `rollback_odt`, `mills_post_rollback_odt` | Row Y comes from the **TY Y+1** explainer ("… mills for tax year Y"). The TY2015 PDF (49.58 mills for TY2014 into row 2014) and the TY2018 PDF (49.89 mills for TY2017 into row 2017) confirm this. Row 2026 stays NA until the TY2027 explainer comes out. |
+| `mills_post_reduction_odt`, `rollback_odt`, `mills_post_rollback_odt` | Row Y comes from the **TY Y+1** explainer ("… mills for tax year Y"). The TY2015 PDF (49.58 mills for TY2014 into row 2014) and the TY2018 PDF (49.89 mills for TY2017 into row 2017) confirm this. Row 2020 comes from the TY2021 explainer (p.4). Row 2026 stays NA until the TY2027 explainer comes out. |
 | `interest_rate_25_odt` | Exhibit E annual FCS rate for calendar year Y. Where ODT later revised a rate, the latest published value is used (see below). |
 
 `equity_rate_usda_odt`, `equity_rate_bankrate` and `interest_rate_15_odt` stay NA from 2021 on, as they already were for 2018–2020. ODT revises its equity series every year, so Exhibit E of the latest PDF is the reference for those values.
 
 ## Values that need a judgment call
 
-- **TY2020 mills (not entered).** The TY2021 PDF, p.4, gives 49.11 mills for TY2020, an 8.8% rollback, and 44.80 mills after the rollback. Under the convention above they belong in row 2020. They were left out because the 2009–2020 rows were kept unchanged.
+- **TY2020 row.** The mills (49.11, 8.8% rollback, 44.80 after the rollback, all from the TY2021 PDF p.4) and the 0.016 additur (TY2020 PDF p.4) were blank because they were not yet available at the last update. They are now filled in. The other 2009–2020 values are unchanged.
 - **TY2024 soybean and wheat base yields:** 44 and 60. The Sec. D table (p.4) prints 43 and 59 bu. The soybean and wheat budgets (pp.16–17) and the sample calculation (p.19) use 44 and 60, and the sample value reproduces with them.
 - **TY2026 wheat additional cost:** $1.59. The wheat budget (p.18) and the comparison table (p.27) print $1.62, because the budget adds $0.03/bu for repairs. The Sec. D table (p.4) and the sample calculation (p.20, $84.40 / 53 bu = $1.5925) use $1.59.
 - **TY2021 soybean base cost:** $322.85 as published in TY2021 (pp.3, 12). Later PDFs restate TY2021 as $323.11 (TY2022 Sec. D) or $323.17 (TY2022–2024 comparison tables). TY2022 also restates TY2020 corn as $504.73 against $503.44 used in 2020. The as-published values are kept.

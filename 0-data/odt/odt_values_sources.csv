@@ -1,4 +1,8 @@
 tax_year,file,column,value,pdf,pdf_page,printed_as,note
+2020,capitalization_rate.csv,mills_post_reduction_odt,49.11,Explanation of 2021 calculations.pdf,4,49.11 mills for tax year 2020,from TY2021 explainer
+2020,capitalization_rate.csv,rollback_odt,0.088,Explanation of 2021 calculations.pdf,4,8.8 percent non-business credit,from TY2021 explainer; non-business credit rollback
+2020,capitalization_rate.csv,mills_post_rollback_odt,44.8,Explanation of 2021 calculations.pdf,4,further to 44.80 mills,from TY2021 explainer
+2020,capitalization_rate.csv,tax_additur_odt,0.016,Explanation of 2020 calculations.pdf,4,Tax Additur Adjustment + 0.0160,Sec. E Tax Additur Adjustment line used in this tax year's formula
 2021,odt_values_used.csv,corn_yield_odt,163.4,Explanation of 2021 calculations.pdf,2,163.4 bu,Sec. A yield table
 2021,odt_values_used.csv,soy_yield_odt,50.8,Explanation of 2021 calculations.pdf,2,50.8 bu,Sec. A yield table
 2021,odt_values_used.csv,wheat_yield_odt,69.2,Explanation of 2021 calculations.pdf,2,69.2 bu,Sec. A yield table
