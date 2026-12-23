@@ -1,141 +1,171 @@
-# Providing a calculation/projection of the Capitalization Rate in Ohio
+# Calculation and projection of ODT's capitalization rate.
+#
+# Input:  1-tidy/cap/ohio_caprate.rds (from 0-data/cap_rate/capitalization_rate.csv)
+# Output: 2-calc/cap/ohio_forecast_caprate.{csv,rds}: one row per year, with
+#           ODT's values (*_odt), the reconstruction (*_cauv), and expected,
+#           low-value and high-value projections for the next three tax years
+#         2-calc/cap/caprate_check.csv: reconstruction against ODT's published
+#           cap rates
+#
+# ODT's mortgage-equity cap rate for tax year t (since 2017, H.B. 49):
+#   0.8 x mortgage constant(FCS rate, 25 years)
+#   + 0.2 x equity rate
+#   - 0.8 x sinking fund factor(equity rate, 25 years)
+#   + tax additur
+# FCS rate:     Olympic average of the Farm Credit Services 25-year rates for
+#               calendar years t-6..t (drop the highest and lowest of seven).
+# Equity rate:  25-year average of USDA-ERS "total rate of return on farm
+#               equity" for calendar years t-26..t-2.
+# Tax additur:  0.35 x effective agricultural mills after the rollback for
+#               tax year t-1, / 1000.
+# ODT rounds the result to 0.1% before using it (see errata.md).
+#
+# Before 2017 the formula differed: a 5-year holding period with 5%
+# appreciation, a 7-year Olympic average for the equity rate, and (before
+# 2015) a 15-year mortgage with a 60% loan. Those years use the old terms.
 
 # ---- start --------------------------------------------------------------
 
-library("tidyverse")
-library("zoo")
+suppressPackageStartupMessages({
+  library("tidyverse")
+  library("zoo")
+})
 
-# Create a directory for the data
 local_dir <- "2-calc"
 cap       <- paste0(local_dir, "/cap")
-if (!file.exists(local_dir)) dir.create(local_dir, recursive = T)
 if (!file.exists(cap)) dir.create(cap, recursive = T)
 
-j5 <- read_rds("1-tidy/cap/ohio_caprate.rds")
+hb49_year  <- 2017 # first tax year of the H.B. 49 formula
+fcs25_year <- 2015 # first tax year using the 25-year FCS rate
+horizon    <- 3    # projection years after the last ODT tax year
 
-# Add on an additional year for Capitalization Rate:
-cap_proj <- tibble(year = max(j5$year) + 1, mortgage_pct_odt = 0.8,
-                   mortgage_years_odt = 25, sinking_years_odt = 25) %>% 
-  bind_rows(j5) %>% 
-  arrange(year)
+# Projection assumptions for calendar years with no data yet. The low-value
+#  scenario is a higher cap rate (higher FCS rate, equity rate and additur);
+#  the high-value scenario is the reverse.
+fcs_shift      <- 0.01  # +/- 1 percentage point on future FCS rates
+equity_shift   <- 0.05  # +/- 5 points on future USDA equity returns
+additur_shift  <- 0.001 # +/- 0.1 point on the tax additur
 
-# For a tax year, Ohio will use state-wide production for the previous 5 to 1
-#  years of official USDA data. For example, the 2019 tax year will use
-#  production from 2014 to 2018.
+caprate <- read_rds("1-tidy/cap/ohio_caprate.rds")
 
-debt_service <- function(r, n) (r*(1 + r)^n) / ((1 + r)^n - 1)
-sinking_fund <- function(r, n) (r) / ((1 + r)^n - 1)
+last_odt   <- max(caprate$year[!is.na(caprate$cap_rate_odt)])
+proj_years <- last_odt + seq_len(horizon)
 
-# Slightly more complicated for percentage of mortgage remaining...
-pmt <- function(r, n) r / (1 - 1 / (1 + r)^n)
-rem <- function(r, n, pmt) pmt * (1 - 1 / (1 + r)^n) / r
+debt_service <- function(r, n) (r * (1 + r)^n) / ((1 + r)^n - 1)
+sinking_fund <- function(r, n) r / ((1 + r)^n - 1)
+# Share of a mortgage still owed after x of n years (pre-2017 formula)
 mortgage_rem <- function(r, n, x) {
-  1 - rem(r, n - x, pmt(r, n))
+  pmt <- r / (1 - 1 / (1 + r)^n)
+  1 - pmt * (1 - 1 / (1 + r)^(n - x)) / r
 }
-mortgage_alt <- function(r, n) {
-  x = (1 - 1 / (1 + r)^n)
-  y = (1 - 1 / (1 + r)^(n - 5))
-  return((x - y) / x)
+olympic7 <- function(x) {
+  rollapplyr(x, width = 7, fill = NA, FUN = function(v) {
+    if (any(is.na(v))) return(NA_real_)
+    mean(sort(v)[2:6])
+  })
 }
-# Take the vector of costs that are averaged and replaced the most recent with
-#  a 0 for high and Inf for low -- these reference the CAUV projection
-mean_high <- function(x, ...) {
-  n    <- length(x)
-  x[n] <- 0
-  mean(x, ...)
-}
-mean_low <- function(x, ...) {
-  n    <- length(x)
-  x[n] <- Inf
-  mean(x, ...)
+mean25_lag2 <- function(x) {
+  rollapplyr(lag(x, 2), width = 25, fill = NA, FUN = function(v) {
+    if (any(is.na(v))) NA_real_ else mean(v)
+  })
 }
 
+cap_rate <- function(fcs, equity, additur, year, loan = 0.8, term = 25,
+                     hold = 25) {
+  ifelse(year >= hb49_year,
+         loan * debt_service(fcs, term) + (1 - loan) * equity -
+           loan * sinking_fund(equity, term) + additur,
+         loan * debt_service(fcs, term) + (1 - loan) * equity -
+           (0.05 * sinking_fund(equity, hold) +
+              loan * mortgage_rem(fcs, term, hold) *
+              sinking_fund(equity, hold)) + additur)
+}
 
-# ---- calc ---------------------------------------------------------------
+# ---- scenarios ----------------------------------------------------------
 
-ohio <- cap_proj %>%
-  mutate(tax_additur_cauv = tax_additur_odt) %>% 
-  fill(tax_additur_cauv) %>% 
-  mutate(equity_rate_cauv = ifelse(year > 2016,
-                                   rollapplyr(lag(equity_rate_usda, 2),
-                                              25, mean, na.rm = T, fill = NA),
-                                   rollapplyr(equity_rate_bankrate, width = 7,
-                                              FUN =  mean, trim = 1/7,
-                                              na.rm = T, fill = NA)),
-         interest_rate_cauv = ifelse(year > 2014,
-                                     (rollapplyr(interest_rate_25_odt,
-                                                 width = 7, FUN =  mean,
-                                                 trim = 1/7, na.rm = T,
-                                                 fill = NA)),
-                                     (rollapplyr(interest_rate_15_odt,
-                                                 width = 7, FUN =  mean,
-                                                 trim = 1/7, na.rm = T,
-                                                 fill = NA))),
-         mortgage_equity_cauv = debt_service(interest_rate_cauv,
-                                             mortgage_years_odt),
-         cap_intermediate_cauv = (mortgage_pct_odt)*mortgage_equity_cauv +
-           ((1 - mortgage_pct_odt))*equity_rate_cauv,
-         cap_less_cauv = ifelse(year > 2016,
-                                mortgage_pct_odt *
-                                  sinking_fund(equity_rate_cauv,
-                                               sinking_years_odt),
-                                # Pre 2016 has a mortgage paid off adjustment
-                                0.05*sinking_fund(equity_rate_cauv,
-                                                  sinking_years_odt) +
-                                  mortgage_pct_odt * 
-                                  mortgage_rem(interest_rate_cauv,
-                                               mortgage_years_odt,
-                                               sinking_years_odt) *
-                                  sinking_fund(equity_rate_cauv,
-                                               sinking_years_odt)),
-         cap_rate_cauv = cap_intermediate_cauv - cap_less_cauv +
-           tax_additur_cauv,
-         # Projections of high and low, tax_additur_odt totally unknown so we
-         #  will have the previous year's value and have a 0.1% margin. The
-         #  only factor we can use Olympic average with is the 25-year interest
-         #  rate. NOTE: high and low are backwards here because the cap_rate
-         #  is in the denominator of the CAUV calculation
-         interest_rate_cauv_h = (rollapplyr(interest_rate_25_odt, width = 7,
-                                            FUN = sum, na.rm = T, fill = NA) - 
-                                   rollapplyr(interest_rate_25_odt, width = 7,
-                                              FUN = max, na.rm = T, fill = NA)) /
-           (6 - rollapplyr(interest_rate_25_odt, width = 7,
-                           FUN = function(x) sum(is.na(x)), fill = NA)),
-         interest_rate_cauv_l = (rollapplyr(interest_rate_25_odt, width = 7,
-                                            FUN = sum, na.rm = T, fill = NA) - 
-                                   rollapplyr(interest_rate_25_odt, width = 7,
-                                              FUN = min, na.rm = T, fill = NA)) /
-           (6 - rollapplyr(interest_rate_25_odt, width = 7,
-                           FUN = function(x) sum(is.na(x)), fill = NA)),
-         mortgage_equity_cauv_h = debt_service(interest_rate_cauv_h,
-                                               mortgage_years_odt),
-         mortgage_equity_cauv_l = debt_service(interest_rate_cauv_l,
-                                               mortgage_years_odt),
-         cap_intermediate_cauv_h = (mortgage_pct_odt)*mortgage_equity_cauv_h +
-           ((1 - mortgage_pct_odt))*equity_rate_cauv,
-         cap_intermediate_cauv_l = (mortgage_pct_odt)*mortgage_equity_cauv_l +
-           ((1 - mortgage_pct_odt))*equity_rate_cauv,
-         cap_rate_cauv_h = cap_intermediate_cauv_h - cap_less_cauv +
-           tax_additur_cauv - 0.001,
-         cap_rate_cauv_l = cap_intermediate_cauv_l - cap_less_cauv +
-           tax_additur_cauv + 0.001)
+# Future rows carry the last tax year's loan terms. Unknown future FCS rates
+#  and equity returns are set to the last observed value plus the scenario
+#  shift; the tax additur is the last ODT value plus its shift.
+last_obs <- function(x) last(x[!is.na(x)])
 
-# HACK for cap rate
-ohio$cap_rate_cauv_exp <- ohio$cap_rate_cauv
+base <- caprate |>
+  filter(year <= last_odt | year %in% proj_years) |>
+  full_join(tibble(year = proj_years), by = "year") |>
+  arrange(year) |>
+  fill(mortgage_pct_odt, mortgage_years_odt, sinking_years_odt,
+       .direction = "down")
 
+scenario <- function(df, s) {
+  fcs_last    <- last_obs(df$interest_rate_25_odt)
+  equity_last <- last_obs(df$equity_rate_usda)
+  additur_last <- last_obs(df$tax_additur_odt)
+  df |>
+    mutate(
+      fcs = if_else(is.na(interest_rate_25_odt) & year > last_odt,
+                    fcs_last + s * fcs_shift,
+                    coalesce(interest_rate_25_odt, interest_rate_15_odt)),
+      equity_in = if_else(is.na(equity_rate_usda) & year > last_odt,
+                          equity_last + s * equity_shift, equity_rate_usda),
+      interest_rate = olympic7(fcs),
+      equity_rate = ifelse(year >= hb49_year, mean25_lag2(equity_in),
+                           olympic7(equity_rate_bankrate)),
+      additur = if_else(year > last_odt, additur_last + s * additur_shift,
+                        tax_additur_odt),
+      cap = cap_rate(interest_rate, equity_rate, additur, year,
+                     mortgage_pct_odt, mortgage_years_odt, sinking_years_odt)) |>
+    select(year, interest_rate, equity_rate, additur, cap)
+}
 
+expected <- scenario(base, 0)
+low_val  <- scenario(base, 1)  # higher cap rate, lower CAUV
+high_val <- scenario(base, -1) # lower cap rate, higher CAUV
 
-write.csv(ohio, paste0(cap, "/ohio_forecast_caprate.csv"),
-          row.names = F)
+ohio <- base |>
+  left_join(rename_with(expected, ~paste0(., "_cauv"), -year), by = "year") |>
+  left_join(transmute(low_val, year, cap_rate_cauv_l = cap), by = "year") |>
+  left_join(transmute(high_val, year, cap_rate_cauv_h = cap), by = "year") |>
+  rename(interest_rate_cauv = interest_rate_cauv,
+         equity_rate_cauv = equity_rate_cauv,
+         tax_additur_cauv = additur_cauv,
+         cap_rate_cauv = cap_cauv) |>
+  mutate(cap_rate_cauv_exp = cap_rate_cauv,
+         cap_rate_cauv_round = round(cap_rate_cauv, 3))
+
+write_csv(ohio, paste0(cap, "/ohio_forecast_caprate.csv"))
 write_rds(ohio, paste0(cap, "/ohio_forecast_caprate.rds"))
 
-# ---- values -------------------------------------------------------------
+# ---- check --------------------------------------------------------------
 
-ohio %>% 
-  filter(year > 2009) %>% 
-  select("Year" = year, "ODT Value" = cap_rate_odt,
-         "Expected" = cap_rate_cauv_exp, #"Maybe" = cap_rate_cauv_exp,
-         "Low" = cap_rate_cauv_l, "High" = cap_rate_cauv_h) %>% 
-  mutate_at(vars(-Year), ~replace(scales::percent(., accuracy = 0.1),
-            is.na(.), "-")) %>% 
-  knitr::kable()
+# 1. ODT's formula on ODT's own published averages (interest_rate_odt,
+#    equity_rate_odt, tax_additur_odt) should give ODT's cap rate.
+# 2. The FCS Olympic average from the Exhibit E rates should equal ODT's.
+# 3. The 25-year equity average from today's ERS data differs from ODT's,
+#    because ERS revises past years; the gap is reported, not tested.
+check <- ohio |>
+  filter(year >= hb49_year, year <= last_odt) |>
+  mutate(cap_from_odt_inputs = cap_rate(interest_rate_odt, equity_rate_odt,
+                                        tax_additur_odt, year,
+                                        mortgage_pct_odt, mortgage_years_odt,
+                                        sinking_years_odt),
+         formula_ok = round(cap_from_odt_inputs, 3) == round(cap_rate_odt, 3),
+         fcs_ok = round(interest_rate_cauv, 4) == round(interest_rate_odt, 4),
+         equity_gap = equity_rate_cauv - equity_rate_odt) |>
+  select(year, cap_rate_odt, cap_from_odt_inputs, formula_ok,
+         interest_rate_odt, interest_rate_cauv, fcs_ok,
+         equity_rate_odt, equity_rate_cauv, equity_gap,
+         cap_rate_cauv_round)
+
+write_csv(check, paste0(cap, "/caprate_check.csv"))
+
+cat("ODT's formula on ODT's published inputs:\n")
+print(select(check, year, cap_rate_odt, cap_from_odt_inputs, formula_ok,
+             fcs_ok, equity_gap), n = Inf)
+stopifnot(all(check$formula_ok), all(check$fcs_ok))
+
+cat("\nProjected cap rates (ODT rounds to 0.1%):\n")
+ohio |>
+  filter(year %in% proj_years) |>
+  select(year, interest_rate_cauv, equity_rate_cauv, tax_additur_cauv,
+         expected = cap_rate_cauv, low_value = cap_rate_cauv_l,
+         high_value = cap_rate_cauv_h) |>
+  print()

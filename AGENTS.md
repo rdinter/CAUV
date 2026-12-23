@@ -59,7 +59,9 @@ Quick Stats sits behind a gateway that blocks bursts of requests with HTTP 403, 
 6. **Organic soil flags (fixed).** ODT doesn't publish which soils it values as organic (50% corn, 50% soybeans). `3-proj/3-organic.R` infers the list from ODT's published values for 2010–2016 and 2020–2026, and finds 128 organic soils. The old flags came from 2017–2018 alone; they included 24 mineral soils (such as Fox and Xenia) and missed 17 flooded or pothole phases. Rerun `3-organic.R` when a new tax year is added.
 7. **Large outputs are committed.** The repository is about 230 MB, mostly generated `.csv`/`.rds` files, Excel files, PDFs and rendered HTML. Every rerun adds to the history.
 8. **The 2022 Census of Agriculture added new breakdowns.** Owned and rented acres now come with an all-farm total and a female-principal-producer breakdown. `0-ohio-nass.R` keeps the part-owner series used in earlier years. Other Census items may need the same kind of filter.
-9. **The R code mixes old and new styles** (`%>%`/`spread`/`gather`/`mutate_at` alongside the native pipe `|>`). Expect deprecation warnings.
+9. **Some cap-rate sources are gone.** ERS now publishes its farm income and wealth data as dated release zips (`/media/NNNNN/<month>-<d>-<yyyy>-release.zip`), and `0-cap-rate.R` picks the newest one linked from the data page. The Dallas Fed `agrates.xlsx` and the Kansas City Fed databook files return 404, so those columns stop in 2019–2020, and `capitalization_rate_alt.csv` (used by `4-presentations/`) is a static 2019 snapshot. ERS revises its return-on-equity series, so the equity rate from the current release differs from ODT's published figure by up to about 0.0007. `2-calc-caprate.R` therefore reproduces ODT's cap rates from ODT's own inputs (`2-calc/cap/caprate_check.csv`), and it stops if any year 2017–2026 fails to match.
+10. **Cap-rate projections assume flat inputs.** Projected years use the last observed FCS rate, equity rate and tax additur, with low and high scenarios that shift them by ±1 point (FCS), ±5 points (equity) and ±0.1 point (additur). The real 2027 FCS rate and the 2026 ERS equity rate will replace these as they come out.
+11. **The R code mixes old and new styles** (`%>%`/`spread`/`gather`/`mutate_at` alongside the native pipe `|>`). Expect deprecation warnings.
 
 ## Status (December 2026)
 
@@ -69,7 +71,8 @@ Quick Stats sits behind a gateway that blocks bursts of requests with HTTP 403, 
 | ODT soil values (`0-data/soils/cauv_soils.*`) | Tax year 2026 |
 | ODT explainer PDFs (`0-data/odt/explainers/`) | Tax year 2026 |
 | ODT official figures (`odt_values_used.csv`) | Tax year 2026 |
-| Capitalization rate (`capitalization_rate.csv`) | ODT columns: tax year 2026 (mills: 2025). ERS/Fed columns: 2021 |
+| Capitalization rate (`capitalization_rate.csv`) | ODT columns: tax year 2026 (mills: 2025). ERS equity: 2025 (2026 is the ERS forecast, December 2026 release). Chicago Fed: 2026 Q1. Dallas/KC Fed: 2019–2020 |
+| Cap-rate projection (`2-calc/cap/ohio_forecast_caprate.csv`) | Tax years 2027–2029 (made December 2026) |
 | OSU budgets | 2021 |
 | Projections | 2020–2022 (made May 2020) |
 
@@ -83,7 +86,7 @@ The latest published tax year is 2026, so the next projections cover 2027–2029
 4. **Validation (done).** `tests/validate-odt.R` applies the formula in `R/cauv-formula.R` to ODT's official inputs and compares the result with ODT's published soil values. Every tax year from 2010 to 2026 matches exactly for 97–99.7% of soils, and essentially all are within $10. The script fails if any year drops below 95%. Rerun it after changing the formula code or `odt_values_used.csv`.
 5. **Year as an input.** Replace the year-specific projection scripts with one script that takes the target year. Consider `{targets}` in place of `automated.R`, so only the stages whose inputs changed get rerun.
 6. **OSU budgets.** Add 2022–2026 to `osu_budgets - R.csv`, following `0-data/osu_budget/README.md`.
-7. **Projections.** Build the 2027–2029 projections and update the README, the site and the figures.
+7. **Projections.** Cap-rate projections for 2027–2029 are done (`2-calc/2-calc-caprate.R`). Build the 2027–2029 soil-value projections and update the README, the site and the figures.
 
 Work on new data happens on the `data-update-2026` branch.
 
