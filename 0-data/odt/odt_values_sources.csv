@@ -167,7 +167,7 @@ tax_year,file,column,value,pdf,pdf_page,printed_as,note
 2026,odt_values_used.csv,wheat_cost_odt,305.4,Explanation of 2026 calculations.pdf,3,$305.40,"Sec. D non-land cost table, base cost"
 2026,odt_values_used.csv,corn_cost_add_odt,1.35,Explanation of 2026 calculations.pdf,4,$1.35,"Sec. D non-land cost table, additional cost per unit"
 2026,odt_values_used.csv,soy_cost_add_odt,1.29,Explanation of 2026 calculations.pdf,4,$1.29,"Sec. D non-land cost table, additional cost per unit"
-2026,odt_values_used.csv,wheat_cost_add_odt,1.59,Explanation of 2026 calculations.pdf,4,$1.59,Sec. D table p4 and sample calc p20 use $1.59; wheat budget D-3 (p18) and comparison table (p27) print $1.62
+2026,odt_values_used.csv,wheat_cost_add_odt,1.62,Explanation of 2026 calculations.pdf,18,$1.62,Wheat budget D-3 (p18) and comparison table (p27); ODT's 2026 soil table reproduces only with $1.62. Sec. D table (p4) and sample calc (p20) use $1.59
 2026,odt_values_used.csv,corn_base_odt,145,Explanation of 2026 calculations.pdf,3,145,Sec. D base yield / crop budget
 2026,odt_values_used.csv,soy_base_odt,45,Explanation of 2026 calculations.pdf,3,45,Sec. D base yield / crop budget
 2026,odt_values_used.csv,wheat_base_odt,61,Explanation of 2026 calculations.pdf,3,61,Sec. D base yield / crop budget

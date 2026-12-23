@@ -25,7 +25,7 @@ The mapping follows the 2019 and 2020 rows and their PDFs.
 
 - **TY2020 row.** The mills (49.11, 8.8% rollback, 44.80 after the rollback, all from the TY2021 PDF p.4) and the 0.016 additur (TY2020 PDF p.4) were blank because they were not yet available at the last update. They are now filled in. The other 2009–2020 values are unchanged.
 - **TY2024 soybean and wheat base yields:** 44 and 60. The Sec. D table (p.4) prints 43 and 59 bu. The soybean and wheat budgets (pp.16–17) and the sample calculation (p.19) use 44 and 60, and the sample value reproduces with them.
-- **TY2026 wheat additional cost:** $1.59. The wheat budget (p.18) and the comparison table (p.27) print $1.62, because the budget adds $0.03/bu for repairs. The Sec. D table (p.4) and the sample calculation (p.20, $84.40 / 53 bu = $1.5925) use $1.59.
+- **TY2026 wheat additional cost:** $1.62, from the wheat budget (p.18) and the comparison table (p.27), which include $0.03/bu for repairs. The Sec. D table (p.4) and the sample calculation (p.20, $84.40 / 53 bu = $1.5925) use $1.59. ODT's published 2026 soil table reproduces for every soil with $1.62 and the rounded printed prices, but not with $1.59 (see `validate/`). So the sample calculation does not match the values ODT actually published.
 - **TY2021 soybean base cost:** $322.85 as published in TY2021 (pp.3, 12). Later PDFs restate TY2021 as $323.11 (TY2022 Sec. D) or $323.17 (TY2022–2024 comparison tables). TY2022 also restates TY2020 corn as $504.73 against $503.44 used in 2020. The as-published values are kept.
 - **Revised FCS rates.** 2021 was first printed as 4.42% (TY2021) and became 4.27% from TY2022 on. 2024 was first printed as 8.36% (TY2024) and became 8.55% from TY2025 on. The CSV uses 4.27% and 8.55%, which are the figures ODT's later Olympic averages use.
 - **TY2026 tax additur:** printed as 0.0140, although (0.35 × 39.42)/1000 = 0.0138. Either value gives the 8.6% rate.
@@ -33,7 +33,7 @@ The mapping follows the 2019 and 2020 rows and their PDFs.
 
 ## Check
 
-With these rows, the Millgrove silt loam sample calculation (PI 100; 1984 yields 144/52/64) reproduces ODT's total rotational net return and unadjusted value to the cent for TY2021–2025. For TY2026 the result is $377.96 against ODT's $377.87. The 2026 sample carries unrounded prices ($4.4873, $11.1147, $5.525) and an unrounded wheat add-on cost ($1.5925).
+With these rows, the Millgrove silt loam sample calculation (PI 100; 1984 yields 144/52/64) reproduces ODT's total rotational net return and unadjusted value to the cent for TY2021–2025. For TY2026 the result differs from ODT's $377.87, because the 2026 sample alone uses unrounded prices ($4.4873, $11.1147, $5.525) and a $1.5925 wheat add-on cost. The published 2026 soil table uses the rounded printed figures.
 
 ## Changes to the formula since the 2017 reform (H.B. 49)
 
@@ -41,7 +41,7 @@ The core cropland formula has not changed. It still uses 10-year average yields 
 
 1. **The tax additur is no longer rounded** (TY2022 on). Up to TY2021 it was rounded to 1.6%. From TY2022 the exact value enters the formula (0.015516, 0.015323, 0.014261, 0.013943, 0.0140). It has also fallen from 1.6% to 1.4%, because effective agricultural mills fell from 49.11 (TY2020) to 43.07 (TY2025). Most of the drop came in TY2023 (47.90 to 44.58).
 2. **The FCS interest-rate averaging is described explicitly as Olympic** (TY2021 on): seven years, dropping the highest and lowest. The TY2020 rate (5.69%) already equals that calculation, so only the description changed.
-3. **The 2026 calculation carries more precision.** The sample uses unrounded prices and costs (see the check above), and the budgets now show a per-bushel repairs cost.
+3. **The 2026 sample calculation differs from the tables.** The sample uses unrounded prices and a $1.59 wheat add-on cost, but the published soil values use the rounded prices and $1.62. The budgets now also show a per-bushel repairs cost.
 4. **Woodland conversion costs** (affects the woodland column only):
    - Clearing was $1,000 through TY2023. It became $4,476 in TY2024 (the 2017 Ohio Forestry Association survey, $3,659.65, inflated by the GDP deflator) and $4,583 in TY2025. In TY2026 a new ODT survey of thirteen jobs set it at $3,738.
    - Tile drainage went from $890 (TY2021–2023) to $1,030 (TY2024, the 2020 OSU custom rate inflated) and then $1,060 (TY2025–2026).
