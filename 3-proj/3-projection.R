@@ -43,6 +43,32 @@ dir.create(figures, showWarnings = FALSE, recursive = TRUE)
 proj_years <- cauv_proj_years()
 span       <- paste0(min(proj_years), "-", max(proj_years))
 
+# Non-land costs: 2-calc-nonland.R reproduces ODT's base costs within about
+#  $2 through 2025 but departs more in 2026, when ODT changed how it treats
+#  some budget lines (per-bushel repairs, fertilizer at the base yield). So
+#  anchor the projections to ODT's latest published costs: shift each
+#  projected cost by the calculation's gap from ODT in the last tax year.
+nonland <- read_rds("2-calc/nonland/ohio_forecast_nonland.rds")
+odt_last <- odt_inputs() |>
+  filter(year == max(year))
+nonland_vars <- paste0(rep(c("corn", "soy", "wheat"), each = 3), "_",
+                       c("cost", "cost_add", "base"))
+nonland_gap <- map_dbl(set_names(nonland_vars), function(v) {
+  nonland[[paste0(v, "_cauv")]][nonland$year == odt_last$year] -
+    odt_last[[v]]
+})
+for (v in nonland_vars) {
+  for (sfx in c("_cauv", "_cauv_l", "_cauv_h")) {
+    col <- paste0(v, sfx)
+    nonland[[col]] <- if_else(nonland$year > odt_last$year,
+                              nonland[[col]] - nonland_gap[[v]],
+                              nonland[[col]])
+  }
+}
+cat("Non-land costs anchored to ODT's", odt_last$year,
+    "values; calculated minus ODT:\n")
+print(round(nonland_gap, 2))
+
 ohio <- read_rds("2-calc/prices/ohio_forecast_prices.rds") |>
   select(year, contains("_price_cauv")) |>
   left_join(select(read_rds("2-calc/yields/ohio_forecast_crops.rds"),
@@ -51,9 +77,7 @@ ohio <- read_rds("2-calc/prices/ohio_forecast_prices.rds") |>
   left_join(select(read_rds("2-calc/rot/ohio_forecast_rotate.rds"),
                    year, ends_with("_rotate_cauv")),
             by = "year") |>
-  left_join(select(read_rds("2-calc/nonland/ohio_forecast_nonland.rds"),
-                   year, contains("_cauv")),
-            by = "year") |>
+  left_join(select(nonland, year, contains("_cauv")), by = "year") |>
   left_join(select(read_rds("2-calc/cap/ohio_forecast_caprate.rds"),
                    year, starts_with("cap_rate_cauv")),
             by = "year") |>
