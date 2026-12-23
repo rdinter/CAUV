@@ -114,6 +114,11 @@ Run `Rscript tests/validate-odt.R` from the repository root. It uses the shared 
 - The 2026 wheat add-on cost is $1.62 (wheat budget and comparison table), not the $1.59 in the Sec. D table and sample calculation. See `0-data/odt/odt_values_notes.md`.
 - The remaining misses, 20 soils in 2012, 8 in 2018 and 6 in 2021, are all $10–20 too high. They look like rounding edges in ODT's spreadsheets, and no rule found so far explains them.
 
+Woodland is checked separately by `Rscript tests/validate-odt-woodland.R`, which writes `tests/validate-odt-woodland-summary.csv` and fails below 99%. ODT's woodland value is the cropland value less clearing and drainage costs (`tests/woodland_costs.csv`, 2020–2026 from the explainers), with a minimum of $230. Surface drainage applies to a fixed list of heavy soil series, tile drainage to other SWP/P/VP soils, and no drainage cost otherwise. 2020 and 2024–2026 match every soil, and 2021–2023 match 99.4–99.9%:
+
+- The 2022 surface drainage cost is $440, as in 2021 and 2023. The 2022 explainer prints $445, but no soil reproduces with $445 and 18 of 25 do with $440.
+- Most of the misses (2021–2023) are very poorly drained phases of surface-drainage series (Latty, Montgomery, Warners, Lorain and others) that ODT charged the tile cost, so the check is $450 too high. Willette is charged surface drainage in 2022–2023. Two soils added in 2021 have no series and are left over.
+
 ## Conventions
 
 - Run every script from the repository root.
