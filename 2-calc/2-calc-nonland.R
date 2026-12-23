@@ -52,9 +52,21 @@ odt_nonland <- tibble(year = cauv_future_years(j5$year)) %>%
 #  calculation! But one thing we need to do is carry forward the last year's
 #  budget values for our projections if no preliminary estimates exist yet.
 
+# For budget years OSU has no final budget for yet, use its newest estimate
+#  (0-osu-budgets.R). ODT will use the final budget, which OSU usually posts
+#  in May, so until then the estimate stands in for it in the projections.
+osu_estimates <- read_csv("0-data/osu_budget/osu_budgets - estimates.csv",
+                          show_col_types = F) %>%
+  filter(year > max(nonland_proj$year)) %>%
+  group_by(year) %>%
+  filter(released == max(released)) %>%
+  ungroup() %>%
+  select(all_of(names(nonland_proj)))
+
+nonland_proj <- bind_rows(nonland_proj, osu_estimates)
+
 # Carry the latest budget year's values forward through the last
-#  projected tax year (R/cauv-years.R). Budgets after the last ODT year
-#  are preliminary estimates and are used as they are.
+#  projected tax year (R/cauv-years.R).
 last_budget <- max(nonland_proj$year)
 future      <- cauv_future_years(nonland_proj$year)
 if (length(future) > 0) {
