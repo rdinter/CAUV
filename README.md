@@ -11,9 +11,9 @@ Made December 2026, with data through tax year 2026. Average value per acre of c
 | Tax year | Low | Expected | High |
 |---------:|----:|---------:|-----:|
 | 2026 (published) | | $1,354 | |
-| 2027 | $977 | $1,176 | $1,832 |
-| 2028 | $821 | $1,007 | $1,603 |
-| 2029 | $631 | $739 | $1,240 |
+| 2027 | $974 | $1,173 | $1,835 |
+| 2028 | $818 | $1,004 | $1,606 |
+| 2029 | $630 | $736 | $1,236 |
 
 Under the expected scenario, values keep falling from their 2024 peak. Non-land costs rise as the high-cost 2022-2026 OSU budgets replace earlier years in the seven-year averages, prices fall as strong years such as 2022 drop out, and the capitalization rate rises from 8.6% to about 9.2%. The low and high scenarios bracket each unknown future input; see [3-proj/3-projection.R](3-proj/3-projection.R). The projections assume the budgets, interest rates and equity returns stay at their latest values, so they will move as new data come out.
 
