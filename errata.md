@@ -2,7 +2,7 @@
 
 Each year the Ohio Department of Taxation (ODT) publishes an "Explanation of the Calculation of Values" alongside the CAUV soil tables. That document is the only public record of the inputs behind the values. This page lists the places where it contradicts itself, contains miscalculations or typos, restates earlier years' figures without saying so, or applies rounding it does not describe. Each item cites the PDF in [0-data/odt/explainers/](0-data/odt/explainers) and the PDF page number (the page as counted in the file, not the printed footer).
 
-The review covers the explainers for tax years 2009–2026. Those for 2009–2019 are scanned images; their text was read with OCR (see [0-data/odt/explainers/ocr/](0-data/odt/explainers/ocr)), and every figure cited from them was checked against the page image. Every figure on this page was checked against ODT's own numbers in the same documents. Recomputations are noted where used.
+The review covers the explainers for tax years 2009–2026 and the slides from ODT's 2026 public hearing. Those for 2009–2019 are scanned images; their text was read with OCR (see [0-data/odt/explainers/ocr/](0-data/odt/explainers/ocr)), and every figure cited from them was checked against the page image. Every figure on this page was checked against ODT's own numbers in the same documents. Recomputations are noted where used.
 
 Items are grouped by whether they could change a CAUV value.
 
@@ -75,6 +75,18 @@ Items are grouped by whether they could change a CAUV value.
 | 2020 | 3 | "in 2019, a minimum value of $350 is used" | 2020 |
 | 2020 | 6 | Exhibit A: "for use in TY 2019 CAUV land values" | TY 2020 |
 | 2026 | 2 | "in 2025, a minimum value of $350 is used" | 2026 |
+
+## 5. The 2026 public hearing slides
+
+ODT presented the proposed final 2026 values at a public hearing on June 11, 2026 ([0-data/odt/presentations/2026 public hearing.pdf](0-data/odt/presentations/2026%20public%20hearing.pdf), from tax.ohio.gov). The slides' inputs, sample calculation and average values match the 2026 explainer, including the $1.59 wheat additional cost (slide 11) discussed in section 1. The 145 bu corn base yield appears without explanation (slide 15). The slides also contain errors that the explainer does not:
+
+| Slide | Printed | Should be |
+|---|---|---|
+| 8 | Cropping pattern: "Corn: 37.7%" with soybeans 56.7% and wheat 5.9% | 37.4%, as in the explainer (p.2) and the sample calculation (slide 15); 37.7% makes the shares sum to 100.3% |
+| 12 | Five-year average FCS rate of 6.8% labeled "2019-2025" | 2020–2026: the explainer's Exhibit E (p.19) says "Used In 2020-2026", and the average includes the 2026 rate of 7.67% |
+| 12 | Title "Farm Credit Services, February – May 2026" | The table lists five rates through June 1, 2026, and the 7.67% average is the mean of all five |
+| 13 | Title "Capitalization Rate, Tax Year 2023 and 2025" | 2023 and 2026, as in the table's columns |
+| 13 | Interest-rate variance 2023–2026 "1.05%" | 1.04% from the printed 5.76% and 6.80%. The tax additur variance "(-0.15%)" beside 1.5% and 1.4% likewise comes from unrounded figures |
 
 ## How this repository handles them
 
