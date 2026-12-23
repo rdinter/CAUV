@@ -1,11 +1,12 @@
 # Ohio Taxation statistics:
 # https://tax.ohio.gov/government/real-state/cauv
+# ODT publishes an "Explanation of YYYY calculations" PDF for each tax year.
+#  The files live on the state's asset server (PDFs under image/upload/).
+#  tax.ohio.gov itself blocks scripted requests (checked 2026-12), so new
+#  links are found by browsing the page above and added to expl_files below.
 
 # ---- start --------------------------------------------------------------
 
-library("httr")
-library("readxl")
-library("rvest")
 library("tidyverse")
 
 folder_create <- function(x, y = "") {
@@ -23,67 +24,42 @@ moz_head <- c("user-agent" =
                 paste0("Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:73.0) ",
                        "Gecko/20100101 Firefox/73.0"))
 
-
-# ---- kinda-automated ----------------------------------------------------
-
-cauv_site <- session("https://tax.ohio.gov/government/real-state/cauv",
-                     add_headers(moz_head))
-
-cauv_href <- cauv_site |> 
-  html_elements("li:nth-child(2) :nth-child(1)") |> 
-  html_attr("href")  
-
-cauv_text <- cauv_site |> 
-  html_elements("li:nth-child(2) :nth-child(1)") |> 
-  html_text2()
-
-df <- tibble(
-  text = cauv_text,
-  href = cauv_href
-) |> 
-  filter(grepl("Explanation", text) & !is.na(href))
-
-pmap(df, function(text, href) {
-  file_name <- paste0(explainers, "/", text, ".pdf")
-  cauv_url  <- paste0("https://tax.ohio.gov", href)
-  
-  if (!file.exists(file_name)) download.file(cauv_url, file_name,
-                                             mode = "wb", headers = moz_head)
-  
-})
-
-# ---- brute-force --------------------------------------------------------
-
+# ---- explainers ---------------------------------------------------------
 
 # Need to update the links, see top of file
-base_url   <- "https://tax.ohio.gov/static/"
+base_url   <- "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/"
 
-expl_files <- c(paste0("real_property/cauv_2009_explanation_of_",
-                       "the_cauv_calculation.pdf"),
-                "real_property/cauv_memorandum_2010.pdf",
-                paste0("real_property/explanation%20of%202011%20cauv",
-                       "%20calculation%20-%20final.pdf"),
-                "personal_property/cauv%202012%20revised%20explanation.pdf",
-                "personal_property/explanation_of_2013_calculations.pdf",
-                "personal_property/explanation%202014.pdf",
-                "personal_property/explanation2015.pdf",
-                "personal_property/explanation2016.pdf",
-                "personal_property/explanation2017.pdf",
-                "personal_property/explanation2018.pdf",
-                "personal_property/explanation2019.pdf",
-                "real_property/2020explanationwithexhibits.pdf",
-                "real_property/2021explanationwithexhibits.pdf",
-                "real_property/2022Explanationwithexhibts.pdf",
-                "real_property/2023explanationwithexhibts.pdf")
-expl_urls <- paste0(base_url, expl_files)
+expl_files <- c("2009" = paste0("real_property/cauv_2009_explanation_of_",
+                                "the_cauv_calculation.pdf"),
+                "2010" = "real_property/cauv_memorandum_2010.pdf",
+                "2011" = paste0("real_property/explanation%20of%202011%20cauv",
+                                "%20calculation%20-%20final.pdf"),
+                "2012" = "personal_property/cauv%202012%20revised%20explanation.pdf",
+                "2013" = "personal_property/explanation_of_2013_calculations.pdf",
+                "2014" = "personal_property/explanation%202014.pdf",
+                "2015" = "personal_property/explanation2015.pdf",
+                "2016" = "personal_property/explanation2016.pdf",
+                "2017" = "personal_property/explanation2017.pdf",
+                "2018" = "personal_property/explanation2018.pdf",
+                "2019" = "personal_property/explanation2019.pdf",
+                "2020" = "real_property/2020explanationwithexhibits.pdf",
+                "2021" = "real_property/2021explanationwithexhibits.pdf",
+                "2022" = "real_property/2022Explanationwithexhibts.pdf",
+                "2023" = "real_property/2023explanationwithexhibts.pdf",
+                "2024" = "real_property/2024explanationwithexhibts.pdf",
+                "2025" = "real_property/2025explanationwithexhibts.pdf",
+                "2026" = "real_property/2026explanationwithexhibts.pdf")
 
-cauv_exp_files <- str_replace_all(basename(expl_files), "%20", " ")
+expl_urls  <- paste0(base_url, expl_files)
+expl_local <- paste0(explainers, "/Explanation of ", names(expl_files),
+                     " calculations.pdf")
 
-
-map2(expl_urls, cauv_exp_files, function(x, y) {
-  file_name <- paste0(explainers, "/", y)
-  if (!file.exists(file_name)) download.file(x, file_name, mode = "wb",
-                                             headers = moz_head)
+map2(expl_urls, expl_local, function(x, file_name) {
+  if (!file.exists(file_name)) {
+    tryCatch(download.file(x, file_name, mode = "wb", headers = moz_head),
+             error = function(e) {
+               if (file.exists(file_name)) file.remove(file_name)
+               warning("Could not download ", x, ": ", conditionMessage(e))
+             })
+  }
 })
-
-

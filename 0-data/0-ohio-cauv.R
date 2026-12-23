@@ -1,5 +1,5 @@
 # Ohio CAUV values:
-# http://www.tax.ohio.gov/real_property/cauv.aspx
+# https://tax.ohio.gov/government/real-state/cauv
 # Need to manually update the links from above for the cauv_files object for
 #  each new tax year. Values typically come out between July and August.
 
@@ -22,8 +22,13 @@ dot_soils  <- read_csv("0-data/soils/offline/pi_dat_orig84.csv") |>
 
 # ---- cauv-values --------------------------------------------------------
 
-# Need to update the links, see top of file
-base_url   <- "https://tax.ohio.gov/static/"
+# Need to update the links, see top of file. ODT moved its files from
+#  tax.ohio.gov/static/ to the state's asset server (checked 2026-12):
+#  spreadsheets are served from raw/upload/ and PDFs from image/upload/.
+#  The 2016-2019 tables are no longer hosted there; they are kept in raw/.
+#  tax.ohio.gov itself blocks scripted requests, so new links are found
+#  by browsing https://tax.ohio.gov/government/real-state/cauv
+base_url   <- "https://dam.assets.ohio.gov/raw/upload/tax.ohio.gov/"
 cauv_files <- c("real_property/cauv_table_ty2009.xls",
                 "real_property/cauv_table_ty2010.xls",
                 "real_property/cauv_table_ty%202011.xls",
@@ -39,15 +44,16 @@ cauv_files <- c("real_property/cauv_table_ty2009.xls",
                 "real_property/2020cauvtable.xlsx",
                 "real_property/2021cauvtable2.xlsx",
                 "real_property/2022cauvtable.xlsx",
-                "real_property/2023cauvtable.xlsx")
+                "real_property/2023cauvtable.xlsx",
+                "real_property/2024cauvtable.xlsx",
+                "real_property/2025cauvtable.xlsx",
+                "real_property/2026cauvtable.xlsx")
 
 cauv_urls <- paste0(base_url, cauv_files)
 
-cauv_files <- c("cauv_2009.xls", "cauv_2010.xls", "cauv_2011.xls",
-                "cauv_2012.xls", "cauv_2013.xlsx", "cauv_2014.xlsx",
-                "cauv_2015.xls", "cauv_2016.xlsx", "cauv_2017.xlsx",
-                "cauv_2018.xlsx", "cauv_2019.xlsx", "cauv_2020.xlsx",
-                "cauv_2021.xlsx", "cauv_2022.xlsx", "cauv_2023.xlsx")
+# Local names are cauv_YYYY.ext, in the same order as the links above
+cauv_files <- paste0("cauv_", 2009:(2008 + length(cauv_urls)), ".",
+                     tools::file_ext(cauv_files))
 # Header to bypass tax.ohio forcing 403 errors
 moz_head <- c("user-agent" =
                 paste0("Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:73.0) ",
@@ -55,8 +61,13 @@ moz_head <- c("user-agent" =
 
 map2(cauv_urls, cauv_files, function(x, y) {
   file_name <- paste0(data_source, "/", y)
-  if (!file.exists(file_name)) download.file(x, file_name, mode = "wb",
-                                             headers = moz_head)
+  if (!file.exists(file_name)) {
+    tryCatch(download.file(x, file_name, mode = "wb", headers = moz_head),
+             error = function(e) {
+               if (file.exists(file_name)) file.remove(file_name)
+               warning("Could not download ", x, ": ", conditionMessage(e))
+             })
+  }
 })
 
 # Get downloaded CAUV files
@@ -93,12 +104,33 @@ j5 <- map(cauv_files, function(x) {
   }
   temp$year <- substr(basename(x), 6, 9)
   temp[is.na(temp)] <- ""
+  # Starting in 2024, ODT writes blank cells as "No Value"
+  temp[temp == "No Value"] <- ""
+  # and adds a "Total" row at the bottom of the sheet
+  temp <- temp[!grepl("^total$", trimws(temp$soil_series), ignore.case = T), ]
   return(temp)
 })
 
-cauv_temp <- j5 |> 
-  bind_rows() |> 
+cauv_temp <- j5 |>
+  bind_rows() |>
   mutate_at(vars(prod_index, cropland, woodland, year), parse_number)
+
+# The 2024 table dropped the spaces inside some soil names, e.g.
+#  "NEARLYLEVEL" for "NEARLY LEVEL" and "DELREY" for "DEL REY". Restore
+#  the spaced name (from the other years) wherever the two otherwise match.
+spaced_names <- cauv_temp |>
+  filter(grepl(" ", soil_series)) |>
+  distinct(soil_series) |>
+  mutate(squished = gsub(" ", "", soil_series)) |>
+  # Only use a fix when one spaced name corresponds to the squished one
+  add_count(squished) |>
+  filter(n == 1) |>
+  select(squished, spaced = soil_series)
+
+cauv_temp <- cauv_temp |>
+  left_join(spaced_names, by = c("soil_series" = "squished")) |>
+  mutate(soil_series = coalesce(spaced, soil_series)) |>
+  select(-spaced)
 
 # ---- historical ---------------------------------------------------------
 # 
