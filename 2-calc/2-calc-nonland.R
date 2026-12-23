@@ -73,18 +73,28 @@ non_exp <- nonland_proj %>%
   #  (Exhibit D, "Interest - Variable Costs")
   group_by(year, level) %>%
   mutate(interest = interest[crop == "corn"][1]) %>%
+  # Exhibit D also has one lime price for all three crops, and one P2O5 and
+  #  one K2O price for corn and soybeans, all the corn budget's. Wheat has
+  #  its own P2O5 and K2O prices from budget year 2014; before that it used
+  #  corn's too (2011 wheat: $0.70 and $0.50, not OSU's $0.65 and $0.42).
+  mutate(lime = ifelse(level == "cost", lime[crop == "corn"][1], lime),
+         p2o5 = ifelse(level == "cost" & (crop == "soy" | year <= 2013),
+                       p2o5[crop == "corn"][1], p2o5),
+         k2o  = ifelse(level == "cost" & (crop == "soy" | year <= 2013),
+                       k2o[crop == "corn"][1], k2o)) %>%
   ungroup() %>%
+  # Exhibit D prints each budget year's fertilizer and lime prices to the
+  #  cent, and ODT averages those printed prices (TY2026: 2025 corn N is
+  #  $0.47 for OSU's $0.4695). It does the same with seed prices in recent
+  #  tax years but not in 2011 (see odt_rules() below), so keep both.
+  mutate(seed_printed = seed) %>%
+  mutate_at(vars(n, p2o5, k2o, lime, seed_printed),
+            ~ifelse(level == "cost", round_half_up(., 2), .)) %>%
   # Yields as ODT recorded them (Exhibit D): corn to OSU's decimals,
-  #  soybeans and wheat in whole bushels through tax year 2021. For tax
-  #  year 2017 ODT used OSU's 2016 wheat yields (58/73/88, against
-  #  59/73.7/88.4 in OSU's 2017 budget). With these, the Olympic average
-  #  rounded half up gives every base yield ODT used from 2011 to 2026
-  #  except 2026 corn (147, where ODT used 145).
-  group_by(crop, level) %>%
-  arrange(year) %>%
-  mutate(yield = if_else(crop == "wheat" & year == 2017,
-                         yield[year == 2016][1], yield)) %>%
-  ungroup() %>%
+  #  soybeans and wheat in whole bushels through tax year 2021. (The 2017
+  #  wheat yields ODT used are in "osu_budgets - odt adjustments.csv".)
+  #  With these, the Olympic average rounded half up gives every base yield
+  #  ODT used from 2011 to 2026 except 2026 corn (147, where ODT used 145).
   mutate(yield = if_else(crop != "corn" & year <= 2021,
                          round_half_up(yield), yield)) %>%
   group_by(crop, level) %>% 
@@ -118,14 +128,15 @@ non_land_inter <- non_exp %>%
                         rollapplyr(lag(.), width = 7, FUN =  mean,
                                    trim = 1/7, na.rm = T, fill = NA)))) %>% 
   # Round the averages to the nearest cent, except the interest rate, which
-  #  ODT keeps to hundredths of a percent (6.32% in 2026). Seed prices per
-  #  1,000 seeds are rounded to cents through tax year 2024 (wheat:
-  #  1,400 x $0.03) and to tenths of a cent from 2025 (1,400 x $0.034).
-  mutate_at(vars(-group_cols(), -interest, -seed),
-            list(~round(., digits = 2))) %>%
-  mutate(interest = round(interest, digits = 4),
-         seed = ifelse(level == "cost" & year >= 2025,
-                       round(seed, digits = 3), round(seed, digits = 2))) %>%
+  #  ODT keeps to hundredths of a percent (6.32% in 2026). From tax year
+  #  2025, ODT's soybean and wheat budgets use the unrounded averages of
+  #  the prices (wheat seed: 1,400 x $0.034, where the average of the
+  #  yearly $0.03 and $0.04 is $0.034); its corn budget still rounds them
+  #  (2026 corn N: 159.9 lb x $0.53, not $0.528).
+  mutate_at(vars(-group_cols(), -interest),
+            ~ifelse(level == "cost" & crop != "corn" & year >= 2025,
+                    ., round(., digits = 2))) %>%
+  mutate(interest = round(interest, digits = 4)) %>%
   # And round the months/yields to the nearest full value
   mutate(yield = round_half_up(yield), months = round(months))
 
@@ -163,6 +174,23 @@ non_low_costs <- non_exp %>%
                         rollapplyr(lag(yield), width = 7, FUN =  mean_high,
                                    trim = 1/7, na.rm = T, fill = NA)))
 
+
+# Two rules that depend on the tax year:
+#  - Crop insurance entered ODT's non-land costs in tax year 2012 ("For
+#    2012, crop insurance costs are included", TY2012 explainer), so leave
+#    it out of earlier years.
+#  - Seed: in tax year 2011 ODT averaged OSU's unrounded seed prices (wheat:
+#    $0.02 from yearly prices printed as $0.01 and $0.02); later it averages
+#    the printed prices (wheat 2025: 1,400 x $0.032).
+odt_rules <- function(x) {
+  x %>% 
+    mutate(crop_insurance = if_else(year < 2012, 0, crop_insurance),
+           seed = if_else(year >= 2012, seed_printed, seed)) %>% 
+    select(-seed_printed)
+}
+non_land_inter <- odt_rules(non_land_inter)
+non_high_costs <- odt_rules(non_high_costs)
+non_low_costs  <- odt_rules(non_low_costs)
 
 # ---- calc-costs ---------------------------------------------------------
 

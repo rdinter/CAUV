@@ -9,7 +9,8 @@
 # Manually updated files (see AGENTS.md):
 # - 0-data/odt/odt_values_used.csv (from the ODT explainer PDFs)
 # - 0-data/cap_rate/capitalization_rate.csv (ODT columns)
-# - 0-data/osu_budget/osu_budgets - R.csv (OSU Extension budgets)
+# - budget_files in 0-data/0-osu-budgets.R (add each new year's
+#   OSU final budget file names) and "osu_budgets - odt adjustments.csv"
 
 # Downloads ODT soil tables and explainers, NASS data and cap-rate data.
 #  The NASS script needs a Quick Stats key in NASS_KEY and takes 5-10
@@ -18,6 +19,7 @@ source("0-data/0-ohio-cauv.R")
 source("0-data/0-odt-explanations.R")
 source("0-data/0-ohio-nass.R")
 source("0-data/0-cap-rate.R")
+source("0-data/0-osu-budgets.R")
 # Taxation Information is no longer a single file
 # source("0-data/0-ohio-taxation.R")
 

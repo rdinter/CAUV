@@ -11,7 +11,7 @@ Made December 2026, with data through tax year 2026. Average value per acre of c
 | Tax year | Low | Expected | High |
 |---------:|----:|---------:|-----:|
 | 2026 (published) | | $1,354 | |
-| 2027 | $984 | $1,187 | $1,846 |
+| 2027 | $986 | $1,190 | $1,849 |
 | 2028 | $826 | $1,013 | $1,616 |
 | 2029 | $634 | $743 | $1,243 |
 

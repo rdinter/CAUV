@@ -1,0 +1,53 @@
+year,category,item,crop,level,val,osu,source
+2003,variable cost,seed,soy,cost,0.1,0.25,"TY2010 Exhibit B-1: $0.10 per 1,000 seeds (OSU's sheet prices seed at $0.25 a pound)"
+2003,variable cost,seed,wheat,cost,0.01,0.15,"TY2010 Exhibit B-1: $0.01 per 1,000 seeds (OSU's sheet prices seed at $0.15 a pound)"
+2003,production,seed,soy,l1_low,180,0.08,"TY2011 Exhibit D-2: 180 thousand seeds (OSU's sheet has 80 pounds)"
+2003,production,seed,soy,l2_med,180,0.08,"TY2011 Exhibit D-2: 180 thousand seeds (OSU's sheet has 80 pounds)"
+2003,production,seed,soy,l3_high,180,0.08,"TY2011 Exhibit D-2: 180 thousand seeds (OSU's sheet has 80 pounds)"
+2003,production,seed,wheat,l1_low,1400,0.12,"TY2011 Exhibit D-3: 1,400 thousand seeds (OSU's sheet has 120 pounds)"
+2003,production,seed,wheat,l2_med,1400,0.12,"TY2011 Exhibit D-3: 1,400 thousand seeds (OSU's sheet has 120 pounds)"
+2003,production,seed,wheat,l3_high,1400,0.12,"TY2011 Exhibit D-3: 1,400 thousand seeds (OSU's sheet has 120 pounds)"
+2004,variable cost,seed,soy,cost,0.1,0.25,"TY2011 Exhibit D: $0.10 per 1,000 seeds"
+2004,variable cost,seed,wheat,cost,0.01,0.15,"TY2011 Exhibit D: $0.01 per 1,000 seeds"
+2004,production,seed,soy,l1_low,180,0.08,"TY2011 Exhibit D-2: 180 thousand seeds"
+2004,production,seed,soy,l2_med,180,0.08,"TY2011 Exhibit D-2: 180 thousand seeds"
+2004,production,seed,soy,l3_high,180,0.08,"TY2011 Exhibit D-2: 180 thousand seeds"
+2004,production,seed,wheat,l1_low,1400,0.12,"TY2011 Exhibit D-3: 1,400 thousand seeds"
+2004,production,seed,wheat,l2_med,1400,0.12,"TY2011 Exhibit D-3: 1,400 thousand seeds"
+2004,production,seed,wheat,l3_high,1400,0.12,"TY2011 Exhibit D-3: 1,400 thousand seeds"
+2004,variable cost,drying,corn,cost,0.13,0.18,TY2010 and TY2011 Exhibit D: ODT's 2004 drying cost differs from its 2003 cost
+2005,variable cost,drying,corn,cost,0.15,0.13,TY2011 and TY2012 Exhibit D
+2005,variable cost,trucking,wheat,cost,0.03,0.0401,TY2011 and TY2012 Exhibit D
+2006,variable cost,drying,corn,cost,0.16,0.15,TY2011 and TY2012 Exhibit D
+2007,variable cost,drying,corn,cost,0.11,0.16,TY2011 and TY2012 Exhibit D
+2008,variable cost,crop_insurance,corn,l1_low,11,15,TY2012 Exhibit D
+2008,variable cost,crop_insurance,corn,l2_med,11,15.5,TY2012 Exhibit D
+2008,variable cost,crop_insurance,corn,l3_high,12,17,TY2012 Exhibit D
+2008,variable cost,crop_insurance,soy,l1_low,7,14,TY2012 Exhibit D
+2008,variable cost,crop_insurance,soy,l2_med,7.5,14.5,TY2012 Exhibit D
+2008,variable cost,crop_insurance,soy,l3_high,8,15.5,TY2012 Exhibit D
+2013,variable cost,n,corn,cost,0.56,0.5549,TY2018 Exhibit D
+2016,variable cost,variable_miscellaneous,wheat,l1_low,1.5,3.2,TY2018 Exhibit D
+2016,variable cost,variable_miscellaneous,wheat,l2_med,1.5,3.2,TY2018 Exhibit D
+2016,variable cost,variable_miscellaneous,wheat,l3_high,1.5,3.2,TY2018 Exhibit D
+2016,fixed costs,fixed_miscellaneous,wheat,l1_low,14,12.6,TY2018 Exhibit D
+2016,fixed costs,fixed_miscellaneous,wheat,l2_med,14,12.6,TY2018 Exhibit D
+2016,fixed costs,fixed_miscellaneous,wheat,l3_high,14,12.6,TY2018 Exhibit D
+2017,production,yield,wheat,l1_low,58,59,"TY2017 Exhibit D: OSU's 2016 wheat yields (58.4, 73, 88), rounded"
+2017,production,yield,wheat,l2_med,73,73.7,"TY2017 Exhibit D: OSU's 2016 wheat yields (58.4, 73, 88), rounded"
+2017,production,yield,wheat,l3_high,88,88.4,"TY2017 Exhibit D: OSU's 2016 wheat yields (58.4, 73, 88), rounded"
+2017,variable cost,chemicals,wheat,cost,9.5,13.25,TY2018 Exhibit D: OSU's 2016 figure
+2017,variable cost,crop_insurance,wheat,l1_low,10,13,TY2018 Exhibit D: OSU's 2016 figure
+2017,variable cost,crop_insurance,wheat,l2_med,10,13,TY2018 Exhibit D: OSU's 2016 figure
+2017,variable cost,crop_insurance,wheat,l3_high,10,13,TY2018 Exhibit D: OSU's 2016 figure
+2017,variable cost,variable_miscellaneous,wheat,l1_low,3.2,3,TY2018 Exhibit D: OSU's 2016 figure
+2017,variable cost,variable_miscellaneous,wheat,l2_med,3.2,3,TY2018 Exhibit D: OSU's 2016 figure
+2017,variable cost,variable_miscellaneous,wheat,l3_high,3.2,3,TY2018 Exhibit D: OSU's 2016 figure
+2017,fixed costs,fixed_miscellaneous,wheat,l1_low,12.6,13,TY2018 Exhibit D: OSU's 2016 figure
+2017,fixed costs,fixed_miscellaneous,wheat,l2_med,12.6,13,TY2018 Exhibit D: OSU's 2016 figure
+2017,fixed costs,fixed_miscellaneous,wheat,l3_high,12.6,13,TY2018 Exhibit D: OSU's 2016 figure
+2018,variable cost,repairs,wheat,l1_low,18.72,16.3282,TY2018 Exhibit D
+2018,variable cost,repairs,wheat,l2_med,18.72,16.3282,TY2018 Exhibit D
+2018,variable cost,repairs,wheat,l3_high,18.72,16.3282,TY2018 Exhibit D
+2022,fixed costs,machine,soy,cost,62.1611,69.1611,TY2026 Exhibit D: ODT left OSU's $7 of custom work out of 2022 soybean machinery
+2025,variable cost,chemicals,wheat,cost,11.5,11,TY2026 Exhibit D
