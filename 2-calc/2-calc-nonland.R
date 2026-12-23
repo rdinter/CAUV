@@ -3,6 +3,7 @@
 # ---- start --------------------------------------------------------------
 
 library("tidyverse")
+source("R/cauv-years.R")
 library("zoo")
 
 # Create a directory for the data
@@ -35,7 +36,7 @@ nonland_proj <- j5 %>%
   arrange(year) %>% 
   select(-contains("odt"))
 
-odt_nonland <- tibble(year = max(j5$year) + 1) %>% 
+odt_nonland <- tibble(year = cauv_future_years(j5$year)) %>% 
   bind_rows(j5) %>% 
   arrange(year) %>% 
   select(year, contains("odt")) %>% 
@@ -50,29 +51,17 @@ odt_nonland <- tibble(year = max(j5$year) + 1) %>%
 #  calculation! But one thing we need to do is carry forward the last year's
 #  budget values for our projections if no preliminary estimates exist yet.
 
-# Last year of an official ODT value
-last_odt <- max(j5$year[!is.na(j5$corn_cost_odt)])
-
-# Potentially adding on the most recent "official" values from extension
-#  if there exists extension values after an ODT year then they are
-#  preliminary extimates for costs
-extra <- nonland_proj %>% 
-  filter(year == last_odt) %>% 
-  mutate(year = max(year) + 1)
-
-extra2 <- nonland_proj %>% 
-  filter(year == last_odt) %>% 
-  mutate(year = max(year) + 2)
-
-if (!((last_odt + 1) %in% nonland_proj$year)) {
+# Carry the latest budget year's values forward through the last
+#  projected tax year (R/cauv-years.R). Budgets after the last ODT year
+#  are preliminary estimates and are used as they are.
+last_budget <- max(nonland_proj$year)
+future      <- cauv_future_years(nonland_proj$year)
+if (length(future) > 0) {
   nonland_proj <- nonland_proj %>% 
-    bind_rows(extra, extra2) %>% 
-    arrange(year)
-} else if (!((last_odt + 2) %in% nonland_proj$year)) {
-  extra$year   <- extra$year + 1
-  extra2$year  <- extra2$year + 1
-  nonland_proj <- nonland_proj %>%
-    bind_rows(extra, extra2) %>%
+    filter(year == last_budget) %>% 
+    select(-year) %>% 
+    crossing(year = future) %>% 
+    bind_rows(nonland_proj, .) %>% 
     arrange(year)
 }
 
@@ -298,7 +287,7 @@ write_rds(non_land_costs, paste0(nonland, "/ohio_forecast_nonland.rds"))
 
 non_land_inter %>% 
   ungroup() %>% 
-  filter(year == 2020) %>% 
+  filter(year == last_budget) %>% 
   pivot_longer(-c(crop, year, level)) %>% 
   filter(!is.na(value)) %>% 
   knitr::kable()

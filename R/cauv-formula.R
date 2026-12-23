@@ -40,8 +40,17 @@ cauv_minimum <- function(year) {
 # Returns soils with the adjusted yields, net returns per crop, the
 #  rotational net return, the rounded value (value_raw) and the value
 #  after the minimum and the low-productivity rule (value).
+cauv_input_names <- c(
+  paste0(rep(c("corn", "soy", "wheat"), each = 6), "_",
+         c("yield", "price", "cost", "cost_add", "base", "rotate")),
+  "cap_rate"
+)
+
 cauv_values <- function(soils, inputs, by = "year") {
-  inputs <- rename_with(inputs, ~ paste0("in_", .x), -all_of(by))
+  # Prefix the formula inputs; other columns (a scenario label, say)
+  #  pass through to the result
+  inputs <- rename_with(inputs, ~ paste0("in_", .x),
+                        any_of(setdiff(cauv_input_names, by)))
   soils |>
     inner_join(inputs, by = by, relationship = "many-to-many") |>
     mutate(

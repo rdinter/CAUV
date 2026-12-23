@@ -3,6 +3,7 @@
 # ---- start --------------------------------------------------------------
 
 library("tidyverse")
+source("R/cauv-years.R")
 library("zoo")
 
 # Create a directory for the data
@@ -13,8 +14,8 @@ if (!file.exists(yields)) dir.create(yields, recursive = T)
 
 j5 <- read_rds("1-tidy/yields/ohio_yields.rds")
 
-# Add on two additional years for Yields:
-yield_proj <- tibble(year = c(max(j5$year) + 1, max(j5$year) + 2)) %>% 
+# Add future years through the last projected tax year (R/cauv-years.R)
+yield_proj <- tibble(year = cauv_future_years(j5$year)) %>% 
   bind_rows(j5) %>% 
   arrange(year)
 

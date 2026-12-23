@@ -4,6 +4,7 @@
 
 library("lubridate")
 library("tidyverse")
+source("R/cauv-years.R")
 library("zoo")
 
 # Create a directory for the data
@@ -14,8 +15,8 @@ if (!file.exists(prices)) dir.create(prices, recursive = T)
 
 j5 <- read_rds("1-tidy/prices/ohio_prices.rds")
 
-# Add on two additional years for prices:
-price_proj <- tibble(year = c(max(j5$year) + 1, max(j5$year) + 2)) %>% 
+# Add future years through the last projected tax year (R/cauv-years.R)
+price_proj <- tibble(year = cauv_future_years(j5$year)) %>% 
   bind_rows(j5) %>% 
   arrange(year)
 
