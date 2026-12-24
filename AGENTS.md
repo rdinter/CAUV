@@ -119,6 +119,11 @@ The calculated inputs follow ODT's rounding too (ODT rounds halves up and doesn'
 - Rotation (`2-calc/2-calc-rot.R`): whole percent of the 5-year average acres in 2017–2019, a tenth of a percent in 2020–2021. From 2022, the mean of the yearly shares rounded to a tenth (as ODT's table prints them), rounded to a tenth; if the three sum to 99.9, the crop that lost most in rounding gets 0.1, with ties going to wheat. This gives every rotation from 2017 to 2026 except 2025, because NASS has since revised the 2024 acres.
 - The 2026 wheat add-on cost is $1.62 (wheat budget and comparison table), not the $1.59 in the Sec. D table and sample calculation. See `0-data/odt/odt_values_notes.md`.
 
+Woodland is checked separately by `Rscript tests/validate-odt-woodland.R`, which writes `tests/validate-odt-woodland-summary.csv` and fails if any year from 2010 is below 99%. It reads `tests/validate-odt-soils.csv`, so run `tests/validate-odt.R` first. ODT's woodland value is the cropland value less clearing and drainage costs (`tests/woodland_costs.csv`, 2009–2026 from the explainers; 2009–2019 from the OCR text), with a minimum ($100 in 2009, $120 in 2010, $200 in 2011, $230 since 2012). Surface drainage applies to a list of heavy soil series (37 series through 2016, 28 from 2017), tile drainage to other SWP/P/VP soils, and no drainage cost otherwise. In 2017–2019 woodland was phased in on its own: the formula woodland value (from the unphased cropland value) plus half of any drop from the previous year's woodland value, the half rounded to $10 in 2018–2019. Every year 2010–2026 matches at least 99.2% of soils (2020 and 2024–2026 all of them); 2009, under the older formula, matches 98.9% and isn't held to the threshold:
+
+- The 2022 surface drainage cost is $440, as in 2021 and 2023. The 2022 explainer prints $445, but no soil reproduces with $445 and 18 of 25 do with $440.
+- Most of the misses (2021–2023) are very poorly drained phases of surface-drainage series (Latty, Montgomery, Warners, Lorain and others) that ODT charged the tile cost, so the check is $450 too high. Willette is charged surface drainage in 2022–2023. Two soils added in 2021 have no series and are left over.
+
 ## Conventions
 
 - Run every script from the repository root.
