@@ -39,7 +39,7 @@ ODT's table has one value for cropland and a lower one for woods. The records sh
 
 | County | Cropland | Pasture | Woodland | Conservation | Other |
 |---|---|---|---|---|---|
-| Pickaway | 92% | | 5% | 0% | 3% |
+| Pickaway | 92% | | 5% | 3% | 0% |
 | Ottawa | 90% | 0% | 5% | 5% | 0% |
 | Clinton | 89% | 2% | 9% | 0% | 0% |
 | Logan | 80% | 4% | 14% | 2% | 0% |
@@ -99,6 +99,16 @@ Seven counties report less CAUV than the estimate for their soils alone. Union, 
 - **Vinton:** the same pattern as Meigs. Satellites show 34,000 acres and the Census 20,400.
 
 So the estimates for these counties are probably too high. We can't tell whether their totals include homesites. That would take the auditors' records, and we found no download for Meigs or Pike.
+
+**The Conservation Reserve Program (CRP) explains some of Pike and Vinton, but not Meigs.** ODT gives land in a federal conservation program the lowest value ($230), but satellites see it as grass, so the estimate can count it as farmland. The county records show auditors do use the low value: Logan has 3,702 acres coded as CRP, and [USDA](https://www.fsa.usda.gov/tools/informational/reports/conservation-statistics/crp) counts 3,776 there in 2025.
+
+| County | CRP acres, 2025 | Share of enrolled land | Gap now | Gap with CRP taken out of farmland |
+|---|---|---|---|---|
+| Meigs | 910 | 1% | −18% | −18% |
+| Pike | 6,761 | 4% | −14% | −10% |
+| Vinton | 2,093 | 3% | −11% | −9% |
+
+Pike's CRP nearly doubled between 2020 and 2023 (3,494 to 6,441 acres), which is also when its gap opened: it was only about 3% on the 2020 table. The estimates in `county_cauv.csv` don't take CRP out, because doing so made them slightly worse in the nine counties with records (off by 4.2% on average instead of 3.6%).
 
 *The history check* is in [3-proj/county_cauv_history.csv](3-proj/county_cauv_history.csv). Each new ODT table changes farmed land and woods by different amounts, so the way a county's total moves shows how much of each it has. In the nine counties with records, it came within 0.08 of the farmed share in five. In the others it was 0.13 to 0.51 too high, the most where homesites are a large part of the total. It was never too low. Using Census acres for every county instead of satellites was tried too, but it made the estimates worse (off by 12% on average).
 

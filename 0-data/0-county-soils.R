@@ -162,8 +162,9 @@ lines <- lines |>
     str_detect(use, "(?i)crop|till|^c$")      ~ "cropland",
     str_detect(use, "(?i)past")               ~ "pasture",
     str_detect(use, "(?i)wood|^w$")           ~ "woodland",
-    # CRP and WRP are federal conservation programs
-    str_detect(use, "(?i)cons|crp|wrp|^con")  ~ "conservation",
+    # CRP and WRP are federal conservation programs. Pickaway's code R isn't
+    #  explained, but all of its land gets the conservation value, whatever the soil
+    str_detect(use, "(?i)cons|crp|wrp|^con|^r$") ~ "conservation",
     # Roads, ponds, waste land and so on
     TRUE                                      ~ "other"))
 
