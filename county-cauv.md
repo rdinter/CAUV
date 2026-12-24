@@ -2,8 +2,8 @@
 
 The Ohio Department of Taxation (ODT) reports the total CAUV and enrolled acres of every county. Dividing one by the other looks like the average value of the county's farmland, but it isn't. **The totals also include homesites, which are valued at market price.** This page shows how much that matters, and gives an average for the soils alone.
 
-- **Statewide, about 13% of the CAUV total isn't soil value.** That's roughly $4.2 billion of $32.5 billion in 2025. ODT's totals give $2,032 an acre. The soils alone give about $1,770.
-- **It varies a lot by county.** It's about 6% in Clinton County and 46% in Holmes. In 22 counties it's more than a quarter.
+- **Statewide, about 11% of the CAUV total isn't soil value.** That's roughly $3.7 billion of $32.5 billion in 2025. ODT's totals give $2,032 an acre. The soils alone give about $1,800.
+- **It varies a lot by county.** It's about 6% in Clinton County and 46% in Holmes. In 30 counties it's more than a quarter.
 - **[3-proj/county_cauv.csv](3-proj/county_cauv.csv)** has the estimate for all 88 counties.
 
 ## Why homesites are included
@@ -55,62 +55,53 @@ Conservation land gets the lowest value ($230) whatever its soil. "Other" is mos
 
 For the other 79 counties, [3-proj/3-county-cauv.R](3-proj/3-county-cauv.R) works out the value of the soils from the [soil map](soil-map.md):
 
-1. Take the average value of the land that satellites show as cropped or in pasture, from the ODT table the county uses.
-2. Count 89% of that land as enrolled farmland, and the rest of the enrolled acres as woods, at the average woodland value of the land that isn't farmed. The 89% comes from the nine counties. Satellites also see lawns, horse pasture and small farms that aren't enrolled.
-3. Take the result away from ODT's average. What's left is homesites and other land that isn't priced by its soil.
+1. **Find the enrolled land.** Ohio's [statewide parcel map](https://ohioparcels-geohio.hub.arcgis.com) marks the parcels that qualify for CAUV. In 53 counties, the marked parcels add up to within 20% of the acres ODT reports.
+2. **See how much of it is farmed.** [0-data/0-cauv-parcels.R](0-data/0-cauv-parcels.R) lays those parcels over the soil map and satellite crop maps.
+3. **Fill in the other counties.** Satellites also see farmed land that isn't in CAUV, and there is more of it where fewer acres are enrolled. Where 80% of a county's land is in CAUV, about 88% of its farmed land is. Where 30% is, it's about 59%. The other counties use this pattern.
+4. **Value it.** Farmed land gets its soil's cropland value and the rest gets the woodland value, from the ODT table the county uses. The farmed share is scaled up by 7%, because auditors count slightly more land as farmed than satellites see.
+5. **Take the result away from ODT's average.** What's left is homesites and other land that isn't priced by its soil.
 
-**How close is it?** Each of the nine counties was estimated without using its own records. The estimates were off by 4% on average, and by 11% at most (Fairfield).
+**How close is it?** Each of the nine counties was estimated without using its own records. The estimates were off by 3% on average, and by 7% at most (Erie). They are less certain where few acres are enrolled and the parcels aren't marked, such as Cuyahoga and Summit.
 
 | County | ODT's average | Soils alone | Not soils |
 |---|---|---|---|
-| Hamilton | $3,331 | $1,370 | 59% |
-| Cuyahoga | $3,799 | $1,573 | 59% |
-| Summit | $3,410 | $1,574 | 54% |
+| Cuyahoga | $3,799 | $682 | 82% |
+| Summit | $3,410 | $1,040 | 70% |
+| Hamilton | $3,331 | $1,233 | 63% |
+| Lake | $2,111 | $870 | 59% |
+| Medina | $2,600 | $1,181 | 55% |
+| Geauga | $2,068 | $944 | 54% |
 | Holmes (records) | $1,919 | $1,032 | 46% |
-| Medina | $2,600 | $1,432 | 45% |
-| Geauga | $2,068 | $1,220 | 41% |
-| Fairfield (records) | $2,915 | $1,761 | 40% |
-| Franklin | $4,070 | $2,511 | 38% |
-| Lake | $2,111 | $1,313 | 38% |
-| Harrison | $699 | $441 | 37% |
-| Tuscarawas (records) | $1,015 | $640 | 37% |
+| Hocking | $966 | $539 | 44% |
+| Franklin | $4,070 | $2,305 | 43% |
+| Stark | $2,466 | $1,428 | 42% |
 
 Most of these counties have small farms, expensive land, or both.
 
 ## Counties that changed how they report
 
 - **Stark, 2019:** CAUV rose from $915 to $1,542 an acre in a year with no new values. Market value rose by the same amount, so about $90 million of land at market price was probably added to both.
-- **Warren, 2020:** the reverse. About $55 million came out of both. Warren's total is now 10% *below* the estimate for its soils, so it may no longer include homesites.
+- **Warren, 2020:** the reverse. About $55 million came out of both. Warren's total is now within 4% of the estimate for its soils, so it may no longer include homesites.
 
 ## Counties below their estimate
 
-Seven counties report less CAUV than the estimate for their soils alone. Union, Ross and Wyandot are within 4%, and Warren is covered above. The other three are in the hills of southern Ohio:
+Thirteen counties report less CAUV than the estimate for their soils. Twelve are within about 8%, close to the largest error in the test above. Most are in the flat northwest, where homesites are a small part of the total. The other is Wyandot, at 11% below, and we haven't checked why.
 
-| County | ODT's average | Soils alone (estimate) | Difference |
-|---|---|---|---|
-| Meigs | $544 | $663 | −18% |
-| Pike | $726 | $847 | −14% |
-| Vinton | $515 | $581 | −11% |
+### Meigs, Vinton and Pike
 
-**In all three, the estimate probably counts too much farmland.** Farmed land is worth several times as much as woods there, so the result depends heavily on how much of each is enrolled.
+Earlier versions of this page showed these three far below their estimates. **The estimates were wrong, not the counties.** They assumed that nearly all of a county's farmed land is in CAUV. In the hills of southern Ohio, much of it isn't, and much of the enrolled land is woods.
 
-- **Meigs:** satellites show 52,000 acres of crops and pasture. Farmers reported 38,500 acres of cropland and pasture in the 2022 Census of Agriculture. ODT's own totals suggest at most about 35,000: Meigs's CAUV has followed its soils closely through six tables since 2010, as if 41% of the enrolled land were farmed. With that share, the estimate is $557, within 3% of ODT's $544.
-- **Pike:** 171,600 acres are enrolled, but the Census counts only 87,500 acres of land in farms, so much of the enrolled land is probably timber. ODT's $726 fits about 50,000 farmed acres. The Census has 57,000 and satellites 71,000. Pike's soils aren't the problem, because 94% of its farmed acres match an ODT soil exactly. Its history can't settle it, because some of its [older acres are wrong](errata-tax-data.md).
-- **Vinton:** the same pattern as Meigs. Satellites show 34,000 acres and the Census 20,400.
-
-So the estimates for these counties are probably too high. We can't tell whether their totals include homesites. That would take the auditors' records, and we found no download for Meigs or Pike.
-
-**The Conservation Reserve Program (CRP) explains some of Pike and Vinton, but not Meigs.** ODT gives land in a federal conservation program the lowest value ($230), but satellites see it as grass, so the estimate can count it as farmland. The county records show auditors do use the low value: Logan has 3,702 acres coded as CRP, and [USDA](https://www.fsa.usda.gov/tools/informational/reports/conservation-statistics/crp) counts 3,776 there in 2025.
-
-| County | CRP acres, 2025 | Share of enrolled land | Gap now | Gap with CRP taken out of farmland |
+| County | Land in CAUV | Farmed share of it | ODT's average | Soils alone (estimate) |
 |---|---|---|---|---|
-| Meigs | 910 | 1% | −18% | −18% |
-| Pike | 6,761 | 4% | −14% | −10% |
-| Vinton | 2,093 | 3% | −11% | −9% |
+| Vinton | 29% | 20% | $515 | $409 |
+| Meigs | 31% | 39% | $544 | $544 |
+| Pike | 61% | 33% | $726 | $792 |
 
-Pike's CRP nearly doubled between 2020 and 2023 (3,494 to 6,441 acres), which is also when its gap opened: it was only about 3% on the 2020 table. The estimates in `county_cauv.csv` don't take CRP out, because doing so made them slightly worse in the nine counties with records (off by 4.2% on average instead of 3.6%).
+- **Vinton's CAUV land is mostly timber.** The state's map marks 65% of the acres in its CAUV parcels as timber, and satellites see crops or pasture on only 19%. ODT's total is now 26% above the soils, which leaves room for homesites, as in other counties. The marked parcels cover 81% of the acres that ODT reports.
+- **Meigs doesn't mark its CAUV parcels,** so its farmed share comes from the pattern in other counties. Two other sources fit it. ODT's own totals since 2010 behave as if 41% of the enrolled land is farmed (see the history check below). And it implies about 34,000 farmed acres in CAUV, a little under the 38,500 acres of cropland and pasture that farmers reported for the whole county in the 2022 Census of Agriculture. Its soils are probably worth $505–$590 an acre, or about $445 if it's more like Vinton. So we can't tell whether its total includes homesites.
+- **Pike** is 8% below. The Conservation Reserve Program (CRP) could explain most of that. ODT gives land in federal conservation programs the lowest value ($230), but satellites see it as grass, so the estimate can count it as farmland. Pike has 6,761 acres in CRP ([USDA](https://www.fsa.usda.gov/tools/informational/reports/conservation-statistics/crp), 2025), or 4% of its enrolled land. If all of it is counted as farmland, taking it out lowers the estimate to about $735. Meigs has only 910 acres. The county records show that auditors do use the low value: Logan has 3,702 acres coded as CRP, and USDA counts 3,776 there. Some of Pike's [older acres are also wrong](errata-tax-data.md) in ODT's table.
 
-*The history check* is in [3-proj/county_cauv_history.csv](3-proj/county_cauv_history.csv). Each new ODT table changes farmed land and woods by different amounts, so the way a county's total moves shows how much of each it has. In the nine counties with records, it came within 0.08 of the farmed share in five. In the others it was 0.13 to 0.51 too high, the most where homesites are a large part of the total. It was never too low. Using Census acres for every county instead of satellites was tried too, but it made the estimates worse (off by 12% on average).
+*The history check* is in [3-proj/county_cauv_history.csv](3-proj/county_cauv_history.csv). Each new ODT table changes farmed land and woods by different amounts, so the way a county's total moves shows how much of each it has. In the nine counties with records, it came within 0.08 of the farmed share in five. In the others it was 0.13 to 0.50 too high, the most where homesites are a large part of the total.
 
 ## Something to ask Clinton County
 
@@ -139,4 +130,4 @@ Other sources found in December 2026, for anyone who wants to add a county:
 | [Medina](https://medinacountyauditor.org/download-data.htm) | Appraisal records | The site's security certificate had expired |
 | [Greene](https://gis.greenecountyohio.gov/webgis2/rest/services/PAS/LandUse/MapServer/1) | A map of homesites, woods and cropland made for CAUV | No soils or values. It could be laid over the soil map |
 
-Medina and Stark would be the most useful to add, because their totals are far above their soils and they can only be estimated so far. For Pike, Meigs and Gallia we found only pages for looking up one parcel at a time.
+Medina and Stark would be the most useful to add, because their totals are far above their soils and they can only be estimated so far. For Pike, Meigs and Gallia we found only pages for looking up one parcel at a time. The state's parcel map has no soils or values, but it would improve the estimates if more counties marked their CAUV parcels, Meigs among them.

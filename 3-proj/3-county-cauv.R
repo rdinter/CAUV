@@ -1,5 +1,6 @@
 # How much of each county's CAUV total comes from its soils?
-# Run 0-data/0-county-soils.R and 1-tidy/1-tidy-soil-match.R first.
+# Run 0-data/0-county-soils.R, 0-data/0-cauv-parcels.R and
+#  1-tidy/1-tidy-soil-match.R first.
 #
 # ODT reports the total CAUV of every county (pd32), but the total includes
 #  homesites, which are valued at market price. Nine counties publish records that
@@ -16,6 +17,7 @@ library("tidyverse")
 soil_match   <- read_rds("1-tidy/soils/soil_match.rds")
 cauv         <- read_rds("0-data/soils/cauv_soils.rds")
 county_parts <- read_rds("0-data/soils/county_cauv_parts.rds")
+parcel_soils <- read_rds("0-data/soils/cauv_parcel_soils.rds")
 pd32         <- read_csv("0-data/odt/pd32.csv", show_col_types = FALSE)
 
 latest <- max(pd32$year)
@@ -45,33 +47,97 @@ recorded <- county_parts |>
 
 # ---- soils --------------------------------------------------------------
 
+land <- soil_match |>
+  mutate(county = str_to_lower(county),
+         farmed = acres_cropped + acres_hay_pasture,
+         not_farmed = pmax(acres - farmed, 0)) |>
+  select(county, mukey, farmable, id, farmed, not_farmed)
+
+# The land inside CAUV parcels, for the counties that mark them on the state's
+#  parcel map (0-data/0-cauv-parcels.R). Use a county only if its marked parcels
+#  add up to about the acres that ODT reports.
+parcel_land <- parcel_soils |>
+  group_by(county) |>
+  mutate(mapped = sum(acres_cropped + acres_hay_pasture + acres_other)) |>
+  ungroup() |>
+  inner_join(select(enrolled, county, acres), by = "county") |>
+  filter(between(mapped / acres, 0.8, 1.2)) |>
+  left_join(distinct(select(soil_match, mukey, farmable, id), mukey,
+                     .keep_all = TRUE), by = "mukey") |>
+  transmute(county, mukey, farmable, id, mapped,
+            farmed = acres_cropped + acres_hay_pasture,
+            not_farmed = acres_other)
+
 # The average value of the land that satellites see as farmed, and of the rest as
 #  woods, for each county and table. The two are averaged over different land:
 #  in southern Ohio the farms are in the valleys and the woods are on the hills,
 #  which are worth much less. (Tables from 2024 on have one value for all woods.)
-county_soils <- soil_match |>
-  filter(farmable %in% c("cropland", "pasture or woodland", "too steep")) |>
-  mutate(county = str_to_lower(county),
-         farmed = acres_cropped + acres_hay_pasture,
-         not_farmed = pmax(acres - farmed, 0)) |>
-  select(county, farmable, id, farmed, not_farmed) |>
-  inner_join(select(cauv, id, value_year = year, cropland, woodland),
-             by = "id", relationship = "many-to-many") |>
-  # ODT's older tables have no value for a few soils
-  filter(!is.na(cropland), !is.na(woodland)) |>
-  mutate(cropland = if_else(farmable == "too steep", 350, cropland)) |>
-  group_by(county, value_year) |>
-  summarise(farmed_acres = sum(farmed),
-            farmed_value = weighted.mean(cropland, farmed),
-            wooded_value = weighted.mean(woodland, not_farmed), .groups = "drop") |>
-  inner_join(enrolled, by = "county")
-
-# Satellites see more farmed land than is enrolled, such as lawns, horse pasture
-#  and small farms. So only part of it is counted. The share comes from
-#  the counties with records.
-estimate <- function(data, part) {
+average_value <- function(data) {
   data |>
-    mutate(farmed_share = pmin(part * farmed_acres / acres, part),
+    filter(farmable %in% c("cropland", "pasture or woodland", "too steep")) |>
+    inner_join(select(cauv, id, value_year = year, cropland, woodland),
+               by = "id", relationship = "many-to-many") |>
+    # ODT's older tables have no value for a few soils
+    filter(!is.na(cropland), !is.na(woodland)) |>
+    mutate(cropland = if_else(farmable == "too steep", 350, cropland)) |>
+    group_by(county, value_year) |>
+    summarise(farmed_acres = sum(farmed),
+              farmed_value = weighted.mean(cropland, farmed),
+              wooded_value = weighted.mean(woodland, not_farmed),
+              .groups = "drop")
+}
+
+county_soils <- average_value(land) |>
+  inner_join(enrolled, by = "county") |>
+  # How much of the county's land is in CAUV
+  left_join(land |>
+              filter(farmable != "not soil") |>
+              group_by(county) |>
+              summarise(enrolled_share = sum(farmed + not_farmed)),
+            by = "county") |>
+  mutate(enrolled_share = acres / enrolled_share)
+
+parcel_values <- average_value(parcel_land) |>
+  left_join(distinct(parcel_land, county, mapped), by = "county") |>
+  transmute(county, value_year, parcel_share = farmed_acres / mapped,
+            parcel_farmed_value = farmed_value,
+            parcel_wooded_value = wooded_value)
+
+county_soils <- left_join(county_soils, parcel_values,
+                          by = c("county", "value_year"))
+
+# ---- enrollment ---------------------------------------------------------
+
+# Satellites also see farmed land that isn't in CAUV, such as small farms and
+#  horse pasture. The fewer acres a county has in CAUV, the more of its farmed
+#  land is left out. This line, from the counties with marked parcels, gives the
+#  share of farmed land that's enrolled in the counties without them.
+marked <- county_soils |>
+  filter(!is.na(parcel_share)) |>
+  group_by(county) |>
+  slice_max(value_year) |>
+  ungroup() |>
+  mutate(farmed_enrolled = parcel_share * acres / farmed_acres)
+enrollment_line <- lm(log(farmed_enrolled) ~ log(enrolled_share), marked)
+cat("Counties with marked CAUV parcels:", nrow(marked), "\n")
+cat("Farmed land enrolled, where 30, 50 and 80 percent of all land is:",
+    round(exp(predict(enrollment_line,
+                      tibble(enrolled_share = c(0.3, 0.5, 0.8)))), 2), "\n")
+
+county_soils <- county_soils |>
+  mutate(line_share = exp(predict(enrollment_line, county_soils)) *
+           farmed_acres / acres,
+         basis = if_else(is.na(parcel_share), "estimate", "parcel map"),
+         seen_share   = coalesce(parcel_share, line_share),
+         farmed_value = coalesce(parcel_farmed_value, farmed_value),
+         wooded_value = coalesce(parcel_wooded_value, wooded_value))
+
+# Auditors count a little more land as farmed than satellites see, so the share
+#  is scaled up. The scale comes from the counties with records. No county is
+#  given a higher share than the highest one in the records.
+estimate <- function(data, scale, highest) {
+  data |>
+    mutate(farmed_share = pmin(scale * seen_share, highest),
            soil_value   = farmed_share * farmed_value +
              (1 - farmed_share) * wooded_value)
 }
@@ -80,47 +146,53 @@ test_counties <- county_soils |>
   inner_join(select(recorded, county, value_year, actual_share = farmed_share,
                     actual = soil_value), by = c("county", "value_year"))
 
-best_part <- function(data) {
-  optimize(function(part) {
-    sum((log(estimate(data, part)$soil_value) - log(data$actual))^2)
-  }, c(0.5, 1.2))$minimum
+best_scale <- function(data) {
+  optimize(function(scale) {
+    fitted <- estimate(data, scale, max(data$actual_share))
+    sum((log(fitted$soil_value) - log(data$actual))^2)
+  }, c(0.7, 1.4))$minimum
 }
 
 # ---- test ---------------------------------------------------------------
 
-# Leave each county out, work out the share from the other eight, and see how
+# Leave each county out, work out the scale from the other eight, and see how
 #  close the estimate comes
 county_test <- map(test_counties$county, function(x) {
-  part <- best_part(filter(test_counties, county != x))
-  estimate(filter(test_counties, county == x), part)
+  others <- filter(test_counties, county != x)
+  estimate(filter(test_counties, county == x), best_scale(others),
+           max(others$actual_share))
 }) |>
   bind_rows() |>
-  transmute(county, value_year, actual = round(actual),
+  transmute(county, value_year, basis, actual = round(actual),
             estimate = round(soil_value), error = estimate / actual - 1,
             actual_share = round(actual_share, 2),
             farmed_share = round(farmed_share, 2))
-part <- best_part(test_counties)
-cat("Share of farmed land counted:", round(part, 3), "\n")
+scale   <- best_scale(test_counties)
+highest <- max(test_counties$actual_share)
+cat("Scale:", round(scale, 3), " Highest farmed share:", round(highest, 2), "\n")
 cat("\nEstimates for the counties with records, each made without its own",
     "record:\n")
 print(as.data.frame(mutate(county_test, error = round(error, 3))))
-cat("Average error, either way:", round(100 * mean(abs(county_test$error))),
-    "percent\n")
+cat("Average error, either way:",
+    round(100 * mean(abs(county_test$error)), 1), "percent\n")
 
 # ---- estimate -----------------------------------------------------------
 
 county_cauv <- county_soils |>
   inner_join(last_update, by = c("county", "value_year")) |>
-  estimate(part) |>
+  estimate(scale, highest) |>
   # Use the record where there is one for the same table
-  left_join(select(recorded, county, value_year, recorded_value = soil_value),
+  left_join(select(recorded, county, value_year, recorded_value = soil_value,
+                   recorded_share = farmed_share),
             by = c("county", "value_year")) |>
-  mutate(source = if_else(is.na(recorded_value), "estimate", "county records"),
+  mutate(source = if_else(is.na(recorded_value), basis, "county records"),
          soil_value = coalesce(recorded_value, soil_value),
+         farmed_share = coalesce(recorded_share, farmed_share),
          reported_value = reported / acres,
          other_value = reported_value - soil_value,
          soil_share = soil_value / reported_value) |>
   transmute(county, year = latest, value_year, acres = round(acres),
+            farmed_share = round(farmed_share, 2),
             reported_value = round(reported_value),
             soil_value = round(soil_value), other_value = round(other_value),
             soil_share = round(soil_share, 3), source) |>

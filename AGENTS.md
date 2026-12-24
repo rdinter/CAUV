@@ -47,6 +47,7 @@ targets::tar_outdated()   # what would rerun, without running it
 | Non-land costs | `0-data/osu_budget/osu_budgets - R.csv` | OSU Extension crop budgets (Excel) | `0-data/0-osu-budgets.R` (add each year's final file names). See `0-data/osu_budget/README.md` |
 | Soil database | `0-soil-db.R` | NRCS, through `soilDB` | Automatic |
 | Crops grown on each soil | `0-soil-grid.R` | NRCS soil map and USDA Cropland Data Layer | Automatic, but slow (about 10 minutes). Not part of `automated.R` |
+| Which land is in CAUV | `0-cauv-parcels.R` | Ohio's statewide parcel map | Automatic, but slow (about 15 minutes). Run `0-soil-grid.R` first. Not part of `automated.R` |
 | County auditors' soil records | `0-county-soils.R` | Nine auditors' public download pages | Automatic. Not part of `automated.R`. The files change nightly, and `value_year` in the script must be updated when a county moves to a new table |
 
 ## Setup
@@ -94,7 +95,7 @@ Quick Stats sits behind a gateway that blocks bursts of requests with HTTP 403, 
 13. **ODT's explainers contain errors.** These include typos, internal contradictions, undocumented rounding and silently restated history. Record every one found on [errata.md](errata.md), a public site page, with the PDF and page. When tables disagree, use the value ODT's sample calculation actually applies. Errors in ODT's property tax tables (the `0-odt-*.R` data) go on a separate page, [errata-tax-data.md](errata-tax-data.md), with the tax year, county and table. Keep those numbers as ODT published them.
 
 14. **The soil match is separate from the pipeline.** `1-tidy/1-tidy-soil-match.R` matches NRCS's map units to ODT's soils by name ([soil-map.md](soil-map.md)), and isn't part of `automated.R`. Rerun it when ODT publishes a new table, then run `tests/validate-soil-match.R` and `3-proj/3-county-cauv.R`. The crop maps come from a USDA server whose 2024 and 2025 layers were placeholders in December 2026. `0-soil-grid.R` stops if it gets one.
-15. **ODT's county CAUV totals include homesites at market price.** Don't treat `cauv / acres_cauv` from `pd32` as the value of farmland. `3-proj/county_cauv.csv` has the soils alone, from county records where there are any and estimated elsewhere. The estimates run high in the wooded counties of southern Ohio (Meigs, Pike, Vinton). See [county-cauv.md](county-cauv.md). County records have owners' names: never commit them, only totals by soil or county.
+15. **ODT's county CAUV totals include homesites at market price.** Don't treat `cauv / acres_cauv` from `pd32` as the value of farmland. `3-proj/county_cauv.csv` has the soils alone, from county records where there are any and estimated elsewhere. The estimates use the CAUV parcels marked on the state's parcel map (`0-data/0-cauv-parcels.R`), and are less certain in the counties that don't mark theirs (`source` is `estimate`). See [county-cauv.md](county-cauv.md). County records have owners' names: never commit them, only totals by soil or county.
 
 ## Status (December 2026)
 
