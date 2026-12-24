@@ -1,0 +1,95 @@
+local,osu_file
+0-data/osu_budget/raw/corn/consistent/corn-2003.xls,corn-conv.xls
+0-data/osu_budget/raw/corn/consistent/corn-2005.xls,corn-con.xls
+0-data/osu_budget/raw/corn/consistent/corn-2006.xls,corn-con-06Final.xls
+0-data/osu_budget/raw/corn/consistent/corn-2007.xls,corn-con-07.xls
+0-data/osu_budget/raw/corn/consistent/corn-2008.xls,corn-con08-NH3.xls
+0-data/osu_budget/raw/corn/consistent/corn-2009.xls,corn-con2009.xls
+0-data/osu_budget/raw/corn/consistent/corn-2010.xls,corn-con2010 May7.xls
+0-data/osu_budget/raw/corn/consistent/corn-2011.xls,corn-con2011.xls
+0-data/osu_budget/raw/corn/consistent/corn-2012.xls,corn-con2012 April26.xls
+0-data/osu_budget/raw/corn/consistent/corn-2013.xlsx,cornproduction2013.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2014.xlsx,cornproduction2014.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2015.xlsx,cornproduction2015.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2016.xlsx,cornproduction2016.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2017.xlsx,cornproductionMay2017.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2018.xlsx,Corn-con2018 May1.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2019-first.xlsx,corn-con2019.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2019.xlsx,corn-con2019 May2.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2020.xlsx,corn-con2020 May10.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2021.xlsx,corn-con2021 May19.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2022-dec.xlsx,corn-con2022 Dec9.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2022-mar.xlsx,corn-con2022 Mar4.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2022-nov.xlsx,corn-con2022 Nov10.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2022.xlsx,corn-con2022 May16.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2023-first.xlsx,corn-con2023 Oct21.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2023.xlsx,corn-con2023 Final.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2024.xlsx,corn-con2024 May8_0.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2025-first.xlsx,corn-con2025 Oct27.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2025.xlsx,corn-con2025 May14_0.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2026-first.xlsx,corn-con2026 Sept19.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2026-oct.xlsx,corn-con2026 Oct27A.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2026.xlsx,corn-con2026 May27.xlsx
+0-data/osu_budget/raw/corn/consistent/corn-2027-first.xlsx,corn-con2027 Dec10.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2003.xls,soy-con(1).xls
+0-data/osu_budget/raw/soybeans/consistent/soy-2005.xls,soy-con.xls
+0-data/osu_budget/raw/soybeans/consistent/soy-2006.xls,soy-rr-no-06Final.xls
+0-data/osu_budget/raw/soybeans/consistent/soy-2007.xls,soy-rr-no-07.xls
+0-data/osu_budget/raw/soybeans/consistent/soy-2008.xls,soy-rr-no08.xls
+0-data/osu_budget/raw/soybeans/consistent/soy-2009.xls,soy-rr-no2009.xls
+0-data/osu_budget/raw/soybeans/consistent/soy-2010.xls,soy-rr-no2010 May7.xls
+0-data/osu_budget/raw/soybeans/consistent/soy-2011.xls,soy-rr-no2011 May24.xls
+0-data/osu_budget/raw/soybeans/consistent/soy-2012.xls,soy-rr-no2012 April26.xls
+0-data/osu_budget/raw/soybeans/consistent/soy-2013.xlsx,soyrr2013.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2014.xlsx,soyrr2014.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2015.xlsx,soyrr2015.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2016.xlsx,soyrr2016.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2017.xlsx,soyrrMay2017.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2018-first.xlsx,Soy-rr-no2018 Sept15.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2018.xlsx,Soy-rr-no2018 May1.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2019-first.xlsx,soy-rr-no2019.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2019.xlsx,soy-rr-no2019 May2.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2020.xlsx,soy-rr-no2020 May10.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2021.xlsx,soy-rr-no2021 May19.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2022-dec.xlsx,soy-rr-no2022 Dec9.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2022-mar.xlsx,soy-rr-no2022 Mar4.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2022-nov.xlsx,soy-rr-no2022 Nov10.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2022.xlsx,soy-rr-no2022 May16.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2023-first.xlsx,soy-rr-no2023 Oct21.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2023.xlsx,soy-rr-no2023 Final.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2024.xlsx,soy-rr-no2024 May8.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2025-first.xlsx,soy-no2025 Oct27.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2025.xlsx,soy-no2025 May14_0.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2026-first.xlsx,soy-no2026 Sept19.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2026-oct.xlsx,soy-no2026 Oct27A.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2026.xlsx,soy-con2026 May27.xlsx
+0-data/osu_budget/raw/soybeans/consistent/soy-2027-first.xlsx,soy-con2027 Dec10.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2003.xls,wheat(1).xls
+0-data/osu_budget/raw/wheat/consistent/wheat-2005.xls,wheat.xls
+0-data/osu_budget/raw/wheat/consistent/wheat-2006.xls,wheat-06Final.xls
+0-data/osu_budget/raw/wheat/consistent/wheat-2007.xls,wheat-07.xls
+0-data/osu_budget/raw/wheat/consistent/wheat-2008.xls,wheat08.xls
+0-data/osu_budget/raw/wheat/consistent/wheat-2009.xls,wheat-con2009.xls
+0-data/osu_budget/raw/wheat/consistent/wheat-2010.xls,wheat-con2010 Mar1.xls
+0-data/osu_budget/raw/wheat/consistent/wheat-2011.xls,wheat-con2011 1024.xls
+0-data/osu_budget/raw/wheat/consistent/wheat-2012.xls,wheat-con2012 April26.xls
+0-data/osu_budget/raw/wheat/consistent/wheat-2013.xlsx,wheatproduction2013.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2014.xlsx,wheatproduction2014.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2015.xlsx,wheatproduction2015.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2016.xlsx,wheatproduction2016.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2017.xlsx,wheatproductionMay2017.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2018.xlsx,wheat-con 2018 May1A.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2019.xlsx,wheat-con 2019 May2.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2020.xlsx,wheat-con 2020 May10.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2021.xlsx,wheat-con 2021 May19.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2022-dec.xlsx,wheat-con 2022 Dec9.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2022.xlsx,wheat-con 2022 Oct31 May16.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2023-first.xlsx,wheat-con 2023 Oct21.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2023.xlsx,wheat-con 2023 Final.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2024.xlsx,wheat-con 2024 Oct31 May8.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2025-first.xlsx,wheat-con 2025 Oct27.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2025.xlsx,wheat-con 2025 May14_1.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2026-first.xlsx,wheat-con 2026 Sept19.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2026-oct.xlsx,wheat-con 2026 Oct27_0.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2026.xlsx,wheat-con 2026 May27.xlsx
+0-data/osu_budget/raw/wheat/consistent/wheat-2027-first.xlsx,wheat-con 2027 Dec10.xlsx

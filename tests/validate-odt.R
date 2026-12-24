@@ -10,7 +10,8 @@
 #
 # Outputs: tests/validate-odt-summary.csv (match rates by year),
 #  tests/validate-odt-soils.csv (every soil and year; ignored by git).
-#  Fails if any year reproduces fewer than 99% of ODT's values exactly.
+#  Fails if any year reproduces fewer than 99% of ODT's values exactly. A
+#  soil whose value can't be calculated counts as a miss.
 #  Run from the repository root.
 
 library("tidyverse")
@@ -42,16 +43,26 @@ write_csv(select(calc, id, year, prod_index, org_soil, cropland, calc,
                  corn_yield, soy_yield, wheat_yield),
           "tests/validate-odt-soils.csv")
 
-summary <- calc |>
-  # Three soils added in 2021 have no 1984 yields
-  filter(!is.na(diff)) |>
+# Three soils added in 2021 have no 1984 yields, so they can't be checked.
+#  Any other soil without a calculated value is a problem (for example, a
+#  soil name ODT changed, so it no longer matches its 1984 yields).
+no_yields <- c("HENNEPIN-ALEXANDRIASIL18-25SW", "MINSTERSICL0-1SVP",
+               "MINSTER,T-SUBSTSICL0-1SVP")
+checked <- filter(calc, !(id %in% no_yields))
+missing <- filter(checked, is.na(diff))
+if (nrow(missing) > 0) {
+  cat("Soils with no calculated value (counted as misses):\n")
+  print(count(missing, year, name = "soils"), n = Inf)
+}
+
+summary <- checked |>
   group_by(year) |>
   summarise(soils         = n(),
-            exact         = mean(diff == 0),
-            within_10     = mean(abs(diff) <= 10),
-            within_1pc    = mean(abs(diff) <= 0.01 * cropland),
-            median_diff   = median(diff),
-            mean_abs_diff = mean(abs(diff)),
+            exact         = mean(!is.na(diff) & diff == 0),
+            within_10     = mean(!is.na(diff) & abs(diff) <= 10),
+            within_1pc    = mean(!is.na(diff) & abs(diff) <= 0.01 * cropland),
+            median_diff   = median(diff, na.rm = TRUE),
+            mean_abs_diff = mean(abs(diff), na.rm = TRUE),
             .groups = "drop")
 
 print(summary, n = Inf)

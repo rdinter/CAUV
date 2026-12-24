@@ -77,8 +77,9 @@ wood <- read_rds("0-data/soils/cauv_soils.rds") |>
 summary <- wood |>
   group_by(year) |>
   summarise(soils         = n(),
-            exact         = mean(diff == 0),
-            mean_abs_diff = mean(abs(diff)),
+            # A soil with no calculated value counts as a miss
+            exact         = mean(!is.na(diff) & diff == 0),
+            mean_abs_diff = mean(abs(diff), na.rm = TRUE),
             .groups = "drop")
 
 print(summary, n = Inf)

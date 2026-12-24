@@ -13,9 +13,9 @@ In addition, there are folders which have data that are not available to downloa
 
 <!--- - `ODT` - data related to taxation on different types of properties across counties in Ohio. --->
 - [ohio](ohio/) - data related to agricultural prices, yields, and acreage related to crops in Ohio.
-- [osu_budget](osu_budget/) - data on costs of operation from the extension offices at The Ohio State University. Due to the structure of the [website hosting](https://farmoffice.osu.edu/farm-management-tools/farm-budgets) these files, it is not feasible to automate downloading and therefore these are manually downloaded with the file naming convention of "crop-YEAR.xls" under the raw/crop/consistent folder. And because the format of each excel file changes randomly, the values must be manually put together into the "osu_budgets.csv" file.
-    - For future years, the format of the [osu_budgets - R.csv](osu_budget/osu_budgets - R.csv) and [osu_budgets - odt values.csv](osu_budget/osu_budgets - odt values.csv) files should be followed for filling out information on each crop -- see below.
-    - Description of each variable used can be found in the [README](osu_budget) file and used as a guideline for adding new data for future budgets.
+- [osu_budget](osu_budget/) - The Ohio State University Extension's crop budgets. [0-osu-budgets.R](0-osu-budgets.R) downloads the spreadsheets and writes [osu_budgets - R.csv](osu_budget/osu_budgets%20-%20R.csv), so don't edit that file by hand: the script overwrites it.
+    - To add a year, add OSU's file names to `budget_files` (final budgets) or `estimate_files` (earlier versions) in the script.
+    - The [README](osu_budget/README.md) in the folder describes each variable and the steps for a new year.
 - [soils](soils/) - previous official values for CAUV across every soil type and downloaded data from ODT
     - [offline](soils/offline/) - data not available for downloading online (currently ignored)
     - [raw](soils/raw/) - data that has been downloaded through R scripts

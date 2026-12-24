@@ -73,9 +73,11 @@ calculating the prices component of CAUV. If the missing year ends up
 with extremely high price, then that value will be omitted and the
 previous 6 years of data (minus the lowest price) are then averaged. The
 reverse can be said if the missing year ends up with extremely low
-price. Therefore, for each tax year we can have an upper bound and a
-lower bound. In addition, we construct what we “expect” to be the prices
-based on carrying forward the previous year’s values in place.
+price. Therefore, we can have an upper bound and a lower bound one year
+ahead. Further ahead, more than one year is missing and the “low” and
+“high” columns change only the newest one, so actual values can fall
+outside them. In addition, we construct what we “expect” to be the
+prices based on carrying forward the previous year’s values in place.
 
 Our current expectations for the prices of corn, soybeans, and wheat in
 the CAUV formula, using ODT’s figures through tax year 2026.

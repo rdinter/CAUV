@@ -170,7 +170,8 @@ budgets <- list(
   tar_target(osu_budgets,
              run_script(budgets_script,
                         c("0-data/osu_budget/osu_budgets - R.csv",
-                          "0-data/osu_budget/osu_budgets - estimates.csv"),
+                          "0-data/osu_budget/osu_budgets - estimates.csv",
+                          "0-data/osu_budget/osu_budgets - downloads.csv"),
                         osu_raw, osu_adjustments),
              format = "file"),
   stage_output("osu_finals", "osu_budgets",
@@ -209,7 +210,7 @@ calc <- list(
              run_script(caprate_script,
                         c(both("2-calc/cap/ohio_forecast_caprate"),
                           "2-calc/cap/caprate_check.csv"),
-                        tidy_caprate),
+                        tidy_caprate, cauv_years_r, proj_years),
              format = "file"),
   tar_target(calc_nonland,
              run_script(nonland_script,
@@ -274,9 +275,10 @@ proj <- list(
       file.path("3-proj/figures",
                 paste0("cauv_expected_projections_", span, ".png"))))),
     format = "file"),
-  # Fills in the projections table in README.md
+  # Fills in the projections section of README.md
   tar_target(readme,
-             run_script(readme_script, "README.md", projection),
+             run_script(readme_script, "README.md", projection,
+                        odt_values, cauv_years_r, proj_years),
              format = "file")
 )
 

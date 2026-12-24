@@ -24,7 +24,7 @@ targets::tar_outdated()   # what would rerun, without running it
 - Files are compared by content, so a timestamp-only change (`touch`) reruns nothing.
 - The download scripts (stage 0) call NASS, ODT and ERS, so they are left out unless you opt in with `Rscript automated.R --download` or `Sys.setenv(CAUV_DOWNLOAD = "true")`. With downloads on, they run on every `tar_make()`.
 - `tests/validate-odt.R` must pass before the projection runs.
-- The `page_*` targets re-render the component pages (`nonland.md`, `prices.md`, `rotation.md`, `yields.md`, `caprate.md`) when the page's `.Rmd`, its `2-calc/` script or that script's outputs change. Edit the `.Rmd`, never the `.md`. They need pandoc and are left out if it isn't found. The `readme` target (`3-proj/3-readme.R`) fills in the projections table in `README.md`. The numbers in the paragraph below that table are typed by hand, so check them when the projections change.
+- The `page_*` targets re-render the component pages (`nonland.md`, `prices.md`, `rotation.md`, `yields.md`, `caprate.md`) when the page's `.Rmd`, its `2-calc/` script or that script's outputs change. Edit the `.Rmd`, never the `.md`. They need pandoc and are left out if it isn't found. The `readme` target (`3-proj/3-readme.R`) fills in the projections section of `README.md` (heading, table, cap rates and file links). The dated notes below that section are typed by hand, so rewrite them when the projections change.
 - The `{targets}` store and the stage logs are in `_targets/` (ignored by git; logs in `_targets/user/logs/`).
 
 | Stage | Folder | What it does |

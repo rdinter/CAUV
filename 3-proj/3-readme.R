@@ -1,15 +1,26 @@
-# Keep the projections table in README.md current. This script fills in the
-#  table from the averages that 3-projection.R saves, so nobody has to type
-#  the numbers. The rest of README.md is left alone.
+# Keep the projections section of README.md current. This script writes the
+#  heading, the table, the cap rates and the file links from the results that
+#  3-projection.R saves, so nobody has to type them. The rest of README.md is
+#  left alone.
 
 # ---- start --------------------------------------------------------------
 
 library("tidyverse")
+source("R/cauv-years.R")
 
-readme  <- "README.md"
+readme <- "README.md"
+years  <- cauv_proj_years()
+first  <- min(years)
+last   <- max(years)
+
 summary <- read_csv("3-proj/future/projections_summary.csv",
                     show_col_types = F) |>
   filter(indx == "avg_cauv")
+
+inputs_file <- paste0("3-proj/future/projections_inputs_", first, "-", last,
+                      ".csv")
+soils_file  <- paste0("3-proj/future/projections_", first, "-", last, ".csv")
+inputs      <- read_csv(inputs_file, show_col_types = F)
 
 # ---- table --------------------------------------------------------------
 
@@ -28,21 +39,51 @@ projected <- summary |>
   mutate(row = paste0("| ", year, " | ", low, " | ", expected, " | ",
                       high, " |"))
 
-new_table <- c("| Tax year | Low | Expected | High |",
-               "|---------:|----:|---------:|-----:|",
-               published$row, projected$row)
+# ---- text ---------------------------------------------------------------
+
+percent <- function(x) scales::percent(x, accuracy = 0.1)
+
+cap_published <- read_csv("0-data/odt/odt_values_used.csv",
+                          show_col_types = F) |>
+  filter(tax_year == published$year) |>
+  pull(cap_rate_odt)
+cap_last <- inputs |>
+  filter(scenario == "expected", year == last) |>
+  pull(cap_rate)
+
+link <- function(path) paste0("[", path, "](", path, ")")
+
+section <- c(
+  paste0("## Current projections: tax years ", first, " to ", last),
+  "",
+  paste0("Based on data through tax year ", published$year, ". Average ",
+         "value per acre of cropland across Ohio's soils:"),
+  "",
+  "| Tax year | Low | Expected | High |",
+  "|---------:|----:|---------:|-----:|",
+  published$row,
+  projected$row,
+  "",
+  paste0("The capitalization rate goes from ", percent(cap_published),
+         " in ", published$year, " to ", percent(cap_last), " in ", last,
+         " in the expected scenario."),
+  "",
+  paste0("- Projections for each soil: ", link(soils_file)),
+  paste0("- Averages by soil productivity index, published and projected: ",
+         link("3-proj/future/projections_summary.csv")),
+  paste0("- Inputs used for each scenario: ", link(inputs_file)))
 
 # ---- write --------------------------------------------------------------
 
-# The table sits between two comments in README.md, which don't show up on
+# The section sits between two comments in README.md, which don't show up on
 #  the website. Replace whatever is between them.
 text  <- read_lines(readme)
-start <- which(text == "<!-- projections table: start -->")
-end   <- which(text == "<!-- projections table: end -->")
+start <- which(text == "<!-- projections: start -->")
+end   <- which(text == "<!-- projections: end -->")
 if (length(start) != 1 || length(end) != 1 || start > end) {
   stop("README.md needs one start and one end comment around its ",
-       "projections table")
+       "projections section")
 }
 
-write_lines(c(text[1:start], "", new_table, "", text[end:length(text)]),
+write_lines(c(text[1:start], "", section, "", text[end:length(text)]),
             readme)

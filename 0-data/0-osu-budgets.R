@@ -120,16 +120,47 @@ downloads <- bind_rows(budget_files, estimate_files) |>
 walk(unique(dirname(downloads$local)), dir.create, showWarnings = F,
      recursive = T)
 
-walk2(downloads$url, downloads$local, function(x, file_name) {
-  if (!file.exists(file_name)) {
-    Sys.sleep(1)
-    tryCatch(download.file(x, file_name, mode = "wb", quiet = T),
-             error = function(e) {
-               if (file.exists(file_name)) file.remove(file_name)
-               warning("Could not download ", x, ": ", conditionMessage(e))
-             })
-  }
-})
+# The copies in raw/ are named by crop and year, so "osu_budgets -
+#  downloads.csv" records which of OSU's files each one is. If the name in
+#  budget_files changes (OSU posted a corrected budget), the new file is
+#  downloaded over the old copy. If a download fails, the old copy stays and
+#  the script warns.
+record_file <- paste0(local_dir, "/osu_budgets - downloads.csv")
+record <- if (file.exists(record_file)) {
+  read_csv(record_file, show_col_types = F)
+} else {
+  tibble(local = character(), osu_file = character())
+}
+
+downloads <- downloads |>
+  select(local, osu_file = file, url) |>
+  left_join(rename(record, saved_file = osu_file), by = "local") |>
+  mutate(have = file.exists(local) &
+           (is.na(saved_file) | saved_file == osu_file))
+
+get_budget <- function(url, local) {
+  Sys.sleep(1)
+  temp <- tempfile()
+  tryCatch({
+    download.file(url, temp, mode = "wb", quiet = T)
+    file.copy(temp, local, overwrite = T)
+  }, error = function(e) {
+    warning("Could not download ", url, ": ", conditionMessage(e),
+            call. = F)
+    FALSE
+  })
+}
+to_get <- which(!downloads$have)
+downloads$have[to_get] <- map2_lgl(downloads$url[to_get],
+                                   downloads$local[to_get], get_budget)
+
+# Record what is now in raw/ (a failed update keeps its old entry)
+downloads |>
+  mutate(osu_file = ifelse(have, osu_file, saved_file)) |>
+  filter(!is.na(osu_file)) |>
+  select(local, osu_file) |>
+  arrange(local) |>
+  write_csv(record_file)
 
 # ---- functions ----------------------------------------------------------
 

@@ -3,7 +3,8 @@
 # Input:  1-tidy/cap/ohio_caprate.rds (from 0-data/cap_rate/capitalization_rate.csv)
 # Output: 2-calc/cap/ohio_forecast_caprate.{csv,rds}: one row per year, with
 #           ODT's values (*_odt), the reconstruction (*_cauv), and expected,
-#           low-value and high-value projections for the next three tax years
+#           low-value and high-value projections for the projected tax years
+#           (R/cauv-years.R)
 #         2-calc/cap/caprate_check.csv: reconstruction against ODT's published
 #           cap rates
 #
@@ -30,6 +31,7 @@ suppressPackageStartupMessages({
   library("tidyverse")
   library("zoo")
 })
+source("R/cauv-years.R")
 
 local_dir <- "2-calc"
 cap       <- paste0(local_dir, "/cap")
@@ -37,7 +39,6 @@ if (!file.exists(cap)) dir.create(cap, recursive = T)
 
 hb49_year  <- 2017 # first tax year of the H.B. 49 formula
 fcs25_year <- 2015 # first tax year using the 25-year FCS rate
-horizon    <- 3    # projection years after the last ODT tax year
 
 # Projection assumptions for calendar years with no data yet. The low-value
 #  scenario is a higher cap rate (higher FCS rate, equity rate and additur);
@@ -49,7 +50,7 @@ additur_shift  <- 0.001 # +/- 0.1 point on the tax additur
 caprate <- read_rds("1-tidy/cap/ohio_caprate.rds")
 
 last_odt   <- max(caprate$year[!is.na(caprate$cap_rate_odt)])
-proj_years <- last_odt + seq_len(horizon)
+proj_years <- cauv_future_years(last_odt)
 
 debt_service <- function(r, n) (r * (1 + r)^n) / ((1 + r)^n - 1)
 sinking_fund <- function(r, n) r / ((1 + r)^n - 1)

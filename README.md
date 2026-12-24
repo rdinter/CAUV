@@ -4,26 +4,33 @@ The purpose of this repository is to have open source documentation of the calcu
 
 The calculations and projections for each soil type in Ohio are based on the [2017 formulation](https://ofbf.org/2017/08/24/cauv-reform-passed/) which substantially changed the methodology for CAUV values from previous years. The Ohio Department of Taxation (ODT) provides an [overview of the calculation for CAUV values](https://tax.ohio.gov/government/real-state/cauv) which are used within this repository. Applied to ODT's own inputs, the formula code here reproduces ODT's published cropland value exactly for every soil checked in every tax year from 2010 to 2026 ([tests/validate-odt.R](tests/validate-odt.R)).
 
+<!-- projections: start -->
+
 ## Current projections: tax years 2027 to 2029
 
-Made December 2026, with data through tax year 2026. Average value per acre of cropland across Ohio's soils:
-
-<!-- projections table: start -->
+Based on data through tax year 2026. Average value per acre of cropland across Ohio's soils:
 
 | Tax year | Low | Expected | High |
 |---------:|----:|---------:|-----:|
 | 2026 (published) | | $1,354 | |
-| 2027 | $982 | $1,175 | $1,841 |
-| 2028 | $794 | $965 | $1,601 |
-| 2029 | $592 | $686 | $1,196 |
+| 2027 | $983 | $1,175 | $1,841 |
+| 2028 | $795 | $965 | $1,601 |
+| 2029 | $593 | $686 | $1,196 |
 
-<!-- projections table: end -->
-
-Under the expected scenario, values keep falling from their 2024 peak. Non-land costs rise as the high-cost 2022-2026 OSU budgets replace earlier years in the seven-year averages, prices fall as strong years such as 2022 drop out, and the capitalization rate rises from 8.6% to about 9.2%. The low and high scenarios bracket each unknown future input; see [3-proj/3-projection.R](3-proj/3-projection.R). Budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by $9, $43 and $54 for 2027–2029. The projections assume the budgets, interest rates and equity returns stay at their latest values, so they will move as new data come out.
+The capitalization rate goes from 8.6% in 2026 to 9.2% in 2029 in the expected scenario.
 
 - Projections for each soil: [3-proj/future/projections_2027-2029.csv](3-proj/future/projections_2027-2029.csv)
 - Averages by soil productivity index, published and projected: [3-proj/future/projections_summary.csv](3-proj/future/projections_summary.csv)
 - Inputs used for each scenario: [3-proj/future/projections_inputs_2027-2029.csv](3-proj/future/projections_inputs_2027-2029.csv)
+
+<!-- projections: end -->
+
+Notes on the 2027–2029 projections, made in December 2026:
+
+- **Expected scenario:** values keep falling from their 2024 peak. Non-land costs rise as the high-cost 2022-2026 OSU budgets replace earlier years in the seven-year averages, prices fall as strong years such as 2022 drop out, and the capitalization rate rises.
+- **Low and high scenarios:** these show a range, not the limits of what could happen. For prices and non-land costs, each scenario changes only the newest unknown year in the average and leaves any other unknown year at its expected value. The cap-rate scenarios shift the unknown interest rates, equity returns and tax rates by fixed amounts. Yields and crop rotation have no low or high case. The uncertainty is therefore wider than the table shows, especially for 2028 and 2029. See [3-proj/3-projection.R](3-proj/3-projection.R).
+- **OSU budgets:** budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by $9, $43 and $54 for 2027–2029.
+- **Other inputs:** the expected scenario assumes later budgets, interest rates and equity returns stay at their latest values, so the projections will move as new data come out.
 
 [![](3-proj/figures/cauv_expected_projections_currently.png)](3-proj/figures/cauv_expected_projections_currently.png)
 
@@ -67,7 +74,7 @@ What `{targets}` adds is bookkeeping. [`_targets.R`](_targets.R) lists every scr
 - Editing `2-calc/2-calc-prices.R` reruns the price projections and then the soil projections, and nothing else.
 - If nothing changed, nothing runs.
 
-The pipeline also re-renders the website pages for each component (`nonland.md`, `prices.md`, `rotation.md`, `yields.md` and `caprate.md`) when their numbers change. To change the text of a page, edit its `.Rmd` file, not the `.md`. This step needs [pandoc](https://pandoc.org), which comes with RStudio, and is skipped if pandoc isn't found. The table of projections at the top of this README is filled in the same way, by [`3-proj/3-readme.R`](3-proj/3-readme.R).
+The pipeline also re-renders the website pages for each component (`nonland.md`, `prices.md`, `rotation.md`, `yields.md` and `caprate.md`) when their numbers change. To change the text of a page, edit its `.Rmd` file, not the `.md`. This step needs [pandoc](https://pandoc.org), which comes with RStudio, and is skipped if pandoc isn't found. The projections section at the top of this README (heading, table and file links) is filled in the same way, by [`3-proj/3-readme.R`](3-proj/3-readme.R).
 
 ## Everyday commands
 

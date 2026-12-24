@@ -66,18 +66,21 @@ osu_estimates <- read_csv("0-data/osu_budget/osu_budgets - estimates.csv",
 
 nonland_proj <- bind_rows(nonland_proj, osu_estimates)
 
-# Carry the latest budget year's values forward through the last
-#  projected tax year (R/cauv-years.R).
+# Carry the latest budget's values forward through the last projected tax
+#  year (R/cauv-years.R). Do this one crop at a time: OSU may have posted
+#  next year's estimate for some crops and not yet for others.
 last_budget <- max(nonland_proj$year)
-future      <- cauv_future_years(nonland_proj$year)
-if (length(future) > 0) {
-  future_rows <- nonland_proj |>
-    filter(year == last_budget) |>
-    select(-year) |>
-    crossing(year = future)
-  nonland_proj <- bind_rows(nonland_proj, future_rows) |>
-    arrange(year)
+carry_forward <- function(x) {
+  latest <- x |>
+    filter(year == max(year)) |>
+    select(-year)
+  bind_rows(x, crossing(latest, year = cauv_future_years(x$year)))
 }
+nonland_proj <- nonland_proj |>
+  split(~crop) |>
+  map(carry_forward) |>
+  bind_rows() |>
+  arrange(year)
 
 non_exp <- nonland_proj |>
   select(year, item, crop, level, val) |>
@@ -301,8 +304,10 @@ calc_costs <- function(x) {
                        fixed_miscellaneous1[level == "l1_low"]),
               add = ifelse(year[1] <= 2017,
                            (1 + interest_rate)*add1,
-                           (1 + interest_rate*(add1 - drying[level == "cost"] -
-                                                 trucking[level == "cost"]))*add1),
+                           # Interest on everything except drying and hauling
+                           add1 + interest_rate*(add1 -
+                                                   drying[level == "cost"] -
+                                                   trucking[level == "cost"])),
               .groups = "drop") |>
     arrange(desc(year)) |>
     select(year, crop, cost_cauv = base, cost_add_cauv = add,

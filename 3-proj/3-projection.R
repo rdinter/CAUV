@@ -15,7 +15,10 @@
 # Scenarios: in the 2-calc/ scripts, the low and high projections
 #  replace the newest unknown value in each Olympic average with the one
 #  that would be dropped as lowest or highest; "low" and "high" refer to
-#  the resulting CAUV value.
+#  the resulting CAUV value. Only the newest year changes: when a window has
+#  several unknown years, the others stay at their expected values, and
+#  yields and rotation have no low or high case. So the range is not a
+#  limit on what could happen, especially two or three years ahead.
 #
 # Outputs, in 3-proj/future/ (YYYY-ZZZZ = the projected tax years):
 #  - projections_YYYY-ZZZZ.csv: each soil's latest published value and

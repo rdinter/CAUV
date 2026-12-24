@@ -53,7 +53,7 @@ And lastly, here are the category-item combinations and descriptions (useful for
 `osu_budgets - R.csv` is written by [`0-data/0-osu-budgets.R`](../0-osu-budgets.R); run it from the repository root. Don't edit the CSV by hand. The script:
 
 1. **files**: lists OSU's final corn, soybean and wheat budget for each year in `budget_files`.
-2. **download**: fetches any of them missing from `raw/<crop>/consistent/<crop>-<year>.xls(x)`. Every budget OSU has posted since 2003 is still on the Farm Office server (`https://farmoffice.osu.edu/sites/aglaw/files/site-library/farmmgtpdf/enterprisebudgets/<file>`).
+2. **download**: fetches any of them missing from `raw/<crop>/consistent/<crop>-<year>.xls(x)`, and records which OSU file each copy is in `osu_budgets - downloads.csv`. If you change a file name in `budget_files`, the script downloads the new file over the old copy. Every budget OSU has posted since 2003 is still on the Farm Office server (`https://farmoffice.osu.edu/sites/aglaw/files/site-library/farmmgtpdf/enterprisebudgets/<file>`).
 3. **read**: reads every spreadsheet with `read_budget()`, which finds the header row ("ITEM" … "PRICE PER"), the yield row and each cost item by label.
 4. **odt**: applies the places where ODT's explainers show it used something other than OSU's final budget (below).
 5. **write**: writes the CSV, values kept to 4 decimals.
