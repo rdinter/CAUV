@@ -52,9 +52,9 @@ from_price <- c("CORN, GRAIN - PRICE RECEIVED, MEASURED IN $ / BU",
 to_price <- c("corn_price", "hay_alfa_price", "hay_nonalfa_price", "hay_price",
               "soy_price", "wheat_price", "wheat_winter_price")
 
-prices_data <- prices %>% 
-  bind_rows() %>% 
-  rename(time = reference_period_desc) %>% 
+prices_data <- prices |> 
+  bind_rows() |> 
+  rename(time = reference_period_desc) |> 
   mutate(year = as.numeric(year),
          time = case_when(.$time == "JAN" ~ 1, .$time == "FEB" ~ 2,
                           .$time == "MAR" ~ 3, .$time == "APR" ~ 4,
@@ -66,20 +66,20 @@ prices_data <- prices %>%
          short_desc = factor(short_desc,
                              levels = from_price, labels = to_price),
          date = as.Date(paste0(year, "-", time, "-1"),
-                        format = "%Y-%m-%d")) %>% 
-  select(year, val = Value, short_desc, time, date) %>% 
+                        format = "%Y-%m-%d")) |> 
+  select(year, val = Value, short_desc, time, date) |> 
   spread(short_desc, val)
 
-monthly <- prices_data %>% 
-  filter(time != 13) %>% 
+monthly <- prices_data |> 
+  filter(time != 13) |> 
   select(-time)
-annual  <- prices_data %>% 
-  filter(time == 13) %>% 
+annual  <- prices_data |> 
+  filter(time == 13) |> 
   select(-date, -time)
 
 # Add in a blank holder for next year's prices
-annual <- data.frame(year = max(annual$year) + 1) %>% 
-  bind_rows(annual) %>% 
+annual <- data.frame(year = max(annual$year) + 1) |> 
+  bind_rows(annual) |> 
   arrange(year)
 
 # Sales
@@ -95,9 +95,9 @@ from_sales <- c("CORN, GRAIN - SALES, MEASURED IN PCT OF MKTG YEAR",
 to_sales <- c("corn_sales", "hay_sales",
               "soy_sales", "wheat_sales")
 
-sales_data <- sales %>% 
-  bind_rows() %>% 
-  rename(time = reference_period_desc) %>% 
+sales_data <- sales |> 
+  bind_rows() |> 
+  rename(time = reference_period_desc) |> 
   mutate(year = as.numeric(year),
          time = case_when(.$time == "JAN" ~ 1, .$time == "FEB" ~ 2,
                           .$time == "MAR" ~ 3, .$time == "APR" ~ 4,
@@ -109,12 +109,12 @@ sales_data <- sales %>%
          short_desc = factor(short_desc,
                              levels = from_sales, labels = to_sales),
          date = as.Date(paste0(year, "-", time, "-1"),
-                        format = "%Y-%m-%d")) %>% 
-  select(year, val = Value, short_desc, time, date) %>% 
+                        format = "%Y-%m-%d")) |> 
+  select(year, val = Value, short_desc, time, date) |> 
   spread(short_desc, val)
 
-monthly <- sales_data %>% 
-  select(-time) %>% 
+monthly <- sales_data |> 
+  select(-time) |> 
   right_join(monthly)
 
 write_csv(annual, paste0(local_dir, "/ohio_prices_annual.csv"))
@@ -170,18 +170,18 @@ state_crops <- map(c(corn_vals, soy_vals, wheat_vals), function(x){
             numeric_vals = T)
 })
 
-crops <- state_crops %>% 
-  bind_rows() %>% 
+crops <- state_crops |> 
+  bind_rows() |> 
   # Filter out the forecast values
-  filter(reference_period_desc == "YEAR") %>% 
+  filter(reference_period_desc == "YEAR") |> 
   mutate(year = as.numeric(year),
          short_desc = factor(short_desc,
                              levels = c(corn_vals, soy_vals, wheat_vals),
-                             labels = c(corn_names, soy_names, wheat_names))) %>% 
-  select(year, asd_desc, val = Value, short_desc) %>% 
+                             labels = c(corn_names, soy_names, wheat_names))) |> 
+  select(year, asd_desc, val = Value, short_desc) |> 
   spread(short_desc, val)
 
-crops <- crops %>% 
+crops <- crops |> 
   mutate(wheat_acres_harvest = ifelse(is.na(wheat_acres_harvest),
                                       wheat_winter_acres_harvest,
                                       wheat_acres_harvest),
@@ -191,7 +191,7 @@ crops <- crops %>%
          wheat_prod_bu = ifelse(is.na(wheat_prod_bu),
                                 wheat_winter_prod_bu, wheat_prod_bu),
          wheat_yield = ifelse(is.na(wheat_yield),
-                              wheat_winter_yield, wheat_yield)) %>% 
+                              wheat_winter_yield, wheat_yield)) |> 
   select(-contains("winter"))
 
 write_csv(crops, paste0(local_dir, "/ohio_state_crops.csv"))
@@ -200,21 +200,21 @@ write_rds(crops, paste0(local_dir, "/ohio_state_crops.rds"))
 # Gather up the forecasted values
 not_all_na <- function(x) any(!is.na(x))
 
-forecast_crops <- state_crops %>% 
-  bind_rows() %>% 
+forecast_crops <- state_crops |> 
+  bind_rows() |> 
   # Filter out the forecast values
-  filter(reference_period_desc != "YEAR") %>% 
+  filter(reference_period_desc != "YEAR") |> 
   mutate(year = as.numeric(year),
          reference = tolower(str_replace_all(str_remove(reference_period_desc,
                                                         "YEAR - "),
                                              "[:space:]", "_")),
          short_desc = factor(short_desc,
                              levels = c(corn_vals, soy_vals, wheat_vals),
-                             labels = c(corn_names, soy_names, wheat_names))) %>% 
-  select(year, reference, val = Value, short_desc) %>% 
+                             labels = c(corn_names, soy_names, wheat_names))) |> 
+  select(year, reference, val = Value, short_desc) |> 
   spread(short_desc, val)
 
-forecast_crops <- forecast_crops %>% 
+forecast_crops <- forecast_crops |> 
   mutate(wheat_acres_harvest = ifelse(is.na(wheat_acres_harvest),
                                       wheat_winter_acres_harvest,
                                       wheat_acres_harvest),
@@ -224,11 +224,11 @@ forecast_crops <- forecast_crops %>%
          wheat_prod_bu = ifelse(is.na(wheat_prod_bu),
                                 wheat_winter_prod_bu, wheat_prod_bu),
          wheat_yield = ifelse(is.na(wheat_yield),
-                              wheat_winter_yield, wheat_yield)) %>% 
-  select(-contains("winter")) %>% 
-  gather(short_desc, val, -year, -reference) %>% 
-  unite(temp, short_desc, reference) %>% 
-  spread(temp, val) %>% 
+                              wheat_winter_yield, wheat_yield)) |> 
+  select(-contains("winter")) |> 
+  gather(short_desc, val, -year, -reference) |> 
+  unite(temp, short_desc, reference) |> 
+  spread(temp, val) |> 
   select_if(not_all_na)
 
 write_csv(forecast_crops, paste0(local_dir, "/ohio_forecast_crops.csv"))
@@ -244,14 +244,14 @@ county_crops <- map(c(corn_vals, soy_vals, wheat_vals), function(x){
 })
 
 
-crops <- county_crops %>% 
-  bind_rows() %>% 
+crops <- county_crops |> 
+  bind_rows() |> 
   mutate(county = tolower(county_name),
          year = as.numeric(year),
          short_desc = plyr::mapvalues(short_desc,
                                       from = c(corn_vals, soy_vals, wheat_vals),
-                                      to = c(corn_names, soy_names, wheat_names))) %>% 
-  select(year, county, county_code, asd_desc, val = Value, short_desc) %>% 
+                                      to = c(corn_names, soy_names, wheat_names))) |> 
+  select(year, county, county_code, asd_desc, val = Value, short_desc) |> 
   spread(short_desc, val)
 
 # Livestock
@@ -264,30 +264,30 @@ ohio_livestock <- map(cattle, function(x){
             source_desc = "SURVEY", numeric_vals = T)
 })
 
-livestock <- ohio_livestock %>% 
-  bind_rows() %>% 
+livestock <- ohio_livestock |> 
+  bind_rows() |> 
   mutate(county = tolower(county_name),
          year = as.numeric(year),
          short_desc = plyr::mapvalues(short_desc,
                                       from = cattle,
-                                      to = cattle_names)) %>% 
-  select(year, county, county_code, asd_desc, val = Value, short_desc) %>% 
+                                      to = cattle_names)) |> 
+  select(year, county, county_code, asd_desc, val = Value, short_desc) |> 
   spread(short_desc, val)
 
-crops <- crops %>%
-  full_join(livestock) %>% 
-  expand(nesting(county, county_code, asd_desc), year) %>% 
-  left_join(crops) %>% 
+crops <- crops |>
+  full_join(livestock) |> 
+  expand(nesting(county, county_code, asd_desc), year) |> 
+  left_join(crops) |> 
   left_join(livestock)
 
-crops <- crops %>% 
-  group_by(year, asd_desc) %>% 
+crops <- crops |> 
+  group_by(year, asd_desc) |> 
   mutate_at(vars(corn_acres_planted:cattle_milk_inventory),
-            list(impute = ~ifelse(is.na(.), .[county_code == "998"], .))) %>% 
+            list(impute = ~ifelse(is.na(.), .[county_code == "998"], .))) |> 
   filter(county_code != "998")
 
 # Drop out winter wheat, just have wheat
-crops <- crops %>% 
+crops <- crops |> 
   mutate(wheat_acres_harvest = ifelse(is.na(wheat_acres_harvest),
                                       wheat_winter_acres_harvest,
                                       wheat_acres_harvest),
@@ -297,7 +297,7 @@ crops <- crops %>%
          wheat_prod_bu = ifelse(is.na(wheat_prod_bu),
                                 wheat_winter_prod_bu, wheat_prod_bu),
          wheat_yield = ifelse(is.na(wheat_yield),
-                              wheat_winter_yield, wheat_yield)) %>% 
+                              wheat_winter_yield, wheat_yield)) |> 
   select(-contains("winter"))
 
 write_csv(crops, paste0(local_dir, "/ohio_county_crops.csv"))
@@ -318,14 +318,14 @@ from_rent <- c("RENT, CASH, CROPLAND, IRRIGATED - EXPENSE, MEASURED IN $ / ACRE"
 to_rent   <- c("rent_irrigated", "rent_nonirrigated", "rent_expense",
                "operations_with_rent", "rent_pasture", "operations_head")
 
-ohio <- ohio_rent %>% 
+ohio <- ohio_rent |> 
   mutate(year = as.numeric(year),
          #location_desc = gsub("OHIO, ", "", location_desc),
          short_desc = plyr::mapvalues(short_desc,
                                       from = from_rent,
-                                      to = to_rent)) %>% 
+                                      to = to_rent)) |> 
   select(year, val = Value, short_desc,
-         county_code, county_name, asd_desc) %>% 
+         county_code, county_name, asd_desc) |> 
   spread(short_desc, val)
 
 # Add on acreage from Census on rented land: these are only for part-owners
@@ -343,15 +343,15 @@ ohio_rent <- map(c("AG LAND, OWNED, IN FARMS - ACRES",
                              short_desc = x, numeric_vals = T)
                  })
 
-ohio_rent <- ohio_rent %>%
-  bind_rows() %>%
-  filter(domain_desc != "IRRIGATION STATUS") %>%
+ohio_rent <- ohio_rent |>
+  bind_rows() |>
+  filter(domain_desc != "IRRIGATION STATUS") |>
   # Owned and rented acres are for part owners. Through 2017 the Census
   #  only reports those as TENURE: (PART OWNER); 2022 adds an all-farm total
   #  and a female-principal-producer breakdown, which would duplicate rows.
   filter(if_else(grepl("OWNED|RENTED", short_desc),
                  domaincat_desc == "TENURE: (PART OWNER)",
-                 domain_desc == "TOTAL")) %>%
+                 domain_desc == "TOTAL")) |>
   mutate(year = as.numeric(year),
          short_desc = plyr::mapvalues(short_desc,
                                       from = c("AG LAND, OWNED, IN FARMS - ACRES",
@@ -361,9 +361,9 @@ ohio_rent <- ohio_rent %>%
                                                "AG LAND, WOODLAND, PASTURED - ACRES",
                                                "AG LAND, RENTED FROM OTHERS, IN FARMS - ACRES"),
                                       to = c("acres_part_owned", "cropland_acres", "pasture_acres",
-                                             "woodland_acres", "woodland_pastured_acres", "acres_part_rented"))) %>% 
+                                             "woodland_acres", "woodland_pastured_acres", "acres_part_rented"))) |> 
   select(year, val = Value, short_desc,
-         county_code, county_name, asd_desc) %>% 
+         county_code, county_name, asd_desc) |> 
   spread(short_desc, val)
 
 ohio <- left_join(ohio, ohio_rent)
@@ -375,18 +375,18 @@ ohio_rent <- nass_data(commodity_desc = "FARM OPERATIONS",
                        short_desc = "FARM OPERATIONS - ACRES OPERATED",
                        numeric_vals = T)
 
-ohio_rent <- ohio_rent %>% 
-  bind_rows() %>% 
-  #filter(domain_desc != "IRRIGATION STATUS") %>% 
+ohio_rent <- ohio_rent |> 
+  bind_rows() |> 
+  #filter(domain_desc != "IRRIGATION STATUS") |> 
   mutate(year = as.numeric(year),
          domaincat_desc = plyr::mapvalues(domaincat_desc,
                                           from = c("TENURE: (FULL OWNER)",
                                                    "TENURE: (PART OWNER)",
                                                    "TENURE: (TENANT)"),
                                           to = c("acres_owned", "acres_part",
-                                                 "acres_tenant_rented"))) %>% 
+                                                 "acres_tenant_rented"))) |> 
   select(year, val = Value, domaincat_desc,
-         county_code, county_name, asd_desc) %>% 
+         county_code, county_name, asd_desc) |> 
   spread(domaincat_desc, val)
 
 ohio <- left_join(ohio, ohio_rent)
@@ -398,12 +398,12 @@ ohio$owned_acres  <- ohio$acres_owned + ohio$acres_part_owned
 ohio$rented_acres <- ohio$acres_part_rented + ohio$acres_tenant_rented
 
 # Correct for missing values in the "other" but call these imputed
-ohio <- ohio %>% 
-  expand(year, nesting(county_code, county_name, asd_desc)) %>% 
-  left_join(ohio) %>% 
-  group_by(year, asd_desc) %>% 
+ohio <- ohio |> 
+  expand(year, nesting(county_code, county_name, asd_desc)) |> 
+  left_join(ohio) |> 
+  group_by(year, asd_desc) |> 
   mutate_at(vars(rent_irrigated, rent_nonirrigated, rent_pasture),
-            list(impute = ~ifelse(is.na(.), .[county_code == "998"], .))) %>% 
+            list(impute = ~ifelse(is.na(.), .[county_code == "998"], .))) |> 
   filter(county_code != "998")
 
 ohio_tax <- nass_data(commodity_desc = "TAXES", agg_level_desc = "COUNTY",
@@ -411,13 +411,13 @@ ohio_tax <- nass_data(commodity_desc = "TAXES", agg_level_desc = "COUNTY",
 
 from_tax <- c("TAXES, PROPERTY, REAL ESTATE & NON-REAL ESTATE, (EXCL PAID BY LANDLORD) - EXPENSE, MEASURED IN $",
               "TAXES, PROPERTY, REAL ESTATE & NON-REAL ESTATE, (EXCL PAID BY LANDLORD) - OPERATIONS WITH EXPENSE")
-ohio_tax <- ohio_tax %>% 
+ohio_tax <- ohio_tax |> 
   mutate(year = as.numeric(year),
          short_desc = plyr::mapvalues(short_desc,
                                       from = from_tax,
-                                      to = c("taxes", "taxes_operations"))) %>% 
+                                      to = c("taxes", "taxes_operations"))) |> 
   select(year, val = Value, short_desc,
-         county_code, county_name, asd_desc) %>% 
+         county_code, county_name, asd_desc) |> 
   spread(short_desc, val)
 
 ohio_income <- map(c("INCOME, FARM-RELATED - OPERATIONS WITH RECEIPTS",
@@ -431,24 +431,24 @@ ohio_income <- map(c("INCOME, FARM-RELATED - OPERATIONS WITH RECEIPTS",
                                short_desc = x, numeric_vals = T)
                    })
 
-ohio_income <- ohio_income %>% 
-  bind_rows() %>% 
+ohio_income <- ohio_income |> 
+  bind_rows() |> 
   mutate(year = as.numeric(year),
          short_desc = plyr::mapvalues(short_desc,
                                       from = c("INCOME, FARM-RELATED - OPERATIONS WITH RECEIPTS",
                                                "INCOME, FARM-RELATED - RECEIPTS, MEASURED IN $",
                                                "INCOME, NET CASH FARM, OF OPERATIONS - NET INCOME, MEASURED IN $",
                                                "INCOME, NET CASH FARM, OF OPERATIONS - OPERATIONS WITH NET INCOME"),
-                                      to = c("receipt_operations", "receipts", "net_cash_total", "net_cash_operations"))) %>% 
+                                      to = c("receipt_operations", "receipts", "net_cash_total", "net_cash_operations"))) |> 
   select(year, val = Value, short_desc,
-         county_code, county_name, asd_desc) %>% 
+         county_code, county_name, asd_desc) |> 
   spread(short_desc, val)
 
 ohio_land <- nass_data(commodity_desc = "AG LAND", agg_level_desc = "COUNTY",
                        state_name = "OHIO", domain_desc = "TOTAL",
                        statisticcat_desc = "ASSET VALUE", numeric_vals = T)
 
-ohio_land <- ohio_land %>% 
+ohio_land <- ohio_land |> 
   mutate(year = as.numeric(year),
          short_desc = plyr::mapvalues(short_desc,
                                       from = c("AG LAND, INCL BUILDINGS - ASSET VALUE, MEASURED IN $",
@@ -456,9 +456,9 @@ ohio_land <- ohio_land %>%
                                                "AG LAND, INCL BUILDINGS - ASSET VALUE, MEASURED IN $ / OPERATION",
                                                "AG LAND, INCL BUILDINGS - OPERATIONS WITH ASSET VALUE"),
                                       to = c("agland", "agland_per_acre",
-                                             "agland_per_operation", "agland_operations"))) %>% 
+                                             "agland_per_operation", "agland_operations"))) |> 
   select(year, val = Value, short_desc,
-         county_code, county_name, asd_desc) %>% 
+         county_code, county_name, asd_desc) |> 
   spread(short_desc, val)
 
 ohio_farms <- map(c("FARM OPERATIONS - NUMBER OF OPERATIONS",
@@ -470,29 +470,29 @@ ohio_farms <- map(c("FARM OPERATIONS - NUMBER OF OPERATIONS",
                                 short_desc = x, numeric_vals = T)
                     })
 
-ohio_farms <- ohio_farms %>% 
-  bind_rows() %>% 
+ohio_farms <- ohio_farms |> 
+  bind_rows() |> 
   mutate(year = as.numeric(year),
          short_desc = plyr::mapvalues(short_desc,
                                       from = c("FARM OPERATIONS - NUMBER OF OPERATIONS",
                                                "FARM OPERATIONS - ACRES OPERATED"),
-                                      to = c("farms", "acres"))) %>% 
-  filter(!(year %in% c(1997, 2002, 2007) & source_desc == "SURVEY")) %>% 
+                                      to = c("farms", "acres"))) |> 
+  filter(!(year %in% c(1997, 2002, 2007) & source_desc == "SURVEY")) |> 
   select(year, val = Value, short_desc,
-         county_code, county_name, asd_desc) %>% 
+         county_code, county_name, asd_desc) |> 
   spread(short_desc, val)
 
-ohio <- ohio_farms %>% 
-  full_join(ohio) %>% 
-  full_join(ohio_tax) %>% 
-  full_join(ohio_income) %>% 
+ohio <- ohio_farms |> 
+  full_join(ohio) |> 
+  full_join(ohio_tax) |> 
+  full_join(ohio_income) |> 
   full_join(ohio_land)
 ohio$fips <- 39000 + as.numeric(ohio$county_code)
 
 # Let's add in that pesky 2015 with NA values ...
-blerg <- ohio %>%
-  select(fips, county_code:asd_desc) %>%
-  distinct() %>% 
+blerg <- ohio |>
+  select(fips, county_code:asd_desc) |>
+  distinct() |> 
   mutate(year = 2015)
 
 ohio <- full_join(ohio, blerg)
