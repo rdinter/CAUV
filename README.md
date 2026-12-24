@@ -63,6 +63,8 @@ What `{targets}` adds is bookkeeping. [`_targets.R`](_targets.R) lists every scr
 - Editing `2-calc/2-calc-prices.R` reruns the price projections and then the soil projections, and nothing else.
 - If nothing changed, nothing runs.
 
+The pipeline also re-renders the website pages for each component (`nonland.md`, `prices.md`, `rotation.md`, `yields.md` and `caprate.md`) when their numbers change. To change the text of a page, edit its `.Rmd` file, not the `.md`. This step needs [pandoc](https://pandoc.org), which comes with RStudio, and is skipped if pandoc isn't found.
+
 ## Everyday commands
 
 Run these in R from the repository root.
