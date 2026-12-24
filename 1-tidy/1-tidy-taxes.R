@@ -1,4 +1,6 @@
 # Gathering tax related data
+# Run 0-odt-pd30.R, -rpuabs, -pd31, -pd32, -pr6 and -td1 in 0-data first. This
+#  reads the .rds files they write, which are not in the repository.
 
 # ---- start --------------------------------------------------------------
 
@@ -11,16 +13,23 @@ if (!file.exists(local_dir)) dir.create(local_dir, recursive = T)
 if (!file.exists(taxes)) dir.create(taxes, recursive = T)
 
 # odt <- dir(path = "0-data/odt", pattern = "*.rds", full.names = T)
-odt <- paste0("0-data/odt/", c("pd30.rds", "pd31.rds", "pd32.rds",
-                               "pr6.rds", "td1.rds"))
+odt <- paste0("0-data/odt/", c("pd31.rds", "pd32.rds", "pr6.rds", "td1.rds"))
 
-j5 <- odt %>% 
-  map(read_rds) %>% 
-  Reduce(function(x, y) full_join(x, y), .) %>% 
-  filter(!is.na(county)) %>% 
-  rename(cauv_taxable = cauv, market_value_taxable = market_value) %>% 
-  mutate(county = str_to_upper(county)) %>% 
-  select(year, county, everything()) %>%
+# ODT discontinued pd30 after tax year 2018, and rpuabs has the same columns for
+#  the years since
+pd30   <- read_rds("0-data/odt/pd30.rds")
+rpuabs <- read_rds("0-data/odt/rpuabs.rds") |> 
+  filter(year > max(pd30$year))
+
+# "year" is the tax year in every file. Some also have payment_year, which is
+#  left out here because the files are matched up by tax year.
+j5 <- c(list(bind_rows(pd30, rpuabs)), map(odt, read_rds)) |> 
+  map(function(x) select(x, -any_of("payment_year"))) |> 
+  reduce(full_join, by = c("year", "county")) |> 
+  filter(!is.na(county)) |> 
+  rename(cauv_taxable = cauv, market_value_taxable = market_value) |> 
+  mutate(county = str_to_upper(county)) |> 
+  select(year, county, everything()) |> 
   arrange(year, county)
 
 glimpse(j5)
@@ -47,9 +56,12 @@ j5_taxes <-
          noncauv_tax = (res_ag_net_millage/1000)*noncauv_taxable,
          noncauv_tax_acre = noncauv_tax / acres_cauv)
 
-j5_taxes %>% 
-  select(year, appraisal, county, contains("cauv")) %>%
-  View
+# View() only works when running this by hand in RStudio
+if (interactive()) {
+  j5_taxes |> 
+    select(year, appraisal, county, contains("cauv")) |> 
+    View()
+}
 
 # Save the county taxes
 write_csv(j5_taxes, paste0(taxes, "/county_taxes.csv"))
@@ -91,18 +103,20 @@ j5_taxes %>%
   labs(color = "", linetype = "", x = "", y = "") +
   theme(legend.position = "bottom")
 
-j5_taxes %>% 
-  group_by(year, update_year) %>% 
-  summarise(cauv_tax_total = sum(cauv_tax),
-            cauv_tax_acre = sum(cauv_tax) / sum(acres_cauv),
-            noncauv_tax_total = sum(noncauv_tax),
-            noncauv_tax_acre = sum(noncauv_tax) / sum(acres_cauv)) %>%
-  ungroup() %>%
-  arrange(update_year) %>%
-  mutate(pct_cauv = (cauv_tax_acre - lag(cauv_tax_acre)) / lag(cauv_tax_acre),
-         pct_noncauv = (noncauv_tax_acre - lag(noncauv_tax_acre)) /
-           lag(noncauv_tax_acre)) %>%
-  View
+if (interactive()) {
+  j5_taxes |> 
+    group_by(year, update_year) |> 
+    summarise(cauv_tax_total = sum(cauv_tax),
+              cauv_tax_acre = sum(cauv_tax) / sum(acres_cauv),
+              noncauv_tax_total = sum(noncauv_tax),
+              noncauv_tax_acre = sum(noncauv_tax) / sum(acres_cauv)) |>
+    ungroup() |>
+    arrange(update_year) |>
+    mutate(pct_cauv = (cauv_tax_acre - lag(cauv_tax_acre)) / lag(cauv_tax_acre),
+           pct_noncauv = (noncauv_tax_acre - lag(noncauv_tax_acre)) /
+             lag(noncauv_tax_acre)) |>
+    View()
+}
 
 j5_taxes %>% 
   group_by(year, update_year) %>% 

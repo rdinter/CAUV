@@ -1,77 +1,33 @@
-# Ohio Taxation statistics:
-# http://www.tax.ohio.gov/tax_analysis/tax_data_series/
-#  publications_tds_property.aspx
+# Ohio Taxation statistics: delinquent property taxes by county (TD-1)
+# The files come from the State of Ohio's file server. See 0-odt-functions.R for
+#  how they are found.
 
 # ---- start --------------------------------------------------------------
 
-library("httr")
-library("readxl")
-library("rvest")
 library("tidyverse")
-
-folder_create <- function(x, y = "") {
-  temp <- paste0(y, x)
-  if (!file.exists(temp)) dir.create(temp, recursive = T)
-  return(temp)
-}
+source("0-data/0-odt-functions.R")
 
 # Create a directory for the data
 local_dir    <- folder_create("0-data/odt")
 data_source  <- folder_create("/raw", local_dir)
 
-tax_site <- paste0("http://www.tax.ohio.gov/tax_analysis/tax_data_series/",
-                   "publications_tds_property.aspx")
-
 # ---- td1 ----------------------------------------------------------------
 
 td1 <- folder_create("/td1", data_source)
 
-# td1 delinquent property taxes by county
-# http://www.tax.ohio.gov/tax_analysis/tax_data_series/
-#  all_property_taxes/td1/td1cy87.aspx
-# http://www.tax.ohio.gov/tax_analysis/tax_data_series/
-#  publications_tds_property/TD1CY11.aspx
+# ODT's names change between years: cy (calendar year) or ty (tax year), and
+#  .xls or .xlsx. Trying every version means a new year is found on its own.
+td1_names <- paste0(data_series,
+                     c("all_property_taxes/td1/td1cyYY.xls",
+                       "all_property_taxes/td1/td1cyYY.xlsx",
+                       "all_property_taxes/td1/td1tyYY.xls",
+                       "all_property_taxes/td1/td1tyYY.xlsx"))
 
-tax_urls <- read_html(tax_site) %>% 
-  html_nodes("ul:nth-child(11) li:nth-child(4) a") %>% 
-  html_attr("href") %>% 
-  paste0("http://www.tax.ohio.gov", .)
+tax_files <- odt_download(1987:year(Sys.Date()), td1_names, td1) |> 
+  filter(!is.na(file))
 
-tax_urls <- read_html(tax_site) %>% 
-  html_nodes("ul:nth-child(19) li:nth-child(6) a") %>% 
-  html_attr("href") %>% 
-  paste0("http://www.tax.ohio.gov", .) %>% 
-  c(tax_urls, .)
-
-tax_download <- purrr::map(tax_urls, function(x){
-  Sys.sleep(sample(seq(0,1,0.25), 1))
-  dlinks <- read_html(x) %>% 
-    html_nodes("#dnn_ContentPane a") %>% 
-    html_attr("href") %>% 
-    na.omit() %>% 
-    paste0("http://www.tax.ohio.gov", .)
-  dfile <- paste0(td1, "/", tolower(basename(dlinks)))
-  purrr::map2(dfile, dlinks, function(x, y){
-    if (!file.exists(x)) download.file(y, x)
-  })
-})
-
-tax_files <- dir(td1, pattern = "td1", full.names = T)
-
-tax_files <- tax_files[!grepl(".pdf", tax_files)]
-
-# need to double check the varaibles across years and the names but seems
-# to be OK
-
-td1_vals <- map(tax_files, function(x){
-  j5 <- gdata::read.xls(x)
-  starts <- which(grepl("adams", tolower(j5[,1])))
-  ends   <- which(grepl("wyandot", tolower(j5[,1])))
-  j5 <- j5[starts:ends,]
-  j5 <- j5[, colSums(is.na(j5)) < nrow(j5)]
-  j5 <- j5[, !(is.na(j5[1,]))]
-  j5 <- mutate_all(j5, list(~gsub("\\%", "", .)))
-  j5 <- j5[, !(j5[1,] == "")]
+td1_vals <- map2(tax_files$file, tax_files$year, function(x, y){
+  j5 <- read_county_table(x)
   
   if (ncol(j5) == 5) {
     names(j5) <- c("county", "tangible_property_delinquent",
@@ -80,32 +36,22 @@ td1_vals <- map(tax_files, function(x){
   } else if (ncol(j5) == 4) {
     names(j5) <- c("county", "real_property_delinquent",
                    "special_delinquent", "total_delinquent")
+  } else {
+    # From tax year 2018, interest and TIF payments (payments in lieu of taxes
+    #  in tax increment financing areas) have their own columns
+    names(j5) <- c("county", "real_property_delinquent",
+                   "real_property_interest", "special_delinquent",
+                   "special_interest", "tif_delinquent", "tif_interest",
+                   "total_delinquent")
   }
-  # else {
-  #   names(j5) <- c("county", "residential_tax_value", "ag_tax_value",
-  #                  "indstr_tax_value", "commercial_tax_value",
-  #                  "mineral_tax_value","total_tax_value")
-  # }
-  j5 <- j5 %>% 
-    group_by(county) %>% 
-    mutate_at(vars(-group_cols()),
-              list(~as.numeric(gsub(",", "", gsub("\\$", "", .))))) %>% 
-    ungroup()
-  j5$county <- tolower(j5$county)
-  j5$county <- ifelse(j5$county == "putnum", "putnam", j5$county)
-  j5$year <- as.numeric(substr(basename(x), 6, 7))
-  # hack for creating a year variable, table comes out in 2018 calendar year
-  #  but is for the 2017 tax year so subtract a year
-  # j5$tax_year <- ifelse(j5$year < 70, 2000 + j5$year + 1, 1900 + j5$year + 1)
-  j5$year     <- ifelse(j5$year < 70, 2000 + j5$year - 1, 1900 + j5$year - 1)
-  
-  return(j5)
+  # "year" is the tax year. Through 2011, ODT named this file for the year the
+  #  taxes were paid, which is one year later. From 2012 on it is named for the
+  #  tax year itself. That leaves no file for tax year 2011.
+  mutate(j5, year = ifelse(y < 2012, y - 1, y), payment_year = year + 1)
 })
 
-td1_vals <- bind_rows(td1_vals) %>% 
-  mutate(county = ifelse(county == "guernesey", "guernsey", county))
-
-td1_vals <- arrange(td1_vals, year, county)
+td1_vals <- bind_rows(td1_vals) |> 
+  arrange(year, county)
 
 write_csv(td1_vals, paste0(local_dir, "/td1.csv"))
 write_rds(td1_vals, paste0(local_dir, "/td1.rds"))

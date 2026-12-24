@@ -55,7 +55,7 @@ An oversimplified description of how to calculate the CAUV value for a particula
 4. [Non-Land Costs](nonland)
 5. [Capitalization Rate](caprate)
 
-ODT's yearly explainers contain a number of typos, miscalculations and unannounced changes. They are documented on the [errata page](errata).
+ODT's yearly explainers contain a number of typos, miscalculations and unannounced changes. They are documented on the [errata page](errata). Errors in ODT's county property tax tables have [their own page](errata-tax-data).
 
 # Running the pipeline
 
@@ -129,6 +129,8 @@ It needs a free [NASS Quick Stats API key](https://quickstats.nass.usda.gov/api)
 
 
 ## Years Used in CAUV Calculation
+
+Years in this repository's CAUV and property tax data are tax years, the year the property is valued for. Real property taxes for a tax year are paid the following year. The [0-data README](0-data/README.md) explains this for each property tax file.
 
 All categories are Olympic averages with the exception of rotation and yields.
 

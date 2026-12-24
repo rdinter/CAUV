@@ -1,61 +1,42 @@
-# Ohio Taxation statistics:
-# http://www.tax.ohio.gov/tax_analysis/tax_data_series/
-#  publications_tds_property.aspx
+# Ohio Taxation statistics: property values by district (DTE-93)
+# The files come from the State of Ohio's file server. See 0-odt-functions.R for
+#  how they are found. They are for the tax year in the file name.
+# Together they take up about 310 MB, and the first download takes a few minutes.
+#
+# This only downloads the files. Nothing reads them in yet.
 
 # ---- start --------------------------------------------------------------
 
-library("httr")
-library("readxl")
-library("rvest")
 library("tidyverse")
-
-folder_create <- function(x, y = "") {
-  temp <- paste0(y, x)
-  if (!file.exists(temp)) dir.create(temp, recursive = T)
-  return(temp)
-}
+source("0-data/0-odt-functions.R")
 
 # Create a directory for the data
 local_dir    <- folder_create("0-data/odt")
 data_source  <- folder_create("/raw", local_dir)
+abstracts    <- paste0(data_series, "abstracts/")
 
-tax_site <- paste0("http://www.tax.ohio.gov/tax_analysis/tax_data_series/",
-                   "publications_tds_property.aspx")
-
-
-# --- dte93 ---------------------------------------------------------------
-
+# ---- dte93 --------------------------------------------------------------
 
 dte93 <- folder_create("/dte93", data_source)
 
-# dte93: property tax values
-# Real Property Abstract by Taxing District (DTE93)
-# Real Property Abstract by School District (DTE93)
-# Taxable Property Values by Joint Vocational School District (DTE93)
+# Trying every version of a name means a new year is found on its own. ODT only
+#  has 1999 to 2001 as .zip files with a Windows program (.exe) inside.
 
-tax_urls <- read_html(tax_site) %>% 
-  html_nodes("ul:nth-child(5) a") %>% 
-  html_attr("href") %>% 
-  paste0("http://www.tax.ohio.gov", .)
+# Real Property Abstract by Taxing District
+td_files <- odt_download(1994:year(Sys.Date()),
+                         paste0(abstracts, c("absYYtd.xlsx", "absYYtd.xls",
+                                             "absYYtd current.xls",
+                                             "absYYtd.zip")),
+                         dte93)
 
+# Real Property Abstract by School District
+sd_files <- odt_download(1994:year(Sys.Date()),
+                         paste0(abstracts, c("absYYsd.xlsx", "absYYsd.xls",
+                                             "absYYsd version 3.0.xls",
+                                             "absYYsd.zip")),
+                         dte93)
 
-tax_download <- purrr::map(tax_urls, function(x){
-  Sys.sleep(sample(seq(0,1,0.25), 1))
-  dlinks <- read_html(x) %>% 
-    html_nodes("#dnn_ContentPane a") %>% 
-    html_attr("href") %>% 
-    na.omit() %>% 
-    paste0("http://www.tax.ohio.gov", .)
-  # Hack, remove the email addresses
-  dlinks <- dlinks[!grepl("mailto", dlinks)]
-  
-  dfile <- paste0(dte93, "/", tolower(basename(dlinks)))
-  purrr::map2(dfile, dlinks, function(x, y){
-    if (!file.exists(x)) download.file(y, x)
-  })
-})
-
-######
-# SD files - PROBLEM with the 2005 SD excel file... it don't work.
-sd_files <- dir(dte93, pattern = "sd_rates", full.names = T)
-
+# Taxable Property Values by Joint Vocational School District
+jvs_files <- odt_download(2009:year(Sys.Date()),
+                          paste0(abstracts, "jvs_values_tyYY.xlsx"),
+                          dte93)
