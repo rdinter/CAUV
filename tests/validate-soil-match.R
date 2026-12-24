@@ -1,16 +1,19 @@
 # Check the match between NRCS's soil maps and ODT's CAUV table
 # Run 1-tidy/1-tidy-soil-match.R first.
 #
-# There are three checks:
+# There are four checks:
 #   1. County auditors look up their own soils in ODT's table. Three publish the
 #      values they use for each symbol on their soil map. How many are the same?
 #   2. NRCS has its own productivity index for most map units, and it's the
 #      same index ODT uses. Does it agree with the matched soil's?
-#   3. ODT reports the CAUV and acres of enrolled farmland for every county. Is the
+#   3. Nine auditors publish the value and acres of every soil line on every CAUV
+#      parcel (0-data/0-county-soils.R). On how many acres is it the same?
+#   4. ODT reports the CAUV and acres of enrolled farmland for every county. Is the
 #      average value close to what the matched soils give?
 #
-# The script fails if the first two drop below 90 percent. The third is only for
-#  looking at, because ODT's county totals don't say what they include.
+# The script fails if any of the first three drops below 90 percent. The fourth is
+#  only for looking at, because ODT's totals include homesites, which aren't
+#  priced by their soils (see county-cauv.md).
 
 # ---- start --------------------------------------------------------------
 
@@ -67,6 +70,54 @@ index_check <- soil_match |>
 cat("\nNRCS's productivity index against the matched CAUV soil's:\n")
 print(index_check)
 
+# ---- parcel-records -----------------------------------------------------
+
+county_soils <- read_rds("0-data/soils/county_soil_use.rds")
+
+record_check <- county_soils |>
+  filter(use %in% c("cropland", "pasture", "woodland"), !is.na(rate)) |>
+  left_join(soil_match |>
+              transmute(county = str_to_lower(county),
+                        symbol = str_to_upper(musym), muname, id, match,
+                        farmable) |>
+              distinct(county, symbol, .keep_all = TRUE),
+            by = c("county", "symbol")) |>
+  left_join(select(cauv, id, value_year = year, cropland, woodland),
+            by = c("id", "value_year")) |>
+  mutate(ours = if_else(use == "woodland", woodland, cropland),
+         # Farmed land that's too steep for the table gets the lowest value
+         ours = if_else(farmable == "too steep" & use != "woodland", 350, ours),
+         # The rates are worked out from rounded values, so allow $10
+         same = abs(rate - ours) <= 10)
+
+record_summary <- record_check |>
+  group_by(county, value_year, use) |>
+  # Auditors still use some map symbols that NRCS has replaced
+  summarise(acres_total = sum(acres),
+            symbol_found = sum(acres[!is.na(same)]) / acres_total,
+            same = sum(acres[same %in% TRUE]) / sum(acres[!is.na(same)]),
+            .groups = "drop") |>
+  mutate(across(c(symbol_found, same), function(x) round(x, 3)))
+cat("\nShare of acres with the auditor's own value, from parcel records:\n")
+print(as.data.frame(record_summary))
+write_csv(record_summary, "tests/validate-soil-match-records.csv")
+
+cropland_same <- record_check |>
+  filter(use == "cropland", !is.na(same)) |>
+  summarise(same = weighted.mean(same, acres), acres = sum(acres))
+cat("\nAll cropland: the same on ", round(100 * cropland_same$same, 1),
+    "% of ", format(round(cropland_same$acres), big.mark = ","), " acres\n",
+    sep = "")
+
+cat("\nThe biggest differences on cropland:\n")
+record_check |>
+  filter(use == "cropland", !same) |>
+  arrange(desc(acres)) |>
+  head(12) |>
+  select(county, symbol, muname, cauv_soil = id, acres, auditor = rate, ours) |>
+  as.data.frame() |>
+  print()
+
 # ---- counties -----------------------------------------------------------
 
 pd32 <- read_csv("0-data/odt/pd32.csv", show_col_types = FALSE)
@@ -77,8 +128,8 @@ last_update <- pd32 |>
   group_by(county) |>
   summarise(value_year = max(year))
 
-# The average value of farmed land, using the table each county used. Land too
-#  steep for the table gets the minimum for pasture and woodland.
+# The average value of farmed land, using the table each county used. Farmed land
+#  that's too steep for the table gets the lowest value.
 farmed <- soil_match |>
   filter(farmable %in% c("cropland", "pasture or woodland", "too steep")) |>
   mutate(county = str_to_lower(county),
@@ -87,8 +138,7 @@ farmed <- soil_match |>
   inner_join(last_update, by = "county") |>
   inner_join(select(cauv, id, value_year = year, cropland, woodland),
              by = c("id", "value_year")) |>
-  mutate(cropland = if_else(farmable == "too steep", min(woodland, na.rm = TRUE),
-                            cropland)) |>
+  mutate(cropland = if_else(farmable == "too steep", 350, cropland)) |>
   group_by(county, value_year) |>
   summarise(farmed_acres  = sum(farmed),
             average_value = weighted.mean(cropland, farmed),
@@ -124,5 +174,6 @@ write_csv(county_check |> mutate(across(where(is.numeric),
 
 newest <- auditor_summary |> group_by(county) |> filter(year == max(year))
 exact  <- filter(index_check, match == "exact")
-stopifnot(min(newest$same) >= 0.9, exact$same >= 0.9)
+stopifnot(min(newest$same) >= 0.9, exact$same >= 0.9,
+          cropland_same$same >= 0.9)
 cat("\nThe soil match passed.\n")

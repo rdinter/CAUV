@@ -1,0 +1,205 @@
+# The CAUV that county auditors assign to each soil
+#
+# Some auditors let anyone download their appraisal records. Those list every
+#  CAUV parcel by soil and use (cropland, pasture, woodland or conservation),
+#  with the acres and value of each. Added up, they show which soils are really
+#  enrolled in CAUV, how they're used, and what else is in a county's total.
+#
+# The records also have owners' names and addresses. This script unzips only the
+#  soil and land tables, deletes the rest of the download, and saves totals by
+#  soil. Nothing about a single parcel is saved in the repository.
+#
+# The downloads add up to about 1.5 GB, and are only made once. To get newer
+#  records, delete the county's folder in 0-data/soils/raw/counties.
+
+# ---- start --------------------------------------------------------------
+
+library("tidyverse")
+library("httr")
+library("readxl")
+library("xml2")
+
+# Create a directory for the data
+local_dir  <- "0-data/soils"
+county_dir <- paste0(local_dir, "/raw/counties")
+if (!file.exists(county_dir)) dir.create(county_dir, recursive = TRUE)
+
+# ---- sources ------------------------------------------------------------
+
+# Links from each auditor's own download page, December 2026.
+#  value_year is the year of the ODT table the records use: the county's last
+#  reappraisal or update. Change it when a county moves to a new table.
+#  Three kinds of files:
+#   xml, xlsx  "Parcel Soil" and "Parcel Land" tables
+#   agland     one table of soils, which has the homesites in it too
+#   access     the same as agland, inside a Microsoft Access database. Reading it
+#               needs mdb-export, from the mdbtools program.
+sources <- tribble(
+  ~county, ~kind, ~value_year, ~url,
+  "clinton",    "xml",    2023, "https://clintoncountyauditor.org/api/Document/PublicRecordsXML.zip",
+  "erie",       "xml",    2024, "https://auditor.eriecounty.oh.gov/api/Document/PublicRecordsRequest.zip",
+  "fairfield",  "agland", 2025, "https://share.pivotpoint.us/oh/fairfield/cama/fairfieldaa407.zip",
+  "holmes",     "xml",    2025, "https://www.holmescountyauditor.org/api/Document/PublicRecordsXml.zip",
+  "logan",      "xml",    2025, "https://realestate.logancountyohio.gov/api/Document/PublicRecordsXML.zip",
+  "morgan",     "xml",    2024, "https://www.morgancountyauditor.org/api/Document/XMLExtract.zip",
+  "ottawa",     "xlsx",   2024, "https://auditor.co.ottawa.oh.us/api/Document/PublicRecordsExtract.zip",
+  "pickaway",   "access", 2026, "https://share.pivotpoint.us/oh/pickaway/cama/pickawayoh.zip",
+  "tuscarawas", "xml",    2025, "https://auditor.co.tuscarawas.oh.us/media/Documents/PublicRecordsXML.zip")
+
+# ---- download -----------------------------------------------------------
+
+tables <- list(xml    = c("Parcel Soil.xml", "Parcel Land.xml"),
+               xlsx   = c("Parcel Soil.xlsx", "Parcel Land.xlsx"),
+               agland = "AGLAND.DAT",
+               access = "Pickawayoh.mdb")
+
+pwalk(sources, function(county, kind, url, ...) {
+  folder <- paste0(county_dir, "/", county)
+  wanted <- tables[[kind]]
+  soils  <- if (kind == "access") "agland.csv" else wanted
+  if (all(file.exists(file.path(folder, soils)))) return(invisible())
+
+  dir.create(folder, showWarnings = FALSE)
+  zipped <- tempfile(fileext = ".zip")
+  on.exit(unlink(zipped))
+  message("Downloading ", county)
+  RETRY("GET", url, write_disk(zipped, overwrite = TRUE), times = 3,
+        pause_base = 10, timeout(1200)) |>
+    stop_for_status()
+  unzip(zipped, files = wanted, exdir = folder)
+
+  if (kind == "access") {
+    # Take out the soil table, and delete the database
+    database <- file.path(folder, wanted)
+    status <- system2("mdb-export", c(shQuote(database), "AglandDAT"),
+                      stdout = file.path(folder, "agland.csv"))
+    unlink(database)
+    if (status != 0) stop("Install mdbtools to read ", county, "'s records")
+  }
+})
+
+# ---- read ---------------------------------------------------------------
+
+# Every row of an xml table, as text
+read_rows <- function(file, columns) {
+  rows <- read_xml(file) |> xml_children()
+  map(set_names(columns), function(x) xml_attr(rows, x)) |> as_tibble()
+}
+
+# Soil and land lines from the "Parcel Soil" and "Parcel Land" tables. The
+#  parcel's number is only used here, to find the land lines of CAUV parcels.
+read_parcel <- function(folder, kind) {
+  soil_columns <- c("Property_ID", "Tax_Year", "Type", "Use", "Acres", "Value")
+  land_columns <- c("Property_ID", "Tax_Year", "Type", "Dim1", "Label",
+                    "Final_Value")
+  if (kind == "xml") {
+    soils <- read_rows(paste0(folder, "/Parcel Soil.xml"), soil_columns)
+    land  <- read_rows(paste0(folder, "/Parcel Land.xml"), land_columns)
+  } else {
+    read_sheet <- function(file, columns) {
+      sheet <- read_excel(file, col_types = "text")
+      names(sheet) <- str_replace_all(names(sheet), " ", "_")
+      select(sheet, all_of(columns))
+    }
+    soils <- read_sheet(paste0(folder, "/Parcel Soil.xlsx"), soil_columns)
+    land  <- read_sheet(paste0(folder, "/Parcel Land.xlsx"), land_columns)
+  }
+  # Some counties include earlier years. Keep the newest.
+  soils <- soils |>
+    mutate(across(c(Tax_Year, Acres, Value), as.numeric)) |>
+    filter(Tax_Year == max(Tax_Year))
+  # Land on these parcels that isn't farmed, like the homesite
+  land <- land |>
+    mutate(across(c(Tax_Year, Dim1, Final_Value), as.numeric)) |>
+    filter(Tax_Year == max(soils$Tax_Year),
+           Property_ID %in% soils$Property_ID,
+           str_detect(Type, paste0("(?i)home ?site|residual|primary|secondary|",
+                                   "undeveloped"))) |>
+    transmute(parcel = Property_ID, tax_year = Tax_Year,
+              symbol = NA_character_, soil_name = NA_character_,
+              use   = if_else(str_detect(Type, "(?i)home ?site"), "homesite",
+                              "other land"),
+              acres = if_else(Label == "Acres", Dim1, 0), value = Final_Value)
+  soils |>
+    transmute(parcel = Property_ID, tax_year = Tax_Year,
+              # "MRB-MORRISTOWN LOAM" is the map symbol and the name
+              symbol    = str_to_upper(str_extract(Type, "^[^-]+")),
+              soil_name = str_remove(Type, "^[^-]+-"),
+              use = Use, acres = Acres, value = Value) |>
+    bind_rows(land)
+}
+
+read_agland <- function(file) {
+  read_csv(file, col_types = cols(.default = "c"),
+           name_repair = "unique_quiet") |>
+    transmute(parcel = PARID, tax_year = as.numeric(TAXYR),
+              symbol = str_to_upper(SOIL), soil_name = NA_character_,
+              # The homesites are in the same table, with a code for the soil
+              use = case_when(SOIL %in% c("HOME", "HM1") ~ "homesite",
+                              SOIL %in% c("RES", "PRIME", "SCND", "PR1", "PR2") ~
+                                "other land",
+                              TRUE ~ USE),
+              acres = as.numeric(ACRES), value = as.numeric(SOILVAL))
+}
+
+lines <- pmap(sources, function(county, kind, value_year, ...) {
+  folder <- paste0(county_dir, "/", county)
+  rows <- switch(kind,
+                 agland = read_agland(paste0(folder, "/AGLAND.DAT")),
+                 access = read_agland(paste0(folder, "/agland.csv")),
+                 read_parcel(folder, kind))
+  mutate(rows, county = county, value_year = value_year)
+}) |>
+  bind_rows()
+
+# ---- uses ---------------------------------------------------------------
+
+# Each county has its own names for the uses
+lines <- lines |>
+  filter(!is.na(acres)) |>
+  mutate(use = case_when(
+    use %in% c("homesite", "other land")      ~ use,
+    str_detect(use, "(?i)crop|till|^c$")      ~ "cropland",
+    str_detect(use, "(?i)past")               ~ "pasture",
+    str_detect(use, "(?i)wood|^w$")           ~ "woodland",
+    # CRP and WRP are federal conservation programs
+    str_detect(use, "(?i)cons|crp|wrp|^con")  ~ "conservation",
+    # Roads, ponds, waste land and so on
+    TRUE                                      ~ "other"))
+
+# ---- save ---------------------------------------------------------------
+
+# By soil and use
+county_soils <- lines |>
+  filter(!use %in% c("homesite", "other land")) |>
+  group_by(county, tax_year, value_year, symbol, use) |>
+  summarise(soil_name = first(na.omit(soil_name)), parcels = n_distinct(parcel),
+            # The value per acre, from lines big enough for rounding not to matter
+            rate  = round(median(value[acres >= 0.5] / acres[acres >= 0.5]), -1),
+            acres = round(sum(acres), 1), value = sum(value),
+            .groups = "drop") |>
+  relocate(soil_name, .after = symbol) |>
+  arrange(county, symbol, use)
+
+# By county and use, including the land that isn't priced by its soil
+county_parts <- lines |>
+  group_by(county, tax_year, value_year, use) |>
+  summarise(parcels = n_distinct(parcel), acres = round(sum(acres), 1),
+            value = sum(value, na.rm = TRUE), .groups = "drop") |>
+  arrange(county, use)
+
+# Stop if a county's records weren't read
+stopifnot(setequal(county_soils$county, sources$county),
+          all(county_parts$acres >= 0))
+
+write_csv(county_soils, paste0(local_dir, "/county_soil_use.csv"))
+write_rds(county_soils, paste0(local_dir, "/county_soil_use.rds"),
+          compress = "gz")
+write_csv(county_parts, paste0(local_dir, "/county_cauv_parts.csv"))
+write_rds(county_parts, paste0(local_dir, "/county_cauv_parts.rds"),
+          compress = "gz")
+
+county_parts |>
+  mutate(value = round(value / 1e6, 1), acres = round(acres)) |>
+  as.data.frame() |>
+  print()

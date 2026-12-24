@@ -80,7 +80,9 @@ phases <- tribble(
   "occ_flood",  "occasionally flooded",                      "[O0]F-PH",
   "freq_flood", "frequently flo+ded",                        "FF-PH",
   "rare_flood", "rarely flooded",                            "RF-PH",
-  "ponded",     "ponded",                                    "PO-PH",
+  # "Flooded" alone, as in "Toledo silty clay, flooded", is under water most of
+  #  the time. Erie and Ottawa counties use ODT's ponded soil for it.
+  "ponded",     "ponded|, flo+ded$",                         "PO-PH",
   "overwash",   "overwash",                                  "OV-PH|SILTED",
   "till",       "till substratum|dense till",                "T-SUBS?T?|DEEP TO TILL",
   "bedrock",    "bedrock substratum|moderately deep",        "BR-SUBST",
@@ -141,6 +143,9 @@ nrcs_parts <- nrcs |>
          # The slope in the name, or the main soil's slope where there is none
          slope_low  = coalesce(as.numeric(slopes_in_name[, 2]), slope_low),
          slope_high = coalesce(as.numeric(slopes_in_name[, 3]), slope_high),
+         # ODT's Bulletin 26 says that erosion is slight if the name doesn't
+         #  mention it. For a few map symbols that end in 2, like "WeC2", some
+         #  auditors use the eroded soil anyway.
          erosion    = case_when(str_detect(name, "severely eroded") ~ 3,
                                 str_detect(name, "eroded")          ~ 2,
                                 TRUE                                ~ 1),
@@ -355,7 +360,7 @@ soil_match <- nrcs_parts |>
 
 # Which map units can be farmed? NRCS puts soils in land capability classes.
 #  Classes 1 to 4 are suited to crops, and 5 to 8 generally aren't. ODT's table
-#  covers slopes up to 25 percent, and steeper land gets the pasture value.
+#  covers slopes up to 25 percent, and steeper land gets the lowest value.
 soil_match <- soil_match |>
   mutate(land_capability = as.numeric(land_capability),
          farmable = case_when(
@@ -391,11 +396,10 @@ soil_match <- soil_match |>
   relocate(acres_cropped, acres_hay_pasture, .after = acres) |>
   relocate(cauv_series, cauv_texture, cauv_slope, cauv_erosion, cauv_drainage,
            cauv_prod_index, .after = id) |>
-  # Land too steep for ODT's table gets the pasture and woodland minimum, which is
-  #  the lowest woodland value in the table
+  # Land too steep for ODT's table gets the lowest value in it: $350 if it's
+  #  farmed, as county auditors value it, and $230 if it's wooded
   mutate(across(matches("^(crop|wood)land_\\d{4}$"), function(x) {
-    minimum <- min(cauv_columns[[str_replace(cur_column(), "cropland",
-                                             "woodland")]], na.rm = TRUE)
+    minimum <- min(cauv_columns[[cur_column()]], na.rm = TRUE)
     if_else(farmable == "too steep", minimum, x)
   })) |>
   arrange(areasymbol, musym)
