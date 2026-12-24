@@ -14,14 +14,14 @@ local_dir <- "1-tidy"
 if (!file.exists(local_dir)) dir.create(local_dir, recursive = T)
 
 odt     <- read_csv("0-data/odt/odt_values_used.csv")
-cap_odt <- read_csv("0-data/cap_rate/capitalization_rate.csv") %>% 
+cap_odt <- read_csv("0-data/cap_rate/capitalization_rate.csv") |> 
   rename(year = tax_year)
 
 ohio <- c("0-data/ohio/ohio_prices_annual.rds",
           "0-data/ohio/ohio_state_crops.rds",
-          "0-data/ohio/ohio_forecast_crops.rds") %>% 
-  map(read_rds) %>% 
-  reduce(full_join) %>% 
+          "0-data/ohio/ohio_forecast_crops.rds") |> 
+  map(read_rds) |> 
+  reduce(full_join) |> 
   arrange(year)
 
 # ---- prices -------------------------------------------------------------
@@ -29,10 +29,10 @@ ohio <- c("0-data/ohio/ohio_prices_annual.rds",
 prices    <- paste0(local_dir, "/prices")
 if (!file.exists(prices)) dir.create(prices)
 
-ohio_prices <- odt %>% 
-  mutate(year = tax_year) %>% 
-  right_join(ohio) %>% 
-  select(year, contains("price"), contains("prod_bu")) %>% 
+ohio_prices <- odt |> 
+  mutate(year = tax_year) |> 
+  right_join(ohio) |> 
+  select(year, contains("price"), contains("prod_bu")) |> 
   arrange(year)
 
 write_csv(ohio_prices, paste0(prices, "/ohio_prices.csv"))
@@ -44,10 +44,10 @@ write_rds(ohio_prices, paste0(prices, "/ohio_prices.rds"))
 yields    <- paste0(local_dir, "/yields")
 if (!file.exists(yields)) dir.create(yields)
 
-ohio_yields <- odt %>% 
-  mutate(year = tax_year) %>% 
-  right_join(ohio) %>% 
-  select(year, contains("yield")) %>% 
+ohio_yields <- odt |> 
+  mutate(year = tax_year) |> 
+  right_join(ohio) |> 
+  select(year, contains("yield")) |> 
   arrange(year)
 
 write_csv(ohio_yields, paste0(yields, "/ohio_yields.csv"))
@@ -59,10 +59,10 @@ write_rds(ohio_yields, paste0(yields, "/ohio_yields.rds"))
 rot       <- paste0(local_dir, "/rot")
 if (!file.exists(rot)) dir.create(rot)
 
-ohio_rot <- odt %>% 
-  mutate(year = tax_year) %>% 
-  right_join(ohio) %>% 
-  select(year, contains("rotate"), contains("harvest")) %>% 
+ohio_rot <- odt |> 
+  mutate(year = tax_year) |> 
+  right_join(ohio) |> 
+  select(year, contains("rotate"), contains("harvest")) |> 
   arrange(year)
 
 write_csv(ohio_rot, paste0(rot, "/ohio_rot.csv"))
@@ -76,9 +76,9 @@ if (!file.exists(nonland)) dir.create(nonland)
 
 osu_budget <- read_csv("0-data/osu_budget/osu_budgets - R.csv")
 
-ohio_nonland <- odt %>% 
-  select(year = tax_year, contains("cost"), contains("base")) %>% 
-  right_join(osu_budget) %>% 
+ohio_nonland <- odt |> 
+  select(year = tax_year, contains("cost"), contains("base")) |> 
+  right_join(osu_budget) |> 
   arrange(year)
 
 write_csv(ohio_nonland, paste0(nonland, "/ohio_nonland.csv"))
@@ -101,10 +101,10 @@ write_rds(cap_odt, paste0(cap, "/ohio_caprate.rds"))
 
 # Let's not grab the cost one because it is the most complex.
 
-ohio_all <- cap_odt %>% 
-  full_join(ohio_prices) %>% 
-  full_join(ohio_yields) %>% 
-  full_join(ohio_rot) %>% 
+ohio_all <- cap_odt |> 
+  full_join(ohio_prices) |> 
+  full_join(ohio_yields) |> 
+  full_join(ohio_rot) |> 
   arrange(year)
 
 write_csv(ohio_all, paste0(local_dir, "/ohio_cauv_all.csv"))

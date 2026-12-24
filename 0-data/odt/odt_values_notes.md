@@ -1,5 +1,7 @@
 # ODT official values: sources and notes (tax years 2021–2026)
 
+Errors and inconsistencies found in ODT's explainers are collected on [the errata page](../../errata.md).
+
 Tax years 2021–2026 in `odt_values_used.csv` and the ODT columns of `../cap_rate/capitalization_rate.csv` come from the explainer PDFs in `explainers/`. `odt_values_sources.csv` lists every value (plus the 2020 mills and additur) with its PDF, its page (the PDF page number, not the printed one), and the text as printed there.
 
 ## Column mapping
@@ -23,13 +25,14 @@ The mapping follows the 2019 and 2020 rows and their PDFs.
 
 ## Values that need a judgment call
 
-- **TY2020 row.** The mills (49.11, 8.8% rollback, 44.80 after the rollback, all from the TY2021 PDF p.4) and the 0.016 additur (TY2020 PDF p.4) were blank because they were not yet available at the last update. They are now filled in. The other 2009–2020 values are unchanged.
+- **TY2020 row.** The mills (49.11, 8.8% rollback, 44.80 after the rollback, all from the TY2021 PDF p.4) and the 0.016 additur (TY2020 PDF p.4) were blank because they were not yet available at the last update. They are now filled in.
+- **TY2020 cap rate in `odt_values_used.csv`: corrected from 0.08 to 0.079.** The TY2020 explainer (Sec. E) gives "0.0794 or 7.9%", and `capitalization_rate.csv` already had 0.079. With 0.08 the formula reproduces 59% of ODT's published 2020 soil values; with 0.079 it reproduces all of them (`tests/validate-odt.R`). Apart from this correction, the 2009–2020 values are unchanged.
 - **TY2024 soybean and wheat base yields:** 44 and 60. The Sec. D table (p.4) prints 43 and 59 bu. The soybean and wheat budgets (pp.16–17) and the sample calculation (p.19) use 44 and 60, and the sample value reproduces with them.
-- **TY2026 wheat additional cost:** $1.62, from the wheat budget (p.18) and the comparison table (p.27), which include $0.03/bu for repairs. The Sec. D table (p.4) and the sample calculation (p.20, $84.40 / 53 bu = $1.5925) use $1.59. ODT's published 2026 soil table reproduces for every soil with $1.62 and the rounded printed prices, but not with $1.59 (see `validate/`). So the sample calculation does not match the values ODT actually published.
+- **TY2026 wheat additional cost:** $1.62, from the wheat budget (p.18) and the comparison table (p.27), which include $0.03/bu for repairs. The Sec. D table (p.4) and the sample calculation (p.20, $84.40 / 53 bu = $1.5925) use $1.59. ODT's published 2026 soil table reproduces only with $1.62 and the rounded printed prices, not with $1.59 (see `tests/validate-odt.R`). So the sample calculation does not match the values ODT actually published.
 - **TY2021 soybean base cost:** $322.85 as published in TY2021 (pp.3, 12). Later PDFs restate TY2021 as $323.11 (TY2022 Sec. D) or $323.17 (TY2022–2024 comparison tables). TY2022 also restates TY2020 corn as $504.73 against $503.44 used in 2020. The as-published values are kept.
 - **Revised FCS rates.** 2021 was first printed as 4.42% (TY2021) and became 4.27% from TY2022 on. 2024 was first printed as 8.36% (TY2024) and became 8.55% from TY2025 on. The CSV uses 4.27% and 8.55%, which are the figures ODT's later Olympic averages use.
-- **TY2026 tax additur:** printed as 0.0140, although (0.35 × 39.42)/1000 = 0.0138. Either value gives the 8.6% rate.
-- **Typos in the PDFs, not used:** the TY2021 equity yield is printed ".721" (meaning 0.0721); the TY2025 formula text says "(0.35 x 39.84)" next to 39.83 mills; TY2026 says "in 2025" in the pasture exception.
+- **TY2026 tax additur:** printed as 0.0140, although (0.35 × 39.42)/1000 = 0.0138. Either value gives the 8.6% rate. The CSV keeps ODT's 0.0140 for 2026; the projections use 0.0138 (`2-calc/2-calc-caprate.R`).
+- **Typos in the PDFs** (for example, the TY2021 equity yield printed as ".721") are listed on the [errata page](../../errata.md) and were not used.
 
 ## Check
 
