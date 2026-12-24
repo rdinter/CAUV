@@ -228,7 +228,8 @@ fig <- ggplot(fig_data, aes(year, val, color = indx)) +
   geom_text_repel(data = filter(fig_data, year == max(proj_years)),
                   aes(label = dollar(val, accuracy = 1)),
                   nudge_x = 1.5, direction = "y", show.legend = FALSE,
-                  segment.alpha = 0.5) +
+                  # Fixed seed so the figure is the same on every run
+                  segment.alpha = 0.5, seed = 1) +
   geom_vline(xintercept = last_year + 0.5, color = "grey40") +
   scale_x_continuous(breaks = seq(1990, max(proj_years) + 1, 5),
                      limits = c(1991, max(proj_years) + 2.5)) +
