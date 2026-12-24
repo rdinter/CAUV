@@ -13,6 +13,11 @@
 #   real_property_tax           what ODT published: taxes levied minus credits
 #   real_property_tax_adjusted  worked out from the tax rates and taxable value,
 #                                so that counties and years can be compared
+#
+# agricultural_recoupment is the tax charged when land leaves CAUV: the owner
+#  pays back the tax savings from the last three years. PD-30 does not have it.
+#  Some counties have zeros that are probably missing numbers (see
+#  errata-tax-data.md).
 
 # ---- start --------------------------------------------------------------
 
@@ -38,6 +43,7 @@ tax_files <- odt_download(2018:year(Sys.Date()),
 rpuabs_lines <- c("Taxable property value"                       = "value",
                   "Current real and public utility taxes levied" = "levied",
                   "Current special assessments"                  = "special",
+                  "Agricultural recoupment taxes"                = "recoupment",
                   "Credit from reduction factors"                = "credit",
                   "Total tax rate levied for all purposes"       = "rate",
                   "Composite reduction factor"                   = "factor")
@@ -100,8 +106,9 @@ rpuabs_vals <- map2(tax_files$file, tax_files$year, function(x, y){
     stop("Check the counties and lines in ", x)
   }
   
-  # The same columns as pd30. Real property tax is after the reduction factors,
-  #  and before the rollbacks and homestead exemption, as it is there.
+  # The same columns as pd30, plus the last two. Real property tax is after the
+  #  reduction factors, and before the rollbacks and homestead exemption, as it
+  #  is there.
   j5 |> 
     left_join(adjusted, by = "county") |> 
     mutate(real_property_tax = real_levied - real_credit,
@@ -114,7 +121,8 @@ rpuabs_vals <- map2(tax_files$file, tax_files$year, function(x, y){
            public_utility_property_tax   = utility_levied,
            total_property_tax,
            special_assessments           = total_special,
-           real_property_tax_adjusted) |> 
+           real_property_tax_adjusted,
+           agricultural_recoupment       = total_recoupment) |> 
     # "year" is the tax year, which is the year in the file name. The taxes are
     #  paid the year after.
     mutate(year = y, payment_year = y + 1)

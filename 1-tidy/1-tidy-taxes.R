@@ -20,8 +20,9 @@ odt <- paste0("0-data/odt/", c("pd31.rds", "pd32.rds", "pr6.rds", "td1.rds"))
 pd30   <- read_rds("0-data/odt/pd30.rds")
 rpuabs <- read_rds("0-data/odt/rpuabs.rds") |> 
   filter(year > max(pd30$year)) |> 
-  # pd30 can't be adjusted the same way, so this only uses ODT's published taxes
-  select(-real_property_tax_adjusted)
+  # pd30 can't be adjusted the same way, so this only uses ODT's published taxes.
+  #  It doesn't have recoupment either.
+  select(-real_property_tax_adjusted, -agricultural_recoupment)
 
 # "year" is the tax year in every file. Some also have payment_year, which is
 #  left out here because the files are matched up by tax year.

@@ -41,6 +41,7 @@ Class 1 is residential and agricultural property. Class 2 is all other real prop
 | 2018–2025 | Hamilton | Same as Franklin before 2025 (sec. 2) | Real property tax is $51–$141 million too low |
 | 2025 | Union | Same, new in 2025 (sec. 2) | Real property tax is about $19 million too low |
 | 2025 | Fulton | Special assessments of zero (sec. 1) | Probably missing: they were more than $1 million a year before |
+| 2018–2025 | 42 counties | CAUV recoupment taxes of zero in at least one year (sec. 1) | Some are probably missing, so state totals are too low |
 
 ## 1. Numbers that look wrong
 
@@ -53,9 +54,35 @@ Class 1 is residential and agricultural property. Class 2 is all other real prop
 | 2019, 2021, 2023, 2025 | Jackson | `rpuabs` | Unexplained | Special assessments are **zero** in these years, and between $2,863 and $20,843 in 2018, 2020, 2022 and 2024. | The amounts are small, so this matters only for the county itself. The tables don't show whether zero means none or not reported. |
 | 2017–2025 | Vinton | `pd30`, `rpuabs` | Unexplained | Special assessments are **zero** in every year. They were $2,787 in 2016, and also zero in many years before 2003. | Same. |
 | 2025 | Fulton | `rpuabs` | Unexplained | Special assessments are **zero**, after $1.1–$1.5 million a year in 2018–2024. | Probably not reported. Treat the number as missing. |
+| 2018–2025 | 42 counties | `rpuabs` | Unexplained | Agricultural recoupment taxes, charged when land leaves CAUV, are **zero** for the whole county in 124 of 704 county-years. [The list is below](#recoupment-taxes-of-zero). | Some of these are probably not reported, but the tables don't show which. |
+| 2023 | Van Wert | `rpuabs` | Unexplained | Total recoupment taxes are $229,392, but the parts add up to $223,041. | A difference of $6,351. |
 | 2014 | Cuyahoga | `pd32` | Unexplained | Parcels (177), CAUV ($2,008,680) and market value ($11,585,640) are identical to 2013. Acres are 2,184, against 2,183.962. | Possibly the 2013 numbers carried over. Cuyahoga has little farmland, so the effect on state totals is negligible. |
 | 2020–2024 | Six counties | `rpuabs` | Unexplained | The total value is not the sum of real and public utility property. The total is off by −$110 (Lucas 2020), +$22,880 (Lucas 2021), −$1,001,090 (Lucas 2022), +$9,760 (Washington 2020), +$117,350 (Ross 2021), +$9,740 and +$4,200 (Harrison 2023 and 2024), +$126,450 (Van Wert 2023) and +$9,310 (Monroe 2024). | Too small to affect most uses. Add up the parts if they need to match. |
 | 2024 | Adams | `pd32` | Unexplained | CAUV is $58,038,700 in the county table and $58,025,500 in the taxing-district file. | A difference of 0.02%. |
+
+### Recoupment taxes of zero
+
+When land leaves CAUV, the owner pays back the tax savings from the last three years. ODT's abstract lists these as "Agricultural recoupment taxes" (`agricultural_recoupment` in `rpuabs.csv`). ODT enters a zero both for a county with none and, it seems, for a county that didn't report any. A real zero is possible, mostly in counties where little land leaves the program. These are the counties with four or more zeros from 2018 to 2025:
+
+| County | Years with zero | Other years |
+|---|---|---|
+| Cuyahoga | All eight | None. It has only about 2,000 acres in CAUV. |
+| Williams | All eight | None. It has about 225,000 acres in CAUV. |
+| Morgan | All but 2019 | $252 |
+| Clark | All but 2019 and 2023 | $1 in 2019 and $109,718 in 2023 |
+| Gallia | 2020–2025 | $79,752 in 2018 and $56,632 in 2019 |
+| Richland | 2019–2024 | $4,772 in 2018 and $1,313 in 2025 |
+| Clinton | 2018, 2020–2023 | $72,180 to $491,373 |
+| Guernsey | 2019–2023 | $46,370 to $73,973 |
+| Jefferson | 2018–2022 | $1,403 to $35,317 |
+| Perry | 2019–2022, 2024 | $1,639 to $9,680 |
+| Auglaize | 2019–2022 | $1,315 to $16,730 |
+| Highland | 2018, 2020, 2023, 2025 | $31,518 to $204,329 |
+| Lucas | 2022–2025 | $359,347 to $904,993 |
+
+**Lucas is the clearest case.** It averaged about $611,000 a year in 2018–2021 and then has four zeros, while its land in CAUV fell by about 1,300 acres from 2022 to 2025. Wood is similar: $406,455 in 2022, zero in 2023 and 2024, and $64,968 in 2025.
+
+The other 29 counties have one to three zeros: Adams, Allen, Ashtabula, Athens, Belmont, Butler, Champaign, Columbiana, Coshocton, Defiance, Erie, Fayette, Geauga, Hancock, Harrison, Holmes, Huron, Jackson, Lake, Madison, Morrow, Ottawa, Pickaway, Pike, Sandusky, Seneca, Stark, Summit and Wood. To compare counties, leave out the zeros or average over several years.
 
 ## 2. Credits on tax-exempt property
 
