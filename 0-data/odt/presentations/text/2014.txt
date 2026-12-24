@@ -1,0 +1,283 @@
+===== SLIDE 1 =====
+Agricultural Advisory Committee Current Agricultural Use ValuesTY 2014
+Public Hearing 
+February 28, 2014
+===== SLIDE 2 =====
+Introduction
+	This is a public hearing before the Ohio Department of Taxation to present data on the proposed tax year 2014 Current Agricultural Use Values (CAUV).
+===== SLIDE 3 =====
+Agenda
+Basic formula
+Factors used in the calculation
+Crop yields &amp; crop pattern
+Crop prices &amp; non-land production costs
+Capitalization rate
+Calculation of Soil Values
+Sample calculations
+Minimum Values
+Comparative Charts – USDA Cropland Value
+Maps – 2013; data from counties
+===== SLIDE 4 =====
+Basic Formula 
+===== SLIDE 5 =====
+Factors used in Formula
+===== SLIDE 6 =====
+Crop Yields/Cropping Pattern
+Soil yields from 1984 are adjusted by the 10-year average of actual yields per acre for 2003-2012.
+Single crop pattern for most soils based on the most recent five-year average of acres harvested, 2008-2012:
+Corn		38.6%
+Soybeans	52.0%
+Wheat		  9.4%	
+Maintain 50% corn and 50% soybeans for organic and frequently flooded soils.
+Data: USDA Agricultural Statistics Service.
+===== SLIDE 7 =====
+
+===== SLIDE 8 =====
+
+===== SLIDE 9 =====
+Adjusted Crop Pricesin the Model, 2011-2014
+Variance
+2011
+2013
+2014
+2011-14
+2013-14
+Corn
+$2.89
+$3.91 
+$4.48 
+$1.59 
+$0.57
+55.0%
+14.6%
+Beans
+$7.22 
+$8.98 
+$10.13 
+$2.91
+$1.15
+40.3%
+12.8%
+Wheat
+$3.64 
+$4.54 
+$5.16 
+$1.52
+$0.62
+41.8%
+13.7%
+===== SLIDE 10 =====
+Non-Land Production CostsBase &amp; Added Unit, 2011-2014
+Variance
+2011
+2013
+2014
+2011-14
+2013-14
+Corn
+$300.98
+$391.90 
+$437.85 
+$136.87 
+$45.95
++bu
+$0.84
+$1.04
+$1.18
+$0.34
+$0.14
+Beans
+$204.60 
+$248.69 
+$275.21 
+$70.61
+$26.52
++bu
+$0.77
+$1.12
+$1.27
+$0.50
+$0.15
+Wheat
+$192.94 
+$230.62 
+$255.48 
+$62.54
+$24.86
++bu
+$1.19
+$1.61
+$1.80
+$0.61
+$0.19
+===== SLIDE 11 =====
+CAPITALIZATION RATE
+===== SLIDE 12 =====
+Capitalization RateTY 2011-2014 
+						2011	2014
+Mortgage/Equity Ratio		60/40	60/40
+	Interest Rate, 15-Year Fixed			
+	   Rate Mortgage*		7.00	5.89
+	Equity Rate**			7.30 	5.25
+	Tax Additur			1.3	1.6
+	Capitalization Rate		7.6%	6.2%
+*Rate for a MultiFlex mortage loan from Farm Credit Services.
+**Equity rate is the prime lending rate plus 2%.
+===== SLIDE 13 =====
+
+===== SLIDE 14 =====
+Calculation of Soil ValuesComparison of Values
+===== SLIDE 15 =====
+2014 Sample Calculation - Millgrove
+===== SLIDE 16 =====
+2014 Sample Calculation - Miami
+===== SLIDE 17 =====
+Minimum Use Values
+2008
+2009
+2010
+2011
+2012/13
+2014
+Slopes 25% or Less
+Cropland
+$100
+$170
+$200
+$300
+$350
+$350
+Pasture
+$100
+$170
+$200
+$300
+$350
+$350
+Woodland
+$100
+$100
+$120
+$200
+$230
+$230
+Slopes exceeding 25%
+Pasture
+$100
+$100
+$100
+$200
+$230
+$230
+Woodland
+$100
+$100
+$100
+$200
+$230
+$230
+===== SLIDE 18 =====
+Simple Average CAUV per Acre, by Productivity Index2006-2014	
+PI
+2006
+2007
+2008
+2009
+2010
+2011
+2012
+2013
+2014
+0-49
+$ 108
+$ 100
+$  100
+$  176
+$  200
+$  300
+$  350
+$ 350
+$  350
+50-59
+ 134
+ 100
+   100
+   200
+   214
+   328
+   362
+   516
+    700
+60-69
+ 125
+ 123
+   188
+   435
+   436
+   632
+   610
+ 1,218
+ 1,778
+70-79
+ 241
+ 283
+   431
+   746
+   845
+ 1,126
+ 1,147
+ 1,958
+ 2,728
+80-89
+ 465
+ 521
+   708
+ 1,059
+ 1,278
+ 1,641
+ 1,717
+ 2,743
+ 3,718
+90-99
+ 675
+ 747
+   973
+ 1,368
+ 1,601
+ 2,017
+ 2,128
+ 3,310
+ 4,428
+100+
+ 880
+ 970
+ 1,200
+ 1,620
+ 1,900
+ 2,380
+ 2,490
+ 3,780
+5,030
+All Soils Average
+$ 177
+$ 181
+$  249
+$  459
+$  505
+$  700
+$  719
+$1205   
+$1668
+===== SLIDE 19 =====
+Cropland, Average CAUVDollars per Acre1999-2014
+===== SLIDE 20 =====
+Average CAUV andOhio Cropland Value - USDADollars per Acre, 1999-2013
+===== SLIDE 21 =====
+
+===== SLIDE 22 =====
+Contact Information
+	www.tax.ohio.gov
+	Government, Real Property Tax
+ Ohio Dept. of TaxationTax Equalization Division
+	614.466.5744
+Gloria.Gardner@tax.state.oh.us

@@ -1,0 +1,330 @@
+   Current Agricultural Use Values (CAUV)
+                   TY 2019
+  Agricultural Advisory Committee Meeting
+
+DIVISION OF TAX EQUALIZATION
+JUNE 27, 2019
+
+
+
+
+                                    of
+                         Taxation
+Introduction
+
+    This is a public hearing before the Ohio
+    Department of Taxation to present data
+    on the proposed tax year 2019 Current
+    Agricultural Use Values (CAUV).
+Outline
+Factors used in the Calculation
+ ◦ Crop yields & cropping pattern
+ ◦ Crop prices & non‐land production costs
+ ◦ Capitalization Rate
+2019 Soil Values
+ ◦ Two‐Cycle Phase‐In
+ ◦ Average Cropland Values
+ ◦ Comparative Charts – USDA Cropland Value
+ ◦ Woodland & Conservation
+ ◦ Map – County reported data for 2018
+Basic Formula
+ GOI = Crop Yield x Average Crop Price
+ NOI = GOI – Non‐land Production Costs
+ Value = NOI/Capitalization Rate
+
+                   .
+Crop Yields/Cropping Pattern
+  • Soil yields from 1984:
+     – adjusted by 10‐year average of
+       actual yields per acre for 2009‐18.
+  • Single crop pattern for most soils
+    based on five‐year average of acres
+    harvested, 2014‐2018:
+     – Corn         38%
+     – Soybeans     56%
+     – Wheat         6%
+  • Maintain 50% corn & 50% soybeans
+    for organic and frequently flooded
+    soils.
+   CROP PRICES USED IN FIVE YR. AVERAGE
+USDA National Agricultural Statistics Service
+_ Crop Yeart_         t_
+             CORN SOYBEANS WHEAT t_
+    2018       $3.65      $8.75        $5.05
+    2017       $3.61      $9.62        $4.90
+    2016       $3.61      $9.66        $4.25
+    2015       $3.89      $9.16        $4.57
+    2014       $3.78     $10.30        $5.60
+    2013       $4.41     $13.00        $6.54
+    2012       $7.09     $14.60        $7.94
+    2011       $6.44     $13.00        $6.73
+f   2010 f     $5.45 f $11.50 f        $5.21
+Adjusted Crop Prices
+in the Formula, 2016‐2019
+                                     Variance
+        2016    2018     2019    2016‐19 2018‐19
+
+Corn    $4.49    $4.18   $3.68    ($0.81)   ($0.50)
+                                  ‐18.0%    ‐12.0%
+
+Beans $10.91    $10.43   $9.78    ($1.13)   ($0.65)
+                                  ‐10.4%      ‐6.2%
+
+Wheat   $5.53    $5.52   $5.15    ($0.38)   ($0.37)
+                                    ‐6.9%     ‐6.7%
+Non‐Land Production Costs
+Base & Added Unit, 2016‐2019
+                                      Variance
+        2016     2018    2019     2016‐19 2018‐19
+
+Corn   $524.47 $529.28 $519.04     ($5.43) ($10.24)
++bu      $1.38   $1.44   $1.43       $0.05 ($0.01)
+
+Beans $336.33 $346.26 $338.54        $2.21   ($7.72)
++bu      $1.07   $0.94    $0.90    ($0.17)   ($0.04)
+
+Wheat $323.52 $330.53 $319.08      ($4.44) ($11.45)
++bu     $1.64   $1.49   $1.41      ($0.23) ($0.08)
+Capitalization Rate
+TY 2016 & 2019
+                                                     2016         2019
+    Mortgage/Equity Ratio                          80/20         80/20
+    Interest Rate, 25‐Year Fixed
+      Multi‐flex Loan*                               5.76          5.69
+    Equity Rate**                                    5.25          7.55
+    Tax Additur                                      1.6           1.6
+    Capitalization Rate                              6.3%          8.0%
+    *Farm Credit Services 25‐year fixed multi‐flex rate for loan amounts
+     $75,000 and over.
+                          **Equity Rate
+                            2016: prime lending rate plus 2%.
+                            2019: 25‐year avg. rate of return on farm equity/USDA.
+Two‐Cycle Phase‐In
+
+ Phased in over next two revaluations, beginning with
+ counties undergoing reappraisal or update in 2017:
+  ◦ Values are sum of the new “formula values” for 2017 and half
+    the decrease between the “formula values” and the values for
+    2016.
+    ◦ Values established for 2017, 2018, and 2019. R.C.5715.01(A)(3)(a)
+ Counties scheduled in 2019 will have calculation based on
+ “formula values” for 2019 and adjusted values for 2018.
+  R.C. 5715.01(A)(3)(b)
+2019 Sample Calculation ‐ Millgrove
+    Slope, Erosion: 0-2, Slight              +           +         +
+    Drainage:      Very Poorly               +           +         +
+    Prod. Index:
+                   100                       +           +         +
+                                                 CORN      BEANS WHEAT
+    Adjusted Yield (bu/A)                    +
+                                                     200 +       72 +    102
+    X Crop Price/unit                        +
+                                                   $3.68 + $9.78 + $5.15
+    = GROSS INCOME / ACRE                    +
+                                                 $736.00 + $704.16 + $525.30
+                                             +           +         +
+    Adjusted Yield (bu/A)                            200         72      102
+                                             +            +         +
+    Base Yield                               +
+                                                     131 +       39 +      58
+    = YIELD ABOVE BASE                       +
+                                                       69 +      33 +      44
+    X Added Unit Cost                        +
+                                                   $1.43 + $0.90 + $1.41
+    = ADDED UNIT COST/ACRE                   +
+                                                  $98.67 + $29.70 + $62.04
+    + Base Yield Cost/Acre                   +
+                                                 $519.04 + $338.54 + $319.08
+    = TOTAL NON-LAND PROD. COST              +
+                                                 $617.71 + $368.24 + $381.12
+                                             +           +         +
+    NET RETURN / ACRE                        +
+                                                 $118.29 + $335.92 + $144.18
+    X Cropping Pattern                       +
+                                                     0.38 +    0.56 +    0.06
+    = ROTATIONAL NET RETURN/Acre             +
+                                                  $44.95 + $188.12 + $8.65
+                                             +           +         +
+    TOTAL ROTATIONAL NET RETURN             +
+                                                $241.72 +          +
+    Capitalization Rate                             0.08
+    CAUV VALUE/ACRE:
+                                            +            +         +
+                        Net Return/Cap Rate + $3,021.45 +    SAY + $3,020
+    2018 Value                              +            +       +
+                                                                   $3,810
+    ADJUSTED CAUV VALUE                      +           +         +
+                                                                       $3,420
+ Cropland, Simple Average CAUV Value
+         by Productivity Index
+             2011‐2019
+PI          2011    2012    2013    2014    2015    2016    2017    2018    2019
+0‐49        $ 300 $ 350 $ 350 $ 350         $ 350 $ 350 $ 350 $ 350 $ 350
+50‐59        328     362     516     700     518     466     430     400     378
+60‐69        632     610    1,218   1,778   1,371   1,235   1,061    896     731
+70‐79       1,126   1,147   1,958   2,728   2,347   2,255   1,969   1,723   1,469
+80‐89       1,641   1,717   2,743   3,718   3,354   3,302   2,909   2,586   2,270
+90‐99       2,017   2,128   3,310   4,428   4,104   4,074   3,602   3,226   2,863
+100+        2,380   2,490   3,780   5,030   4,770   4,750   4,205   3,810   3,420
+All Soils   $ 700 $ 719 $1205 $1668 $1388 $1310 $1153 $1015                 $876
+Average
+  Cropland, Average CAUV (Formula)
+             2004‐2019
+
+                                             I --
+                                                              $1,388
+$1,400 -   /
+                                                                       I$1,310 I
+                                                                          -
+                                         I       $1,205
+$1,200   - /
+                                           -                       -
+                                                                                       .... $1,015
+                                                                                      $1,153
+
+$1,000   _/                                           -            -          -                    --
+                                                                                                                I$876
+                                                                                                                 - I
+ $800 _v                                              -            -          -            -            -          -
+ $600    _/
+
+                                     I$505
+                                       - I
+                                                      -            -          -            -            -          -
+                                      - -             -            -          -            -            -          -
+ $400    _ /
+
+
+
+                       I$181 I           -            -                                                 -          -
+ $200 _v $135
+          -             -
+                                                                   -          -            -
+
+    $0
+           IJ n _  I
+                            -    I
+                                         -   I
+                                                      -   I
+                                                                   -
+                                                                       I
+                                                                              -
+                                                                                  I
+                                                                                           -
+                                                                                               I
+                                                                                                        -   I
+                                                                                                                   ~
+                                                                                                                    I
+
+
+               2004 2007 2010 2013 2015 2016 2017 2018 2019
+                  Average CAUV (Formula) &
+                  Ohio Cropland Value – USDA
+                  Dollars per Acre, 2004‐2018
+         $6,000                                         $5,850 $5,800 $5,780 $5,850
+                                             $5,190
+         $5,000
+
+         $4,000            $3,820 $3,900
+                  $2,920
+         $3,000                                                                           CAUV = 17.4%
+                                                                                          of USDA value
+         $2,000
+                                                            1388     1310
+                                                  1205                      1153     1015
+         $1,000                         505
+                      135       181
+            $0
+                    2004     2007     2010      2013      2015     2016   2017     2018
+D USDA                                       Tax Year
+• CAUV
+          Average Woodland Value
+               CAUV Formula
+              2015     2016     2017      2018        2019
+Slope 25% or Less
+Maximum      $3,030 $3,040     $2,575     $2,190      $1,840
+Median         $230     $230     $230       $230       $230
+Average        $603     $563     $459       $383       $325
+
+
+Minimum value: all slopes
+               $230     $230     $230       $230       $230
+Number of soils at minimum value: slope 25% or less
+             1,974     2,128    2,128      2,130      2,130
+HB 49 – Conservation Land
+       Land used for conservation practices (25%) or
+       under a qualifying retirement or conservation
+       contract:
+       ◦ Receives lowest value in the Table ($230).
+        R.C. 5713.31
+       Under contract with federal government:
+       ◦ As of January 1st of the tax year starting with
+         2017 reappraisal/update counties R.C.5715.01(A)(3)
+       ◦ If use changes sooner than 36 months after
+         initial certification, auditor recoups extra tax
+         savings. R.C. 5713.34
+V-6C (2018)
+Source: DTE 114                             2018 CAUV Value
+                                        as a Percent of Market Value
+                                                    Statewide average is 37%
+                                                                                                            ASHTABULA
+
+  WILLIAMS      FULTON                                                                                           29
+     43              42
+
+                                        WOOD                                                                 TRUMBULL
+                                         S2                                                                       44
+                                                                                           SUMMIT PORTAGE
+                                                                          HURON             25      29      f------l
+                                                     SENECA
+                                                                              23                             MAHONING
+                                                          44
+                                                                                                                  37
+
+                                                    ANDOT
+                                                                                                                '--
+                                                               RAWFORD
+                                                     52             24        RICHLAND
+                                               '-,__r-_,._----f                    37
+
+              AUGLAIZE                                              MORROWl.._
+ MERCER          46                                                      40
+    24                        LOGAN
+                                50            UNION
+
+                            r--- ~ -.L. 46
+  DARKE                      CHAMPAIGN                                          LI CKING
+    33         MIAMI               52                                               29
+                  42
+                              CLARK
+           MONTGOME                51          35
+ PREBLE         46
+   38                       GREENE        MADISON
+                                                          PICKAWAY
+                              37
+                                          FAYETTE              39
+                                               38
+  BUTLER          WARREN      CLINTON
+     31                24          37
+
+
+
+
+                                                                                            %of Market      No. of Counties
+
+                                                                                              10 - 29 D         20
+                                                                                              30 - 39           30
+                                                                                              40 - 49 D         26
+                                                                                                 ~ 50 D         12
+                                    Questions?
+www.tax.ohio.gov
+Government, Real Property Tax
+
+Ohio Deptartment of Taxation
+Tax Equalization Division
+614.466.5744                                     • •
+Gloria.Gardner@tax.state.oh.us
+
+614.466.4959
+Jacqueline.Werman@tax.state.oh.us
+

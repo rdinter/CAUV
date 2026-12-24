@@ -1,0 +1,171 @@
+===== SLIDE 1 =====
+Agricultural Advisory Committee - TY 2013Current Agricultural Use Values
+Public Hearing 
+March 1, 2013
+Tax Equalization Division
+Ohio Department of Taxation
+===== SLIDE 2 =====
+Introduction
+	This is a public hearing before the Ohio Department of Taxation, March 1, 2013.  We will be presenting data on the proposed tax year 2013 Current Agricultural Use Values.
+===== SLIDE 3 =====
+Agenda
+Basic formula
+Factors used in the calculation
+Crop yields
+Crop pattern
+Crop prices &amp; production costs
+Capitalization rate
+Calculation of Soil Values
+Sample calculations
+Minimum Values
+Comparative Charts – USDA Cropland Value
+2012 Data from Counties
+===== SLIDE 4 =====
+Basic Formula 
+===== SLIDE 5 =====
+Crop Yields
+Crop yields reported by the Ohio Agricultural Statistics Service for the past 10 years are averaged (2002-2011).
+That average is divided by the original yields published in 1984.
+The resulting factor is applied to the yields of record for each soil type.
+Soil yields from 1984 were increased by the following percentages:
+Corn 		25.85%
+Soybeans	19.73%
+Wheat 		48.41%
+===== SLIDE 6 =====
+Crop Yields
+The yield update increases the corn yield for Miami Silt Loam, a soil with average productivity, from 108 to 136 bushels per acre.
+By contrast, the average corn yield for all soil types in 2011 was 158 bushels per acre.
+===== SLIDE 7 =====
+Cropping Pattern
+Single crop pattern for most soils.
+Based on the most recent five-year average of acres harvested, 2007-2011:
+Corn 		38.7%
+Soybeans 	51.2%
+Wheat 		10.1%
+Maintain 50% corn and 50% soybeans for organic and frequently flooded soils.
+===== SLIDE 8 =====
+CROP PRICES &amp; INPUT COSTS
+____________________
+===== SLIDE 9 =====
+
+===== SLIDE 10 =====
+
+===== SLIDE 11 =====
+Adjusted Crop Pricesin the Model, 2010-2013
+Difference
+2010
+2012
+2013
+10-13
+12-13
+Corn
+$2.66
+$3.19 
+$3.91 
+$1.25 
+$0.72
+% change
+47.0%
+22.6%
+Beans
+$6.41 
+$7.74 
+$8.98 
+$2.57
+$1.24
+% change
+40.1%
+16.0%
+Wheat
+$3.41 
+$3.98 
+$4.54 
+$1.13
+$0.56
+% change
+33.1%
+14.1%
+===== SLIDE 12 =====
+Production CostsBase &amp; Added Unit, 2010-2013
+Difference
+2010
+2012
+2013
+10-13
+12-13
+Corn
+$286.65
+$350.71 
+$391.90 
+$105.25 
+$41.19
++bu
+$0.83
+$0.90
+$1.04
+$0.21
+$0.14
+Beans
+$189.10 
+$227.51 
+$248.69 
+$59.59
+$21.18
++bu
+$0.66
+$0.93
+$1.12
+$0.46
+$0.19
+Wheat
+$170.16 
+$211.52 
+$230.62 
+$60.46
+$19.10
++bu
+$1.14
+$1.41
+$1.61
+$0.47
+$0.20
+===== SLIDE 13 =====
+CAPITALIZATION RATE
+_____________________________
+===== SLIDE 14 =====
+Capitalization RateTY 2010-2013 
+						2010	2013
+Mortgage/Equity Ratio		60/40	60/40
+	Interest Rate, 15-Year Fixed			
+	   Rate Mortgage*			7.09	6.19
+	Equity Rate**			7.45 	6.05
+	Tax Additur			1.4	1.5
+	Capitalization Rate		7.8%	6.7%
+*Rate for a MultiFlex mortage loan from Farm Credit Services.
+**Equity rate is the prime lending rate plus 2%.
+===== SLIDE 15 =====
+Calculation of Soil ValuesComparison of Values
+===== SLIDE 16 =====
+2013 Sample Calculation - Millgrove
+===== SLIDE 17 =====
+2013 Sample Calculation - Miami
+===== SLIDE 18 =====
+Minimum Use Values
+===== SLIDE 19 =====
+Average CAUV per Acre  2006-2013
+===== SLIDE 20 =====
+Cropland, Average CAUVDollars per Acre1998-2013
+===== SLIDE 21 =====
+Average CAUV andOhio Cropland Value - USDADollars per Acre, 1998-2012
+===== SLIDE 22 =====
+
+===== SLIDE 23 =====
+
+===== SLIDE 24 =====
+
+===== SLIDE 25 =====
+Contact Information
+	www.tax.ohio.gov
+	Government, Real Property Tax
+ Ohio Dept. of TaxationTax Equalization Division
+	614.466.5744
