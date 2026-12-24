@@ -69,12 +69,25 @@ budget_files <- tribble(
 #  2018-2021 first estimates were downloaded before this script existed;
 #  where their file names on OSU's server aren't known, they are NA and the
 #  copies in raw/ are read.
+# The 2022-2026 file names come from old copies of OSU's budget page in the
+#  Internet Archive (web.archive.org). Not every version covers all three
+#  crops (NA). Two are missing: OSU's server refuses the first 2022 budgets
+#  ("corn-con2022 Sept24.xlsx" and so on), and no early 2024 version was
+#  found. The 2026 soybean estimates are no-till; the final is conservation
+#  tillage.
 estimate_files <- tribble(
   ~year, ~version, ~released,    ~corn,                     ~soy,                          ~wheat,
   2018,  "first",  "2017-09-15", NA,                        "Soy-rr-no2018 Sept15.xlsx",   NA,
   2019,  "first",  NA,           "corn-con2019.xlsx",       "soy-rr-no2019.xlsx",          NA,
   2020,  "first",  NA,           NA,                        NA,                            NA,
   2021,  "first",  NA,           NA,                        NA,                            NA,
+  2022,  "nov",    "2021-11-10", "corn-con2022 Nov10.xlsx", "soy-rr-no2022 Nov10.xlsx",    NA,
+  2022,  "dec",    "2021-12-09", "corn-con2022 Dec9.xlsx",  "soy-rr-no2022 Dec9.xlsx",     "wheat-con 2022 Dec9.xlsx",
+  2022,  "mar",    "2022-03-04", "corn-con2022 Mar4.xlsx",  "soy-rr-no2022 Mar4.xlsx",     NA,
+  2023,  "first",  "2022-10-21", "corn-con2023 Oct21.xlsx", "soy-rr-no2023 Oct21.xlsx",    "wheat-con 2023 Oct21.xlsx",
+  2025,  "first",  "2024-10-27", "corn-con2025 Oct27.xlsx", "soy-no2025 Oct27.xlsx",       "wheat-con 2025 Oct27.xlsx",
+  2026,  "first",  "2025-09-19", "corn-con2026 Sept19.xlsx", "soy-no2026 Sept19.xlsx",     "wheat-con 2026 Sept19.xlsx",
+  2026,  "oct",    "2025-10-27", "corn-con2026 Oct27A.xlsx", "soy-no2026 Oct27A.xlsx",     "wheat-con 2026 Oct27_0.xlsx",
   2027,  "first",  "2026-12-10", "corn-con2027 Dec10.xlsx", "soy-con2027 Dec10.xlsx",      "wheat-con 2027 Dec10.xlsx"
 )
 

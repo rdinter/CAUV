@@ -58,7 +58,8 @@ odt_nonland <- tibble(year = cauv_future_years(j5$year)) |>
 osu_estimates <- read_csv("0-data/osu_budget/osu_budgets - estimates.csv",
                           show_col_types = F) |>
   filter(year > max(nonland_proj$year)) |>
-  group_by(year) |>
+  # The newest version for each crop: OSU doesn't always update all three
+  group_by(year, crop) |>
   filter(released == max(released)) |>
   ungroup() |>
   select(all_of(names(nonland_proj)))
