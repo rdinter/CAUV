@@ -106,7 +106,7 @@ non_exp <- nonland_proj |>
   #  soybeans and wheat in whole bushels through tax year 2021. (The 2017
   #  wheat yields ODT used are in "osu_budgets - odt adjustments.csv".)
   #  With these, the Olympic average rounded half up gives every base yield
-  #  ODT used from 2011 to 2026 except 2026 corn (147, where ODT used 145).
+  #  ODT used from 2011 to 2026 except 2026 corn (147, where ODT kept 2025's 145).
   mutate(yield = if_else(crop != "corn" & year <= 2021,
                          round_half_up(yield), yield)) |>
   group_by(crop, level) |>
