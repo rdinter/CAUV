@@ -29,7 +29,7 @@ The pipeline runs as numbered stages. [automated.R](automated.R) runs them in or
 | Prices, yields, acreage, sales | `0-ohio-nass.R` | USDA NASS Quick Stats API, through `usdarnass` | Automatic |
 | CAUV value per soil type | `0-ohio-cauv.R` | ODT soil tables (Excel), one per tax year | Semi-automatic: each file's URL is listed in the script |
 | Official values ODT used | `0-data/odt/odt_values_used.csv` | ODT "Explanation of YYYY calculations" PDFs in `0-data/odt/explainers/` | Manual. Page-level sources for 2021 on are in `odt_values_sources.csv`, and conventions and caveats in `odt_values_notes.md` |
-| Property tax tables | `0-odt-pd30.R`, `-pd31`, `-pd32`, `-pr6`, `-td1`, `-dte27`, `-dte93` | ODT tax data series (Excel), one file per year | Automatic. Not part of `automated.R`. Shared steps are in `0-odt-functions.R` |
+| Property tax tables | `0-odt-pd30.R`, `-rpuabs`, `-pd31`, `-pd32`, `-pr6`, `-td1`, `-dte27`, `-dte93` | ODT tax data series (Excel), one file per year | Automatic. Not part of `automated.R`. Shared steps are in `0-odt-functions.R` |
 | Capitalization rate | `0-cap-rate.R` and `0-data/cap_rate/capitalization_rate.csv` | ERS farm income and wealth statistics (scraped), Fed loan rates, ODT explainers | Partly automatic |
 | Non-land costs | `0-data/osu_budget/osu_budgets - R.csv` | OSU Extension crop budgets (Excel) | Manual. See `0-data/osu_budget/README.md` |
 | Soil database | `0-soil-db.R` | NRCS, through `soilDB` | Automatic |
