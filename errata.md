@@ -10,8 +10,8 @@ Every item carries one of four impact levels. Only the first means ODT's publish
 
 | Impact | Meaning | Example |
 |---|---|---|
-| **Value error** | ODT applied a wrong input: a stale, mistyped or miscomputed figure. Its published values differ from what its own stated method and data give. | TY2026 corn base yield of 145 bu, where ODT's rule gives 147.5 bu |
-| Unstated method | The values follow a rule (usually rounding) that the explainer doesn't describe, or describes differently. They are what ODT intended, but a reader can't reproduce them from the text alone. Some of these rules move values by 1% or more. | The capitalization rate is rounded to a tenth of a percent before it is applied |
+| **Value error** | ODT's published values differ from what its own stated method and printed figures give: it applied a stale, mistyped or miscomputed input, or rounded a result its explainer computes. | TY2026 corn base yield of 145 bu, where ODT's rule gives 147.5 bu; a cap rate computed as 0.0776 but applied as 0.078 |
+| Unstated method | The values follow a rule (usually rounding) that the explainer doesn't describe, but that is consistent with its printed figures. A reader can't reproduce the values from the text alone. | Soil yields use the yield factor as printed to six decimals, not the exact ratio |
 | Printed error | A printed figure is wrong or contradicts another figure, but the published values don't depend on it: the figure actually applied is clear, or rounding absorbs the difference. | TY2024 summary table base yields (43 / 59 bu) against the 44 / 60 bu the budgets use |
 | Typo | A misspelling, wrong year label or slipped digit, where the intended figure is obvious and nothing was computed from the mistake. | "Pauling" for Paulding |
 
@@ -20,10 +20,12 @@ Every item carries one of four impact levels. Only the first means ODT's publish
 | Tax year | Item | Effect |
 |---|---|---|
 | 2026 | Corn base yield 145 bu (sec. 1) | 2,447 soils above the minimum are $10–$20 too low (mean $14.90) |
+| 2010, 2012, 2020–2026 | Cap rate rounded before it is applied (sec. 2) | 877–2,219 soils a year are off by $10–$30, mostly too low; 2010 and 2012 values are about 1.3% too low |
+| 2026 | Wheat additional cost $1.62, where Sec. D and the sample use $1.59 (sec. 1) | 72 soils differ by $10 (71 are lower than $1.59 gives) |
 | 2019–2021 | Wheat base yield of 58 bu, from 2016 yields carried into 2017 (sec. 1) | Under $1 an acre before rounding to $10 |
 | 2013–2018 | Corn seeding rate of 27.6 thousand (sec. 1) | Corn base cost $0.91–$1.36 too low |
 | 2011–2014 | Soybean K2O from an early 2008 budget (sec. 1) | Soybean base cost $1.08–$1.75 too high |
-| 2011 | Soybean labor $22.76 (sec. 4) | Soybean base cost $0.72 too low |
+| 2011 | Soybean labor $22.76 (sec. 1) | Soybean base cost $0.72 too low |
 | 2011, 2015–2018 | Fertilizer averages, interest rate and months, other budget cells (sec. 1) | Base costs off by $0.06–$0.40 |
 | 2009–2023 | Drainage cost by soil (sec. 1) | Woodland values of 1–29 soils a year, by up to $450 |
 | 2009 | Woodland values (sec. 1) | 39 woodland values |
@@ -35,7 +37,7 @@ The cost errors move a soil's value by a few dollars at most, so they change a p
 | Tax year | Item | Impact | What the explainer says | Why it matters |
 |---|---|---|---|---|
 | 2024 | Soybean and wheat base yields | Printed error | The Sec. D cost table (p.4) prints base yields of **43 bu** soybeans and **59 bu** wheat. The soybean and wheat budgets (pp.16–17) and the sample calculation (p.19) use **44 bu** and **60 bu**. | The base yield sets the yield above which the additional cost per bushel applies. The sample value reproduces only with 44 and 60, so the summary table is wrong. |
-| 2026 | Wheat additional cost per bushel | Printed error | The Sec. D table (p.4) prints **$1.59**. The wheat budget (p.18) and the comparison of inputs (p.27) print **$1.62**. The sample calculation (p.20) uses $84.40 for 53 bushels, which is **$1.5925**. | Two published figures for one input. The budget's $1.62 includes $0.03/bu for repairs, which the calculation apparently does not use. |
+| 2026 | Wheat additional cost per bushel | **Value error** | The Sec. D table (p.4) prints **$1.59**. The wheat budget (p.18) and the comparison of inputs (p.27) print **$1.62**. The sample calculation (p.20) uses $84.40 for 53 bushels, which is **$1.5925**. | ODT's own summary of inputs and its sample calculation say $1.59, but the published soil values use $1.62: with ODT's other inputs, $1.62 reproduces all 3,514 soils and $1.59 reproduces 72 fewer. The difference is the $0.03/bu for repairs that the 2026 budgets add per bushel for the first time. Under $1.59, 71 of those soils would be $10 higher and one $10 lower. |
 | 2022–2024 | Crop rotation shares | Unstated method | Exhibit B prints five-year average acres beside the rotation shares, but the shares are not those acres' shares of the total. In TY2022, 3,132,000 corn acres out of 8,428,000 is **37.2%**; ODT prints **37.1%**. TY2023 is the same (37.2% computed, 37.1% printed). In TY2024 the acres give 37.5/56.7/5.8 and ODT prints 37.4/56.8/5.8. | The explainer says the rotation is "the most recent five-year average of crop acres harvested". From TY2022 the printed shares instead match an average of the five yearly percentages. TY2020 used the share of total acres. The method changed without notice. In TY2022 and TY2023, averaging the yearly percentages gives 5.4% wheat, but ODT prints 5.5%, apparently so the shares sum to 100%. |
 | 2020 | Effective tax rate after the rollback | Printed error | The TY2020 explainer (p.4) says 49.97 mills reduced by a 9.0% rollback gives **45.44 mills**. The next line uses **(.35 x 45.54)/1000**. Applying 9.0% to 49.97 gives **45.47**. | Three figures for one quantity. The tax additur rounds to 1.6% with any of them, so the 2020 values are unaffected. A fourth figure, 45.55, sits in this repository's `capitalization_rate.csv` for 2019; it came from another ODT table before the explainers were used. |
 | 2026 | Corn base yield | **Value error** | Sec. D (p.3) says the budgets are computed "at a base yield equal to the lowest yield reported". The corn budget (p.16) uses **145 bu**. In practice ODT's base yields are the Olympic average of the low yields in the seven OSU budgets, rounded half up to a whole bushel (see [formula.md](formula.md)). Taking each year's low yield as ODT recorded it (OSU's decimals for corn; whole bushels for soybeans and wheat through 2021, as Exhibit D lists them; and the 2017 wheat yield below), that rule reproduces every base yield for every crop from 2011 to 2026 except 2026 corn. For 2026 it gives **147.5 bu** (the seven low yields run from 140 to 154 bu). The printed 145 bu is the 2025 base yield, unchanged. The N amount at the base, **159.9 lb**, likewise matches none of these (the Olympic average of OSU's low-yield N is 167.2 lb). | Sets the corn base cost and the yield above which the additional cost applies. ODT's published 2026 soil values do use 145 bu: with ODT's other inputs, 145 reproduces all 3,514 soils with 1984 yields, while 147 or 148 reproduces none of the 2,447 soils above the $350 minimum. Under the rule's 147.5 bu, each of those soils would be $10–$20 higher (mean $14.90; about $10 on the average across all soils). This repository's calculation comes out $5.72 high on 2026 corn base cost and can't reproduce ODT's figure from the budgets. |
@@ -45,6 +47,7 @@ The cost errors move a soil's value by a few dollars at most, so they change a p
 | 2011, 2018 | Fertilizer price averages | **Value error** | TY2011 Exhibit D (p.8) prints the K2O average as **$0.29** and the budgets use it; the Olympic average of the printed yearly prices ($0.18, $0.21, $0.20, $0.48, $0.35) is **$0.284**. TY2018 Exhibit D (p.9) prints the corn and soybean P2O5 average as **$0.54**; its printed prices give **$0.546**. | The printed average doesn't follow from the printed prices. Rounding OSU's unrounded prices fixes the K2O figure but breaks the 2011 P2O5 figure ($0.43 against $0.42 printed). |
 | 2015–2017 | Interest rate and months | **Value error** | The soybean budgets use **5 months** in TY2015 and TY2016 (pp.11) although OSU's budgets have used 6 since 2011; TY2017 uses 6. The wheat budgets use **5.2%** in TY2015 and TY2016 and **4.8%** in TY2017 (pp.12–13), while the corn budgets use 5.4%, 5.1% and 4.9%. | TY2015's 5.2% is the Olympic average of the wheat budgets' own rates; TY2016 repeats it, and TY2017's 4.8% matches neither crop's average (4.7% wheat, 4.9% corn). Before TY2015 and from TY2018 all three crops use the corn rate. Effects are under $0.40 an acre. |
 | 2011–2012, 2015 | Other budget cells | **Value error** | Wheat trucking is **$3.12** at 51 bu in TY2011 and TY2012 (pp.11–12), though the average prints as $0.06 (which gives $3.06). The TY2015 soybean budget (p.11) uses **28.8 lb** of P2O5 ($18.14 at $0.63; the Olympic average is 29.2 lb, and 28.8 is TY2014's amount) and **52 lb** of K2O ($23.92 at $0.46; average 51.1 lb). | Each changes a base cost by $0.06–$0.40. |
+| 2011 | Soybean labor | **Value error** | The soybean budget (p.10) prints labor as $23.48 in the cost column, but **$22.76** in the base column and the total ($204.60). Exhibit D (p.8) gives the Olympic average as $23.48. | The base column carries a stale figure, so the soybean base cost used is $0.72 too low. |
 | 2009 | Woodland values | **Value error** | 39 of the 3,511 woodland values in the TY2009 table don't follow from the same table's cropland values under the method in Sec. G (p.4). Ten very poorly drained Colwood, Millgrove, Rensselaer and Westland soils are at the $100 minimum where cropland less clearing and tile drainage leaves $500–$620, and one Medway soil is $1,000 low. Well-drained soils, which carry no drainage cost, are off by −$120 to +$80. | Woodland values only. No pattern in costs or drainage class explains them. TY2009 also used the older cropland formula, so `tests/validate-odt-woodland.R` reports 2009 but doesn't hold it to its 99% threshold. |
 | 2015 | Data windows | Unstated method | TY2014 averaged yields for 2003–2012 and prices for 2006–2012 (TY2014 pp.1–2). TY2015 averaged yields for 2005–2014 and prices for 2008–2014 (TY2015 pp.1–2). Every other year moves forward by one year. | The 2004–2013 yields and 2007–2013 prices were never used: TY2015 dropped a year of lag, as the OSU budgets did (no lag from 2015). The explainer does not mention the change. |
 | 2022 | Surface drainage conversion cost | Printed error | TY2022 (p.5) prints **$445**. TY2021 and TY2023 use **$440**, and TY2023 says the 2020 Ohio Farm Custom Rates figure "has been retained". | Woodland values only. The published woodland column uses $440: of the 21 surface-drainage soils whose 2022 woodland value is above the $230 minimum, $440 reproduces 18 and $445 reproduces none. The printed figure is wrong. |
@@ -52,21 +55,21 @@ The cost errors move a soil's value by a few dollars at most, so they change a p
 
 ## 2. Rounding and precision the explainers do not describe
 
-Items in this section are *Unstated method* unless marked otherwise. Those that change values do so by ODT's design, but they still decide whether the values can be reproduced.
+Items in this section are *Unstated method* unless marked otherwise. The two cap-rate items are value errors: the explainer computes a rate and then applies a different, rounded one.
 
-**The capitalization rate is rounded before it is applied.** Since TY2021, the cap-rate block prints the rounded rate as though it were the computed result. In TY2021 the block's own lines sum to 0.0776 (0.0616 subtotal + 0.0160 additur), yet the result is printed as "0.0780 or 7.8%". TY2018–2020 printed the unrounded result (0.0798, 0.0802, 0.0794) and then also applied the rate rounded to one decimal place. Rounding raises or lowers every cropland value above the minimum:
+**The capitalization rate is rounded before it is applied.** *(Value error.)* Since TY2021, the cap-rate block prints the rounded rate as though it were the computed result. In TY2021 the block's own lines sum to 0.0776 (0.0616 subtotal + 0.0160 additur), yet the result is printed as "0.0780 or 7.8%". TY2018–2020 printed the unrounded result (0.0798, 0.0802, 0.0794) and then also applied the rate rounded to one decimal place. Rounding raises or lowers every cropland value above the minimum. The last column counts the soils, out of 3,514, whose published value the rounding moved away from what the computed rate gives:
 
-| Tax year | Cap rate computed from ODT's inputs | Rate used | Effect on cropland values |
-|---|---|---|---|
-| 2020 | 0.0794 | 0.079 | +0.6% |
-| 2021 | 0.0776 | 0.078 | −0.6% |
-| 2022 | 0.0776 | 0.078 | −0.5% |
-| 2023 | 0.0795 | 0.080 | −0.6% |
-| 2024 | 0.0822 | 0.082 | +0.2% |
-| 2025 | 0.0838 | 0.084 | −0.2% |
-| 2026 | 0.0858 (0.0856 with the exact additur) | 0.086 | −0.2% (−0.4%) |
+| Tax year | Cap rate computed from ODT's inputs | Rate used | Effect on cropland values | Soils changed |
+|---|---|---|---|---|
+| 2020 | 0.0794 | 0.079 | +0.6% | 877 raised $10–$20 |
+| 2021 | 0.0776 | 0.078 | −0.6% | 1,087 lowered $10–$20 |
+| 2022 | 0.0776 | 0.078 | −0.5% | 1,470 lowered $10–$20 |
+| 2023 | 0.0795 | 0.080 | −0.6% | 2,219 lowered $10–$30 |
+| 2024 | 0.0822 | 0.082 | +0.2% | 1,340 raised $10–$20 |
+| 2025 | 0.0838 | 0.084 | −0.2% | 1,104 lowered $10–$20 |
+| 2026 | 0.0858 (0.0856 with the exact additur) | 0.086 | −0.2% (−0.4%) | 979 lowered $10 |
 
-**TY2012 cap rate: rounded parts are added.** The TY2012 block (p.3) rounds the rate before taxes to 6.0% (0.0597) and the tax additur to 1.5% ((0.35 × 41.46)/1000 = 0.0145), then adds them: **7.5%**. The unrounded sum is 0.0742, or **7.4%**. A 7.5% rate makes every formula value about 1.3% lower than 7.4% would. TY2010–2016 all add the two rounded parts this way. It also changes TY2010 (p.3), barely: 6.4% + 1.4% = **7.8%**, while the unrounded sum is 7.7497%, or **7.7%** (values about 1.3% lower than at 7.7%). In TY2011 and TY2013–2016 it makes no difference.
+**TY2012 cap rate: rounded parts are added.** *(Value error.)* The TY2012 block (p.3) rounds the rate before taxes to 6.0% (0.0597) and the tax additur to 1.5% ((0.35 × 41.46)/1000 = 0.0145), then adds them: **7.5%**. The unrounded sum is 0.0742, or **7.4%**. A 7.5% rate makes every formula value about 1.3% lower than 7.4% would: 1,725 of 3,514 soils are $10–$30 lower. TY2010–2016 all add the two rounded parts this way. It also changes TY2010 (p.3), barely: 6.4% + 1.4% = **7.8%**, while the unrounded sum is 7.7497%, or **7.7%** (values about 1.3% lower than at 7.7%; 1,010 soils are $10 lower). In TY2011 and TY2013–2016 it makes no difference.
 
 **ODT rounds; it does not truncate.** Every rounded input was checked against what truncation would give. Yields, prices, rotation shares, base yields and soil values are all rounded half up, and truncation fits none of them. The one exception is the cent truncation of each crop's share of the net return, described below. Some steps are not described in the explainers:
 
@@ -108,7 +111,6 @@ These are *Printed errors*: the values for each year follow the figures first pu
 | 2009 | 3 | Printed error | ".05 x 0.17165 = -0.00858" | 0.172165, the sinking fund factor on the line above (0.00861). The rate still rounds to 6.5% |
 | 2011 | 3 | Typo | "@ equity yield rate of .0743" | .073, as two lines above; the block's figures all use .073 |
 | 2009–2016 | 4 | Typo | Surface-drainage series list: "Pauling" | Paulding, as spelled from TY2017 |
-| 2011 | 10 | **Value error** | Soybean budget: labor $23.48 in the cost column, **$22.76** in the base column and the total ($204.60) | $23.48, the Olympic average in Exhibit D (p.8); the total is $0.72 low |
 | 2017 | 22 | Printed error | Comparison of inputs, TY2017 column: interest rate 7.73, equity rate 5.55 | Rows swapped: interest 5.55, equity 7.73 |
 | 2018 | 22 | Printed error | Comparison of inputs, TY2017 and TY2018 columns: interest rate 7.73 / 7.73, equity rate 5.55 / 5.55 | Interest 5.55 / 5.52, equity 7.73 / 7.73 |
 | 2020 | 4 | Typo | "annual debt service of 0.75937" | 0.075937 (the line's own result, 0.0607, implies it) |
@@ -118,7 +120,7 @@ These are *Printed errors*: the values for each year follow the figures first pu
 | 2024 | 6 | Typo | "updated from $1,000 to $,4,476" | $4,476 |
 | 2025 | 5 | Typo | "updated from $4,476 to $,4,583" | $4,583 |
 | 2022 | 25 | Printed error | Comparison of inputs: cap-rate difference 2019–2022 "(0.02)" | (0.20): 7.8% − 8.0% |
-| 2026 | 27 | Printed error | Comparison of inputs: wheat additional-cost difference 2025–2026 "$0.10" | $0.11 using the $1.62 in the same table ($0.08 using the $1.59 actually applied) |
+| 2026 | 27 | Printed error | Comparison of inputs: wheat additional-cost difference 2025–2026 "$0.10" | $0.11 using the $1.62 in the same table ($0.08 using the $1.59 in Sec. D) |
 | 2026 | 19 | Typo | Exhibit E footnote on the interest rate: "To calculate the weighted average price…" | Wording copied from the crop-price section; the interest rate is not a weighted average price |
 | 2020 | 3 | Typo | "in 2019, a minimum value of $350 is used" | 2020 |
 | 2020 | 6 | Typo | Exhibit A: "for use in TY 2019 CAUV land values" | TY 2020 |
