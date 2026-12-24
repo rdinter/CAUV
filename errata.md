@@ -6,7 +6,7 @@ The review covers the explainers for tax years 2009–2026 and ODT's hearing pre
 
 ## How serious each item is
 
-Every item carries one of four impact levels. Only the first means ODT's published values are wrong.
+Every item carries one of four impact levels, except the cap-rate rounding in section 2, which carries two. Only the first means ODT's published values are wrong.
 
 | Impact | Meaning | Example |
 |---|---|---|
@@ -57,7 +57,7 @@ The cost errors move a soil's value by anywhere from a few cents to about $15 an
 
 Items in this section are *Unstated method* unless marked otherwise. The two cap-rate items are value errors: the explainer computes a rate and then applies a different, rounded one.
 
-**The capitalization rate is rounded before it is applied.** *(Value error.)* Every explainer applies the rate rounded to a tenth of a percent. TY2018–2020 also print the unrounded result (0.0798, 0.0802, 0.0794). Since TY2021 the cap-rate block prints only the rounded rate, as though it were the computed result: in TY2021 the block's own lines sum to 0.0776 (0.0616 subtotal + 0.0160 additur), yet the result is printed as "0.0780 or 7.8%". Rounding the rate raises or lowers every formula value before that value is rounded to $10. The last column counts the soils, out of 3,514, whose published value differs from what the computed rate gives:
+**The capitalization rate is rounded before it is applied.** *(Value error and unstated method.)* It is a value error because the published values differ from what ODT's own calculated rate gives. It is an unstated method because the explainers print the rounded rate without saying that the rate is rounded, or why. Every explainer applies the rate rounded to a tenth of a percent, and its sample calculations do too, so they agree with the published values and don't show the difference. TY2018–2020 also print the unrounded result (0.0798, 0.0802, 0.0794). Since TY2021 the cap-rate block prints only the rounded rate, as though it were the computed result: in TY2021 the block's own lines sum to 0.0776 (0.0616 subtotal + 0.0160 additur), yet the result is printed as "0.0780 or 7.8%". Rounding the rate raises or lowers every formula value before that value is rounded to $10. The last column counts the soils, out of 3,514, whose published value differs from what the computed rate gives:
 
 | Tax year | Cap rate computed from ODT's inputs | Rate used | Effect on formula values | Soils changed |
 |---|---|---|---|---|
@@ -98,7 +98,7 @@ In TY2011, TY2013 and TY2017 the computed rate, to four decimals, equals the rat
 - **Crop insurance level.** Through TY2015 the budgets use the premium at the low (base) yield (TY2013 corn $15.70, the 122 bu row of Exhibit D). From TY2016 they use the middle yield's premium (TY2016 corn $20.20 against $20.06 at the low yield), labeled "(Middle yield)" only from TY2022.
 - **Fertilizer amounts.** The averaged amounts are rounded before they are priced: corn to tenths of a pound (TY2013 K2O 35.5 lb, where the Olympic average is 35.54), wheat to whole pounds through TY2019 (TY2014 N 44 lb for 43.5), and soybeans to whole pounds in TY2016–2019 (TY2016 P2O5 30 lb for 29.55). Soybeans before 2016 and wheat from 2020 keep the decimals.
 - **Seed prices.** Through TY2024 the wheat and soybean seed prices per 1,000 seeds are rounded to cents before multiplying (wheat: 1,400 × $0.03 = $42.00 in every year 2021–2024). From TY2025 they carry a tenth of a cent (1,400 × $0.032 = $44.80 in TY2025 p.15, × $0.034 = $47.60 in TY2026), while Exhibit D still prints them to the cent. Soybeans are not consistent even before 2025: TY2021 uses $0.414 (170 × = $70.38) and TY2024 $0.418, but TY2022–2023 use $0.41.
-- **Prices and costs.** Through TY2025, the sample calculation uses the rounded prices and costs printed in the tables. In TY2026 it uses unrounded figures: corn at $4.4873 rather than the printed $4.49, and wheat additional cost at $1.5925. A reader working from the published tables cannot reproduce ODT's 2026 sample value exactly. *(Printed error: the published soil values use the rounded figures.)*
+- **Prices and costs.** Through TY2025, the sample calculation uses the rounded prices and costs printed in the tables. In TY2026 it uses unrounded figures: corn at $4.4873 rather than the printed $4.49, and wheat additional cost at $1.5925. A reader working from the published tables cannot reproduce ODT's 2026 sample value exactly. *(Printed error: the published soil values use the rounded figures. The two sample soils come out the same either way after rounding to $10, but with the sample's figures 84 other soils would be $10 higher and 26 would be $10 lower.)*
 
 ## 3. Earlier years restated without explanation
 
