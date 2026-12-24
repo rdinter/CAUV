@@ -18,11 +18,7 @@ There are scripts which download information:
     - [0-odt-functions.R](0-odt-functions.R) - the download and reading steps these scripts share.
     - **`year` is always the tax year** in these files: the year the property is valued for. Taxes on real property are paid the year after, so tax year 2018 is paid in 2019. ODT names some of its tables for the tax year and others for the year of payment, and the scripts convert them all to the tax year.
     - `pd30`, `rpuabs`, `pr6`, and `td1` are about taxes paid, so they also have `payment_year`, the year the taxes were due. It is one year after `year`.
-    - ODT's files have a few errors. These numbers are kept as ODT published them, so watch for:
-        - Pickaway County, tax year 2023: `rpuabs`, `pr6`, and `td1` repeat the 2022 numbers.
-        - Licking County, tax year 2023: only half of the credit from the tax reduction factors was recorded, so taxes in `rpuabs` and rates in `pr6` are too high. The rates and values give about $325 million in real property tax, not $417 million.
-        - Franklin County, tax year 2025: taxes levied in `rpuabs` are more than the tax rates times the values (28% more for class 2 property), which was not so in earlier years. Part of the 24% increase from 2024 comes from this.
-        - `rpuabs` has zero special assessments for Vinton County in every year, for Jackson County in 2019, 2021, 2023, and 2025, and for Fulton County in 2025.
+    - **ODT's tables have errors, and these files keep the numbers as ODT published them.** They are listed on the [errata page for the tax tables](../errata-tax-data.md). Check it before using Pickaway or Licking County for 2023, or taxes in Franklin, Hamilton, or Union County.
     - One exception in `pd30`: tangible personal property was taxed and paid in the same year. Its columns, and its part of the total columns, are for the tax year that matches `payment_year`. ODT's table has tangible property only through payment year 2010.
 - [0-ohio-taxation.R](0-ohio-taxation.R) - an older version of the scripts above, kept for reference. It no longer runs because ODT removed the web pages it reads.
 - [0-soil-db.R](0-soil-db.R) - query Soil Data Access (SDA) Web-Service for the soil types across Ohio.

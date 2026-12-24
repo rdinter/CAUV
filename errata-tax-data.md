@@ -1,0 +1,93 @@
+# Errors and Inconsistencies in ODT's Property Tax Tables
+
+The Ohio Department of Taxation (ODT) publishes yearly tables of property values, tax rates and taxes by county and taxing district. The `0-odt-*.R` scripts in [0-data](0-data/README.md) download them. This page lists the errors and inconsistencies found in those tables. Errors in ODT's explanations of the CAUV calculation are on a [separate page](errata.md).
+
+**The data files in this repository keep ODT's numbers as published.** Nothing on this page has been corrected in them, apart from the spelling of county names and the year labels noted in section 3.
+
+All years are tax years: the year a property is valued for. Taxes on real property are paid the year after.
+
+This is not a full audit. The checks compared each table with the others and with the years around it. The checks of rates against taxes use the Abstract of the Tax Duplicate for 2018–2025, the only years read in by taxing district.
+
+## The tables
+
+| Name here | ODT table | ODT's file names |
+|---|---|---|
+| `pd30` | PD-30, assessed value and taxes levied by county (ended with tax year 2018) | `pd30cyYY` |
+| `pd31` | PD-31, taxable value by class of property | `pd31cyYY`, `pd31tyYY` |
+| `pd32` | PD-32, CAUV parcels, acres and value | `pd32cyYY`, `pd32tyYY`, `cauvYY_allco` |
+| `pr6` | PR-6, average tax rates by county | `pr6cyYY`, `pr6tyYY` |
+| `td1` | TD-1, delinquent taxes by county | `td1cyYY`, `td1tyYY` |
+| `rpuabs` | Abstract of the Tax Duplicate of Real and Public Utility Property, by taxing district | `rpuabsYY` |
+
+Class 1 is residential and agricultural property. Class 2 is all other real property.
+
+## How serious each item is
+
+| Impact | Meaning |
+|---|---|
+| **Wrong number** | The published number contradicts ODT's own figures elsewhere, and it is clear which one is wrong. |
+| **Not comparable** | The number was put together differently from other counties, other years or another part of the same table. Comparing them gives a wrong answer. |
+| Unexplained | The number looks wrong, but nothing in the tables settles it. |
+| Label or typo | A wrong year, misspelled name or misplaced file. The numbers are not affected. |
+
+### What to watch for
+
+| Tax year | County | Problem | Effect |
+|---|---|---|---|
+| 2023 | Pickaway | 2022 numbers published again (sec. 1) | Values, taxes and rates miss the 2023 reappraisal |
+| 2023 | Licking | Only half of the tax reduction credit recorded (sec. 1) | Real property tax is about $92 million (28%) too high |
+| 2018–2024 | Franklin | Credits include tax-exempt property, levies don't (sec. 2) | Real property tax is $82–$264 million too low |
+| 2025 | Franklin | Both now include it (sec. 2) | Taxes appear to rise 24% from 2024. On a consistent basis they rise about 1.5% |
+| 2018–2025 | Hamilton | Same as Franklin before 2025 (sec. 2) | Real property tax is $51–$141 million too low |
+| 2025 | Union | Same, new in 2025 (sec. 2) | Real property tax is about $19 million too low |
+| 2025 | Fulton | Special assessments of zero (sec. 1) | Probably missing: they were more than $1 million a year before |
+
+## 1. Numbers that look wrong
+
+| Tax year | County | Table | Impact | What it says | Why it matters |
+|---|---|---|---|---|---|
+| 2023 | Pickaway | `rpuabs`, `td1`, `pr6` | **Wrong number** | In `rpuabs`, every value, tax, credit and assessment in all 42 taxing districts is identical to 2022. Only the tax rates of two districts and the rollback factors were updated. The county's real property value is **$1,435.9 million** in both years and its special assessments are **$964,478.10** in both. In `td1`, total delinquent taxes are $7,723,938 in both years. In `pr6`, all five average rates are the same as 2022. | 2023 was a reappraisal year. `pd31` shows real property value rising from $1,416.4 million to **$1,974.1 million**, and `pd32` shows CAUV rising from $130.5 million to $247.2 million. Multiplying the new CAUV by the old tax rate (44.84 mills, against 40.32 in 2024) gives $42.12 of CAUV tax per acre in `county_taxes.csv`, which is probably too high. |
+| 2023 | Licking | `rpuabs`, `pr6` | **Wrong number** | The credit from the tax reduction factors is **half** of what the rates, factors and values in the same table give, in every taxing district with a credit and for both classes. | Real property tax is **$416.7 million** as published, against about **$324.7 million** with the full credit ($273.8 million in 2022 and $332.7 million in 2024). `pr6` has the same error: its net residential and agricultural rate is **57.50 mills**, against about 45.09 with the full credit (52.21 in 2022 and 44.61 in 2024). CAUV tax per acre in `county_taxes.csv` is $45.12, and would be about $35.40. |
+| 2018–2020 | Fayette | `rpuabs` | **Wrong number** | The reduction factors are zero or blank in every taxing district, but the table has credits from them of more than $6 million a year. | The credits can't come from factors of zero, so the factors are missing. The taxes are not affected, but the effective rates can't be used. |
+| 2020 | Guernsey | `rpuabs` | Unexplained | The class 2 credit is $0.85 million. The rates, factors and values give $1.47 million. | If the factors are right, class 2 tax is about $0.6 million too high. |
+| 2019, 2021, 2023, 2025 | Jackson | `rpuabs` | Unexplained | Special assessments are **zero** in these years, and between $2,863 and $20,843 in 2018, 2020, 2022 and 2024. | The amounts are small, so this matters only for the county itself. The tables don't show whether zero means none or not reported. |
+| 2017–2025 | Vinton | `pd30`, `rpuabs` | Unexplained | Special assessments are **zero** in every year. They were $2,787 in 2016, and also zero in many years before 2003. | Same. |
+| 2025 | Fulton | `rpuabs` | Unexplained | Special assessments are **zero**, after $1.1–$1.5 million a year in 2018–2024. | Probably not reported. Treat the number as missing. |
+| 2014 | Cuyahoga | `pd32` | Unexplained | Parcels (177), CAUV ($2,008,680) and market value ($11,585,640) are identical to 2013. Acres are 2,184, against 2,183.962. | Possibly the 2013 numbers carried over. Cuyahoga has little farmland, so the effect on state totals is negligible. |
+| 2020–2024 | Six counties | `rpuabs` | Unexplained | The total value is not the sum of real and public utility property. The total is off by −$110 (Lucas 2020), +$22,880 (Lucas 2021), −$1,001,090 (Lucas 2022), +$9,760 (Washington 2020), +$117,350 (Ross 2021), +$9,740 and +$4,200 (Harrison 2023 and 2024), +$126,450 (Van Wert 2023) and +$9,310 (Monroe 2024). | Too small to affect most uses. Add up the parts if they need to match. |
+| 2024 | Adams | `pd32` | Unexplained | CAUV is $58,038,700 in the county table and $58,025,500 in the taxing-district file. | A difference of 0.02%. |
+
+## 2. Credits on tax-exempt property
+
+Under tax increment financing (TIF), the increase in a property's value is exempt from property tax, and the owner makes payments in lieu of taxes instead. The Abstract of the Tax Duplicate lists this exempt value on its own line, apart from taxable value.
+
+Real property tax is taxes levied minus the credit from the tax reduction factors. In most counties, ODT's levies and credits both cover taxable value only. In some, the **credits also include the TIF-exempt value but the levies do not**. Subtracting one from the other then takes away too much, and real property tax comes out too low. ODT's notes in the file don't mention that counties differ.
+
+This was found by recomputing each amount from the rates, factors and values in the same file. In these counties the published credit matches to within 0.5% when TIF value is included (2% for class 2 property in Union), and doesn't when it is left out. The amounts below cover the reduction credit only.
+
+| Tax year | County | Impact | What the abstract does | Why it matters |
+|---|---|---|---|---|
+| 2018–2024 | Franklin | **Not comparable** | Credits include TIF value, levies don't. | Real property tax is too low by **$82 million** (2018) to **$264 million** (2024). |
+| 2025 | Franklin | **Not comparable** | Levies and credits **both** include TIF value. | Real property tax is **$3,482 million** as published, against **$3,121 million** on taxable value alone. The published 24% increase from 2024 ($2,812 million) comes almost entirely from the change: with TIF value left out of both years, the increase is about 1.5%. |
+| 2018–2025 | Hamilton | **Not comparable** | Credits include TIF value, levies don't. | Real property tax is too low by **$51 million** (2018) to **$141 million** (2025). |
+| 2025 | Union | **Not comparable** | Credits include TIF value, levies don't. New in 2025. | Real property tax is **$186.5 million** as published, against about **$205.9 million** on taxable value alone. Growth from 2024 ($157.4 million) looks smaller than it was. |
+| 2018–2025 | 25 others | **Not comparable** | Credits include TIF value, levies don't, in at least one year or class of property. | The largest are Warren (up to $14 million a year), Lorain (up to $13 million) and Summit (up to $9 million). In the rest it is $3 million or less: Belmont, Brown, Carroll, Clinton, Erie, Fayette, Geauga, Greene, Henry, Lake, Licking, Logan, Madison, Mercer, Morgan, Morrow, Muskingum, Putnam, Shelby, Tuscarawas, Van Wert and Wood. |
+
+The same problem affects two other tables:
+
+- **`pr6`:** the net rates are worked out from the same taxes, so they are too low where the credits are too large. For 2024, the net residential and agricultural rate is 55.01 mills in Franklin, against 58.29 from the rates and factors, and 58.32 in Hamilton, against 61.98.
+- **`pd30`:** its taxes for 2018 match the abstract, so it has the problem in that year. Earlier years have not been checked.
+
+`county_taxes.csv` uses these tables, so its real property tax is too low in these counties as well. Its CAUV tax per acre is about 6% too low in Franklin and Hamilton for 2023 and 2024. CAUV land is class 1, and in most of the other counties the problem is only in class 2 or is about 1% or less.
+
+## 3. Labels, spelling and missing files
+
+| Tax year | Table | Impact | What it says | Why it matters |
+|---|---|---|---|---|
+| 2000 | `pd30` | Label or typo | The title of `pd30cy01.xls` says the taxes are payable in **2002**. Its footnote says tax year 2000, collected in 2001. | The footnote is right. This repository labels the file tax year 2000. |
+| 1998 | `pd30` | Label or typo | The footnote of `pd30cy99.xls` says tax year **1997**, collected in 1998. Its title says 1999. | The title is right. This repository labels the file tax year 1998. |
+| 2013 | `pr6` | Label or typo | The title of `pr6cy14.xls` says the taxes were collected in **2013**, the same as the title of `pr6cy13.xls`. | The two files have different numbers, so only the title was carried over. This repository labels the file tax year 2013. |
+| 2011 | `td1` | Label or typo | There is no file for this year. | ODT named the files for the payment year through 2011 (tax year 2010) and for the tax year from 2012 on. The switch skipped tax year 2011, which is missing here too. |
+| Many | `pd31`, `pd32`, `td1` | Label or typo | Putnam County is spelled **"Putnum"** in `pd31` (1985–2008), `pd32` (1985–2020) and many years of `td1`, including 2024. | Joining the files by county name drops Putnam. The scripts correct it. |
+| 1985–1988 | `pd31` | Label or typo | Guernsey County is spelled **"Guernesey"**. | Same. |
+| Several | `pr6`, `pd31` | Label or typo | The `pr6` files numbered 2011, 2012 and 2014 are in the server folder `real_estate_and_public_utility/rp/`, and the 2011 `pd31` file is in `real_property/`. | They look missing from the folders that hold the other years. The scripts check both places. |
