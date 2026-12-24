@@ -15,6 +15,9 @@ There are scripts which download information:
     - [0-odt-dte27.R](0-odt-dte27.R) - tax rates by school district (saved as `dte27_sd.csv`), joint vocational school district, and taxing district (both download only). About 270 MB.
     - [0-odt-dte93.R](0-odt-dte93.R) - property values by school, joint vocational school, and taxing district (download only). About 310 MB.
     - [0-odt-functions.R](0-odt-functions.R) - the download and reading steps these scripts share.
+    - **`year` is always the tax year** in these files: the year the property is valued for. Taxes on real property are paid the year after, so tax year 2018 is paid in 2019. ODT names some of its tables for the tax year and others for the year of payment, and the scripts convert them all to the tax year.
+    - `pd30`, `pr6`, and `td1` are about taxes paid, so they also have `payment_year`, the year the taxes were due. It is one year after `year`.
+    - One exception in `pd30`: tangible personal property was taxed and paid in the same year. Its columns, and its part of the total columns, are for the tax year that matches `payment_year`. ODT's table has tangible property only through payment year 2010.
 - [0-ohio-taxation.R](0-ohio-taxation.R) - an older version of the scripts above, kept for reference. It no longer runs because ODT removed the web pages it reads.
 - [0-soil-db.R](0-soil-db.R) - query Soil Data Access (SDA) Web-Service for the soil types across Ohio.
 

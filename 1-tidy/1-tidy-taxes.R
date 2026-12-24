@@ -14,13 +14,16 @@ if (!file.exists(taxes)) dir.create(taxes, recursive = T)
 odt <- paste0("0-data/odt/", c("pd30.rds", "pd31.rds", "pd32.rds",
                                "pr6.rds", "td1.rds"))
 
-j5 <- odt %>% 
-  map(read_rds) %>% 
-  Reduce(function(x, y) full_join(x, y), .) %>% 
-  filter(!is.na(county)) %>% 
-  rename(cauv_taxable = cauv, market_value_taxable = market_value) %>% 
-  mutate(county = str_to_upper(county)) %>% 
-  select(year, county, everything()) %>%
+# "year" is the tax year in every file. Some also have payment_year, which is
+#  left out here because the files are matched up by tax year.
+j5 <- odt |> 
+  map(read_rds) |> 
+  map(function(x) select(x, -any_of("payment_year"))) |> 
+  reduce(full_join, by = c("year", "county")) |> 
+  filter(!is.na(county)) |> 
+  rename(cauv_taxable = cauv, market_value_taxable = market_value) |> 
+  mutate(county = str_to_upper(county)) |> 
+  select(year, county, everything()) |> 
   arrange(year, county)
 
 glimpse(j5)

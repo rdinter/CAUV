@@ -35,6 +35,7 @@ pd32_vals <- map2(tax_files$file, tax_files$year, function(x, y){
   } else {
     names(j5) <- c("county", "acres_cauv", "cauv", "market_value")
   }
+  # "year" is the tax year, which is the year in the file name
   mutate(j5, year = y)
 })
 

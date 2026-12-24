@@ -47,20 +47,21 @@ pd30_vals <- map2(tax_files$file, tax_files$year, function(x, y){
                    "real_property_tax", "public_utility_property_tax",
                    "total_property_tax", "special_assessments")
   }
-  # The file for 2018 has the taxes paid in 2018, which are for tax year 2017.
-  #  The exception is tangible property, which was taxed and paid in the same
-  #  year: next to tax year 2004 are the tangible values for 2005.
-  mutate(j5, year = y - 1, file_year = y)
+  # "year" is the tax year. ODT names this file for the year the taxes were
+  #  paid, so the file for 2018 has the taxes for tax year 2017.
+  # The exception is tangible property, which was taxed and paid in the same
+  #  year. Its columns, and its part of the totals, are for the tax year that
+  #  matches payment_year.
+  mutate(j5, year = y - 1, payment_year = y)
 })
 
 # ODT gives some years in thousands of dollars. This puts them all in dollars.
 pd30_vals <- bind_rows(pd30_vals) |> 
   mutate(across(real_property_value:total_property_tax,
-                ~ifelse(file_year %in% 1995:2012, 1000*.x, .x)),
-         special_assessments = ifelse(file_year %in% 1998:2012,
+                ~ifelse(payment_year %in% 1995:2012, 1000*.x, .x)),
+         special_assessments = ifelse(payment_year %in% 1998:2012,
                                       1000*special_assessments,
                                       special_assessments)) |> 
-  select(-file_year) |> 
   arrange(year, county)
 
 write_csv(pd30_vals, paste0(local_dir, "/pd30.csv"))

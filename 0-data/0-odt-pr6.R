@@ -34,8 +34,9 @@ pr6_vals <- map2(tax_files$file, tax_files$year, function(x, y){
   names(j5) <- c("county", "res_ag_gross_millage", "res_ag_net_millage",
                  "public_gross_millage", "public_net_millage",
                  "tangible_millage")
-  # The file for 2018 has the taxes paid in 2018, which are for tax year 2017
-  mutate(j5, year = y - 1)
+  # "year" is the tax year. ODT names this file for the year the taxes were
+  #  paid, so the file for 2018 has the rates for tax year 2017.
+  mutate(j5, year = y - 1, payment_year = y)
 })
 
 pr6_vals <- bind_rows(pr6_vals) |> 

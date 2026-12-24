@@ -64,6 +64,8 @@ The structure of the repository is as follows:
 
 ## Years Used in CAUV Calculation
 
+Years in this repository's CAUV and property tax data are tax years, the year the property is valued for. Real property taxes for a tax year are paid the following year. The [0-data README](0-data/README.md) explains this for each property tax file.
+
 All categories are Olympic averages with the exception of rotation and yields.
 
 | Tax Year|Capitalization Rate |Yields    |Prices    |Non-Land Costs |Rotation  |

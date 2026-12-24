@@ -38,6 +38,7 @@ pd31_vals <- map2(tax_files$file, tax_files$year, function(x, y){
                  "agricultural_taxable_value", "industrial_taxable_value",
                  "commercial_taxable_value", "mineral_taxable_value",
                  "total_taxable_value")
+  # "year" is the tax year, which is the year in the file name
   mutate(j5, year = y)
 })
 
