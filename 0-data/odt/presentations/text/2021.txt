@@ -1,0 +1,388 @@
+Ohio Department of Taxation                                         6/30/2021
+
+
+
+
+                           Current Agricultural Use Values (CAUV)
+                                           TY 2021
+                          Agricultural Advisory Committee Meeting
+
+                      DIVISION OF TAX ANALYSIS
+                      JUNE 30, 2021
+
+
+
+
+          1
+
+
+
+
+                   Introduction
+
+                          This is a meeting before the Ohio
+                          Department of Taxation to present data
+                          on the proposed tax year 2021 Current
+                          Agricultural Use Values (CAUV).
+
+
+
+
+          2
+
+
+
+
+Public Hearing ‐ CAUV 2021 Final                                           1
+Ohio Department of Taxation                                                              6/30/2021
+
+
+
+
+                        Outline
+
+                    Factors used in the Calculation
+                     ◦Crop yields & cropping pattern
+                     ◦Crop prices & non‐land production costs
+                     ◦Capitalization rate
+                    2021 Soil Values
+                     ◦Phase‐In Complete for counties undergoing with
+                     ◦Average Cropland Values
+                     ◦Comparative Charts – USDA Cropland Value
+                     ◦Woodland & Conservation
+
+          3
+
+
+
+
+                   Basic Formula
+
+                      Value = NOI/Capitalization Rate
+                       ◦ Net Operating Income (NOI) = GOI – Non‐land Production Costs
+                       ◦ Gross Operating Income (GOI)= Crop Yield x Average Crop Price
+                      Value = [(Crop Yield x Average Crop Price) – Non‐land
+                      Production Costs]/ Capitalization Rate
+
+
+
+
+          4
+
+
+
+
+Public Hearing ‐ CAUV 2021 Final                                                                2
+Ohio Department of Taxation                                                                   6/30/2021
+
+
+
+
+               Crop Yields/Cropping Pattern
+                   • Soil yields from 1984:
+                      – adjusted by 10‐year average of
+                        actual yields per acre for 2011‐20.
+                   • Single crop pattern for most soils
+                     based on five‐year average of acres
+                     harvested, 2016‐2020:
+                      – Corn           37%
+                      – Soybeans       57%
+                      – Wheat           6%
+                   • Maintain 50% corn & 50% soybeans
+                     for organic and frequently flooded
+                     soils.
+          5
+
+
+
+
+                                 Crop Prices Used in Five Year Average
+                                     USDA, National Agricultural Statistics Service
+                                      Crop Values, 2020 Summary, February 2021
+
+                     Crop Year              Corn                   Soybeans           Wheat
+                       2020                 $4.50                   $11.60            $5.35
+                       2019                 $3.91                    $9.04            $5.22
+                       2018                 $3.74                    $8.69            $5.08
+                       2017                 $3.61                   $ 9.62            $4.90
+                       2016                 $3.61                    $9.66            $4.25
+                       2015                 $3.89                    $9.16            $4.57
+                       2014                 $3.78                   $10.30            $5.60
+
+
+
+
+          6
+
+
+
+
+Public Hearing ‐ CAUV 2021 Final                                                                     3
+Ohio Department of Taxation                                                         6/30/2021
+
+
+
+
+                           Adjusted Crop Prices
+                           in the Formula, 2018‐2021
+                                                                  Variance
+                                     2018    2020    2021     2018‐21 2020‐21
+
+                           Corn      $4.18   $3.63   $3.59      ($0.55)   ($0.04)
+                                                               (14.2%)     (1.2%)
+
+                           Beans $10.43      $9.12   $9.10      ($1.31)   ($0.02)
+                                                               (12.8%)     (0.2%)
+
+                           Wheat $5.52       $4.84   $4.76      ($0.68)   ($0.08)
+                                                               (13.7%)     (1.6%)
+
+
+          7
+
+
+
+
+                         Non‐Land Production Costs
+                         Base & Added Unit, 2018‐2021
+                                                                  Variance
+                                    2018     2020    2021     2018‐21 2020‐21
+
+                         Corn      $529.28 $503.55 $491.35 ($39.96) ($12.20)
+                         +bu         $1.44   $1.38   $1.34 ($0.10) ($0.04)
+
+                         Beans $346.26 $331.48 $322.85 ($23.41)           ($8.63)
+                         +bu         $0.94   $0.89    $0.89     ($0.05)     $0.00
+
+                         Wheat $330.53 $303.88 $284.91 ($45.62) ($18.97)
+                         +bu     $1.49   $1.33   $1.29 ($0.20) ($0.04)
+
+          8
+
+
+
+
+Public Hearing ‐ CAUV 2021 Final                                                           4
+Ohio Department of Taxation                                                                                  6/30/2021
+
+
+
+
+                    Capitalization Rate
+                    TY 2018 & 2021
+                                                                   2018                 2021
+                    Mortgage/Equity Ratio                        80/20                 80/20
+                    Interest Rate, 25‐Year Fixed
+                      Multi‐flex Loan*                           5.52%                   5.46%
+                    Equity Rate**                                7.73%                   7.21%
+                    Tax Additur                                    1.6%                  1.6%
+                    Capitalization Rate                           8.0%                   7.8%
+                    *Farm Credit Services 25‐year fixed multi‐flex rate for loan amounts $75,000 and over.
+                    **25‐year average rate of total rate of return on farm equity
+
+
+
+          9
+
+
+
+
+                   H.B. 49 Values
+
+                      New values were phased in with counties undergoing
+                      reappraisal or update in 2017‐2019:
+                       ◦ Values were sum of the new “formula values” for 2017 and half
+                         the decrease between the “formula values” and the values for
+                         2016.
+                      Counties scheduled in 2021 will have calculation completely
+                      based on the new formula values.
+
+
+
+
+          10
+
+
+
+
+Public Hearing ‐ CAUV 2021 Final                                                                                    5
+Ohio Department of Taxation                                                                                 6/30/2021
+
+
+
+
+                   2021 Sample Calculation: Millgrove Silt Loam
+
+
+
+
+          11
+
+
+
+
+                              Cropland, Simple Average CAUV Value
+                                      by Productivity Index
+                                          2013‐2021
+                              PI     2013   2014    2015    2016    2017    2018    2019    2020    2021
+
+                           0-49      350    350     350     350     350     350     350     350     350
+                           50-59     516    700     518     466     430     400     378     351     358
+                           60-69    1,218   1,778   1,371   1,235   1,061   896     731     488     598
+                           70-79    1,958   2,728   2,347   2,255   1,969   1,723   1,469   1,073   1,253
+                           80-89    2,743   3,718   3,354   3,302   2,909   2,586   2,270   1,783   1,969
+                           90-99    3,310   4,428   4,104   4,074   3,602   3,226   2,863   2,303   2,512
+                           100+     3,780   5,030   4,770   4,750   4,205   3,810   3,420   2,820   2,990
+
+
+                           Total    1,205   1,668   1,388   1,310   1,153   1,015   876     668     759
+                           No. of
+                           Soils    3,514   3,514   3,514   3,514   3,514   3,514   3,514   3,514   3,517
+
+
+
+
+          12
+
+
+
+
+Public Hearing ‐ CAUV 2021 Final                                                                                   6
+Ohio Department of Taxation                                                                                                                               6/30/2021
+
+
+
+
+                                         Cropland, Average CAUV (Formula)
+                                                    2003‐2021
+                                                                                                 $1,388
+                                     $1,400
+                                     $1,200
+                                                                                                               $1,015
+                                     $1,000                                                                              $876
+                                         $800                                          $719                                                        $759
+                                                                                                                                        $668
+                                         $600
+                                                                          $459
+                                         $400
+                                         $200          $163 $177
+
+                                           $0
+                                                   2003 2006 2009 2012 2015 2018 2019 2020 2021
+
+
+
+
+          13
+
+
+
+
+                                                  Average CAUV (Formula) &
+                                                  Ohio Cropland Value – USDA
+                                                  Dollars per Acre, 2006‐2020
+                       $7,000
+                                                                                                                               $6,320            $6,460
+                                                                                                      $6,030
+                       $6,000
+
+
+                       $5,000                                                 $4,640
+
+                       $4,000                          $3,830
+                                $3,470
+
+                       $3,000
+
+
+                       $2,000
+                                                                                                        $1,388
+                                                                                                                                 $1,015
+                       $1,000                                                   $719                                                               $668
+                                                         $459
+                                  $177
+                          $0
+                                 2006    2007   2008    2009    2010   2011    2012    2013    2014     2015     2016   2017    2018      2019    2020
+                                                                 USDA Value       CAUV, average of all soil types
+
+
+
+
+          14
+
+
+
+
+Public Hearing ‐ CAUV 2021 Final                                                                                                                                 7
+Ohio Department of Taxation                                                                    6/30/2021
+
+
+
+
+                                         Average Woodland Value
+                                              CAUV Formula
+                                              2017      2018     2019         2020    2021
+                                                      Slope 25% or Less
+                               Maximum       $2,575    $2,190   $1,840    $1,300      $1,520
+                               Median         $230      $230     $230         $230    $230
+                               Average        $459      $383     $325         $250    $266
+
+
+                                                  Minimum value: all slopes
+                                              $230      $230     $230         $230    $230
+                                    Number of soils at minimum value: slope 25% or less
+                                             2,128     2,130      2,130       3,263   3,138
+
+
+
+
+          15
+
+
+
+
+                   HB 49 – Conservation Land
+                              Land used for conservation practices (25%) or
+                              under a qualifying retirement or conservation
+                              contract:
+                               ◦ Receives lowest value in the Table ($230).
+                                   R.C. 5713.31
+                              Under contract with federal government:
+                               ◦ As of January 1st of the tax year starting with
+                                 2017 reappraisal/update counties R.C.5715.01(A)(3)
+                               ◦ If use changes sooner than 36 months after
+                                 initial certification, auditor recoups extra tax
+                                 savings. R.C. 5713.34
+
+          16
+
+
+
+
+Public Hearing ‐ CAUV 2021 Final                                                                      8
+Ohio Department of Taxation                                                  6/30/2021
+
+
+
+
+               Questions?
+               Www.Tax.Ohio.gov
+               Government
+               Real Property Tax
+
+
+
+
+                                   Meghan.Sullivan.Homsher@Tax.State.Oh.Us
+                                         Tax.Analysis@Tax.State.Oh.Us
+
+
+
+
+          17
+
+
+
+
+Public Hearing ‐ CAUV 2021 Final                                                    9
+

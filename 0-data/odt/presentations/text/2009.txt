@@ -1,0 +1,370 @@
+Public Hearing for the
+Tax Year 2009 Current
+Agricultural Use Values
+
+
+
+
+                             The
+                     Ohio Dept. of Taxation
+                       Tax Equalization
+                           Division
+           Introduction
+
+  This is a public hearing before the
+Ohio Department of Taxation, June 19,
+2009. We will be presenting data used
+to calculate the Tax Year 2009 Current
+ Agricultural Use Values and hearing
+ public testimony about the proposed
+    values from interested parties.
+   Formula Changes Reviewed
+ Updating crop yield data for the 3,511
+
+  soil map units (in process)
+ Adding federal subsidies as income
+
+  (not adopted)
+ Using a single crop pattern (not
+
+  adopted)
+ Eliminating the risk management
+
+  factor (TY 2009 change)
+  Comparison of Yields between Tax
+    Year 2006 and Tax Year 2009
+ We have added an adjustment to our PI DAT
+
+  (Soil Yields used in CAUV) to update yields
+  from the 1984 yields.
+ These are based on a ten year average of the
+
+  most recent yields available (1998-2007) and
+  comparing those averages to 1984 state wide
+  yields.
+ This is the 2nd time the TY2009 counties have
+
+  experienced this adjustment.
+            TY 2009 Yield Adjustment
+
+                          Corn         Beans        Wheat
+   Hay
+1984               118          36.5           44        2.81
+2009                      141          42      67        2.83
+TY 2009 Increase   1.192373 1.150685        1.515909   1.007117
+TY 2006 Increase   1.119492 1.089041        1.427273   1.0334250
+Comparison of Prices between Tax Year
+   2006 and Tax Year 2009
+
+  All crop prices increased.
+       Crop Prices TY 2006-2009
+
+                    2006 2009 difference
+corn                $1.99 $2.29     $0.30
+soybeans            $4.84 $5.60     $0.76
+wheat         $2.49 $3.05     $0.56
+hay (mixed)   $75.54      $86.18 $10.64
+hay (grass)   $59.51      $70.69 $11.18
+   Crop Prices TY 2008-2009
+
+                    2008        2009
+  difference
+corn                 $2.02 $2.29 $0.27
+soybeans             $5.19 $5.60 $0.41
+wheat          $2.89 $3.05 $0.16
+hay (mixed)    $79.80      $86.18      $6.38
+hay (grass)    $64.77      $70.69      $5.92
+Comparison of Costs between Tax
+Year 2006 and Tax Year 2009
+
+  • Corn, soybeans, and wheat costs increased
+        Mostly due to seed, fertilizer, chemicals,
+  drying, and trucking.
+    Non-Land Production Costs:
+    Base Unit TY 2006-2009
+
+                  2006        2009       difference
+corn-100 bu          $232.83     $264.12      $31.29
+soybeans-35 bu $167.50     $175.21      $7.71
+wheat-50 bu          $151.98     $159.01       $7.03
+hay-2.0 ton          $138.26     $131.89      ($6.37)
+    Non-Land Production Costs:
+    Base Unit TY 2008-2009
+
+                  2008     2009      difference
+corn-117 bu $242.39      $264.12     $21.73
+soybeans-36 bu     $174.44     $175.21       $0.77
+wheat-55 bu $156.68      $159.01       $2.33
+hay-2.5 ton  $133.80     $131.89     ($1.91)
+     Non-Land Production Costs
+     Added Unit TY 2006-2009
+
+
+           2006       2009         difference
+corn             $0.92 $0.72($0.20)
+soybeans         $0.49 $0.57 $0.08
+wheat      $0.87 $0.86($0.01)
+hay             $24.83      $22.75        ($2.08)
+     Non-Land Production Costs
+     Added Unit TY 2008-2009
+
+
+           2008       2009         difference
+corn             $0.90 $0.72($0.18)
+soybeans         $0.50 $0.57 $0.07
+wheat      $0.84 $0.86 $0.02
+hay             $24.23       $22.75       ($1.48)
+Comparison of Capitalization Inputs
+ between TY 2006 and TY 2009
+
+    The interest rate and equity rate
+
+     decreased.
+    Capitalization Rate
+    TY 2006-2009
+                          2006 2009
+
+Mtg./Equity Ratio          60/40     60/40
+Years                      15        15
+Interest Rate         7.73      7.06
+Equity Rate                8.30      7.65
+Tax Additur                1.4       1.4
+Capitalization Rate   8.5       7.9
+   Capitalization Rate
+   TY 2008-2009
+
+                          2008 2009
+                       Mtg./Equity Ratio
+60/40      60/40
+Years                        15            15
+Interest Rate         7.29          7.06
+Equity Rate                  8.15          7.65
+Tax Additur                  1.4           1.4
+Capitalization Rate   8.3           7.9
+                        2009 Sample Calculation
+S OIL:                 Millgrove, S ilt Loam
+S LOPE:                0-2
+EROS ION:              S LIGHT
+DRAINAGE:              Very Poorly
+PROD. INDEX:           100
+                                          C ORN          BEANS          WHEAT        HAY
+PI DAT YIELD / AC RE                               144            52            64           6
+yield adjus tment                          1.192373       1.150685       1.515909    1.007117
+Adjus ted yield/acre                               172            60            97           6
+X PRIC E / UNIT                                  $2.29      $5.60          $3.05      $86.18
+= GROS S INC OME / AC RE                       $393.88    $336.00        $295.85     $517.08
+
+
+Adjus ted yield/acre                               172            60            97           6
+BAS E YIELD                                        117            36            52          2.5
+= YIELD ABOV E BAS E                                55            24            45          3.5
+X ADDED UNIT C OS T                              $0.72      $0.57          $0.86      $22.75
+ADDED UNIT C OS T / AC RE                       $39.60     $13.68         $38.70      $79.63
+BAS E YIELD C OS T                             $264.12    $175.21        $159.01     $131.89
+= TOTAL NON-LAND PROD. C OS T                  $303.72    $188.89        $197.71     $211.52
+
+
+NET RETURN / AC RE                              $90.16    $147.11         $98.14     $305.57
+X C ROPPING PATTERN                               0.35           0.45        0.15          0.05
+= ROTATIONAL NET RETURN / AC RE                 $31.56     $66.20         $14.72      $15.28
+TOTAL ROTATIONAL NET RETURN                    $127.75
+
+
+BAS E C AP RATE                                  0.079
+
+
+C AUV LAND VALUE                          $1,617.15       S AY            $1,620
+                           2006 Sample Calculation
+SOIL:                  Millgrove, Silt Loam
+SLOPE:                 0-2
+EROSION:               SLIGHT
+DRAINAGE:              Very Poorly
+PROD. INDEX:           100
+Current PI DAT Yield                          CORN        BEANS         WHEAT        HAY
+YIELD / ACRE                                      144             52            64           6
+% increas ed yield                            1.119492     1.089041      1.427273    1.033425
+YIELD / ACRE                                      161             57            91          6.2
+X PRICE / UNIT                                  $1.99        $4.84         $2.49      $75.54
+= GROSS INC OME / ACRE                        $320.39      $275.88       $226.59     $468.35
+YIELD / ACRE                                      161             57            91          6.2
+BASE YIELD                                        100             30            50           2
+= YIELD ABOVE BASE                                   61           27            41          4.2
+X ADDED UNIT C OST                              $0.92        $0.49         $0.87      $24.83
+ADDED UNIT C OST / AC RE                       $56.12       $13.23        $35.67     $104.29
+BASE YIELD COST                               $232.83      $167.50       $151.98     $138.26
+= TOTAL NON-LAND PROD. COST                   $288.95      $180.73       $187.65     $242.55
+NET RETURN / ACRE                              $31.44       $95.15        $38.94     $225.80
+X CROPPING PATTERN                                0.35           0.45        0.15          0.05
+= ROTATIONAL NET RETURN / AC RE                $11.00       $42.82         $5.84      $11.29
+TOTAL ROTATIONAL NET RETURN                    $70.95
+
+BASE C AP RATE                                   0.085
+X RISK MANAGEMENT FACTOR                          0.95
+= ADJ USTED CAPITALIZATION RATE                0.08075
+CAUV LAND VALUE                               $878.67      SAY             $880
+                             2009 Sample Calculation
+S OIL:                 Miami, S ilt Loam
+S LOPE:                2-6
+EROS ION:              S LIGHT
+DRAINAGE:              Well
+PROD. INDEX:           76
+                                           C ORN        BEANS          WHEAT      HAY
+PI DAT YIELD / AC RE                           108               38         50           4.6
+yield adjus tment                          1.192373      1.150685      1.515909   1.007117
+adjus ted yield/acre                           129               44         76           4.6
+X PRIC E / UNIT                              $2.29         $5.60         $3.05     $86.18
+= GROS S INC OME / AC RE                   $295.41       $246.40       $231.80    $396.43
+
+
+YIELD / AC RE                                  129               44         76           4.6
+BAS E YIELD                                    117               36         52           2.5
+= YIELD ABOVE BAS E                                12             8         24           2.1
+X ADDED UNIT C OS T                          $0.72         $0.57         $0.86     $22.75
+ADDED UNIT C OS T / AC RE                    $8.64         $4.56        $20.64     $47.78
+BAS E YIELD C OS T                         $264.12       $175.21       $159.01    $131.89
+= TOTAL NON-LAND PROD. C OS T              $272.76       $179.77       $179.65    $179.67
+NET RETURN / AC RE                          $22.65        $66.63        $52.15    $216.76
+X C ROPPING PATTERN                            0.35             0.37       0.15         0.13
+= ROTATIONAL NET RETURN / AC RE              $7.93        $24.65         $7.82     $28.18
+TOTAL ROTATIONAL NET RETURN                 $68.58
+
+
+BAS E C AP RATE                               0.079
+
+
+C AUV LAND VALUE                           $868.13       S AY            $870 manual change
+                                                                                    $820
+                           2006 Sample Calculation
+SOIL:                   Miami, Silt Loam
+SLOPE:                  2-6
+EROSION:                SLIGHT
+DRAINAGE:               Well
+PROD. INDEX:            76
+                                           C ORN        BEANS         WHEAT         HAY
+C urrent PI DAT Yield                           108             38            50           4.6
+% increas ed yield                         1.119492      1.089041      1.427273    1.0334252
+YIELD / AC RE                                   121             41            71           4.8
+X PRIC E / UNIT                              $1.99         $4.84         $2.49       $75.54
+= GROSS INC OME / AC RE                    $240.79       $198.44       $176.79      $362.59
+YIELD / AC RE                                   121             41            71           4.8
+BAS E YIELD                                     100             30            50            2
+= YIELD ABOVE BASE                                 21           11            21           2.8
+X ADDED UNIT C OST                           $0.92         $0.49         $0.87       $24.83
+ADDED UNIT C OST / AC RE                    $19.32         $5.39        $18.27       $69.52
+BAS E YIELD C OST                          $232.83       $167.50       $151.98      $138.26
+= TOTAL NON-LAND PROD. C OST               $252.15       $172.89       $170.25      $207.78
+NET RETURN / AC RE                          ($11.36)      $25.55         $6.54      $154.81
+X C ROPPING PATTERN                            0.35            0.37        0.15           0.13
+= ROTATIONAL NET RETURN / AC RE              ($3.98)       $9.45         $0.98       $20.13
+TOTAL ROTATIONAL NET RETURN                 $26.58
+
+BAS E C AP RATE                               0.085
+X RISK MANAGEMENT FAC TOR                          1
+= ADJ USTED C APITALIZATION RATE              0.085
+C AUV LAND VALUE                           $312.75       SAY              $310
+Average CAUV Values By Year
+Productivity 1994 1997 2000   2003 2006   2009
+index
+40- 49       100  100  100    100   108   176
+
+50- 59     100   100   107    101   134   200
+
+60- 69     174   163   200    113   125   435
+
+70- 79     383   373   417    244   241   746
+
+80- 89     637   632   666    467   465   1059
+
+90- 99     896   850   869    663   675   1368
+
+100+       1010 990    1030   820   880   1620
+
+TOTALS     216   209   242    163   177   459
+Average CAUV Values By Year
+   Productivity   2006   2007   2008   2009
+   index
+   40- 49         108    100    100    176
+
+
+   50- 59         133    100    100    200
+
+
+   60- 69         125    123    188    435
+
+
+   70- 79         241    283    431    746
+
+   80- 89         465    521    708    1059
+
+
+   90- 99         675    747    973    1368
+
+
+   100+           880    970    1200   1620
+
+
+   TOTALS         177    181    249    459
+  Average CAUV Values by Year
+  for TY 2007 Counties
+500
+450
+400
+350
+300
+250
+                                         avg.
+200                                      CAUV
+150                                      value
+100
+ 50
+  0
+      1995   1998   2001   2004   2007
+      Average CAUV Values by Year
+      for TY 2008 Counties
+500
+450
+400
+350
+300
+250
+                                         avg.
+200                                      CAUV
+150                                      value
+100
+ 50
+  0
+      1996   1999   2002   2005   2008
+      Average CAUV Values by Year
+      for TY 2009 Counties
+500
+450
+400
+350
+300
+250                                       avg.
+                                          CAUV
+200                                       value
+150
+100
+ 50
+  0
+       1997   2000   2003   2006   2009
+Avg. CAUV Values by R/U Cycle
+500
+450
+400
+                                              TY 2007
+350
+                                              TY 2008
+300
+                                              TY 2009
+250
+200
+150
+100
+ 50
+  0
+      1995-   1998-   2001-   2004-   2007-
+      1997    2000    2003    0006    2009
+Public Comments
+

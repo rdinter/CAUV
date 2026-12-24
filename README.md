@@ -41,6 +41,8 @@ An oversimplified description of how to calculate the CAUV value for a particula
 4. [Non-Land Costs](nonland)
 5. [Capitalization Rate](caprate)
 
+ODT's yearly explainers contain a number of typos, miscalculations and unannounced changes. They are documented on the [errata page](errata).
+
 # Running the pipeline
 
 The whole calculation, from raw data to projected values, runs with one command. Open `CAUV.Rproj` in RStudio (or set R's working directory to the repository root) and run:

@@ -1,0 +1,232 @@
+===== SLIDE 1 =====
+Public Hearing:
+Current Agricultural Use Values (CAUV)
+Tax Year 2023 — Proposed Final Values
+Division of Tax Equalization
+June 22, 2023
+(\hi          Department of
+O      Taxation
+as
+===== SLIDE 2 =====
+Meeting Purpose & Agenda
+Purpose: This is a public hearing before the Ohio Department
+of Taxation to present data on the proposed final Current
+Agricultural Use Values (CAUV) for tax year 2023.
+
+Agenda:
+
+o Data Sources
+
+o CAUV Formula
+
+o Formula Inputs
+
+o Sample Calculations
+
+o Year-to-Year Comparisons
+
+o Questions & Comments
+I
+===== SLIDE 3 =====
+CAUV Formula
+GOI = Crop Yield x Average Crop Price
+NOI = GOI — Non-land Production Costs
+Value = NOI/Capitalization Rate
+===== SLIDE 4 =====
+Formula Inputs & Proposed Final Values
+
+Factors used in the CAUV Calculation
+
+Income Factors - Crop yields, crop prices, & cropping
+
+patterns
+
+° Expense Factors - Non-land production costs
+
+°Capitalization rate for net income
+
+2023 Proposed Soil Values
+
+e Average Cropland Values & Woodland Values
+
+°Comparative Charts
+I
+===== SLIDE 5 =====
+Crop Yields & Cropping Patterns
+° Soil yields from 1984:                     x Asi Kio
+
+— adjusted by 10-year average of           Pi Gunn
+actual yields per acre for 2013-22.       O64 8 Ke
+
+Single crop pattern for most soils           B. jeer
+
+based on five-year average of acres                aoe a
+
+harvested, 2018-2022:                                  aed te
+Corn           37%                               \    & a art
+Soybeans     57%                        ‘yar ike <§
+Wheat                6%                                            \ in ty ‘ i
+
+Maintain 50% corn & 50% soybeans       Nii k's:
+
+for organic and frequently flooded
+
+soils.
+===== SLIDE 6 =====
+Crop Prices Used in Five Year Average
+USDA, National Agricultural Statistics Service
+Crop Values, 2022 Summary, February 2023
+Crop Year               Corn                Soybeans             Wheat
+===== SLIDE 7 =====
+Adjusted Crop Prices in the Formula, 2020-2023
+USDA, National Agricultural Statistics Service
+2022 Summary, February 2023
+Variance
+2020-       2022-
+2020        2022        2023        2023        2023
+| Corn | $3.63 | $3.77 | $4.21 | $0.58 | $0.44 _
+po 18.98% | 11.67% |
+Soybeans, $9.12 | $9.32 | $10.22 | $1.10 | $0.90 _
+Po 12.06% | 9.66%
+| Wheat | $4.84 | $4.75 | $5.20 | $0.36 | $0.45 _
+po 744% | 9.47%
+===== SLIDE 8 =====
+Non-Land Production Costs Base & Added Unit, 2020-2023
+OSU, Ohio Crop Production Budgets
+Five Year Average, May 2023
+a              Variance
+20202022    _ 2020-23 2022-23
+__Wheat $303.88 $269.72 $264.36 | ($39.52) __($5.36)_
+===== SLIDE 9 =====
+Capitalization Rate TY 2020 & 2023
+Farm Credit Services, Jan-May 2023
+USDA Farm sector financial ratios, February 2023
+2020          2023            Variance
+Interest Rate, 25-YearFixed | |
+**25-year average rate of total return on farm equity
+I
+===== SLIDE 10 =====
+.                                           .                                                             .                  .
+2023 Sat nple  Calculations —  Millg rove & Miami
+2023 CAUV SAMPLE CALCULATION                                                                                      2023 CAUV SAMPLE CALCULATION
+SOIL:           Millgrove, Silt Loam                                                                                                           SOIL:           Miami Silt Loam
+SLOPE:            0-2                                                                                                                                   SLOPE:            2-6
+EROSION:            Slight                                                                                                                             EROSION:            Slight
+DRAINAGE:              Very poorly                                                                                                                                     DRAINAGE:              Well
+PROD. INDEX:            100                                                                                                                          PROD. INDEX:            76
+CORN      BEANS WHEAT                                                                                                                       CORN      BEANS WHEAT
+PI DAT yield/acre (1984)                           144          52          64                                                                 PI DAT yield/acre (1984)                          108          38          50
+% increased yield                                1.48        1.45        1.66                                                                % increased yield                                1.48        1.45        1.66
+adjusted yield/acre                                          212             75            106                                                                                   adjusted yield/acre                                          159             55             83
+X Crop Price/Unit                                    $4.21       $10.22      $5.20                                                                     X Crop Price/Unit                                   $4.21       $10.22      $5.20
+= GROSS INCOME / ACRE                     $892.52 $766.50 $551.20                                                              = GROSS INCOME / ACRE                     $669.39 $562.10 $431.60
+YIELD / ACRE                                              212            75           106                                                                             YIELD / ACRE                                              159            55            83
+BASE YIELD                                                    139            43             59                                                                                    BASE YIELD                                                   139             43             59
+= YIELD ABOVE BASE                                73           32           47                                                                        = YIELD ABOVE BASE                               20            12           24
+X ADDED UNIT COST                        $1.31      $1.03     $1.37                                                     X ADDED UNIT COST                       $1.31      $1.03     $1.37
+ADDED UNIT COST / ACRE                         $95.63      $32.96      $64.39                                                                      ADDED UNIT COST / ACRE                        $26.20      $12.36      $32.88
+BASE YIELD COST                                   $509.17 $323.41 $264.36                                                                       BASE YIELD COST                                  $509.17 $323.41 $264.36
+= TOTAL NON-LAND PROD. COSTS           $604.80 $356.37 $328.75                                                              = TOTAL NON-LAND PROD. COSTS          $535.37 $335.77 $297.24
+NET RETURN / ACRE                       $287.72 $410.13 $222.45                                                    NET RETURN / ACRE                       $134.02 $226.33 $134.36
+X CROPPING PATTERN                              37.10%      57.40%      5.50%                                                                            X CROPPING PATTERN                              37.1%       57.4%        5.5%
+= ROTATIONAL NET RETURN / ACRE          $106.74 $235.41 $12.23                                                                  = ROTATIONAL NET RETURN / ACRE          $49.72     $129.91      $7.39
+TOTAL ROTATIONAL NET RETURN              $354.39                                                                                                 TOTAL ROTATIONAL NET RETURN             $187.02
+BASE CAP RATE                                  8.00%                                                                                         BASE CAP RATE                                 8.00%
+VALUE                                             $4,429.92 Rounded $4,430                                                                 VALUE                                            $2,337.81 Rounded $2,340
+5/24/2023                                                                                                                                               5/24/2023
+===== SLIDE 11 =====
+Cropland, Simple Average CAUV Value by
+Productivity Index 2015-2022
+Average CAUV Values by Year, 2015-2023
+/ Productivity I Proposed
+Index | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | Final 2023
+0-49 | 350 | 350 | 350 | 350 | 350 | 350 | 350 | 350 | 350
+50-59 | 518 | 466 | 430 | 400 | 378 | 351 | 358 | 409 | 607
+Average | 1388/1310 1153 | 1015 | 876 | 668 | 759 | 999 | 1443
+===== SLIDE 12 =====
+Cropland, Average CAUV Value (Formula)
+$1,800
+$1,600
+$1,400
+vo
+=]
+s      $1,200
+mo}
+Cc
+oO
+2
+5S      $1,000
+vo
+cTe)
+g
+o
+Z       $800
+$600
+$400
+$200                     l]
+. we
+2005          2008          2011          2014          2015          2016          2017          2018          2019          2020          2021          2022          2023
+m Average Cropland Value        $123              $249              $700            $1,668           $1,388           $1,310           $1,153           $1,015            $876              $668              $759              $999            $1,443
+TT
+===== SLIDE 13 =====
+Average CAUV (Formula) & Ohio Cropland Value — USDA
+Dollars per Acre, 2006-2022
+$8,000
+$7,000
+$6,000
+v  $5,000
+= $4,000
+S
+$s
+$3,000
+$2,000
+2006 2007 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022
+@ CAUV average of all soil types (per acre) $177 $181 $249 $459 $505 $700 $719 $1,205 $1,668 $1,388 $1,310 $1,153 $1,015 $876 $668 $759 $999
+m USDA Value (per acre)           $3,470 $3,820 $4,140 $3,830 $3,900 $4,160 $4,640 $5,190 $5,740 $6,030 $6,070 $6,150 $6,320 $6,400 $6,460 $6,800 $7,550
+ed
+===== SLIDE 14 =====
+Average Woodland Value — CAUV Formula
+2019    2020    2021     2022     2023
+Median | $230 | $230 | $230 | $230 | $230
+I
+===== SLIDE 15 =====
+HB 49 — Land Conservation
+Land used for conservation practices (25%) under
+a qualifying retirement or conservation contract
+with the federal government.
+> Receives lowest value in the Table ($230).
+° If use changes sooner than 36 months after
+initial certification, auditor recoups extra tax
+savings.
+I
+===== SLIDE 16 =====
+CAUV Program Savings
+Table PD-32 C
+August 9, 2022
+TAXABLE CURRENT AGRICULTURAL USE VALUE OF REAL PROPERTY, TAXABLE VALUE
+OF REAL PROPERTY WITHOUT CAUV, AND NUMBER OF CAUV ACRES, BY COUNTY, TAX
+YEAR 2021
+Taxable Value of Qualifying Agricultural Real
+Under Current
+Number of             Agricultural Use Under Highest and Best
+County                            Acres                        Method                  Use Method
+Source: Ohio Department of Taxation; Taxable Current Agricultural Use Value of Real Property, Taxable Value
+of Real Property without CAUV, and Number of CAUV Acres, By County, Tax Year 2021; Updated 8/9/2022.
+https://tax.ohio.gov/researcher/tax-analysis/tax-data-series/tangible-personal-property/pd32/pd32ty21
+ed
+===== SLIDE 17 =====
+CAUV Information (2009-2022) Online
+¢ https://tax.ohio.gov/government/real-state/cauv
+Ohio | e's" INDIVIDUALS BUSINESSES GOVERNMENT PROFESSIONALS RESEARCHE  8 @ Q
+1                            Ey C    t Agricult   1 Use Val  (CAUV)
+Questions, Content Agricultural Use Value
+Comments,                             ee
+REVENUE             set well below true market values, the CAUV normally results in a                     FAQ's
+and How to                 a
+Obtain
+Additional]        Contact the Department
+C AUV            * DTE@tax.state.oh.us; 614-466-5744
+¢ Stephanie.Stultz-wynkoop@tax.state.oh.us;
+Information    614-752-8613
+Ohi         Department of
+Oo    Taxation
