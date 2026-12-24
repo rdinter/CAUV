@@ -2,7 +2,7 @@
 
 The Ohio Department of Taxation (ODT) publishes yearly tables of property values, tax rates and taxes by county and taxing district. The `0-odt-*.R` scripts in [0-data](0-data/README.md) download them. This page lists the errors and inconsistencies found in those tables. Errors in ODT's explanations of the CAUV calculation are on a [separate page](errata.md).
 
-**The data files in this repository keep ODT's numbers as published.** Nothing on this page has been corrected in them, apart from the spelling of county names and the year labels noted in section 3.
+**The data files in this repository keep ODT's numbers as published.** Nothing on this page has been corrected in them, apart from the spelling of county names and the year labels noted in section 3. `rpuabs.csv` has an extra column, `real_property_tax_adjusted`, that can be compared between counties and years (see section 2).
 
 All years are tax years: the year a property is valued for. Taxes on real property are paid the year after.
 
@@ -35,7 +35,7 @@ Class 1 is residential and agricultural property. Class 2 is all other real prop
 | Tax year | County | Problem | Effect |
 |---|---|---|---|
 | 2023 | Pickaway | 2022 numbers published again (sec. 1) | Values, taxes and rates miss the 2023 reappraisal |
-| 2023 | Licking | Only half of the tax reduction credit recorded (sec. 1) | Real property tax is about $92 million (28%) too high |
+| 2023 | Licking | Only half of the tax reduction credit recorded (sec. 1) | Real property tax is about $88 million (27%) too high |
 | 2018–2024 | Franklin | Credits include tax-exempt property, levies don't (sec. 2) | Real property tax is $82–$264 million too low |
 | 2025 | Franklin | Both now include it (sec. 2) | Taxes appear to rise 24% from 2024. On a consistent basis they rise about 1.5% |
 | 2018–2025 | Hamilton | Same as Franklin before 2025 (sec. 2) | Real property tax is $51–$141 million too low |
@@ -47,7 +47,7 @@ Class 1 is residential and agricultural property. Class 2 is all other real prop
 | Tax year | County | Table | Impact | What it says | Why it matters |
 |---|---|---|---|---|---|
 | 2023 | Pickaway | `rpuabs`, `td1`, `pr6` | **Wrong number** | In `rpuabs`, every value, tax, credit and assessment in all 42 taxing districts is identical to 2022. Only the tax rates of two districts and the rollback factors were updated. The county's real property value is **$1,435.9 million** in both years and its special assessments are **$964,478.10** in both. In `td1`, total delinquent taxes are $7,723,938 in both years. In `pr6`, all five average rates are the same as 2022. | 2023 was a reappraisal year. `pd31` shows real property value rising from $1,416.4 million to **$1,974.1 million**, and `pd32` shows CAUV rising from $130.5 million to $247.2 million. Multiplying the new CAUV by the old tax rate (44.84 mills, against 40.32 in 2024) gives $42.12 of CAUV tax per acre in `county_taxes.csv`, which is probably too high. |
-| 2023 | Licking | `rpuabs`, `pr6` | **Wrong number** | The credit from the tax reduction factors is **half** of what the rates, factors and values in the same table give, in every taxing district with a credit and for both classes. | Real property tax is **$416.7 million** as published, against about **$324.7 million** with the full credit ($273.8 million in 2022 and $332.7 million in 2024). `pr6` has the same error: its net residential and agricultural rate is **57.50 mills**, against about 45.09 with the full credit (52.21 in 2022 and 44.61 in 2024). CAUV tax per acre in `county_taxes.csv` is $45.12, and would be about $35.40. |
+| 2023 | Licking | `rpuabs`, `pr6` | **Wrong number** | The credit from the tax reduction factors is **half** of what the rates, factors and values in the same table give, in every taxing district with a credit and for both classes. | Real property tax is **$416.7 million** as published, against about **$329.1 million** with the full credit ($273.8 million in 2022 and $332.7 million in 2024). `pr6` has the same error: its net residential and agricultural rate is **57.50 mills**, against about 45.09 with the full credit (52.21 in 2022 and 44.61 in 2024). CAUV tax per acre in `county_taxes.csv` is $45.12, and would be about $35.40. |
 | 2018–2020 | Fayette | `rpuabs` | **Wrong number** | The reduction factors are zero or blank in every taxing district, but the table has credits from them of more than $6 million a year. | The credits can't come from factors of zero, so the factors are missing. The taxes are not affected, but the effective rates can't be used. |
 | 2020 | Guernsey | `rpuabs` | Unexplained | The class 2 credit is $0.85 million. The rates, factors and values give $1.47 million. | If the factors are right, class 2 tax is about $0.6 million too high. |
 | 2019, 2021, 2023, 2025 | Jackson | `rpuabs` | Unexplained | Special assessments are **zero** in these years, and between $2,863 and $20,843 in 2018, 2020, 2022 and 2024. | The amounts are small, so this matters only for the county itself. The tables don't show whether zero means none or not reported. |
@@ -79,6 +79,15 @@ The same problem affects two other tables:
 - **`pd30`:** its taxes for 2018 match the abstract, so it has the problem in that year. Earlier years have not been checked.
 
 `county_taxes.csv` uses these tables, so its real property tax is too low in these counties as well. Its CAUV tax per acre is about 6% too low in Franklin and Hamilton for 2023 and 2024. CAUV land is class 1, and in most of the other counties the problem is only in class 2 or is about 1% or less.
+
+### The adjusted column
+
+In `rpuabs.csv`, `real_property_tax` is what ODT published and `real_property_tax_adjusted` is worked out here. For each taxing district and class, it is taxable value × tax rate × (1 − reduction factor), added up by county. This leaves TIF value out everywhere, and gives Licking County its full credit for 2023. The two columns are within 1% of each other in 94% of counties and years.
+
+- **Pickaway, 2023** is blank, because the values it would be based on are from 2022.
+- **Fayette, 2018–2020** uses ODT's published credits, because the reduction factors are missing. Those credits may include TIF value, as they do in 2021–2025, where the effect is 0.3–0.6% of the tax.
+- **Guernsey, 2020** is 1.4% below the published tax, because of the unexplained credit in section 1.
+- **`county_taxes.csv`** doesn't have this column. It still uses ODT's published taxes and rates.
 
 ## 3. Labels, spelling and missing files
 
