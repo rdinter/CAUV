@@ -10,7 +10,7 @@ There are scripts which download information:
     - [0-odt-pd30.R](0-odt-pd30.R) - assessed value and taxes levied by county, through tax year 2018. ODT discontinued this table.
     - [0-odt-rpuabs.R](0-odt-rpuabs.R) - continues `pd30` from ODT's Abstract of the Tax Duplicate, added up from taxing districts. It has tax year 2018 on, and matches `pd30` for 2018. To compare counties or years, use `real_property_tax_adjusted` instead of `real_property_tax`, because [ODT doesn't add up the published tax the same way everywhere](../errata-tax-data.md#2-credits-on-tax-exempt-property). `agricultural_recoupment` is the tax charged when land leaves CAUV, and [some of its zeros are probably missing numbers](../errata-tax-data.md#recoupment-taxes-of-zero).
     - [0-odt-pd31.R](0-odt-pd31.R) - taxable value by class of property and county.
-    - [0-odt-pd32.R](0-odt-pd32.R) - CAUV parcels, acres, and value by county.
+    - [0-odt-pd32.R](0-odt-pd32.R) - CAUV parcels, acres, and value by county. In some counties the value [includes homesites at market price](../errata-tax-data.md#4-homesites-in-the-cauv-totals).
     - [0-odt-pr6.R](0-odt-pr6.R) - average tax rates by county.
     - [0-odt-td1.R](0-odt-td1.R) - delinquent taxes by county.
     - [0-odt-dte27.R](0-odt-dte27.R) - tax rates by school district (saved as `dte27_sd.csv`), joint vocational school district, and taxing district (both download only). About 270 MB.

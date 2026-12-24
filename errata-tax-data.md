@@ -41,6 +41,7 @@ Class 1 is residential and agricultural property. Class 2 is all other real prop
 | 2018–2025 | Hamilton | Same as Franklin before 2025 (sec. 2) | Real property tax is $51–$141 million too low |
 | 2025 | Union | Same, new in 2025 (sec. 2) | Real property tax is about $19 million too low |
 | 2025 | Fulton | Special assessments of zero (sec. 1) | Probably missing: they were more than $1 million a year before |
+| Most years | At least 19 counties | CAUV totals include homesites at market price (sec. 4) | CAUV per acre is too high as a measure of farmland, by about 30% of the total in Fairfield |
 | 2018–2025 | 42 counties | CAUV recoupment taxes of zero in at least one year (sec. 1) | Some are probably missing, so state totals are too low |
 
 ## 1. Numbers that look wrong
@@ -127,3 +128,20 @@ In `rpuabs.csv`, `real_property_tax` is what ODT published and `real_property_ta
 | Many | `pd31`, `pd32`, `td1` | Label or typo | Putnam County is spelled **"Putnum"** in `pd31` (1985–2008), `pd32` (1985–2020) and many years of `td1`, including 2024. | Joining the files by county name drops Putnam. The scripts correct it. |
 | 1985–1988 | `pd31` | Label or typo | Guernsey County is spelled **"Guernesey"**. | Same. |
 | Several | `pr6`, `pd31` | Label or typo | The `pr6` files numbered 2011, 2012 and 2014 are in the server folder `real_estate_and_public_utility/rp/`, and the 2011 `pd31` file is in `real_property/`. | They look missing from the folders that hold the other years. The scripts check both places. |
+
+## 4. Homesites in the CAUV totals
+
+**The CAUV totals in `pd32` include homesites in some counties and, it appears, not in others.** A homesite is one acre for each home on the parcel, valued at market price instead of from the soil table. [ODT's rule](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-34) (5703-25-34, paragraphs I and K) says the "agricultural use land value" is the soil values plus the value of the homesites, so including them follows the rule. ODT's table doesn't mention that counties differ.
+
+| Tax year | County | Impact | What the table says | Why it matters |
+|---|---|---|---|---|
+| 2019 | Stark | **Not comparable** | CAUV rises from **$915 to $1,542 an acre** in a year with no reappraisal or update. Market value rises by the same amount, $628 an acre. In the 27 districts with more than 500 acres, the median increase in market value is equal to the increase in CAUV. | About $90 million of land at market price, probably homesites, was added to both totals. Stark's CAUV before and after 2019 can't be compared. |
+| 2020 | Warren | **Not comparable** | The reverse: CAUV falls from **$1,676 to $1,283 an acre** in a year with no reappraisal or update. The median district's fall in market value equals its fall in CAUV. | About $55 million was taken out of the CAUV total. |
+| Most years | At least 19 counties | **Not comparable** | CAUV per acre is more than $100 above what the soils support at every reappraisal and update from 2009 to 2025: Butler, Cuyahoga, Delaware, Fairfield, Franklin, Geauga, Greene, Hamilton, Harrison, Holmes, Knox, Lake, Lorain, Lucas, Medina, Montgomery, Portage, Summit and Wayne. | Probably homesites, but only Fairfield and Franklin have been checked. |
+
+Two counties publish their parcels, which add up to within 1% of ODT's totals:
+
+- **Fairfield, 2025:** CAUV averages $2,035 an acre on parcels with no house and $3,889 on parcels with one. A typical parcel with a house is about $80,000 above the value of its soils. Homesites are about 30% of the county's CAUV.
+- **Franklin, 2024:** each house adds about $66,000. That explains a little over half of the gap between the county's CAUV and its soils. The rest is unexplained.
+
+**What this affects:** CAUV per acre, and the CAUV tax per acre in `county_taxes.csv`, are too high as measures of farmland in these counties. The tax *savings* from CAUV are not affected, because a homesite adds the same amount to the market value.
