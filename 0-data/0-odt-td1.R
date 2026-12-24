@@ -44,8 +44,10 @@ td1_vals <- map2(tax_files$file, tax_files$year, function(x, y){
                    "special_interest", "tif_delinquent", "tif_interest",
                    "total_delinquent")
   }
-  # The file for 2018 has the taxes paid in 2018, which are for tax year 2017
-  mutate(j5, year = y - 1)
+  # Through 2011, the year in the file name is when the taxes were paid, which is
+  #  one year after the tax year. From 2012 on it is the tax year itself. That
+  #  leaves no file for tax year 2011.
+  mutate(j5, year = ifelse(y < 2012, y - 1, y))
 })
 
 td1_vals <- bind_rows(td1_vals) |> 
