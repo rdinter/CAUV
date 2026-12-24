@@ -148,11 +148,18 @@ inputs <- list(
 
 # OSU's crop budgets, read from the spreadsheets into one CSV
 budgets <- list(
+  # Writes OSU's final budgets (with ODT's adjustments) and, separately,
+  #  OSU's interim estimates for years that have no final yet
   tar_target(osu_budgets,
              run_script(budgets_script,
-                        "0-data/osu_budget/osu_budgets - R.csv",
+                        c("0-data/osu_budget/osu_budgets - R.csv",
+                          "0-data/osu_budget/osu_budgets - estimates.csv"),
                         osu_raw, osu_adjustments),
-             format = "file")
+             format = "file"),
+  stage_output("osu_finals", "osu_budgets",
+               "0-data/osu_budget/osu_budgets - R.csv"),
+  stage_output("osu_estimates", "osu_budgets",
+               "0-data/osu_budget/osu_budgets - estimates.csv")
 )
 
 # ---- tidy ---------------------------------------------------------------
@@ -166,7 +173,7 @@ tidy_stage <- list(
                           both("1-tidy/nonland/ohio_nonland"),
                           both("1-tidy/cap/ohio_caprate"),
                           both("1-tidy/ohio_cauv_all")),
-                        odt_values, cap_rate, osu_budgets, nass_prices_annual,
+                        odt_values, cap_rate, osu_finals, nass_prices_annual,
                         nass_state_crops, nass_forecast_crops),
              format = "file"),
   # One target per output, so each calc stage reruns only if its own
@@ -190,8 +197,8 @@ calc <- list(
   tar_target(calc_nonland,
              run_script(nonland_script,
                         both("2-calc/nonland/ohio_forecast_nonland"),
-                        tidy_nonland, nonland_overrides, cauv_years_r,
-                        cauv_formula_r, proj_years),
+                        tidy_nonland, osu_estimates, nonland_overrides,
+                        cauv_years_r, cauv_formula_r, proj_years),
              format = "file"),
   tar_target(calc_prices,
              run_script(prices_script,

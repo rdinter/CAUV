@@ -62,7 +62,24 @@ And lastly, here are the category-item combinations and descriptions (useful for
 
 ### Which version of a budget
 
-OSU revises each year's budgets: a first estimate in the fall before the crop year, updates during planting season, and a final version, usually in May. **ODT uses the final version**, so `budget_files` lists only finals. The `*-first.xlsx` files in `raw/` are first estimates; they are kept for reference and are not read. For example, the 2021 first estimate had corn N at $0.27 a pound, against $0.375 in the final.
+OSU revises each year's budgets: a first estimate in the fall before the crop year, updates during planting season, and a final version, usually in May. **ODT uses the final version**, so `budget_files` lists only finals and only finals go into `osu_budgets - R.csv`. For example, the 2021 first estimate had corn N at $0.27 a pound, against $0.375 in the final.
+
+### Estimates
+
+The earlier versions are listed in `estimate_files` in the same script and written to [`osu_budgets - estimates.csv`](osu_budgets%20-%20estimates.csv), with a `version` and `released` column. They are saved in `raw/` as `<crop>-<year>-<version>.xlsx`. The 2018–2021 first estimates were downloaded before the script existed, and some of their file names on OSU's server aren't known, so the script reads the copies in `raw/`. Add a row when OSU posts a new version; its file names are on the [enterprise budgets page](https://farmoffice.osu.edu/farm-management/enterprise-budgets) until the final replaces them.
+
+`2-calc/2-calc-nonland.R` uses the newest estimate for any budget year that has no final yet, in place of repeating the latest final. In December 2026 that is OSU's first estimate of the 2027 budgets (December 10), which raises fuel, oil and grease by $7–$12 an acre, repairs by $2.24 and the P2O5 price from $0.82 to $0.94 a pound. When OSU posts its final 2027 budgets, add them to `budget_files` and the estimate is no longer used.
+
+How much does a first estimate help? Swapping each year's first estimate in for its final and recomputing that tax year's base cost per acre, against repeating the previous year's final instead (calculated − final-based):
+
+| Tax year | Corn: estimate | Corn: repeat | Soybeans: estimate | Soybeans: repeat | Wheat: estimate | Wheat: repeat |
+|---|---|---|---|---|---|---|
+| 2018 | +8.95 | +8.73 | +4.23 | +4.23 | +5.80 | +4.34 |
+| 2019 | −1.40 | −2.26 | −0.40 | −1.28 | +0.18 | −1.42 |
+| 2020 | +0.80 | −1.28 | +1.23 | −0.04 | +3.42 | +2.76 |
+| 2021 | −4.61 | −5.32 | −3.27 | −4.01 | −3.58 | −3.24 |
+
+Over these four years the estimate is a little closer for corn and soybeans (mean absolute gap $3.94 and $2.28, against $4.40 and $2.39) and a little further for wheat ($3.25 against $2.94). Either way, a budget year that isn't final yet can move a tax year's base cost by several dollars an acre. The effect on a projection is larger in later years, because the estimate also stands in for the budget years after it.
 
 The budgets are conservation-tillage corn and wheat and no-till Roundup Ready soybeans. Where ODT's explainers show it used a different sheet, the script follows ODT: 2003 corn is conventional tillage, 2003 and 2005 soybeans are conservation tillage, and 2026 soybeans are conservation tillage (OSU published no no-till sheet that year; ODT's 2026 explainer still says "No-Tillage", but its figures match this file).
 
