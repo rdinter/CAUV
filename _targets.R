@@ -108,6 +108,7 @@ inputs <- list(
   input_file("cap_rate", "0-data/cap_rate/capitalization_rate.csv",
              "download_caprate"),
   input_file("cauv_index_history", "0-data/soils/offline/cauv_index_avg.csv"),
+  input_file("woodland_costs", "tests/woodland_costs.csv"),
   # Written by the download stages
   input_file("nass_prices_annual", "0-data/ohio/ohio_prices_annual.rds",
              "download_nass"),
@@ -130,6 +131,8 @@ inputs <- list(
   tar_target(yields_script, "2-calc/2-calc-yields.R", format = "file"),
   tar_target(organic_script, "3-proj/3-organic.R", format = "file"),
   tar_target(validate_script, "tests/validate-odt.R", format = "file"),
+  tar_target(woodland_script, "tests/validate-odt-woodland.R",
+             format = "file"),
   tar_target(projection_script, "3-proj/3-projection.R", format = "file"),
   # The projected years: R/cauv-years.R reads odt_values_used.csv, and
   #  CAUV_PROJ_YEARS overrides it
@@ -221,6 +224,13 @@ check <- list(
                         c("tests/validate-odt-summary.csv",
                           "tests/validate-odt-soils.csv"),
                         organic, cauv_soils, cauv_formula_r, odt_values),
+             format = "file"),
+  # Woodland values: reads the per-soil formula values the cropland check
+  #  writes, and stops the pipeline if a year from 2010 falls below 99%
+  tar_target(validation_woodland,
+             run_script(woodland_script,
+                        "tests/validate-odt-woodland-summary.csv",
+                        validation, cauv_soils, woodland_costs),
              format = "file")
 )
 

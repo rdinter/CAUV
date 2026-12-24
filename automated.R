@@ -20,7 +20,8 @@
 #     component of CAUV and projects it forward
 #  3. 3-proj/3-organic.R and tests/validate-odt.R: which soils ODT values
 #     as organic, then a check that the formula reproduces ODT's published
-#     values (stops the pipeline if it doesn't)
+#     values (stops the pipeline if it doesn't); tests/validate-odt-woodland.R
+#     does the same for woodland values
 #  4. 3-proj/3-projection.R: low, expected and high projections for each
 #     soil, and the figure
 #
