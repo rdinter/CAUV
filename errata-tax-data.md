@@ -42,6 +42,8 @@ Class 1 is residential and agricultural property. Class 2 is all other real prop
 | 2025 | Union | Same, new in 2025 (sec. 2) | Real property tax is about $19 million too low |
 | 2025 | Fulton | Special assessments of zero (sec. 1) | Probably missing: they were more than $1 million a year before |
 | All | Most counties, probably | CAUV totals include homesites at market price (sec. 4) | CAUV per acre is too high as a measure of farmland. Soils are 94% of the total in Clinton, but only 54% in Holmes |
+| 2014–2015 | Ashtabula | CAUV acres too low (sec. 1) | CAUV and taxes per acre are too high |
+| 2017–2019 | Pike | CAUV acres and parcels too low, mostly in 2017 (sec. 1) | CAUV and taxes per acre are far too high in 2017 |
 | 2018–2025 | 42 counties | CAUV recoupment taxes of zero in at least one year (sec. 1) | Some are probably missing, so state totals are too low |
 
 ## 1. Numbers that look wrong
@@ -57,6 +59,10 @@ Class 1 is residential and agricultural property. Class 2 is all other real prop
 | 2025 | Fulton | `rpuabs` | Unexplained | Special assessments are **zero**, after $1.1–$1.5 million a year in 2018–2024. | Probably not reported. Treat the number as missing. |
 | 2018–2025 | 42 counties | `rpuabs` | Unexplained | Agricultural recoupment taxes, charged when land leaves CAUV, are **zero** for the whole county in 124 of 704 county-years. [The list is below](#recoupment-taxes-of-zero). | Some of these are probably not reported, but the tables don't show which. |
 | 2023 | Van Wert | `rpuabs` | Unexplained | Total recoupment taxes are $229,392, but the parts add up to $223,041. | A difference of $6,351. |
+| 2014–2015 | Ashtabula | `pd32` | **Wrong number** | CAUV acres fall from 185,468 in 2013 to **156,143** and then **116,632**, and are back at 186,900 in 2016. Parcels, CAUV and market value don't fall with them. | About 30,000 acres are missing in 2014 and 70,000 in 2015. CAUV comes to $1,788 an acre in 2015, against $1,124 in 2016, when the total was almost the same. |
+| 2017 | Pike | `pd32` | **Wrong number** | Enrolled land falls from 199,146 acres and 5,027 parcels in 2016 to **52,887 acres and 1,798 parcels**, but its market value *rises* 6%. Acres double in 2018, and reach 163,462 in 2020. | Most of the acres are missing. The table gives a market value of $3,147 an acre, against $788 in 2016 and $1,851 in 2018 (the 2017 reappraisal raised it by some amount). CAUV comes to $1,603 an acre, against $906 in 2018. |
+| 2018–2019 | Pike | `pd32` | Unexplained | Parcels (2,447 and 2,995) and acres (105,757 and 129,942) are still well below 2016 and 2020. CAUV rises 13% and 11% in years with no reappraisal or update. | It looks as if parcels were still being added back, so the county's totals are probably too low in both years. |
+| 2019 | Pike | `pd32` (districts) | **Wrong number** | District 160 has **8,783 acres** on 15 parcels. It had 772 acres on 14 parcels in 2018, and 715 on 17 in 2020. | About 8,000 acres too many, which are also in the county's total. |
 | 2014 | Cuyahoga | `pd32` | Unexplained | Parcels (177), CAUV ($2,008,680) and market value ($11,585,640) are identical to 2013. Acres are 2,184, against 2,183.962. | Possibly the 2013 numbers carried over. Cuyahoga has little farmland, so the effect on state totals is negligible. |
 | 2020–2024 | Six counties | `rpuabs` | Unexplained | The total value is not the sum of real and public utility property. The total is off by −$110 (Lucas 2020), +$22,880 (Lucas 2021), −$1,001,090 (Lucas 2022), +$9,760 (Washington 2020), +$117,350 (Ross 2021), +$9,740 and +$4,200 (Harrison 2023 and 2024), +$126,450 (Van Wert 2023) and +$9,310 (Monroe 2024). | Too small to affect most uses. Add up the parts if they need to match. |
 | 2024 | Adams | `pd32` | Unexplained | CAUV is $58,038,700 in the county table and $58,025,500 in the taxing-district file. | A difference of 0.02%. |
