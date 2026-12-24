@@ -345,6 +345,9 @@ non_land_inter |>
   filter(!is.na(value)) |>
   knitr::kable()
 
+# The tables below go on the website page nonland.md. Years without enough
+#  budgets for an average (NA or Inf) are shown as "-".
+
 # ---- corn-base ----------------------------------------------------------
 
 non_land_costs |>
@@ -354,7 +357,7 @@ non_land_costs |>
          "Expected Projection" = corn_cost_cauv,
          "High Projection" = corn_cost_cauv_h) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) |>
+                                  !is.finite(.), "-")) |>
   knitr::kable()
 
 # ---- corn-add -----------------------------------------------------------
@@ -366,7 +369,7 @@ non_land_costs |>
          "Expected Projection" = corn_cost_add_cauv,
          "High Projection" = corn_cost_add_cauv_h) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) |>
+                                  !is.finite(.), "-")) |>
   knitr::kable()
 
 # ---- soy-base ----------------------------------------------------------
@@ -378,7 +381,7 @@ non_land_costs |>
          "Expected Projection" = soy_cost_cauv,
          "High Projection" = soy_cost_cauv_h) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) |>
+                                  !is.finite(.), "-")) |>
   knitr::kable()
 
 # ---- soy-add -----------------------------------------------------------
@@ -389,8 +392,8 @@ non_land_costs |>
          "Low Projection" = soy_cost_add_cauv_l,
          "Expected Projection" = soy_cost_add_cauv,
          "High Projection" = soy_cost_add_cauv_h) |>
-  mutate_at(vars(-Year), ~replace(replace(scales::dollar(., accuracy = 0.01),
-                                          is.na(.), "-"), is.na(.), "-")) |>
+  mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
+                                  !is.finite(.), "-")) |>
   knitr::kable()
 
 # ---- wheat-base ----------------------------------------------------------
@@ -402,7 +405,7 @@ non_land_costs |>
          "Expected Projection" = wheat_cost_cauv,
          "High Projection" = wheat_cost_cauv_h) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) |>
+                                  !is.finite(.), "-")) |>
   knitr::kable()
 
 # ---- wheat-add -----------------------------------------------------------
@@ -414,6 +417,6 @@ non_land_costs |>
          "Expected Projection" = wheat_cost_add_cauv,
          "High Projection" = wheat_cost_add_cauv_h) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) |>
+                                  !is.finite(.), "-")) |>
   knitr::kable()
 
