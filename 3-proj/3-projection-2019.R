@@ -170,7 +170,8 @@ organic <- organic1 %>%
   rename(org_soil_2018 = org_soil) %>% 
   mutate(org_soil = ifelse(org_soil_2017 | org_soil_2018, TRUE, FALSE))
 
-write_csv(organic, "3-proj/3-organic.csv")
+# Superseded: 3-proj/3-organic.R now builds 3-organic.csv from all years
+# write_csv(organic, "3-proj/3-organic.csv")
 
 
 # ---- expected -----------------------------------------------------------

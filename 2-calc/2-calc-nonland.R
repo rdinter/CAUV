@@ -3,6 +3,8 @@
 # ---- start --------------------------------------------------------------
 
 library("tidyverse")
+source("R/cauv-years.R")
+source("R/cauv-formula.R") # round_half_up()
 library("zoo")
 
 # Create a directory for the data
@@ -31,14 +33,14 @@ mean_low <- function(x, ...) {
 j5 <- read_rds("1-tidy/nonland/ohio_nonland.rds")
 
 # Add on an additional year for Nonland Costs:
-nonland_proj <- j5 %>% 
-  arrange(year) %>% 
+nonland_proj <- j5 |>
+  arrange(year) |>
   select(-contains("odt"))
 
-odt_nonland <- tibble(year = max(j5$year) + 1) %>% 
-  bind_rows(j5) %>% 
-  arrange(year) %>% 
-  select(year, contains("odt")) %>% 
+odt_nonland <- tibble(year = cauv_future_years(j5$year)) |>
+  bind_rows(j5) |>
+  arrange(year) |>
+  select(year, contains("odt")) |>
   distinct()
 
 # For a tax year, Ohio will use state-wide costs for the previous 6 to current
@@ -50,74 +52,144 @@ odt_nonland <- tibble(year = max(j5$year) + 1) %>%
 #  calculation! But one thing we need to do is carry forward the last year's
 #  budget values for our projections if no preliminary estimates exist yet.
 
-# Last year of an official ODT value
-last_odt <- max(j5$year[!is.na(j5$corn_cost_odt)])
+# For budget years OSU has no final budget for yet, use its newest estimate
+#  (0-osu-budgets.R). ODT will use the final budget, which OSU usually posts
+#  in May, so until then the estimate stands in for it in the projections.
+osu_estimates <- read_csv("0-data/osu_budget/osu_budgets - estimates.csv",
+                          show_col_types = F) |>
+  filter(year > max(nonland_proj$year)) |>
+  # The newest version for each crop: OSU doesn't always update all three
+  group_by(year, crop) |>
+  filter(released == max(released)) |>
+  ungroup() |>
+  select(all_of(names(nonland_proj)))
 
-# Potentially adding on the most recent "official" values from extension
-#  if there exists extension values after an ODT year then they are
-#  preliminary extimates for costs
-extra <- nonland_proj %>% 
-  filter(year == last_odt) %>% 
-  mutate(year = max(year) + 1)
+nonland_proj <- bind_rows(nonland_proj, osu_estimates)
 
-extra2 <- nonland_proj %>% 
-  filter(year == last_odt) %>% 
-  mutate(year = max(year) + 2)
+# Carry the latest budget's values forward through the last projected tax
+#  year (R/cauv-years.R). Do this one crop at a time: OSU may have posted
+#  next year's estimate for some crops and not yet for others.
+last_budget <- max(nonland_proj$year)
+carry_forward <- function(x) {
+  latest <- x |>
+    filter(year == max(year)) |>
+    select(-year)
+  bind_rows(x, crossing(latest, year = cauv_future_years(x$year)))
+}
+nonland_proj <- nonland_proj |>
+  split(~crop) |>
+  map(carry_forward) |>
+  bind_rows() |>
+  arrange(year)
 
-if (!((last_odt + 1) %in% nonland_proj$year)) {
-  nonland_proj <- nonland_proj %>% 
-    bind_rows(extra, extra2) %>% 
-    arrange(year)
-} else if (!((last_odt + 2) %in% nonland_proj$year)) {
-  extra$year   <- extra$year + 1
-  extra2$year  <- extra2$year + 1
-  nonland_proj <- nonland_proj %>%
-    bind_rows(extra, extra2) %>%
-    arrange(year)
+# The seed and fertilizer one more bushel needs, for each budget year and
+#  crop: the difference between the middle- and low-yield amounts, divided by
+#  the difference between the two yields. ODT averages these yearly amounts
+#  per bushel. That isn't the same as averaging the amounts first and then
+#  taking the difference: TY2024 corn N is 0.80 lb a bushel (Exhibit D-1),
+#  which is the average of the yearly 1.36, ..., 0.36, 0.40.
+per_bushel <- function(x) {
+  x |>
+    group_by(year, crop) |>
+    mutate(yield_gap = yield[level == "l2_med"] - yield[level == "l1_low"],
+           across(c(seed, seed_printed, n, p2o5, k2o, lime),
+                  ~(.x[level == "l2_med"] - .x[level == "l1_low"])/yield_gap)) |>
+    ungroup() |>
+    filter(level == "l1_low") |>
+    # Only the columns above are amounts per bushel, so blank the others
+    mutate(across(-c(year, crop, level, seed, seed_printed, n, p2o5, k2o, lime),
+                  ~NA_real_),
+           level = "per_bushel") |>
+    select(-yield_gap)
 }
 
-non_exp <- nonland_proj %>% 
-  select(year, item, crop, level, val) %>% 
-  spread(item, val) %>% 
-  group_by(crop, level) %>% 
-  arrange(year) %>% 
-  # The fixed miscellaneous needs to be corrected?
-  mutate(fixed_miscellaneous1 = rollapplyr(fixed_miscellaneous, 6, mean,
-                                           na.rm = T, fill = NA),
+non_exp <- nonland_proj |>
+  select(year, item, crop, level, val) |>
+  spread(item, val) |>
+  # ODT applies the corn budget's interest rate to all three crops
+  #  (Exhibit D, "Interest - Variable Costs")
+  group_by(year, level) |>
+  mutate(interest = interest[crop == "corn"][1]) |>
+  # Exhibit D also has one lime price for all three crops, and one P2O5 and
+  #  one K2O price for corn and soybeans, all the corn budget's. Wheat has
+  #  its own P2O5 and K2O prices from budget year 2014; before that it used
+  #  corn's too (2011 wheat: $0.70 and $0.50, not OSU's $0.65 and $0.42).
+  mutate(lime = ifelse(level == "cost", lime[crop == "corn"][1], lime),
+         p2o5 = ifelse(level == "cost" & (crop == "soy" | year <= 2013),
+                       p2o5[crop == "corn"][1], p2o5),
+         k2o  = ifelse(level == "cost" & (crop == "soy" | year <= 2013),
+                       k2o[crop == "corn"][1], k2o)) |>
+  ungroup() |>
+  # Exhibit D prints each budget year's fertilizer and lime prices to the
+  #  cent, and ODT averages those printed prices (TY2026: 2025 corn N is
+  #  $0.47 for OSU's $0.4695). It does the same with seed prices in recent
+  #  tax years but not in 2011 (see odt_rules() below), so keep both.
+  mutate(seed_printed = seed) |>
+  mutate_at(vars(n, p2o5, k2o, lime, seed_printed),
+            ~ifelse(level == "cost", round_half_up(., 2), .)) |>
+  # Yields as ODT recorded them (Exhibit D): corn to OSU's decimals,
+  #  soybeans and wheat in whole bushels through tax year 2021. (The 2017
+  #  wheat yields ODT used are in "osu_budgets - odt adjustments.csv".)
+  #  With these, the Olympic average rounded half up gives every base yield
+  #  ODT used from 2011 to 2026 except 2026 corn (147, where ODT kept 2025's 145).
+  mutate(yield = if_else(crop != "corn" & year <= 2021,
+                         round_half_up(yield), yield))
+
+non_exp <- bind_rows(non_exp, per_bushel(non_exp)) |>
+  group_by(crop, level) |>
+  arrange(year) |>
+  # Fixed miscellaneous starts in the 2015 budgets. Until there are seven
+  #  years of it, use the mean of the years available; from tax year 2021,
+  #  the 7-year Olympic average like every other item (ODT Exhibit D).
+  #  Wheat has no 2015 value, so its 2021 average stays the 6-year mean.
+  mutate(fixed_miscellaneous1 = coalesce(
+           ifelse(year >= 2021,
+                  rollapplyr(fixed_miscellaneous, width = 7, FUN = mean,
+                             trim = 1/7, fill = NA),
+                  NA),
+           rollapplyr(fixed_miscellaneous, 6, mean, na.rm = T, fill = NA)),
          variable_miscellaneous = ifelse(level == "cost",
-                                         1, variable_miscellaneous)) %>% 
+                                         1, variable_miscellaneous)) |>
   ungroup()
 
 
 # ---- calc-components -----------------------------------------------------
 
-# Calculate the 7 year olympic average, except for fixed misc because there 
+# Calculate the 7 year olympic average, except for fixed misc because there
 #  are not enough observations. Do not do for fixed misc as it started in 2015
-non_land_inter <- non_exp %>% 
-  group_by(crop, level) %>% 
-  arrange(year) %>% 
+non_land_inter <- non_exp |>
+  group_by(crop, level) |>
+  arrange(year) |>
   mutate_at(vars(-fixed_miscellaneous1, -year, -crop, -level),
             list(~ifelse(year > 2014,
                         rollapplyr(., width = 7, FUN =  mean,
                                    trim = 1/7, na.rm = T, fill = NA),
                         rollapplyr(lag(.), width = 7, FUN =  mean,
-                                   trim = 1/7, na.rm = T, fill = NA)))) %>% 
-  # Should round these to the nearest cent?
-  mutate_at(vars(-group_cols()), list(~round(., digits = 2))) %>% 
+                                   trim = 1/7, na.rm = T, fill = NA)))) |>
+  # Round the averages to the nearest cent, except the interest rate, which
+  #  ODT keeps to hundredths of a percent (6.32% in 2026). From tax year
+  #  2025, ODT's soybean and wheat budgets use the unrounded averages of
+  #  the prices (wheat seed: 1,400 x $0.034, where the average of the
+  #  yearly $0.03 and $0.04 is $0.034); its corn budget still rounds them
+  #  (2026 corn N: 159.9 lb x $0.53, not $0.528).
+  mutate_at(vars(-group_cols(), -interest),
+            ~ifelse(level == "cost" & crop != "corn" & year >= 2025,
+                    ., round(., digits = 2))) |>
+  mutate(interest = round(interest, digits = 4)) |>
   # And round the months/yields to the nearest full value
-  mutate(yield = round(yield), months = round(months))
+  mutate(yield = round_half_up(yield), months = round(months))
 
 # # And repeat for high and low projections
 
-non_high_costs <- non_exp %>%
-  group_by(crop, level) %>%
-  arrange(year) %>%
+non_high_costs <- non_exp |>
+  group_by(crop, level) |>
+  arrange(year) |>
   mutate_at(vars(-fixed_miscellaneous1, -yield, -year, -crop, -level),
             list(~ifelse(year > 2014,
                         rollapplyr(., width = 7, FUN =  mean_high,
                                    trim = 1/7, na.rm = T, fill = NA),
                         rollapplyr(lag(.), width = 7, FUN =  mean_high,
-                                   trim = 1/7, na.rm = T, fill = NA)))) %>% 
+                                   trim = 1/7, na.rm = T, fill = NA)))) |>
   # Yield affects the additive portion, need this to be the inverse
   mutate(yield = ifelse(year > 2014,
                         rollapplyr(yield, width = 7, FUN =  mean_low,
@@ -125,15 +197,15 @@ non_high_costs <- non_exp %>%
                         rollapplyr(lag(yield), width = 7, FUN =  mean_low,
                                    trim = 1/7, na.rm = T, fill = NA)))
 
-non_low_costs <- non_exp %>%
-  group_by(crop, level) %>%
-  arrange(year) %>%
+non_low_costs <- non_exp |>
+  group_by(crop, level) |>
+  arrange(year) |>
   mutate_at(vars(-fixed_miscellaneous1, -yield, -year, -crop, -level),
             list(~ifelse(year > 2014,
                          rollapplyr(., width = 7, FUN =  mean_low,
                                     trim = 1/7, na.rm = T, fill = NA),
                          rollapplyr(lag(.), width = 7, FUN =  mean_low,
-                                    trim = 1/7, na.rm = T, fill = NA)))) %>% 
+                                    trim = 1/7, na.rm = T, fill = NA)))) |>
   # Yield affects the additive portion, need this to be the inverse
   mutate(yield = ifelse(year > 2014,
                         rollapplyr(yield, width = 7, FUN =  mean_high,
@@ -142,152 +214,176 @@ non_low_costs <- non_exp %>%
                                    trim = 1/7, na.rm = T, fill = NA)))
 
 
+# Two rules that depend on the tax year:
+#  - Crop insurance entered ODT's non-land costs in tax year 2012 ("For
+#    2012, crop insurance costs are included", TY2012 explainer), so leave
+#    it out of earlier years.
+#  - Seed: in tax year 2011 ODT averaged OSU's unrounded seed prices (wheat:
+#    $0.02 from yearly prices printed as $0.01 and $0.02); later it averages
+#    the printed prices (wheat 2025: 1,400 x $0.032).
+odt_rules <- function(x) {
+  x |>
+    mutate(crop_insurance = if_else(year < 2012, 0, crop_insurance),
+           seed = if_else(year >= 2012, seed_printed, seed)) |>
+    select(-seed_printed)
+}
+non_land_inter <- odt_rules(non_land_inter)
+non_high_costs <- odt_rules(non_high_costs)
+non_low_costs  <- odt_rules(non_low_costs)
+
+# ODT rounds the averaged fertilizer amounts: corn's to tenths of a pound
+#  (TY2013 K2O: 35.5 lb, where the Olympic average is 35.54), and through
+#  tax year 2019 wheat's to whole pounds (TY2014 N: 44 lb for 43.5; TY2019
+#  K2O: 41 lb x $0.32 = $13.12). From 2020 wheat keeps the decimals (54.8 lb
+#  of N). Soybean amounts are not rounded (TY2013 P2O5: 28.64 lb).
+round_amounts <- function(x) {
+  x |>
+    mutate_at(vars(n, p2o5, k2o),
+              ~case_when(level %in% c("cost", "per_bushel") ~ .,
+                         crop == "corn" ~ round_half_up(., 1),
+                         crop == "wheat" & year <= 2019 ~ round_half_up(.),
+                         crop == "soy" & year %in% 2016:2019 ~ round_half_up(.),
+                         T ~ .))
+}
+non_land_inter <- round_amounts(non_land_inter)
+non_high_costs <- round_amounts(non_high_costs)
+non_low_costs  <- round_amounts(non_low_costs)
+
+# A few averaged values in ODT's budget sheets don't follow from the budgets,
+#  most often a cell ODT didn't update (it kept TY2012's corn seeding rate of
+#  27.6 thousand through TY2018). 0-data/odt/odt_nonland_overrides.csv lists
+#  each one with the value calculated here (calc) and its source.
+odt_overrides <- read_csv("0-data/odt/odt_nonland_overrides.csv",
+                          show_col_types = F) |>
+  select(year = tax_year, crop, item, level, odt = val)
+use_overrides <- function(x) {
+  x |>
+    pivot_longer(-c(year, crop, level), names_to = "item") |>
+    left_join(odt_overrides, by = c("year", "crop", "item", "level")) |>
+    mutate(value = coalesce(odt, value)) |>
+    select(-odt) |>
+    pivot_wider(names_from = item, values_from = value)
+}
+non_land_inter <- use_overrides(non_land_inter)
+non_high_costs <- use_overrides(non_high_costs)
+non_low_costs  <- use_overrides(non_low_costs)
+
 # ---- calc-costs ---------------------------------------------------------
 
-# Function for computing the costs based on level
-base_value <- function(var, lev) var[lev == "l1_low"]*var[lev == "cost"]
-add_value  <- function(var, lev) {
-  (var[lev == "l2_med"] - var[lev == "l1_low"])*var[lev == "cost"]
+# Base cost per acre and add-on cost per bushel, following ODT's budget
+#  sheets (Exhibits D-1 to D-3). How ODT figured interest and crop insurance
+#  changed over the years:
+#  - Interest: through tax year 2017, the averaged rate times months/12,
+#    not rounded, on the whole variable-cost subtotal (TY2013 corn: 7.5%/12
+#    x 7 = 0.04375 x $269.29 = $11.78). From 2018, the rate rounded to
+#    tenths of a percent, on variable costs except drying, hauling and crop
+#    insurance ("Interest rate of 2.7% on all variable costs except drying,
+#    hauling and crop insurance", TY2018).
+#  - Crop insurance: the low (base) yield's premium through tax year 2015,
+#    the middle yield's from 2016 ("CROP INSURANCE (Middle yield)").
+calc_costs <- function(x) {
+  base_value <- function(var, lev) var[lev == "l1_low"]*var[lev == "cost"]
+  # Seed, fertilizer and lime: the averaged amount per bushel times the price
+  add_value  <- function(var, lev) {
+    var[lev == "per_bushel"]*var[lev == "cost"]
+  }
+  # Items budgeted in dollars: the middle yield's average less the low
+  #  yield's, per bushel. Repairs first differ by yield in OSU's 2026 wheat
+  #  budget ($0.03 a bushel in TY2026 Exhibit D-3).
+  add_dollars <- function(var, lev) {
+    var[lev == "l2_med"] - var[lev == "l1_low"]
+  }
+  x |>
+    ungroup() |>
+    group_by(year, crop) |>
+    summarise(yield_adj = yield[level == "l2_med"] - yield[level == "l1_low"],
+              base_yield = yield[level == "l1_low"],
+              insurance = ifelse(year[1] <= 2015,
+                                 crop_insurance[level == "l1_low"],
+                                 crop_insurance[level == "l2_med"]),
+              drying_base   = drying[level == "cost"]*base_yield,
+              trucking_base = trucking[level == "cost"]*base_yield,
+              # Variable Costs except interest
+              base1 = base_value(seed, level) + base_value(n, level) +
+                base_value(p2o5, level) + base_value(k2o, level) +
+                base_value(lime, level) + chemicals[level == "cost"] +
+                fuel_oil_grease[level == "l1_low"] +
+                repairs[level == "l1_low"] + insurance +
+                variable_miscellaneous[level == "l1_low"] +
+                drying_base + trucking_base,
+              add1 = add_value(seed, level) + add_value(n, level) +
+                add_value(p2o5, level) + add_value(k2o, level) +
+                add_value(lime, level) +
+                add_dollars(variable_miscellaneous, level)/yield_adj +
+                add_dollars(repairs, level)/yield_adj +
+                drying[level == "cost"] + trucking[level == "cost"],
+              # Interest on variable costs
+              interest_rate = interest[level == "cost"]*months[level == "cost"]/12,
+              interest_rate = ifelse(year[1] <= 2017, interest_rate,
+                                     round(interest_rate, digits = 3)),
+              interest_cost = ifelse(year[1] <= 2017,
+                                     interest_rate*base1,
+                                     interest_rate*(base1 - insurance -
+                                                      drying_base -
+                                                      trucking_base)),
+              # Add in fixed costs
+              base = base1 + interest_cost +
+                labor[level == "cost"] + machine[level == "cost"] +
+                ifelse(is.na(fixed_miscellaneous1[level == "l1_low"]), 0,
+                       fixed_miscellaneous1[level == "l1_low"]),
+              add = ifelse(year[1] <= 2017,
+                           (1 + interest_rate)*add1,
+                           # Interest on everything except drying and hauling
+                           add1 + interest_rate*(add1 -
+                                                   drying[level == "cost"] -
+                                                   trucking[level == "cost"])),
+              .groups = "drop") |>
+    arrange(desc(year)) |>
+    select(year, crop, cost_cauv = base, cost_add_cauv = add,
+           base_cauv = base_yield)
 }
 
-non_land <- non_land_inter %>% 
-  ungroup() %>% 
-  group_by(year, crop) %>% 
-  summarise(yield_adj = yield[level == "l2_med"] - yield[level == "l1_low"],
-            base_yield = yield[level == "l1_low"],
-            # Variable Costs except interest
-            base1 = base_value(seed, level) + base_value(n, level) +
-              base_value(p2o5, level) + base_value(k2o, level) +
-              base_value(lime, level) + chemicals[level == "cost"] +
-              fuel_oil_grease[level == "l1_low"] +
-              repairs[level == "l1_low"] +
-              crop_insurance[level == "l2_med"] +
-              variable_miscellaneous[level == "l1_low"] +
-              drying[level == "cost"]*yield[level == "l1_low"] +
-              trucking[level == "cost"]*yield[level == "l1_low"],
-            # Interest on variable costs except drying, hauling, crop insurance
-            #  looks like they only round to the third decimal place
-            interest_rate = round(interest[level == "cost"] *
-                                    months[level == "cost"]/12, digits = 3),
-            interest_cost = interest_rate * 
-              (base1 - crop_insurance[level == "l2_med"] -
-                 drying[level == "cost"]*yield[level == "l1_low"] -
-                 trucking[level == "cost"]*yield[level == "l1_low"]),
-            # Add in fixed costs
-            base = base1 + interest_cost +
-              labor[level == "cost"] + machine[level == "cost"] +
-              ifelse(is.na(fixed_miscellaneous1[level == "l1_low"]), 0,
-                     fixed_miscellaneous1[level == "l1_low"]),
-            add1 = add_value(seed, level)/yield_adj +
-              add_value(n, level)/yield_adj +
-              add_value(p2o5, level)/yield_adj +
-              add_value(k2o, level)/yield_adj +
-              add_value(lime, level)/yield_adj +
-              add_value(variable_miscellaneous, level)/yield_adj +
-              drying[level == "cost"] + trucking[level == "cost"],
-            add = (1 + interest_rate*(add1 - drying[level == "cost"] -
-                                        trucking[level == "cost"]))*add1) %>% 
-  arrange(desc(year)) %>%
-  select(year, crop, cost_cauv = base, cost_add_cauv = add,
-         base_cauv = base_yield) %>% 
-  gather(var, val, -year, -crop) %>% 
-  unite(temp, crop, var) %>% 
-  spread(temp, val)
+# Spread to one column per crop and measure, with a suffix for the scenario
+spread_costs <- function(x, suffix = "") {
+  x |>
+    gather(var, val, -year, -crop) |>
+    mutate(var = paste0(var, suffix)) |>
+    unite(temp, crop, var) |>
+    spread(temp, val)
+}
+
+non_land <- spread_costs(calc_costs(non_land_inter))
 
 # Now the projections...
-non_high <- non_high_costs %>% 
-  ungroup() %>% 
-  group_by(year, crop) %>% 
-  summarise(yield_adj = yield[level == "l2_med"] - yield[level == "l1_low"],
-            base_yield = yield[level == "l1_low"],
-            # Variable Costs except interest
-            base1 = base_value(seed, level) + base_value(n, level) +
-              base_value(p2o5, level) + base_value(k2o, level) +
-              base_value(lime, level) + chemicals[level == "cost"] +
-              fuel_oil_grease[level == "l1_low"] +
-              repairs[level == "l1_low"] +
-              crop_insurance[level == "l2_med"] +
-              variable_miscellaneous[level == "l1_low"] +
-              drying[level == "cost"]*yield[level == "l1_low"] +
-              trucking[level == "cost"]*yield[level == "l1_low"],
-            # Interest on variable costs except drying, hauling, crop insurance
-            interest_rate = round(interest[level == "cost"] *
-                                    months[level == "cost"]/12, digits = 3),
-            interest_cost = interest_rate *
-              (base1 - crop_insurance[level == "l2_med"] -
-                 drying[level == "cost"]*yield[level == "l1_low"] -
-                 trucking[level == "cost"]*yield[level == "l1_low"]),
-            # Add in fixed costs
-            base = base1 + interest_cost +
-              labor[level == "cost"] + machine[level == "cost"] +
-              ifelse(is.na(fixed_miscellaneous1[level == "l1_low"]), 0,
-                     fixed_miscellaneous1[level == "l1_low"]),
-            add1 = add_value(seed, level)/yield_adj +
-              add_value(n, level)/yield_adj +
-              add_value(p2o5, level)/yield_adj +
-              add_value(k2o, level)/yield_adj +
-              add_value(lime, level)/yield_adj +
-              add_value(variable_miscellaneous, level)/yield_adj +
-              drying[level == "cost"] + trucking[level == "cost"],
-            add = (1 + interest_rate*(add1 - drying[level == "cost"] -
-                                        trucking[level == "cost"]))*add1) %>% 
-  arrange(desc(year)) %>%
-  select(year, crop, cost_cauv_h = base, cost_add_cauv_h = add,
-         base_cauv_h = base_yield) %>% 
-  gather(var, val, -year, -crop) %>% 
-  unite(temp, crop, var) %>% 
-  spread(temp, val)
-
-non_low <- non_low_costs %>% 
-  ungroup() %>% 
-  group_by(year, crop) %>% 
-  summarise(yield_adj = yield[level == "l2_med"] - yield[level == "l1_low"],
-            base_yield = yield[level == "l1_low"],
-            # Variable Costs except interest
-            base1 = base_value(seed, level) + base_value(n, level) +
-              base_value(p2o5, level) + base_value(k2o, level) +
-              base_value(lime, level) + chemicals[level == "cost"] +
-              fuel_oil_grease[level == "l1_low"] +
-              repairs[level == "l1_low"] +
-              crop_insurance[level == "l2_med"] +
-              variable_miscellaneous[level == "l1_low"] +
-              drying[level == "cost"]*yield[level == "l1_low"] +
-              trucking[level == "cost"]*yield[level == "l1_low"],
-            # Interest on variable costs except drying, hauling, crop insurance
-            interest_rate = round(interest[level == "cost"] *
-                                    months[level == "cost"]/12, digits = 3),
-            interest_cost = interest_rate *
-              (base1 - crop_insurance[level == "l2_med"] -
-                 drying[level == "cost"]*yield[level == "l1_low"] -
-                 trucking[level == "cost"]*yield[level == "l1_low"]),
-            # Add in fixed costs
-            base = base1 + interest_cost +
-              labor[level == "cost"] + machine[level == "cost"] +
-              ifelse(is.na(fixed_miscellaneous1[level == "l1_low"]), 0,
-                     fixed_miscellaneous1[level == "l1_low"]),
-            add1 = add_value(seed, level)/yield_adj +
-              add_value(n, level)/yield_adj +
-              add_value(p2o5, level)/yield_adj +
-              add_value(k2o, level)/yield_adj +
-              add_value(lime, level)/yield_adj +
-              add_value(variable_miscellaneous, level)/yield_adj +
-              drying[level == "cost"] + trucking[level == "cost"],
-            add = (1 + interest_rate*(add1 - drying[level == "cost"] -
-                                        trucking[level == "cost"]))*add1) %>% 
-  arrange(desc(year)) %>%
-  select(year, crop, cost_cauv_l = base, cost_add_cauv_l = add,
-         base_cauv_l = base_yield) %>% 
-  gather(var, val, -year, -crop) %>% 
-  unite(temp, crop, var) %>% 
-  spread(temp, val)
+non_high <- spread_costs(calc_costs(non_high_costs), "_h")
+non_low  <- spread_costs(calc_costs(non_low_costs), "_l")
 
 ### Bring them together
-non_land_costs <- non_land %>% 
-  left_join(non_low) %>% 
-  left_join(non_high) %>% 
-  left_join(odt_nonland) %>% 
-  mutate_at(vars(contains("base")), round) %>% 
+non_land_costs <- non_land |>
+  left_join(non_low) |>
+  left_join(non_high) |>
+  left_join(odt_nonland) |>
+  mutate_at(vars(contains("base")), round_half_up) |>
   mutate_at(vars(-group_cols()), round, 2)
+
+# The low and high costs replace the newest budget in the average. Once OSU
+#  has published its final budget for that year there is nothing left to
+#  guess, so for the projected tax years use the expected cost instead. An
+#  estimate doesn't count as final. (Past years keep the range they would have
+#  had before their last budget came out.)
+last_final <- tapply(j5$year, j5$crop, max)
+for (crop in names(last_final)) {
+  settled <- non_land_costs$year >= min(cauv_proj_years()) &
+    non_land_costs$year <= last_final[[crop]]
+  for (item in c("_cost_cauv", "_cost_add_cauv", "_base_cauv")) {
+    expected <- non_land_costs[[paste0(crop, item)]]
+    for (sfx in c("_l", "_h")) {
+      col <- paste0(crop, item, sfx)
+      non_land_costs[[col]] <- if_else(settled, expected,
+                                       non_land_costs[[col]])
+    }
+  }
+}
 
 write.csv(non_land_costs, paste0(nonland, "/ohio_forecast_nonland.csv"),
           row.names = F)
@@ -296,82 +392,85 @@ write_rds(non_land_costs, paste0(nonland, "/ohio_forecast_nonland.rds"))
 
 # ---- components ---------------------------------------------------------
 
-non_land_inter %>% 
-  ungroup() %>% 
-  filter(year == 2020) %>% 
-  pivot_longer(-c(crop, year, level)) %>% 
-  filter(!is.na(value)) %>% 
+non_land_inter |>
+  ungroup() |>
+  filter(year == last_budget) |>
+  pivot_longer(-c(crop, year, level)) |>
+  filter(!is.na(value)) |>
   knitr::kable()
+
+# The tables below go on the website page nonland.md. Years without enough
+#  budgets for an average (NA or Inf) are shown as "-".
 
 # ---- corn-base ----------------------------------------------------------
 
-non_land_costs %>% 
-  filter(year > 2005) %>% 
+non_land_costs |>
+  filter(year > 2005) |>
   select("Year" = year, "ODT Base Cost" = corn_cost_odt,
          "Low Projection" = corn_cost_cauv_l,
          "Expected Projection" = corn_cost_cauv,
-         "High Projection" = corn_cost_cauv_h) %>% 
+         "High Projection" = corn_cost_cauv_h) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) %>% 
+                                  !is.finite(.), "-")) |>
   knitr::kable()
 
 # ---- corn-add -----------------------------------------------------------
 
-non_land_costs %>% 
-  filter(year > 2005) %>% 
+non_land_costs |>
+  filter(year > 2005) |>
   select("Year" = year, "ODT Add Cost" = corn_cost_add_odt,
          "Low Projection" = corn_cost_add_cauv_l,
          "Expected Projection" = corn_cost_add_cauv,
-         "High Projection" = corn_cost_add_cauv_h) %>% 
+         "High Projection" = corn_cost_add_cauv_h) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) %>% 
+                                  !is.finite(.), "-")) |>
   knitr::kable()
 
 # ---- soy-base ----------------------------------------------------------
 
-non_land_costs %>% 
-  filter(year > 2005) %>% 
+non_land_costs |>
+  filter(year > 2005) |>
   select("Year" = year, "ODT Base Cost" = soy_cost_odt,
          "Low Projection" = soy_cost_cauv_l,
          "Expected Projection" = soy_cost_cauv,
-         "High Projection" = soy_cost_cauv_h) %>% 
+         "High Projection" = soy_cost_cauv_h) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) %>% 
+                                  !is.finite(.), "-")) |>
   knitr::kable()
 
 # ---- soy-add -----------------------------------------------------------
 
-non_land_costs %>% 
-  filter(year > 2005) %>% 
+non_land_costs |>
+  filter(year > 2005) |>
   select("Year" = year, "ODT Add Cost" = soy_cost_add_odt,
          "Low Projection" = soy_cost_add_cauv_l,
          "Expected Projection" = soy_cost_add_cauv,
-         "High Projection" = soy_cost_add_cauv_h) %>% 
-  mutate_at(vars(-Year), ~replace(replace(scales::dollar(., accuracy = 0.01),
-                                          is.na(.), "-"), is.na(.), "-")) %>% 
+         "High Projection" = soy_cost_add_cauv_h) |>
+  mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
+                                  !is.finite(.), "-")) |>
   knitr::kable()
 
 # ---- wheat-base ----------------------------------------------------------
 
-non_land_costs %>% 
-  filter(year > 2005) %>% 
+non_land_costs |>
+  filter(year > 2005) |>
   select("Year" = year, "ODT Base Cost" = wheat_cost_odt,
          "Low Projection" = wheat_cost_cauv_l,
          "Expected Projection" = wheat_cost_cauv,
-         "High Projection" = wheat_cost_cauv_h) %>% 
+         "High Projection" = wheat_cost_cauv_h) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) %>% 
+                                  !is.finite(.), "-")) |>
   knitr::kable()
 
 # ---- wheat-add -----------------------------------------------------------
 
-non_land_costs %>% 
-  filter(year > 2005) %>% 
+non_land_costs |>
+  filter(year > 2005) |>
   select("Year" = year, "ODT Add Cost" = wheat_cost_add_odt,
          "Low Projection" = wheat_cost_add_cauv_l,
          "Expected Projection" = wheat_cost_add_cauv,
-         "High Projection" = wheat_cost_add_cauv_h) %>% 
+         "High Projection" = wheat_cost_add_cauv_h) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) %>% 
+                                  !is.finite(.), "-")) |>
   knitr::kable()
 

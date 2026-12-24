@@ -1,0 +1,588 @@
+===== PAGE 1 =====
+Ohio Department 0 rf                                              Division of Tax Equalization
+Or                                                                                                                     P.O. Box 530
+TAXATION                                          Columbus, Ohio 43216-0530
+PHONE (614) 466-5744
+FAX (614) 752-9822
+tax.ohio.gov
+June 19, 2009
+2009 CURRENT AGRICULTURAL USE VALUE OF LAND TABLES                                |
+EXPLANATION OF THE CALCULATION OF VALUES                                           |
+FOR VARIOUS SOIL MAPPING UNITS FOR TAX YEAR 2009                                            |
+The annual current agricultural use values of land are calculated by the capitalization of typical net                   |
+income from agricultural products. assuming typical management, cropping and land use patterns,               |
+and yields for given types of soils. The necessary information is available for approximately 3500
+map units, which are the soils with slopes less than 25 percent. The information used for a
+capitalized net income approach is as follows:
+                                                YIELD INFORMATION                                                               |
+CROPPING PATTERNS
+CROP PRICES
+NON-LAND PRODUCTION COSTS                                                           |
+CAPITALIZATION RATE
+Each of these factors is explained below.                                                                                               |
+A. YIELD INFORMATION                                                                                                       |
+|
+For each of the soil mapping units, data regarding typical yields of each of the four major field              |
+crops (corn, soybeans, wheat and hay) were last published in 1984. In order to reflect more
+current, accurate yields, those yields of record have been updated by a factor based on the ten             |
+years of yield information most recently published by the Ohio Department of Agriculture. For
+tax year 2009, the data used was from calendar years 1998-2007. The factor for each crop was              |
+computed by averaging the ten years of yield data and dividing that average by the overall 1984
+yield for that crop published by the Ohio Department of Agriculture. This factor was then applied
+to the 1984 crop yield of record for each mapping unit.                                                                              |
+B. CROPPING PATTERNS                                                                                                               |
+The cropping pattern for each map unit was determined by the slope of that unit with two
+exceptions. The exceptions are as follows:                                                                                            |
+(1)              Soil map units with a productivity index of 55 or less were assumed to be most
+profitably used as pasture. Therefore, we used a cropping pattern of 100% hay for these soils.                            ;
+(2)                  We used a pattern of 50% corn and 50% soybeans for organic soil map units.                           :
+===== PAGE 2 =====
+All other soil map units were assigned a cropping pattern according the following schedule.
+% Slope                                                        Com Soybeans Wheat Hay
+0-1, 0-2, 0-3, 0-4, 0-5, 1-3, 1-4, 1-5 ee 35%      45%       15%       5%
+0-6, 0-8, 0-10, 1-6, 1-7, 1-8, 2-4, 2-5,
+0-15, 1-15, 2-12, 3-10, 3-12, 3-15, 4-10,
+4-12, 5-10, 5-15, 6-12, 6-15, 7-15, 8-15..0000.0..........35%    20%     20% 25%
+5-20, 6-18, 6-20, 8-20, 8-25, 9-18, 10-15, 10-20,
+10-25, 12-18, 12-20, 12-25, 15-20, 15-25, 18-25...... 20%       -         10% 70%
+C,          CROP PRICE INFORMATION
+The crop prices used for the four field crops are five-year weighted average prices. Crop price data                  }
+were collected for seven years and the highest and lowest annual prices were dropped and the            |
+average was calculated using the remaining five years’ data. The prices were weighted based on
+the statewide production for each year. For this calculation, the seven-year period is 2001 through
+2007. The table below shows average weighted prices for this period as well as the wei ghted prices                    |
+for the three previous calculations. Each weighted price was reduced  by 5% to allow for                 |
+management and mixed hay was reduced by an additional 15% to account for harvesting loss.                           |
+TY2006 TY2007 TY2008 TY2009                                   |
+              1998          1999          2000         2001                                     :
+2004          2005          2006          2007                                     |
+Com                     @bu                  $1.99         $1.96         $2.02         $2.29                                    |
+Soybeans                @bu                   4.84          4.89          5.19          5.60                                    |
+Wheat                    @bu                   2.49          2.64          2.89          3.05
+Hay-Mixed             @ton                 75.54         76.66         79.80         86.18                                    |
+Hay-Grass                        @ton                           59.51               61.95              64.77              70.69                                                          |
+The annual production and price per unit for each of these crops for the 2001 through 2007 period                  |
+are shown in Exhibit A (see page 5).                                                                                                      |
+if
+Two types of hay are used based on slopes and the productivity of the soil. The mixed hay is for                |
+lower sloped soils and higher producing soils. The grass hay is for  higher slopes and less
+productive soils found predominantly in southeastern Ohio.
+D.          NON-LAND PRODUCTION COSTS
+Data on crop production costs were used to estimate average non-land production costs. The data               ;
+were extracted from the Ohio Crop Enterprise Budget prepared by The Ohio State University
+Department of Agricultural, Environmental and Development Economics for 2002-2008,
+inclusive. Again, data were collected for the seven-year period and the highest and lowest costs for
+each category were eliminated from the array. Five-year average costs per unit of specific non-land
+production cost items were computed from the remaining data as shown in Exhibit B-1 (see page 6
+and 7).                                                                                                                                              |
+===== PAGE 3 =====
+The budgets were computed for each crop at a base yield equal to the lowest yield reported and for
+each additional unit above the base yield based on information from the Ohio Crop Budgets (see
+Exhibits B-2 through Exhibit B-5, pages 8-11).
+The computed 5 year average non-land production costs for tax year 2009 are summarized below
+and compared with the costs used for tax year 2008 and 2006 tables:
+Tax            Base             Base        Additional Cost
+Crop                             Year             Yield               Cost                 Per Unit
+Corn                            2009             117 bu         $264.12              $ 0.72
+2008                             242.39              0.90
+2006                             232.83               0.92
+Soybeans                       2009             36 bu            $175.21                $ 0.57
+2008                             174.44              0.50
+                                       2006                             167.50              0.49
+Wheat - (Grain          2009          52 bu         $159.01            $ 0.86
+Only)         2008                             156.68              0.84
+2006                             151.98              0.87
+Hay (All)                 2009          2.5 ton       $131.89           $ 22.75                                                       |
+2008                             133.80             24.23                                                        |
+2006                            138.26             24.83
+B,           CAPITALIZATION RATE:
+We used the 5-year average Farm Credit Service interest rate of 7.06% assuming a 60% loan for a                  |
+15-year term, payable annually. We used a 5-year average interest rate of 7.65% for the 40 percent                    ,
+equity portion (see Exhibit C, page 12). A five percent appreciation over a period of 5 years is
+included to address the increase in farm land values due to the demand for additional land in an              |
+increasingly efficient operation.                                                                                                                             |
+The capitalization rate for typical Ohio farm land, not including real property market inflation, was                    |
+computed by the Akerson mortgage-equity method as follows:                                                   ;
+60% loan x annual debt service of 0.110211                  =       0.066127                                    |
+40% Equity x equity yield rateof .0765                =       0.0306
+Less equity buildup for 5 years
+% loan x % mortgage paid off x sinking fund factor at equity rate for 5 years.                                     |
+(0.60) [1- (7.004143/9.073498)] (0.172165) = -0.02356                             |
+Less 5% appreciation times sinking fund factor                                             |
+@ equity yield rate of                                                                                         |
+05 x 0.17165                               =             -0.00858                                   |
+Capitalization Rate Before Taxes =       0.064585                                     |
+Rounded to Nearest 1/10 of 1%        =             6.5%
+|
+===== PAGE 4 =====
+For tax year 2007 the statewide average effective tax rate after application of the reduction factors,
+(Section 319.301 Ohio Revised Code), levied on agricultural property was 44.84 mills. The ten              3
+percent rollback authorized by Section 319.302 of the Code reduced this rate further to 40.34            |
+mills. As a percent of market value the effective tax rate to be used in this year's capitalization               |
+formula is therefore 1.4%, (.35 x 40.34)/1000.
+14
+Capitalization rate including R.E. taxes 7.9%
+The 7.9% capitalization rate is the base rate for typical Ohio farmland.                                                            |
+|
+F.           CROPLAND VALUES                                                                                                          |
+The current agricultural use cropland value equals the net return for the rotation acre of the soil              |
+map unit divided by the capitalization rate. The minimum value for cropland is $170 per acre.
+G. WOODLAND AND PASTURE VALUE OF SOILS
+1.)          The woodland value of soils with slopes of 25% or less was determined as follows:                           |
+a.) The woodland value equals the cropland value less the costs to convert the                                           |
+woodland to cropland. The conversion costs are as follows:
+                                                                                                                     |
+i.) Clearing - $500 per acre for all soils                                    |
+ii.) Drainage
+a.) For excessively drained, well drained, moderately well drained,
+(E, W, MW) - No Cost                                                                                                    |
+                               b.) For somewhat poorly drained, poorly drained, very poorly drained,                                        |
+saturated (SWP, P, VP) - $500 for Tile Drainage
+c.) A $250 adjustment for surface drainage for the following soil series: Allis,                         |
+Atkins, Blanchester, Bono, Canadice, Clermont, Condit, Conneaut, Darien,
+Delmar, Frenchtown, Fries, Ginat, Ilion, Latty, Lorain, McGuffey, Mill, Miner,                      |
+Montgomery, Muskego, Pauling, Peoga, Piopolis, Purdy, Roselms, Sheffield,                        f
+Swanton, Toledo, Trumbull, Valley, Wabash, Wabasha, Warners, Wayland,
+Willette, and Zipp                                                                                                             |
+|
+b.) | The minimum value for woodland with slopes of 25% or less is $100.
+2.)          The pasture value equals the following:                                                                                        |
+i.)       Where soil map units listed in these tables are used for permanent pasture, the land                      |
+should be valued as cropland unless clearing or drainage costs would be incurred in
+converting the land to cropland. If so, an appropriate deduction should be made for
+the capital investment necessary for the land to be tilled.
+ii.)       The minimum value for pasture is $100.
+3.)           The minimum value for woodland and pasture with slopes greater than 25% is $100.                          |
+4                                                                                    |
+===== PAGE 5 =====
+Exihibit A
+; _    FIVE YEAR AVERAGE CROP PRICES FOR TAX YEAR 2009    ;
+wo —. i. Source: Ohio Agricultural Statistices Service and OSU Extension
+i     2006;      470,640) $     3.30      1,553,112!
+_ .WeightedAvg. Price BAT
+_. . __\After Management Allowance of 5% 0 | $228 F
+_ .. SOYBEANS | 2001 484780 $4405 gn6.932
+Weighted Avg. Price) BS BO
+/.__. __|After Management Aliowance of 5% = is 5000
+Totals "297,610, 986,121)  ;                 |
+______|After Management Allowance of 5% 1 $305        |
+___. ___ MIXEDHAY [2001] “Fels ‘S750 a 374,063 ee
+..___.... |After Management Allowance of 15% | $86.18)
+__ After Management Aliowance of 5%      $   70.69 |
+;                          |
+===== PAGE 6 =====
+Exhibit B-1
+_____________ Non-Land Production Costs
+Determination of the 5 Year Average for Use in Computing Crop Budgets
+|       15.00 | $26.00! $13.00: $13.00! $790 $16.13! $16.13) $18.30! $15.31       |
+|
+|
+===== PAGE 7 =====
+Exhibit B-1
+Determination of feo Production Costs
+Determination of the 5 Year Average for Use in Computing Crop Budgets
+Tax year 2008 Ce a
+    -                   Source: Ohio Crop Enterprise Budgets
+poe ta 46 | $4800." $13.00) $13.00, $2.00 $7.00' $7.00'  $7.00' $9.40]
+|           q    br    |    T    |    T    t
+amie = — en Ot oie ee
+LABORCHARGE SCORN , $2880, §32.40 $32.40, $36.00 $36.00) $36.00) $48.60, $34.56   |
+IHAY        |      | $30.00) $31.00; $31.00 $32.00) $29.31 $29.31} $22.83) $30.12   |
+|
+f-
+===== PAGE 8 =====
+Exhibit B-2
+
+CORN eee SOnservation tillage
+
+      :      |    INPUTS    BYR.  | SYR. AVERAGE COST
+
+| BASE @ ADD. COST BASE @ ADD.
+
+SEED: SCS KERNELS (1000's) 280438 _ $112, $3136 $0.15,
+
+FERTILIZERS ne  ee
+FUEL, OIL,GREASE “$8.64; $8.64, ~ $0.00| |
+a oot  aan ce ee  a  .  ae  ——  es ee   i
+DRYING: FUEL & ELECTRIC ONLY = fo    | $0.16  $18.72 |  sa 72]   $0.16
+po 8UBTOTAL |. $164.63 | $0.68)
+INTEREST: ON SUBTOTALED COST   ;   ~|  0.05 _ int x subtotal  _ aia $0.03  |
+|
+8                                |.
+===== PAGE 9 =====
+Exhibit B-3
+
+ee as   BASE | @ADD. | COST | BASE | @ADD._
+
+      a  BUSHEL > BUSHEL      | BUSHEL | BUSHEL
+SHEMIGALS: [OT | 823.06 $23.06, $0.00        |
+MACHINERY & EQUIPMENT CHARGE: |  ___,_ $60.74 ,_ $50.74 | $0.00.                   |
+iTOTALS |                |            | $175.21    $0.57        |
+}
+9                                 |
+===== PAGE 10 =====
+Exhibit B-4
+|       Wheat
+
+gas ea. Gost BASE ~~ @ anes
+
+=    cesses ba seers  cee  bee ee oe   wee eee   L.   elicit   weal Se  ee een   |  ——  an aan   ———
+REPARS: ot —t oe — tf. 51074 — si074 $0.00                   |
+MISCELLANEOUS: ft ee eee [Sosa $0.03.          |
+oe sustoral  re | — | $84.18 | $0.82                  |
+FABOR CHARGE: _ ——~ | -S1920| $19.20 | ___ $0.00.          |
+|
+|
+|
+|
+===== PAGE 11 =====
+Exbibit B-5
+2009 HAY BUDGET                     _
+— | BASE | @ ADD. | CosT [BASECOST) @ ADD.
+SEED: | —|- | 160.00/100)"10~  | 10 + ania | —_ 5350  ~~ $0.00
+_________|PRORATEDOVERSYRS. | Co
+MISCELLANEOUS: __ a |           |         f   $8.00 :     $8.00 |     $0.80
+= ~— —lsusrerac | ——--— fo ee “$61.97 si 80°
+‘TOTALS 4       |        |     | $131.89 -  $22.75
+===== PAGE 12 =====
+Exhibit C
+1/2/2009
+RATES USED IN CAPITALIZATION RATE
+2003-2009
+TAX YEAR INTEREST RATE EQUITY RATE
+2003                   6.40                       6.25
+2004                   7.00                       6.00
+2005                   7.10                       7.25
+2006                   440                       9.50
+2007                   7.70                      40.45
+2008                   6.95                       9.25
+2009                   6.55                       §.25                                                            |
+7.06                       7.65
+* interest rate is based on a 15 year adjustable multi flex loan with the rate coming
+from www.e-farmcredit.com / today's rates                                                              |
+** equity rate is prime plus two per cent at www.bankrate.com from Wall Street                           |
+Journal survey
+ACTUAL CAPITALIZATION RATES USED IN CALCULATION
+2002-2008
+TAX YEAR             CAPITALIZATION RATE                                                      3
+2003                             9.2%                                                                               |
+2004                             9.0%                                                                               |
+2005                             8.6%                                                                               |
+2006                             8.5%                                                                               |
+2007                             8.4%                               |                                               |
+2008                             8.3%                                                                               |
+2009                             1.9%                                                                               |
+http:/Avww. phila-ai.com/phila-ai/tools/ellwood.cfm                                                         |
+12
+===== PAGE 13 =====
+Exhibit D
+Yield Changes for Crops--2009
+_       7      2007 Ohio Dept. of Agriculture Annual Report and Statistics--Table 5        7         _        -
+Year        __ Corn Soybeans Wheat | Oats | Hay
+1984 eT  _ = = =x=-_—~—-E|EEX™___ ===
+rn P< 4 <= of 85 BAT
+a 198G 128 405 OB   295
+a: A) ft 4B 2B
+1 Se je SS St ee es:
+po 99TH — 49 | 0 4
+oo 9920 48 40 ss |__. WM 825
+oo 1998 100 —| a © 2 /;
+19984 oe 7199 a a BB _ 343     3
+a, Fe |; 81 | 8 8    |
+996 HB 39 a S57 288
+997 184 ee a nnn: en Cn
+19988 aaa     |
+2004 a f..:LLhLUlUD—“(  |
+oo 2006 LC
+_      2007          FF ..rrrrrrhL rc    |
+1984 eS 7 EE —F_=====ZZ ===
+1998-2007  ee ss.  |
+% change 1984 vs. 1998-2007 = 02g7S 0s a ieang 1066067 1 00711    |
+“for use in TY 2009 CAUV tables
+|
+|
+13
+|
+===== PAGE 14 =====
+Exhibit E-1
+2009 CAUV SAMPLE CALCULATION
+SOIL:      Miligrove, Silt Loam
+SLOPE: 0-2
+EROSION: Slight
+DRAINAGE:      Very poorly
+PROD. INDEX: 100
+CORN      BEANS WHEAT      HAY
+Current PI DAT yield                                          144           52            64             6               |
+% increased yield                                    1.192373 1.150685 1.515909 1.007117         |
+YIELD / ACRE                                                         172            60             97             6.0               |
+X PRICE / UNIT                                                   $2.29        $5.60        $3.05        $86.18            |
+= GROSS INCOME / ACRE                                   $393.88 $336.00      $295.85 $517.08          |
+YIELD / ACRE                                                         172            60             97             6.0               |
+BASE YIELD                                                            117            36             52             2.5               |
+= YIELD ABOVE BASE                                         55            24            45            3.5              |
+X ADDED UNIT COST                                         $0.72        $0.57        $0.86       $22.75            |
+ADDED UNIT COST / ACRE                                   $39.60 $13.68       $38.70 $79.63
+BASE YIELD COST                                            9264.12 $175.21 $159.01 $131.89           |
+= TOTAL NON-LAND PROD. COST                      $303.72 $188.89 $197.71 $211.52          |
+NET RETURN / ACRE                                       $90.16 $147.11 $98.14 $305.57         |
+X CROPPING PATTERN                                            0.35         0.45           0.15         0.05
+= ROTATIONAL NET RETURN / ACRE                S$ 31.56 $ 66.20 $ 1472 § 15.28          |
+TOTAL ROTATIONAL NET RETURN                    $ 127.75                                               |
+BASE CAP RATE                                                 0.079                                                   |
+CAUV LAND VALUE                                     $1,617.15         SAY $1,620.00                      |
+44                                                              i
+|
+===== PAGE 15 =====
+Exhibit E-2
+2006 CAUV SAMPLE CALCULATION
+SOIL:      Millgrove, Silt Loam
+SLOPE:      0-2
+EROSION:      Slight
+DRAINAGE:      Very Poorly
+PROD. INDEX:      100
+CORN      BEANS     WHEAT      HAY
+
+Current PI DAT yield                                         144           52            64             6
+% increased yield                                    1.119492 1.089041 1.427273 1.033425         |
+YIELD / ACRE                                                         161             57             91             6.2               |
+X PRICE / UNIT                                                   $1.99 $484 $249 $75.54
+= GROSS INCOME / ACRE                    $320.39 $275.88 $226.59 $468.35
+YIELD / ACRE                                                      161            57             91             6.2              |
+BASE YIELD                                                        100            30            50             2                |
+= YIELD ABOVE BASE                                     61           27           A1           4.2             |
+X ADDED UNIT COST                                       $0.92        $0.49        $0.87 $24.83            |
+ADDED UNIT COST / ACRE                                 $56.12      $13.23      $35.67      $104.29           |
+BASE YIELD COST                                            $232.83 $167.50 $151.98 $138.26
+= TOTAL NON-LAND PROD. COST                9288.95 $180.73 $187.65 $242.55        |
+|                                                                                             |
+NET RETURN / ACRE                                      $31.44 $95.15 $38.94 $225.80          |
+X CROPPING PATTERN                                        0.35          0.45          0.15          0.05             |
+= ROTATIONAL NET RETURN / ACRE                $ 11.00 $ 42.82 §      5.84 $ 11.29          |
+TOTAL ROTATIONAL NET RETURN                     $ 70.95                                                   |
+BASE CAP RATE                                               0.085                                                        |
+X MANAGEMENT FACTOR                                   0.95
+= ADJUSTED CAPITALIZATION RATE                 0.08075                                                   |
+CAUV LAND VALUE        |                              S$ 878.67 SAY  § 880.00                       i
+|
+===== PAGE 16 =====
+Exhibit E-3
+2009 CAUV SAMPLE CALCULATION
+SOIL:        Miami Silt Loam
+SLOPE:        2-6
+EROSION:        Slight
+DRAINAGE:        Well
+PROD. INDEX:        76
+CORN      BEANS WHEAT       HAY
+Pi DAT yield/acre                                               108          38           50            4.6
+
+% increased yield                                         1.192373 1.150685 1.515909 1.007117
+adjusted yield/acre                                                        129             44              76               4.6               |
+X PRICE / UNIT                                                     $2.29        $5.60        $3.05        $86.18           |
+= GROSS INCOME / ACRE                                   $295.41 $246.40 $231.80 $396.43          |
+YIELD / ACRE                                                         129           44            76            4.6
+BASE YIELD                                                           117           36            52            2.5             |
+= YIELD ABOVE BASE                                           12            8            24            2.1             |
+X ADDED UNIT COST                                          $0.72       $0.57       $0.86       $22.75          |
+ADDED UNIT COST / ACRE                                     $8.64       $4.56 $2064 $47.78          |
+BASE YIELD COST                                                9264.12 $175.21 $159.01 $131.89          |
+= TOTAL NON-LAND PROD. COST                        $272.76 $179.77 $179.65 $179.67          |
+|
+NET RETURN / ACRE                                       $22.65 $66.63 $52.15 $216.76         |
+X CROPPING PATTERN                                               0.35          0.37          0.15           0.13             |
+= ROTATIONAL NET RETURN / ACRE                $7.93     $24.65     $7.82     $28.18        |
+TOTAL ROTATIONAL NET RETURN                         $68.58                                                  |
+BASE CAP RATE                                                 0.079                                                      |
+CAUV LAND VALUE                                            $868.13. SAY $870.00 *                    |
+* This soil has been manually changed to $820.
+===== PAGE 17 =====
+Exhibit E-4
+2006 CAUV SAMPLE CALCULATION
+SOIL:        Miami, Silt Loam
+SLOPE:        2-6
+EROSION:        Slight                                                                         :
+DRAINAGE:        Well                                                                           :
+PROD. INDEX:        76                                                                             |
+CORN BEANS WHEAT HAY           2
+Current PI DAT yield                                            108           38            50            4.6            |
+% increased yield                                         1.119492 1.089041 1.427273 1.0334252
+YIELD / ACRE                                                           121           a1             ”             4.8             |
+X PRICE / UNIT                                                     $1.99        $4.84        $2.49        $75.54           |
+= GROSS INCOME / ACRE                                   $240.79 $198.44 $176.79 $362.59         |
+|
+YIELD / ACRE                                                           121           M1            71             4.8             |
+BASE YIELD                                                           100           30            50             2              |
+= YIELD ABOVE BASE                                          21           11           21            2.8            |
+X ADDED UNIT COST                                         $0.92       $0.49       $0.87       $24.83          |
+ADDED UNIT COST / ACRE                                    $19.32 $5.39 $18.27 $69.52          |
+BASE YIELD COST                                                $252.83 $167.50 $151.98 $138.26          |
+= TOTAL NON-LAND PROD. COST                        $252.15 $172.89 $170.25 $207.78          |
+NET RETURN / ACRE                                         ($11.36) $2555 $654 $154.81         :
+X CROPPING PATTERN                                                        0.35            0.37            0.15             0.13                |
+= ROTATIONAL NET RETURN / ACRE                ($3.98) $9.45      $0.98      $20.13        |
+TOTAL ROTATIONAL NET RETURN                          $26.58                                                    |
+BASE CAP RATE                                                 0.085                                                      |
+X MANAGEMENT FACTOR                                        1                                                          |
+= ADJUSTED CAPITALIZATION RATE                     0.085           |
+CAUV LAND VALUE                                               $312.75 SAY $310.00                         |
+|
+===== PAGE 18 =====
+CAUV Summary Values
+6/19/2009                                                                                                                        |
+TY 2006 final                                                                                          |
+productivity no. of                        net return/acre                              cropland value/acre
+index               units               low                high                avg.                low               high              avg.
+40-49               603                 0                   33                   4                 100              320               108                                                |
+50-59               740                0                  69                 13               100              420              133                                              |
+60-69               1094               0                   69                   9                 100              340               125
+70-79               803                 0                   42                  20                100              490               241
+80-89                200                 10                   57                   37                 130               710               465                                                  |
+90-99     36     44      72      54     540     890     675               |
+100+                  6                  71                   71                   71                880              880               880
+all regions           3482                  0                       72                     14                   100                 890                 177                                                        |
+|
+TY 2009 final                                                                                                 |
+productivity no. of                        net return/acre                              cropland value/acre                                                     |
+index               units              low                high                avg.                low               high              avg.                                                    |
+40-49               600                 0                   78                  33                170              200               176                                                |
+50-59              749               0                 98                53              170             330             200                                            |
+60-69               1117                0                   93                  42                180              930               435                                                |
+70-79                798                 19                   89                   60                240              1100              746                                                  |
+80-89               206                57                 109                 84                720              1390             1059
+90-99                  35                  97                  127                 108              1230             1610             1368
+100+        6        128       128       128      1620      1620      1620
+all regions          3511                 0                   128                  50                 170              1620              459 |
+|
+===== PAGE 19 =====
+CAUV Summary Values
+6/19/2009
+TY 2008 final
+productivity no. of                       net return/acre                             cropland value/acre
+
+index               units              low               high              avg.               low               high              avg.
+
+40-49                 600                   0                    48                   15                 100                100                100
+
+50-59                749                 0                   87                  29                 100               100                100
+
+60-69                 1117                  0                     87                    21                   100                 490                 188
+
+70-79               798                                     61                 36                100              710               431
+80-89     206     29     78     56     370     990     708                |
+90-99                  35                   67                   95                   76                 850               1200               973                 .
+100+                    6                    95                   95                   95                1200              1200              1200
+all regions          3511                 0                   95                 28                 100              1200              249                                                    |
+TY 2009 final
+productivity no. of                       net return/acre                             cropland value/acre                                                       |
+index              units             low              high             avg.              low             high             avg.                                                 |
+40-49               600                 0                  78                 33                170              200               176                                                  |
+50-59                749                 0                  98                 53                170              330               200                                                  |
+60-69             1117               0                 93               42               180             930             435                                              |
+70-79                798                19                 89                 60                240              1100              746                                                  |
+80-389                 206                 57                 109                 84                 720               1390             1059                                                     |
+90-99                  35                  97                 127                108              1230             1610              1368                                                     |
+1 00                      6                    128                 128                 128                1620              1620               1620                                                         |
+;                             all regions         3511                0                 128                50                170              1620             459                                                  |
+|
+19                                                                                                                                           |
+|
+===== PAGE 20 =====
+oO    Oo ©   _
+oon          [22)    OO ©
+2 L8SSeeqyg BS =    S £kES8SeEN BE
+=)      =)
+2enr nm   =
+S&S SSNNSKRGE ¢ DB
+“A ree sen or —N m4
+S e02mmrno ~- OC    .
+Se FSNGONTR © SF
+qi Trem eNO mM OO - Ps)
+S eotmrnno rn QQ    ©         N
+S SMNTORGD KR    S SSas6RGB F B®     |
+2OertMOnND —-                    |
+S SSONGDRH An BB                  |
+Se ert tnanmo wy &                  |
+= Sor oOnraga Se) x                  |
+rv rere OW OO - re!                  |
+|
+S eof MtRMO TE ©    9         -     |
+S$ Se0orxystoon G F&F    © s8ssl3oeqg BS F     |
+|
+nN         S                  |
+OnNnNMoM
+S SSWNoeeR BG 8  —                |
+A recs NOM © - oo  ©                |
+o
+So erryryorvS «~ @  >
+o SComOry Se MO G&  i)
+ql rereTr OOO N we  t                {
+o      ro)   -  x?)
+On           °      O°        |
+» S$ SSSLEESES® YF §&  29 S$ sseree28 g EF
+GS a ~TNYTGHOSE DN B  > & ~TANXTGOHOOD A B   °  |
+2 o          —            N  |
+OtNNDDS   =  A                |
+a4 Sr MVHOSSEY s  oO
+A SF FH nNTtTOGS nN YQ  —
+a             ©
+YM & SrenmnttsSs a F  5.
+6 8 SrVysesgs & A  a.                   |
+Ss       ~   °  S                   |
+oO nal         o)    ™              i
+> § 888E888 8 8 &€ & Bsssegges Bg B     |
+2 Tree MO OO N 4    a       & 2     |
+> ~         o  MA = TET MNODD N F&F
+a
+> § eevrnnao oa @
+qs SSrHaeaa c BF  ”
+in         °  =
+2rP@ORQO ©                    |
+5) ® SFoHvqgntre wo  ©
+®o gg gcotrmMnel o ®  a eotanoe   °     |
+> 82 SSERGHmMGEH ~~ Q  2 2 SSN&HS5= S& AQ
+<q =      =   oy  O =~      =—   a)
+a)      =)   t                  |
+2O9NMNRO  Ke)
+® FSH ENSS S B  ®                |
+2 err MNOGS A BQ  7
+S2Seornnoeo -¢
+BS SScCHORH HB  Qo
+=— - wT CON YT OR - “N  >
+n
+> SSSS258 EF =   m2 SSES8SS25 GF =z     |
+Z             2
+SK g@@PBQaany, BSw   3)  DAL2BAMAARHD+, YS w     |
+omy TPERPPso FW   SX FRE BSS His
+of @22028808 652   of g9e9e29998 65°29
+cn  HOorRDaT EZ   ee SCHEROST- EBZN
+===== PAGE 21 =====
+Comparison of 2009 Inputs with 2006 and 2008 Inputs for CAUV
+Crop Prices                                                                    Change Change
+2006       2007       2008       2009 from 2006 from 2008
+|
+Corn                                            $1.99       $1.96      $2.02       $2.29        $0.30        $0.27     |
+Soybeans                                     $4.84      $4.89      $5.19       $5.60        $0.76        $0.41
+Wheat                                          $2.49 $264 $2.89 $3.05        $0.56        $0.16 |
+Hay(mixed)                                  $75.54 $76.66 $79.80 $86.18       $10.64        $6.38
+Hay(grass)                                   $59.51 $61.95 $64.77 $70.69       $11.18        $5.92 |
+Non-land Production Costs                                                 Change Change
+Base Cost                                   2006       2007       2008       2009 from 2006 from2008
+Corn                                                                    $232.83 $235.70 $242.39 $264.12           $31.29           $21.73        |
+Soybeans                                  $167.50 $168.14 $174.44 $175.21        $7.71        $0.77
+Wheat                                       $151.98 $153.67 $156.68 $159.01        $7.03        $2.33 |
+Hay                                          $138.26 $134.50 $133.80 $131.89       ($6.37)      ($1.91)
+|
+Change Change      |
+Additional Unit Cost                        2006       2007       2008       2009 from 2006 from 2008 |
+Corn                                            $0.92      $0.91       $0.90       $0.72       ($0.20)      ($0.18)    |
+Soybeans                                     $0.49       $0.49       $0.50      $0.57        $0.08        $0.07 |
+Wheat                                          $0.87 $0.81       $0.84 $0.86       ($0.01)       $0.02
+Hay                                            $24.83 $23.98 $24.23 $22.75       ($2.08)      ($1.48)
+Captialization Rate                                                         Change Change     |
+2006       2007       2008       2009 from 2006 from 2008     |
+Mortgage/Equity Ratio                        60/40 60/40 60/40 ~—-60/40                                           :
+Years                                           15          15          15          15                                      |
+Interest Rate                                     7.73         7.49         7.29         7.06
+Equity Rate                                       8.3          8.35         8.15         7.65                                         b
+Tax Additur                                               1.4             1.4             1.4             1.4                                                   |
+Capitalization Rate                          8.5         8.4         8.3         7.9            (0.60)      ($0.40) |
+2                                             6/15/2009            |

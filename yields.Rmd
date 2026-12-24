@@ -72,7 +72,7 @@ Yields are one of the components which does not use Olympic averaging, which mak
 
 The yields used in CAUV calculation are simple averages over the most recent 10 years of data. In projecting forward yield values in future years, the missing years of data are replaced with the 30-year trend-line yield for the crop in question. There is no corresponding "high" or "low" projection since this is not an Olympic averaged component.
 
-Our current expectations for the yields of corn, soybeans, and wheat in the CAUV formula as of `r Sys.Date()`.
+Our current expectations for the yields of corn, soybeans, and wheat in the CAUV formula, using ODT's figures through tax year `r cauv_last_tax_year()`.
 
 ### Corn
 
