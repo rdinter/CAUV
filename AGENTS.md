@@ -46,6 +46,7 @@ targets::tar_outdated()   # what would rerun, without running it
 | Capitalization rate | `0-cap-rate.R` and `0-data/cap_rate/capitalization_rate.csv` | ERS farm income and wealth statistics (scraped), Fed loan rates, ODT explainers | Partly automatic |
 | Non-land costs | `0-data/osu_budget/osu_budgets - R.csv` | OSU Extension crop budgets (Excel) | `0-data/0-osu-budgets.R` (add each year's final file names). See `0-data/osu_budget/README.md` |
 | Soil database | `0-soil-db.R` | NRCS, through `soilDB` | Automatic |
+| Crops grown on each soil | `0-soil-grid.R` | NRCS soil map and USDA Cropland Data Layer | Automatic, but slow (about 10 minutes). Not part of `automated.R` |
 
 ## Setup
 
@@ -90,6 +91,8 @@ Quick Stats sits behind a gateway that blocks bursts of requests with HTTP 403, 
 11. **The R code mixes old and new styles** (`%>%`/`spread`/`gather`/`mutate_at` alongside the native pipe `|>`). Expect deprecation warnings.
 12. **Low and high cases apply only to unknown data.** For prices and non-land costs, the low and high cases replace the newest year in the average. In the projected years, once that year is known (NASS has published the price, or OSU's final budget is in `budget_files`), low and high use the expected value. So after the February price release, expect the tax year 2027 price range to close, and after OSU's final budgets in May, the cost range. An OSU estimate doesn't count as final.
 13. **ODT's explainers contain errors.** These include typos, internal contradictions, undocumented rounding and silently restated history. Record every one found on [errata.md](errata.md), a public site page, with the PDF and page. When tables disagree, use the value ODT's sample calculation actually applies. Errors in ODT's property tax tables (the `0-odt-*.R` data) go on a separate page, [errata-tax-data.md](errata-tax-data.md), with the tax year, county and table. Keep those numbers as ODT published them.
+
+14. **The soil match is separate from the pipeline.** `1-tidy/1-tidy-soil-match.R` matches NRCS's map units to ODT's soils by name ([soil-map.md](soil-map.md)), and isn't part of `automated.R`. Rerun it when ODT publishes a new table, then run `tests/validate-soil-match.R`. The crop maps come from a USDA server whose 2024 and 2025 layers were placeholders in December 2026. `0-soil-grid.R` stops if it gets one.
 
 ## Status (December 2026)
 

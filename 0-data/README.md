@@ -21,7 +21,8 @@ There are scripts which download information:
     - **ODT's tables have errors, and these files keep the numbers as ODT published them.** They are listed on the [errata page for the tax tables](../errata-tax-data.md). Check it before using Pickaway or Licking County for 2023, or taxes in Franklin, Hamilton, or Union County.
     - One exception in `pd30`: tangible personal property was taxed and paid in the same year. Its columns, and its part of the total columns, are for the tax year that matches `payment_year`. ODT's table has tangible property only through payment year 2010.
 - [0-ohio-taxation.R](0-ohio-taxation.R) - an older version of the scripts above, kept for reference. It no longer runs because ODT removed the web pages it reads.
-- [0-soil-db.R](0-soil-db.R) - query Soil Data Access (SDA) Web-Service for the soil types across Ohio.
+- [0-soil-db.R](0-soil-db.R) - query Soil Data Access (SDA) Web-Service for the soil types across Ohio. `nrcs_map_units.csv` has one row for each soil on NRCS's maps, and is what gets [matched to ODT's CAUV table](../soil-map.md).
+- [0-soil-grid.R](0-soil-grid.R) - overlays NRCS's soil map with USDA's Cropland Data Layer, to find how many acres of each soil grow crops (`nrcs_soil_use.csv`).
 
 In addition, there are folders which have data that are not available to download from websites. At this moment, these files are ignored but can easily be opened up. Here are brief descriptions of the folders:
 
