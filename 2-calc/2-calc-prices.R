@@ -16,8 +16,8 @@ if (!file.exists(prices)) dir.create(prices, recursive = T)
 j5 <- read_rds("1-tidy/prices/ohio_prices.rds")
 
 # Add future years through the last projected tax year (R/cauv-years.R)
-price_proj <- tibble(year = cauv_future_years(j5$year)) %>% 
-  bind_rows(j5) %>% 
+price_proj <- tibble(year = cauv_future_years(j5$year)) |> 
+  bind_rows(j5) |> 
   arrange(year)
 
 
@@ -52,12 +52,12 @@ projection_price <- function(x, w, exp = "") {
              fill = NA, by.column = FALSE)
 }
 
-price_projection <- price_proj %>% 
+price_projection <- price_proj |> 
   select(year, c_p = corn_price, c_w = corn_grain_prod_bu,
          s_p = soy_price, s_w = soy_prod_bu,
-         w_p = wheat_price, w_w = wheat_prod_bu) %>% 
+         w_p = wheat_price, w_w = wheat_prod_bu) |> 
   # This step passes current price and production forward, better way? Maybe.
-  fill(c_p:w_w) %>% 
+  fill(c_p:w_w) |> 
   mutate(corn_price_cauv = ifelse(year > 2014,
                                   projection_price(lag(c_p), lag(c_w)),
                                   projection_price(lag(c_p, 2), lag(c_w, 2))),
@@ -103,7 +103,7 @@ price_projection <- price_proj %>%
                                     projection_price(lag(w_p),
                                                      lag(w_w), exp = "high"),
                                     projection_price(lag(w_p, 2),
-                                                     lag(w_w, 2), exp = "high"))) %>% 
+                                                     lag(w_w, 2), exp = "high"))) |> 
   select(year, contains("cauv"))
 
 price_proj <- left_join(price_proj, price_projection)
@@ -116,8 +116,8 @@ write_rds(price_proj, paste0(prices, "/ohio_forecast_prices.rds"))
 # ---- corn ---------------------------------------------------------------
 
 
-price_proj %>%
-  filter(year > 2005) %>%
+price_proj |>
+  filter(year > 2005) |>
   select(
     "Year" = year,
     "ODT Price" = corn_price_odt,
@@ -125,16 +125,16 @@ price_proj %>%
     "Low Projection" = corn_price_cauv_l,
     "Expected Projection" = corn_price_cauv_exp,
     "High Projection" = corn_price_cauv_h
-  ) %>%
+  ) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) %>% 
+                                  is.na(.), "-")) |> 
   knitr::kable()
 
 # ---- soy ----------------------------------------------------------------
 
 
-price_proj %>%
-  filter(year > 2005) %>%
+price_proj |>
+  filter(year > 2005) |>
   select(
     "Year" = year,
     "ODT Price" = soy_price_odt,
@@ -142,17 +142,17 @@ price_proj %>%
     "Low Projection" = soy_price_cauv_l,
     "Expected Projection" = soy_price_cauv_exp,
     "High Projection" = soy_price_cauv_h
-  ) %>%
+  ) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) %>% 
+                                  is.na(.), "-")) |> 
   knitr::kable()
 
 
 # ---- wheat --------------------------------------------------------------
 
 
-price_proj %>%
-  filter(year > 2005) %>%
+price_proj |>
+  filter(year > 2005) |>
   select(
     "Year" = year,
     "ODT Price" = wheat_price_odt,
@@ -160,9 +160,9 @@ price_proj %>%
     "Low Projection" = wheat_price_cauv_l,
     "Expected Projection" = wheat_price_cauv_exp,
     "High Projection" = wheat_price_cauv_h
-  ) %>%
+  ) |>
   mutate_at(vars(-Year), ~replace(scales::dollar(., accuracy = 0.01),
-                                  is.na(.), "-")) %>% 
+                                  is.na(.), "-")) |> 
   knitr::kable()
 
 # ---- prediction ---------------------------------------------------------
@@ -172,13 +172,13 @@ price_proj %>%
 # Corn and Soybeans: September through August
 # Wheat: June through May
 
-price_month <- read_rds("0-data/ohio/ohio_prices_monthly.rds") %>% 
+price_month <- read_rds("0-data/ohio/ohio_prices_monthly.rds") |> 
   mutate(month = month(date, label = T))
 
-price_month %>% 
-  filter(year > 2001) %>% 
-  select(month, corn_sales, soy_sales, wheat_sales) %>% 
-  gather(var, val, -month) %>% 
+price_month |> 
+  filter(year > 2001) |> 
+  select(month, corn_sales, soy_sales, wheat_sales) |> 
+  gather(var, val, -month) |> 
   ggplot(aes(month, val, color = var, fill = var)) + geom_violin()
 
 # How to give a projection of prices? Use the same weights as the last year?
@@ -192,8 +192,8 @@ roll_prices <- function(x, y, l = 12) {
              by.column = FALSE, fill = NA)
 }
 
-iffy_prices <- price_month %>%
-  arrange(date) %>%
+iffy_prices <- price_month |>
+  arrange(date) |>
   mutate(corn_roll = roll_prices(corn_price, lag(corn_sales, 12)),
          soy_roll = roll_prices(soy_price, lag(soy_sales, 12)),
          wheat_roll = roll_prices(wheat_price, lag(wheat_sales, 12)),
@@ -204,10 +204,10 @@ iffy_prices <- price_month %>%
          mkt_year1 = year + 1*(month(date) > 5) - 1,
          mkt_year2 = year + 1*(month(date) > 8) - 1)
 
-iffy_prices %>%
-  filter(!is.na(corn_roll)) %>%
-  select(date, corn_roll, soy_roll, wheat_roll) %>% 
-  gather(var, val, -date) %>% 
+iffy_prices |>
+  filter(!is.na(corn_roll)) |>
+  select(date, corn_roll, soy_roll, wheat_roll) |> 
+  gather(var, val, -date) |> 
   ggplot(aes(date, val, color = var)) + geom_line()
 
 derp <- iffy_prices[nrow(iffy_prices),
