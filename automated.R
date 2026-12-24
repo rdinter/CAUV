@@ -1,40 +1,66 @@
-# Run the whole CAUV pipeline, from the repository root.
+# Run the whole CAUV pipeline: from the raw data to projected CAUV values.
 #
-#   Rscript automated.R              # rerun the stages whose inputs changed
-#   Rscript automated.R --download   # also refresh the downloaded data
+# How to run it (always from the repository root, for example by opening
+#  CAUV.Rproj in RStudio):
 #
-# The pipeline is defined in _targets.R ({targets}). Only stages whose
-#  scripts, helpers (R/) or input files changed are rerun; everything else
-#  is skipped. Each stage script runs in its own R process, in this order:
+#   source("automated.R")            # in R or RStudio
+#   Rscript automated.R              # from a terminal
+#   Rscript automated.R --download   # also download fresh NASS, ODT and
+#                                    #  ERS data first (needs NASS_KEY;
+#                                    #  the NASS part takes 5-10 minutes)
 #
-#  0. Downloads (only with --download, or CAUV_DOWNLOAD=true): ODT soil
-#     tables and explainers, NASS data and cap-rate data. The NASS script
-#     needs a Quick Stats key in NASS_KEY and takes 5-10 minutes, because
-#     Quick Stats blocks bursts of requests.
-#     0-data/0-ohio-cauv.R, 0-odt-explanations.R, 0-ohio-nass.R,
-#     0-cap-rate.R
-#  1. 0-data/0-osu-budgets.R: reads OSU's crop budgets (downloading any
-#     missing from 0-data/osu_budget/raw/) into osu_budgets - R.csv
-#     1-tidy/1-tidy-cauv.R: organizes the raw data
-#  2. 2-calc/2-calc-{caprate,nonland,prices,rot,yields}.R: calculates each
-#     component of CAUV and projects it forward
-#  3. 3-proj/3-organic.R and tests/validate-odt.R: which soils ODT values
-#     as organic, then a check that the formula reproduces ODT's published
-#     values (stops the pipeline if it doesn't); tests/validate-odt-woodland.R
-#     does the same for woodland values
-#  4. 3-proj/3-projection.R: low, expected and high projections for each
-#     soil, and the figure
+# ---- What happens when you run it ----
 #
-# Manually updated inputs (see AGENTS.md):
-# - 0-data/odt/odt_values_used.csv (from the ODT explainer PDFs)
-# - 0-data/cap_rate/capitalization_rate.csv (ODT columns)
-# - budget_files in 0-data/0-osu-budgets.R (add each new year's OSU final
-#   budget file names) and 0-data/osu_budget/osu_budgets - odt adjustments.csv
-# - 0-data/odt/odt_nonland_overrides.csv (ODT budget-sheet values)
+# This file only calls targets::tar_make(). The {targets} package reads
+#  _targets.R, which lists every script in the pipeline, the files each one
+#  reads and the files each one writes. It then runs the scripts in order,
+#  but skips any script whose code and input files haven't changed since the
+#  last run. So the first run does everything, and later runs redo only
+#  what a change affects. If nothing changed, nothing runs.
 #
-# Projects the three tax years after the latest one ODT has published
-#  (R/cauv-years.R; set the environment variable CAUV_PROJ_YEARS, for
-#  example "2027:2029", to override).
+# The scripts themselves are ordinary R scripts. You can still open any of
+#  them and run it on its own, from the repository root.
+#
+# The steps, in order:
+#
+#  0. Downloads, only with --download: ODT soil tables and explainers
+#     (0-data/0-ohio-cauv.R, 0-odt-explanations.R), NASS yields and prices
+#     (0-ohio-nass.R) and cap-rate data (0-cap-rate.R). Without --download
+#     the pipeline uses the files already saved in 0-data/.
+#  1. Read the OSU crop budgets (0-data/0-osu-budgets.R), then organize all
+#     the raw data (1-tidy/1-tidy-cauv.R).
+#  2. Calculate each part of the CAUV formula and project it forward:
+#     2-calc/2-calc-caprate.R, -nonland.R, -prices.R, -rot.R, -yields.R.
+#  3. Work out which soils ODT values as organic (3-proj/3-organic.R), then
+#     check that the formula reproduces ODT's published values
+#     (tests/validate-odt.R for cropland, tests/validate-odt-woodland.R for
+#     woodland). Either check stops the pipeline if it fails.
+#  4. Project each soil's value for the next three tax years, with low,
+#     expected and high cases, and draw the figure (3-proj/3-projection.R).
+#
+# ---- Useful commands (in R, from the repository root) ----
+#
+#   targets::tar_outdated()             # what would rerun, without running
+#   targets::tar_make(calc_nonland)     # rerun one step (and what it needs)
+#   targets::tar_invalidate(projection) # force a step to rerun next time
+#   targets::tar_destroy()              # forget everything; rerun it all
+#
+# If a step fails, tar_make() stops and prints the end of that script's
+#  log. The full logs are in _targets/user/logs/, one per script. Fix the
+#  problem and run this file again: finished steps are not repeated.
+#
+# ---- Inputs updated by hand (see AGENTS.md) ----
+#
+# - 0-data/odt/odt_values_used.csv: ODT's figures from each explainer PDF
+# - 0-data/cap_rate/capitalization_rate.csv: the ODT columns
+# - budget_files in 0-data/0-osu-budgets.R: each new year's OSU budget file
+#   names; and 0-data/osu_budget/osu_budgets - odt adjustments.csv
+# - 0-data/odt/odt_nonland_overrides.csv: values from ODT's budget sheets
+#
+# The projected years are the three tax years after the latest one ODT has
+#  published (R/cauv-years.R). To choose them yourself, set the environment
+#  variable CAUV_PROJ_YEARS first, for example
+#  Sys.setenv(CAUV_PROJ_YEARS = "2027:2029").
 
 if ("--download" %in% commandArgs(trailingOnly = TRUE)) {
   Sys.setenv(CAUV_DOWNLOAD = "true")
