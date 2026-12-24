@@ -78,7 +78,7 @@ lower bound. In addition, we construct what we “expect” to be the prices
 based on carrying forward the previous year’s values in place.
 
 Our current expectations for the prices of corn, soybeans, and wheat in
-the CAUV formula as of 2026-12-23.
+the CAUV formula, using ODT’s figures through tax year 2026.
 
 ### Corn
 

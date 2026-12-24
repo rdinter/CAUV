@@ -54,7 +54,7 @@ projection. There is no “high” or “low” value in projections for
 rotations.
 
 Our current expectations for the rotation of corn, soybeans, and wheat
-in the CAUV formula as of 2026-12-23.
+in the CAUV formula, using ODT’s figures through tax year 2026.
 
 ### Corn
 

@@ -69,7 +69,7 @@ Prices used in the CAUV formula are based off of an Olympic average of the previ
 
 Because of the Olympic averaging nature of the prices, projecting one year into the future for prices has an upper bound and a lower bound even without knowing what the marketing year price will end up being. This is because the highest and lowest values are always discarded in calculating the prices component of CAUV. If the missing year ends up with extremely high price, then that value will be omitted and the previous 6 years of data (minus the lowest price) are then averaged. The reverse can be said if the missing year ends up with extremely low price. Therefore, for each tax year we can have an upper bound and a lower bound. In addition, we construct what we "expect" to be the prices based on carrying forward the previous year's values in place.
 
-Our current expectations for the prices of corn, soybeans, and wheat in the CAUV formula as of `r Sys.Date()`.
+Our current expectations for the prices of corn, soybeans, and wheat in the CAUV formula, using ODT's figures through tax year `r cauv_last_tax_year()`.
 
 ### Corn
 

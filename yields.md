@@ -78,7 +78,7 @@ trend-line yield for the crop in question. There is no corresponding
 component.
 
 Our current expectations for the yields of corn, soybeans, and wheat in
-the CAUV formula as of 2026-12-23.
+the CAUV formula, using ODT’s figures through tax year 2026.
 
 ### Corn
 

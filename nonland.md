@@ -10,20 +10,21 @@ costs of producing each commodity (corn, soybeans, and wheat). The [Farm
 Office](https://farmoffice.osu.edu/farm-management-tools/farm-budgets)
 at The Ohio State University Extension conducts annual surveys for costs
 of production which serve as the yearly estimates that are used in the
-7-year Olympic average. Budgets for a commodity marketing year are
-generally released in October of the prior year and then finalized in
-May of the marketing year – i.e. the 2019 marketing year was initially
-released in October 2018 and will likely be finalized sometime after May
-2019. There will typically be updates to the budgets throughout the year
-with a finalized version sometime in May. Due to the complex nature of
-the budgets, these data must be manually downloaded to each crops
-respective folder in [0-data/osu_budget/raw](0-data/osu_budget/raw) and
-the values manually input into the [0-data/osu_budget/osu_budgets -
-R.csv](0-data/osu_budget/osu_budgets%20-%20R.csv) file. These budgets
-will include both fixed (machinery, equipment, labor, etc.) and variable
-(seeds, fertilizer, chemicals, hauling, etc.) costs involved in
-producing corn, wheat, or soybeans and each of these individual
-components are averaged for use in CAUV calculation.
+7-year Olympic average. The first estimate of a year’s budgets generally
+comes out in the fall of the prior year, updates may follow in the
+spring, and the final version is usually posted in May – e.g. the first
+2027 budgets came out in December 2026 and the final ones are expected
+around May 2027. ODT uses the final version. The
+[0-data/0-osu-budgets.R](0-data/0-osu-budgets.R) script downloads the
+budget spreadsheets, reads each cost and saves them in the
+[0-data/osu_budget/osu_budgets -
+R.csv](0-data/osu_budget/osu_budgets%20-%20R.csv) file. The one manual
+step is adding each new year’s file names to the script, because OSU’s
+names change every year. These budgets will include both fixed
+(machinery, equipment, labor, etc.) and variable (seeds, fertilizer,
+chemicals, hauling, etc.) costs involved in producing corn, wheat, or
+soybeans and each of these individual components are averaged for use in
+CAUV calculation.
 
 Prior to 2015, the non-land costs were lagged one year – i.e. tax year
 2014 used the values from budgets in 2007 to 2013. From 2015 onward, the
@@ -78,11 +79,13 @@ the previous 6 years of data (minus the lowest costs) are then averaged.
 The reverse can be said if the missing year ends up with extremely low
 costs. Therefore, for each tax year we can have an upper bound and a
 lower bound. In addition, we construct what we “expect” to be the
-non-land costs based on carrying forward the previous year’s values in
-place.
+non-land costs using OSU’s newest estimate for a budget year that has no
+final version yet, and carrying forward the latest budget for years with
+no estimate.
 
 Our current expectations for the base cost and additional cost of each
-commodities in the CAUV formula as of 2026-12-23.
+commodities in the CAUV formula, using ODT’s figures through tax year
+2026.
 
 ### Corn
 
