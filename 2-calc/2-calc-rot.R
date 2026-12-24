@@ -17,8 +17,8 @@ if (!file.exists(rot)) dir.create(rot, recursive = T)
 j5 <- read_rds("1-tidy/rot/ohio_rot.rds")
 
 # Add future years through the last projected tax year (R/cauv-years.R)
-rot_proj <- tibble(year = cauv_future_years(j5$year)) %>% 
-  bind_rows(j5) %>% 
+rot_proj <- tibble(year = cauv_future_years(j5$year)) |> 
+  bind_rows(j5) |> 
   arrange(year)
 
 # For a tax year, Ohio will use state-wide production for the previous 5 to 1
@@ -73,31 +73,31 @@ odt_rotation <- function(year, acres, pct) {
 # Trends for acreage, give the 30-year trend harvested acres for the most
 #  recent data we have available on each component
 acre_trends <-
-  rot_proj %>% 
+  rot_proj |> 
   select(year, corn_trend = corn_grain_acres_harvest,
-         soy_trend = soy_acres_harvest, wheat_trend = wheat_acres_harvest) %>% 
-  gather(var, val, -year) %>% 
-  group_by(var) %>% 
-  filter(year > max(year[!is.na(val)]) - 30) %>% 
-  nest() %>% 
-  mutate(model = data %>% map(~lm(val ~ year, data = .)),
-         trend = map2(model, data, predict)) %>% 
-  unnest(c(trend, data)) %>% 
-  filter(is.na(val)) %>% # Only keep the missing values
-  select(-val, -model) %>% 
+         soy_trend = soy_acres_harvest, wheat_trend = wheat_acres_harvest) |> 
+  gather(var, val, -year) |> 
+  group_by(var) |> 
+  filter(year > max(year[!is.na(val)]) - 30) |> 
+  nest() |> 
+  mutate(model = data |> map(~lm(val ~ year, data = .)),
+         trend = map2(model, data, predict)) |> 
+  unnest(c(trend, data)) |> 
+  filter(is.na(val)) |> # Only keep the missing values
+  select(-val, -model) |> 
   spread(var, trend)
 
 
-ohio_rot <- rot_proj %>% 
-  arrange(year) %>% 
-  left_join(acre_trends) %>% 
+ohio_rot <- rot_proj |> 
+  arrange(year) |> 
+  left_join(acre_trends) |> 
   mutate(corn_grain_acres_harvest = if_else(is.na(corn_grain_acres_harvest),
                                     corn_trend, corn_grain_acres_harvest),
          soy_acres_harvest = if_else(is.na(soy_acres_harvest),
                                      soy_trend, soy_acres_harvest),
          wheat_acres_harvest = if_else(is.na(wheat_acres_harvest),
-                                       wheat_trend, wheat_acres_harvest)) %>% 
-  # fill(corn_grain_acres_harvest, soy_acres_harvest, wheat_acres_harvest) %>% 
+                                       wheat_trend, wheat_acres_harvest)) |> 
+  # fill(corn_grain_acres_harvest, soy_acres_harvest, wheat_acres_harvest) |> 
   mutate(corn_harvest_cauv    = rotate_calc(corn_grain_acres_harvest, year),
          soy_harvest_cauv     = rotate_calc(soy_acres_harvest, year),
          wheat_harvest_cauv   = rotate_calc(wheat_acres_harvest, year),
@@ -119,10 +119,10 @@ shares <- odt_rotation(
                    wheat_harvest_cauv)),
   as.matrix(select(ohio_rot, corn_pct, soy_pct, wheat_pct)))
 
-ohio_rot <- ohio_rot %>% 
+ohio_rot <- ohio_rot |> 
   mutate(corn_rotate_cauv  = shares[, 1],
          soy_rotate_cauv   = shares[, 2],
-         wheat_rotate_cauv = shares[, 3]) %>% 
+         wheat_rotate_cauv = shares[, 3]) |> 
   select(year, corn_harvest_cauv, soy_harvest_cauv, wheat_harvest_cauv,
          total_harvest_cauv, corn_rotate_cauv, soy_rotate_cauv,
          wheat_rotate_cauv)
@@ -135,45 +135,45 @@ write_rds(ohio, paste0(rot, "/ohio_forecast_rotate.rds"))
 
 # ---- corn ---------------------------------------------------------------
 
-ohio %>% 
-  filter(year > 2009) %>% 
+ohio |> 
+  filter(year > 2009) |> 
   mutate(corn_rotate_cauv = scales::percent(corn_rotate_cauv, accuracy = 0.1),
          corn_rotate_odt = scales::percent(corn_rotate_odt, accuracy = 0.1),
          corn_grain_acres_harvest = scales::comma(corn_grain_acres_harvest),
-         corn_harvest_cauv = scales::comma(corn_harvest_cauv)) %>% 
+         corn_harvest_cauv = scales::comma(corn_harvest_cauv)) |> 
   select("Year" = year, "ODT Value" = corn_rotate_odt,
          "USDA Acres Harvested" = corn_grain_acres_harvest,
          "AVG Acres Harvested" = corn_harvest_cauv,
-         "Projected" = corn_rotate_cauv) %>% 
-  replace(is.na(.), "-") %>% 
+         "Projected" = corn_rotate_cauv) |> 
+  mutate(across(-Year, \(x) replace(x, is.na(x), "-"))) |> 
   knitr::kable()
 
 # ---- soy ----------------------------------------------------------------
 
-ohio %>% 
-  filter(year > 2009) %>% 
+ohio |> 
+  filter(year > 2009) |> 
   mutate(soy_rotate_cauv = scales::percent(soy_rotate_cauv, accuracy = 0.1),
          soy_rotate_odt = scales::percent(soy_rotate_odt, accuracy = 0.1),
          soy_acres_harvest = scales::comma(soy_acres_harvest),
-         soy_harvest_cauv = scales::comma(soy_harvest_cauv)) %>% 
+         soy_harvest_cauv = scales::comma(soy_harvest_cauv)) |> 
   select("Year" = year, "ODT Value" = soy_rotate_odt,
          "USDA Acres Harvested" = soy_acres_harvest,
          "AVG Acres Harvested" = soy_harvest_cauv,
-         "Projected" = soy_rotate_cauv) %>% 
-  replace(is.na(.), "-") %>% 
+         "Projected" = soy_rotate_cauv) |> 
+  mutate(across(-Year, \(x) replace(x, is.na(x), "-"))) |> 
   knitr::kable()
 
 # ---- wheat --------------------------------------------------------------
 
-ohio %>% 
-  filter(year > 2009) %>% 
+ohio |> 
+  filter(year > 2009) |> 
   mutate(wheat_rotate_cauv = scales::percent(wheat_rotate_cauv, accuracy = 0.1),
          wheat_rotate_odt = scales::percent(wheat_rotate_odt, accuracy = 0.1),
          wheat_acres_harvest = scales::comma(wheat_acres_harvest),
-         wheat_harvest_cauv = scales::comma(wheat_harvest_cauv)) %>% 
+         wheat_harvest_cauv = scales::comma(wheat_harvest_cauv)) |> 
   select("Year" = year, "ODT Value" = wheat_rotate_odt,
          "USDA Acres Harvested" = wheat_acres_harvest,
          "AVG Acres Harvested" = wheat_harvest_cauv,
-         "Projected" = wheat_rotate_cauv) %>% 
-  replace(is.na(.), "-") %>% 
+         "Projected" = wheat_rotate_cauv) |> 
+  mutate(across(-Year, \(x) replace(x, is.na(x), "-"))) |> 
   knitr::kable()

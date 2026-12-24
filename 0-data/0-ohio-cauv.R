@@ -137,18 +137,18 @@ cauv_temp <- cauv_temp |>
 # cauv_2007 <- read_excel("0-data/soils/offline/odt_old/CAUV 2007 Final.xlsx",
 #                         col_names = c("soil_series", "texture", "slope",
 #                                       "erosion", "drainage",
-#                                       "cropland", "woodland")) %>% 
+#                                       "cropland", "woodland")) |> 
 #   mutate(year = 2007)
 # cauv_2008 <- read_excel("0-data/soils/offline/odt_old/CAUV 2008 Final.xlsx",
 #                         col_names = c("soil_series", "texture", "slope",
 #                                       "erosion", "drainage",
-#                                       "cropland", "woodland")) %>% 
+#                                       "cropland", "woodland")) |> 
 #   mutate(year = 2008)
 # 
 # cauv_old <-
-#   bind_rows(cauv_2007, cauv_2008) %>%
+#   bind_rows(cauv_2007, cauv_2008) |>
 #   replace(., is.na(.), "")
-# %>% 
+# |> 
 #   left_join(select(dot_soils, "soil_series", "texture", "slope",
 #                    "erosion", "drainage", "prod_index"))
 
