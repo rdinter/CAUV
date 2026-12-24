@@ -150,6 +150,7 @@ inputs <- list(
   tar_target(woodland_script, "tests/validate-odt-woodland.R",
              format = "file"),
   tar_target(projection_script, "3-proj/3-projection.R", format = "file"),
+  tar_target(readme_script, "3-proj/3-readme.R", format = "file"),
   # The projected years: R/cauv-years.R reads odt_values_used.csv, and
   #  CAUV_PROJ_YEARS overrides it
   tar_target_raw("proj_years", substitute({
@@ -272,7 +273,11 @@ proj <- list(
       "3-proj/figures/cauv_expected_projections_currently.png",
       file.path("3-proj/figures",
                 paste0("cauv_expected_projections_", span, ".png"))))),
-    format = "file")
+    format = "file"),
+  # Fills in the projections table in README.md
+  tar_target(readme,
+             run_script(readme_script, "README.md", projection),
+             format = "file")
 )
 
 # ---- pages --------------------------------------------------------------

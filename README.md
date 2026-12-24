@@ -8,12 +8,16 @@ The calculations and projections for each soil type in Ohio are based on the [20
 
 Made December 2026, with data through tax year 2026. Average value per acre of cropland across Ohio's soils:
 
+<!-- projections table: start -->
+
 | Tax year | Low | Expected | High |
 |---------:|----:|---------:|-----:|
 | 2026 (published) | | $1,354 | |
 | 2027 | $986 | $1,181 | $1,849 |
 | 2028 | $797 | $970 | $1,608 |
 | 2029 | $593 | $689 | $1,203 |
+
+<!-- projections table: end -->
 
 Under the expected scenario, values keep falling from their 2024 peak. Non-land costs rise as the high-cost 2022-2026 OSU budgets replace earlier years in the seven-year averages, prices fall as strong years such as 2022 drop out, and the capitalization rate rises from 8.6% to about 9.2%. The low and high scenarios bracket each unknown future input; see [3-proj/3-projection.R](3-proj/3-projection.R). Budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by $9, $43 and $54 for 2027–2029. The projections assume the budgets, interest rates and equity returns stay at their latest values, so they will move as new data come out.
 
@@ -63,7 +67,7 @@ What `{targets}` adds is bookkeeping. [`_targets.R`](_targets.R) lists every scr
 - Editing `2-calc/2-calc-prices.R` reruns the price projections and then the soil projections, and nothing else.
 - If nothing changed, nothing runs.
 
-The pipeline also re-renders the website pages for each component (`nonland.md`, `prices.md`, `rotation.md`, `yields.md` and `caprate.md`) when their numbers change. To change the text of a page, edit its `.Rmd` file, not the `.md`. This step needs [pandoc](https://pandoc.org), which comes with RStudio, and is skipped if pandoc isn't found.
+The pipeline also re-renders the website pages for each component (`nonland.md`, `prices.md`, `rotation.md`, `yields.md` and `caprate.md`) when their numbers change. To change the text of a page, edit its `.Rmd` file, not the `.md`. This step needs [pandoc](https://pandoc.org), which comes with RStudio, and is skipped if pandoc isn't found. The table of projections at the top of this README is filled in the same way, by [`3-proj/3-readme.R`](3-proj/3-readme.R).
 
 ## Everyday commands
 
