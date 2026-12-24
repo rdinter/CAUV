@@ -82,26 +82,26 @@ estimate_files <- tribble(
 #  (finals) or <crop>-<year>-<version> (estimates)
 crop_folder <- c(corn = "corn", soy = "soybeans", wheat = "wheat")
 
-budget_files <- budget_files %>%
-  gather(crop, file, -year) %>%
+budget_files <- budget_files |>
+  gather(crop, file, -year) |>
   mutate(url   = paste0(budget_url, map_chr(file, URLencode, reserved = T)),
          local = paste0(data_source, "/", crop_folder[crop], "/consistent/",
-                        crop, "-", year, ".", tools::file_ext(file))) %>%
+                        crop, "-", year, ".", tools::file_ext(file))) |>
   arrange(year, crop)
 
-estimate_files <- estimate_files %>%
-  gather(crop, file, corn, soy, wheat) %>%
+estimate_files <- estimate_files |>
+  gather(crop, file, corn, soy, wheat) |>
   mutate(url   = ifelse(is.na(file), NA,
                         paste0(budget_url,
                                map_chr(file, URLencode, reserved = T))),
          local = paste0(data_source, "/", crop_folder[crop], "/consistent/",
                         crop, "-", year, "-", version, ".",
-                        ifelse(is.na(file), "xlsx", tools::file_ext(file)))) %>%
+                        ifelse(is.na(file), "xlsx", tools::file_ext(file)))) |>
   arrange(year, crop)
 
 # ---- download -----------------------------------------------------------
 
-downloads <- bind_rows(budget_files, estimate_files) %>%
+downloads <- bind_rows(budget_files, estimate_files) |>
   filter(!is.na(url))
 
 walk(unique(dirname(downloads$local)), dir.create, showWarnings = F,
@@ -278,17 +278,17 @@ read_budget <- function(file, crop, year) {
 # ---- read ---------------------------------------------------------------
 
 osu_budgets <- pmap(list(budget_files$local, budget_files$crop,
-                         budget_files$year), read_budget) %>%
+                         budget_files$year), read_budget) |>
   bind_rows()
 
 # Estimates, with the version and release date of each
 estimate_files <- filter(estimate_files, file.exists(local))
 osu_estimates <- pmap(list(estimate_files$local, estimate_files$crop,
-                           estimate_files$year), read_budget) %>%
-  map2(seq_along(.), function(x, i) {
+                           estimate_files$year), read_budget) |>
+  imap(function(x, i) {
     mutate(x, version  = estimate_files$version[i],
               released = estimate_files$released[i])
-  }) %>%
+  }) |>
   bind_rows()
 
 # ---- odt ----------------------------------------------------------------
@@ -298,9 +298,9 @@ osu_estimates <- pmap(list(estimate_files$local, estimate_files$crop,
 
 # 1. OSU published no budgets for 2004. ODT's exhibits give 2004 the same
 #    values as 2003, apart from the drying cost (see the adjustments file).
-osu_budgets <- osu_budgets %>%
-  filter(year == 2003) %>%
-  mutate(year = 2004) %>%
+osu_budgets <- osu_budgets |>
+  filter(year == 2003) |>
+  mutate(year = 2004) |>
   bind_rows(osu_budgets)
 
 # 2. For 2003-2005, ODT rounded the per-acre costs (but not labor) to whole
@@ -309,7 +309,7 @@ osu_budgets <- osu_budgets %>%
 #    uses floor(x + 0.5) rather than round(), which rounds halves to even.
 whole_dollars <- c("chemicals", "crop_insurance", "fuel_oil_grease",
                    "machine", "repairs")
-osu_budgets <- osu_budgets %>%
+osu_budgets <- osu_budgets |>
   mutate(val = if_else(year <= 2005 & item %in% whole_dollars,
                        floor(val + 0.5), val))
 
@@ -318,26 +318,26 @@ odt_adjustments <- read_csv(paste0(local_dir,
                                    "/osu_budgets - odt adjustments.csv"),
                             show_col_types = F)
 
-osu_budgets <- osu_budgets %>%
+osu_budgets <- osu_budgets |>
   left_join(select(odt_adjustments, year:level, odt = val),
-            by = c("year", "category", "item", "crop", "level")) %>%
-  mutate(val = coalesce(odt, val)) %>%
+            by = c("year", "category", "item", "crop", "level")) |>
+  mutate(val = coalesce(odt, val)) |>
   select(-odt)
 
 # ---- write --------------------------------------------------------------
 
-osu_budgets <- osu_budgets %>%
+osu_budgets <- osu_budgets |>
   mutate(val = round(val, 4),
-         id  = paste0(category, item, crop, level)) %>%
+         id  = paste0(category, item, crop, level)) |>
   arrange(desc(year), category, item, crop, level)
 
 write_csv(osu_budgets, paste0(local_dir, "/osu_budgets - R.csv"))
 
 # The estimates as OSU published them (none of the odt changes above apply)
-osu_estimates <- osu_estimates %>%
+osu_estimates <- osu_estimates |>
   mutate(val = round(val, 4),
-         id  = paste0(category, item, crop, level)) %>%
-  select(year, version, released, everything()) %>%
+         id  = paste0(category, item, crop, level)) |>
+  select(year, version, released, everything()) |>
   arrange(desc(year), version, category, item, crop, level)
 
 write_csv(osu_estimates, paste0(local_dir, "/osu_budgets - estimates.csv"))
