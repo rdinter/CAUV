@@ -49,7 +49,19 @@ ODT tells county auditors to look up each soil on their county's map by name, an
 
 **Productivity index.** NRCS has a productivity index for most Ohio map units, on the same scale as ODT's. For exact matches the two are equal 98% of the time. The index was used only to settle ties, and for unlisted series.
 
-**County averages.** ODT reports the total CAUV and acres enrolled in each county ([pd32](0-data/README.md)). For 2025, the average from the matched soils is typically 4–5% below ODT's. It is within 10% in half of the counties and within 20% in 73%. This is a rough check, because it has to guess how much enrolled land is woods. Wood County, which is nearly all cropland, is within 2%. Some counties, such as Medina, Holmes and Stark, report far more per acre than their soils are worth in ODT's table. We don't know why.
+**County averages.** ODT reports the total CAUV and acres enrolled in each county ([pd32](0-data/README.md)). For 2025, the average from the matched soils is typically 4–5% below ODT's. It is within 10% in half of the counties and within 20% in 73%. This is a rough check, because it has to guess how much enrolled land is woods. Wood County, which is nearly all cropland, is within 2%. Some counties, such as Medina, Holmes and Stark, report far more per acre than their soils are worth in ODT's table.
+
+**The main reason is probably homesites, not the soil match.** [ODT's rule](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-34) values one acre for each home on a farm at market price, and counts it in the parcel's agricultural use value. Some counties include homesites in the totals they report and others seem not to.
+
+Fairfield County's published parcels show it. We valued each CAUV parcel from its own soils for 2025, counting land under forest as woodland:
+
+| Parcels | Acres | County's CAUV per acre | Our soils per acre |
+|---|---|---|---|
+| No buildings | 88,000 | $1,962 | $1,947 |
+| Buildings but no house | 35,000 | $2,220 | $1,825 |
+| A house | 85,000 | $3,889 | $1,679 |
+
+Without a house, 72% of parcels are within 10% of our value. With one, the typical parcel is about $80,000 higher. In Franklin County, homesites explain a little over half of the gap. Stark's reported CAUV jumped 69% in 2019, a year with no new values, and its market value rose by the same number of dollars. Medina and Holmes haven't been checked parcel by parcel.
 
 ## Things to know
 
