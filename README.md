@@ -13,9 +13,9 @@ Based on data through tax year 2026. Average value per acre of cropland across O
 | Tax year | Low | Expected | High |
 |---------:|----:|---------:|-----:|
 | 2026 (published) | | $1,354 | |
-| 2027 | $983 | $1,175 | $1,841 |
-| 2028 | $795 | $965 | $1,601 |
-| 2029 | $593 | $686 | $1,196 |
+| 2027 | $982 | $1,171 | $1,839 |
+| 2028 | $793 | $964 | $1,598 |
+| 2029 | $591 | $686 | $1,194 |
 
 The capitalization rate goes from 8.6% in 2026 to 9.2% in 2029 in the expected scenario.
 
@@ -29,7 +29,7 @@ Notes on the 2027–2029 projections, made in December 2026:
 
 - **Expected scenario:** values keep falling from their 2024 peak. Non-land costs rise as the high-cost 2022-2026 OSU budgets replace earlier years in the seven-year averages, prices fall as strong years such as 2022 drop out, and the capitalization rate rises.
 - **Low and high scenarios:** these show a range, not the limits of what could happen. For prices and non-land costs, each scenario changes only the newest unknown year in the average and leaves any other unknown year at its expected value. The cap-rate scenarios shift the unknown interest rates, equity returns and tax rates by fixed amounts. Yields and crop rotation have no low or high case. The uncertainty is therefore wider than the table shows, especially for 2028 and 2029. See [3-proj/3-projection.R](3-proj/3-projection.R).
-- **OSU budgets:** budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by $9, $43 and $54 for 2027–2029.
+- **OSU budgets:** budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by $9, $40 and $50 for 2027–2029.
 - **Other inputs:** the expected scenario assumes later budgets, interest rates and equity returns stay at their latest values, so the projections will move as new data come out.
 
 [![](3-proj/figures/cauv_expected_projections_currently.png)](3-proj/figures/cauv_expected_projections_currently.png)

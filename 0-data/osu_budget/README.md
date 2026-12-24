@@ -111,7 +111,7 @@ The goal is to reproduce ODT's numbers, so the **odt** section of the script mak
 
 - **2004.** OSU published no field-crop budgets for 2004 (none are on the server or in the Wayback Machine). ODT's exhibits give 2004 the same values as 2003, apart from corn drying, so 2004 is a copy of 2003.
 - **2003–2005 whole dollars.** ODT rounded these years' per-acre chemical, crop insurance, fuel, machinery and repair costs to whole dollars, halves up (2005 corn fuel is $9.00 in ODT's exhibits and $8.71 in OSU's budget). Labor isn't rounded.
-- **[`osu_budgets - odt adjustments.csv`](osu_budgets%20-%20odt%20adjustments.csv)** lists every other value taken from ODT's exhibits, with OSU's figure (`osu`) and the exhibit it came from (`source`). These are mostly cases where ODT used an earlier version of a budget: 2008 crop insurance and soybean K2O (inferred from ODT's TY2011–2014 soybean sheets), 2016 and 2017 wheat, 2018 wheat repairs, 2022 soybean machinery (without custom work) and 2025 wheat chemicals. They also include 2003–2007 corn drying and the 2003/2004 seed rows.
+- **[`osu_budgets - odt adjustments.csv`](osu_budgets%20-%20odt%20adjustments.csv)** lists every other value taken from ODT's exhibits, with OSU's figure (`osu`) and the exhibit it came from (`source`). These are mostly cases where ODT used an earlier version of a budget: 2008 crop insurance, 2016 and 2017 wheat, 2018 wheat repairs, 2022 soybean machinery (without custom work) and 2025 wheat chemicals. They also include 2008 soybean K2O (an outdated amount that ODT apparently left in, inferred from its TY2011–2014 soybean sheets), 2003–2007 corn drying and the 2003/2004 seed rows.
 
 Two differences are left as OSU has them, because the Olympic average drops them: 2026 corn and soybean labor ($50.88 and $32.56 in ODT, $49.52 and $31.20 in OSU) and 2026 machinery for all three crops. ODT probably used a slightly different revision of the 2026 sheets.
 
@@ -156,7 +156,7 @@ Calculated base cost per acre minus ODT's:
 | 2025 | −0.05 | −0.03 | −0.04 |
 | 2026 | +0.03 | +0.05 | −0.10 |
 
-The mean absolute gap for 2011–2026 is $0.05, $0.12 and $0.25 (corn, soybeans, wheat); it was $1.74, $1.58 and $1.34 with the hand-entered CSV and the earlier rules. Every year from 2011 to 2017 is within $0.02, except wheat 2016 (−$0.41). Add-on costs per bushel are within $0.14 of ODT's in every year; ODT's add-on columns use fertilizer amounts per bushel that don't change from year to year (soybean K2O is 1.4 lb in every sheet from 2011 to 2014).
+The mean absolute gap for 2011–2026 is $0.05, $0.12 and $0.25 (corn, soybeans, wheat); it was $1.74, $1.58 and $1.34 with the hand-entered CSV and the earlier rules. Every year from 2011 to 2017 is within $0.02, except wheat 2016 (−$0.41). Add-on costs per bushel are within $0.09 of ODT's in every year, and within $0.04 from 2018. ODT works out each budget year's seed and fertilizer per extra bushel and then averages those amounts, so the calculation does too.
 
 Every base yield from 2011 to 2026 matches ODT's (2026 corn through an override, below). Tax year 2010 doesn't: ODT then used the lowest yield of the latest budget (117 bushels for corn), not an Olympic average, and the script doesn't model that.
 

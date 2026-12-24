@@ -13,9 +13,11 @@
 #
 # Drainage cost depends on the soil: surface drainage for the series ODT
 #  lists (heavy, slowly permeable soils; the list was shortened in 2017),
-#  tile drainage for
-#  other somewhat poorly to very poorly drained soils (SWP, P, VP), and
-#  none otherwise.
+#  tile drainage for other somewhat poorly to very poorly drained soils
+#  (SWP, P, VP), and none otherwise. The surface cost goes only to soils
+#  named by the series alone ("TOLEDO"). Phases, variants and complexes of a
+#  listed series ("TOLEDO, PONDED PHASE", "CONDIT-BENNINGTON") get the tile
+#  cost. The explainers don't say so, but the published values follow it.
 #
 # 2017-2019 phase-in: as for cropland, the published woodland value is the
 #  formula woodland value plus half of any decrease from the previous year's
@@ -25,9 +27,9 @@
 #
 # Outputs: tests/validate-odt-woodland-summary.csv (match rates by year).
 #  Fails if any year from 2010 reproduces fewer than 99% of ODT's woodland
-#  values exactly. 2009 (98.9%) is reported but not held to the threshold:
+#  values exactly. 2009 (99.0%) is reported but not held to the threshold:
 #  it used the older cropland formula, which tests/validate-odt.R also
-#  leaves out, and its misses follow no pattern. Run from the repository root.
+#  leaves out. errata.md describes its misses. Run from the repository root.
 
 suppressPackageStartupMessages(library("tidyverse"))
 
@@ -60,7 +62,7 @@ wood <- read_rds("0-data/soils/cauv_soils.rds") |>
   ungroup() |>
   left_join(formula_values, by = c("id", "year")) |>
   inner_join(wood_costs, by = c("year" = "tax_year")) |>
-  mutate(series     = str_remove(soil_series, "[,-].*"),
+  mutate(series     = str_squish(str_remove(soil_series, " *\\(.*\\)")),
          drain_cost = case_when(
            year <= 2016 & series %in% surface_series_2009 ~ surface_drainage,
            year >= 2017 & series %in% surface_series_2017 ~ surface_drainage,

@@ -82,6 +82,27 @@ nonland_proj <- nonland_proj |>
   bind_rows() |>
   arrange(year)
 
+# The seed and fertilizer one more bushel needs, for each budget year and
+#  crop: the difference between the middle- and low-yield amounts, divided by
+#  the difference between the two yields. ODT averages these yearly amounts
+#  per bushel. That isn't the same as averaging the amounts first and then
+#  taking the difference: TY2024 corn N is 0.80 lb a bushel (Exhibit D-1),
+#  which is the average of the yearly 1.36, ..., 0.36, 0.40.
+per_bushel <- function(x) {
+  x |>
+    group_by(year, crop) |>
+    mutate(yield_gap = yield[level == "l2_med"] - yield[level == "l1_low"],
+           across(c(seed, seed_printed, n, p2o5, k2o, lime),
+                  ~(.x[level == "l2_med"] - .x[level == "l1_low"])/yield_gap)) |>
+    ungroup() |>
+    filter(level == "l1_low") |>
+    # Only the columns above are amounts per bushel, so blank the others
+    mutate(across(-c(year, crop, level, seed, seed_printed, n, p2o5, k2o, lime),
+                  ~NA_real_),
+           level = "per_bushel") |>
+    select(-yield_gap)
+}
+
 non_exp <- nonland_proj |>
   select(year, item, crop, level, val) |>
   spread(item, val) |>
@@ -112,7 +133,9 @@ non_exp <- nonland_proj |>
   #  With these, the Olympic average rounded half up gives every base yield
   #  ODT used from 2011 to 2026 except 2026 corn (147, where ODT kept 2025's 145).
   mutate(yield = if_else(crop != "corn" & year <= 2021,
-                         round_half_up(yield), yield)) |>
+                         round_half_up(yield), yield))
+
+non_exp <- bind_rows(non_exp, per_bushel(non_exp)) |>
   group_by(crop, level) |>
   arrange(year) |>
   # Fixed miscellaneous starts in the 2015 budgets. Until there are seven
@@ -216,7 +239,7 @@ non_low_costs  <- odt_rules(non_low_costs)
 round_amounts <- function(x) {
   x |>
     mutate_at(vars(n, p2o5, k2o),
-              ~case_when(level == "cost" ~ .,
+              ~case_when(level %in% c("cost", "per_bushel") ~ .,
                          crop == "corn" ~ round_half_up(., 1),
                          crop == "wheat" & year <= 2019 ~ round_half_up(.),
                          crop == "soy" & year %in% 2016:2019 ~ round_half_up(.),
@@ -260,8 +283,15 @@ non_low_costs  <- use_overrides(non_low_costs)
 #    the middle yield's from 2016 ("CROP INSURANCE (Middle yield)").
 calc_costs <- function(x) {
   base_value <- function(var, lev) var[lev == "l1_low"]*var[lev == "cost"]
+  # Seed, fertilizer and lime: the averaged amount per bushel times the price
   add_value  <- function(var, lev) {
-    (var[lev == "l2_med"] - var[lev == "l1_low"])*var[lev == "cost"]
+    var[lev == "per_bushel"]*var[lev == "cost"]
+  }
+  # Items budgeted in dollars: the middle yield's average less the low
+  #  yield's, per bushel. Repairs first differ by yield in OSU's 2026 wheat
+  #  budget ($0.03 a bushel in TY2026 Exhibit D-3).
+  add_dollars <- function(var, lev) {
+    var[lev == "l2_med"] - var[lev == "l1_low"]
   }
   x |>
     ungroup() |>
@@ -281,12 +311,11 @@ calc_costs <- function(x) {
                 repairs[level == "l1_low"] + insurance +
                 variable_miscellaneous[level == "l1_low"] +
                 drying_base + trucking_base,
-              add1 = add_value(seed, level)/yield_adj +
-                add_value(n, level)/yield_adj +
-                add_value(p2o5, level)/yield_adj +
-                add_value(k2o, level)/yield_adj +
-                add_value(lime, level)/yield_adj +
-                add_value(variable_miscellaneous, level)/yield_adj +
+              add1 = add_value(seed, level) + add_value(n, level) +
+                add_value(p2o5, level) + add_value(k2o, level) +
+                add_value(lime, level) +
+                add_dollars(variable_miscellaneous, level)/yield_adj +
+                add_dollars(repairs, level)/yield_adj +
                 drying[level == "cost"] + trucking[level == "cost"],
               # Interest on variable costs
               interest_rate = interest[level == "cost"]*months[level == "cost"]/12,

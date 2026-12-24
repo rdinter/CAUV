@@ -22,3 +22,4 @@ tax_year,crop,item,level,val,calc,source
 2026,corn,n,l1_low,159.9,167.2,"TY2026 Exhibit D-1 (p.16): 159.90 lb, TY2025's 2019-2025 average with OSU's 2026 amount (145 lb) in place of the 170 lb of 2024 or 2025"
 2026,corn,p2o5,l1_low,50.5,51.6,"TY2026 Exhibit D-1 (p.16): 50.50 lb, kept from TY2025"
 2026,corn,k2o,l1_low,28.74,29.5,"TY2026 Exhibit D-1 (p.16): 28.74 lb, kept from TY2025"
+2026,corn,n,per_bushel,0.61,0.41,"TY2026 Exhibit D-1 (p.16): 0.61 lb per additional bushel, kept from TY2025; the 2020-2026 average is 0.41"
