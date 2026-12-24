@@ -1,3 +1,6 @@
+# OLD VERSION, kept for reference. ODT removed the web pages this reads, so it no
+#  longer runs. Use the 0-odt-*.R scripts instead, one for each dataset.
+
 # Ohio Taxation statistics:
 # http://www.tax.ohio.gov/tax_analysis/tax_data_series/
 #  publications_tds_property.aspx
