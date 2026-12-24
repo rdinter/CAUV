@@ -1,4 +1,6 @@
 # Gathering tax related data
+# Run 0-odt-pd30.R, -pd31, -pd32, -pr6 and -td1 in 0-data first. This reads the
+#  .rds files they write, which are not in the repository.
 
 # ---- start --------------------------------------------------------------
 
@@ -50,9 +52,12 @@ j5_taxes <-
          noncauv_tax = (res_ag_net_millage/1000)*noncauv_taxable,
          noncauv_tax_acre = noncauv_tax / acres_cauv)
 
-j5_taxes %>% 
-  select(year, appraisal, county, contains("cauv")) %>%
-  View
+# View() only works when running this by hand in RStudio
+if (interactive()) {
+  j5_taxes |> 
+    select(year, appraisal, county, contains("cauv")) |> 
+    View()
+}
 
 # Save the county taxes
 write_csv(j5_taxes, paste0(taxes, "/county_taxes.csv"))
@@ -94,18 +99,20 @@ j5_taxes %>%
   labs(color = "", linetype = "", x = "", y = "") +
   theme(legend.position = "bottom")
 
-j5_taxes %>% 
-  group_by(year, update_year) %>% 
-  summarise(cauv_tax_total = sum(cauv_tax),
-            cauv_tax_acre = sum(cauv_tax) / sum(acres_cauv),
-            noncauv_tax_total = sum(noncauv_tax),
-            noncauv_tax_acre = sum(noncauv_tax) / sum(acres_cauv)) %>%
-  ungroup() %>%
-  arrange(update_year) %>%
-  mutate(pct_cauv = (cauv_tax_acre - lag(cauv_tax_acre)) / lag(cauv_tax_acre),
-         pct_noncauv = (noncauv_tax_acre - lag(noncauv_tax_acre)) /
-           lag(noncauv_tax_acre)) %>%
-  View
+if (interactive()) {
+  j5_taxes |> 
+    group_by(year, update_year) |> 
+    summarise(cauv_tax_total = sum(cauv_tax),
+              cauv_tax_acre = sum(cauv_tax) / sum(acres_cauv),
+              noncauv_tax_total = sum(noncauv_tax),
+              noncauv_tax_acre = sum(noncauv_tax) / sum(acres_cauv)) |>
+    ungroup() |>
+    arrange(update_year) |>
+    mutate(pct_cauv = (cauv_tax_acre - lag(cauv_tax_acre)) / lag(cauv_tax_acre),
+           pct_noncauv = (noncauv_tax_acre - lag(noncauv_tax_acre)) /
+             lag(noncauv_tax_acre)) |>
+    View()
+}
 
 j5_taxes %>% 
   group_by(year, update_year) %>% 
