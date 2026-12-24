@@ -56,6 +56,9 @@ price_projection <- price_proj |>
   select(year, c_p = corn_price, c_w = corn_grain_prod_bu,
          s_p = soy_price, s_w = soy_prod_bu,
          w_p = wheat_price, w_w = wheat_prod_bu) |> 
+  # Note which prices USDA has published before filling in the rest
+  mutate(c_known = !is.na(c_p), s_known = !is.na(s_p),
+         w_known = !is.na(w_p)) |> 
   # This step passes current price and production forward, better way? Maybe.
   fill(c_p:w_w) |> 
   mutate(corn_price_cauv = ifelse(year > 2014,
@@ -104,6 +107,23 @@ price_projection <- price_proj |>
                                                      lag(w_w), exp = "high"),
                                     projection_price(lag(w_p, 2),
                                                      lag(w_w, 2), exp = "high"))) |> 
+  # The low and high prices above replace the newest price in the average.
+  #  Once USDA has published that price there is nothing left to guess, so
+  #  for the projected tax years use the expected price instead. (Past years
+  #  keep the range they would have had one year ahead.)
+  mutate(projected = year >= min(cauv_proj_years()),
+         corn_price_cauv_l = if_else(projected & lag(c_known),
+                                     corn_price_cauv, corn_price_cauv_l),
+         corn_price_cauv_h = if_else(projected & lag(c_known),
+                                     corn_price_cauv, corn_price_cauv_h),
+         soy_price_cauv_l = if_else(projected & lag(s_known),
+                                    soy_price_cauv, soy_price_cauv_l),
+         soy_price_cauv_h = if_else(projected & lag(s_known),
+                                    soy_price_cauv, soy_price_cauv_h),
+         wheat_price_cauv_l = if_else(projected & lag(w_known),
+                                      wheat_price_cauv, wheat_price_cauv_l),
+         wheat_price_cauv_h = if_else(projected & lag(w_known),
+                                      wheat_price_cauv, wheat_price_cauv_h)) |> 
   select(year, contains("cauv"))
 
 price_proj <- left_join(price_proj, price_projection)

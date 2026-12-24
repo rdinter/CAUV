@@ -48,9 +48,9 @@ values.
 The rotation values are based on the harvested acreage of each crop from
 USDA. USDA provides updates for each of the crops in the Summer time
 until they denote their official estimates in January or February of the
-following year. In calculating projections, the most recent value for
-harvested acreage is carried forward to future years to create the
-projection. There is no “high” or “low” value in projections for
+following year. In projecting forward, the missing years of harvested
+acreage are replaced with the 30-year trend for the crop in question, as
+is done for yields. There is no “high” or “low” value in projections for
 rotations.
 
 Our current expectations for the rotation of corn, soybeans, and wheat

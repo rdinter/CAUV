@@ -16,7 +16,9 @@
 # FCS rate:     Olympic average of the Farm Credit Services 25-year rates for
 #               calendar years t-6..t (drop the highest and lowest of seven).
 # Equity rate:  25-year average of USDA-ERS "total rate of return on farm
-#               equity" for calendar years t-26..t-2.
+#               equity" for calendar years t-26..t-2, or the averaged FCS rate
+#               if that is higher (R.C. 5715.01(A)(2)(a)). The equity average
+#               was the higher of the two in every year from 2017 to 2026.
 # Tax additur:  0.35 x effective agricultural mills after the rollback for
 #               tax year t-1, / 1000.
 # ODT rounds the result to 0.1% before using it (see errata.md).
@@ -86,7 +88,9 @@ cap_rate <- function(fcs, equity, additur, year, loan = 0.8, term = 25,
 
 # Future rows carry the last tax year's loan terms. Unknown future FCS rates
 #  and equity returns are set to the last observed value plus the scenario
-#  shift; the tax additur is the last ODT value plus its shift.
+#  shift. The tax additur is worked out from the latest mills after the
+#  rollback, plus its shift, rather than carried over from ODT's last printed
+#  additur: for 2026 ODT printed 0.0140 where its own formula gives 0.0138.
 last_obs <- function(x) last(x[!is.na(x)])
 
 base <- caprate |>
@@ -99,7 +103,7 @@ base <- caprate |>
 scenario <- function(df, s) {
   fcs_last    <- last_obs(df$interest_rate_25_odt)
   equity_last <- last_obs(df$equity_rate_usda)
-  additur_last <- last_obs(df$tax_additur_odt)
+  additur_last <- 0.35 * last_obs(df$mills_post_rollback_odt) / 1000
   df |>
     mutate(
       fcs = if_else(is.na(interest_rate_25_odt) & year > last_odt,
@@ -108,7 +112,9 @@ scenario <- function(df, s) {
       equity_in = if_else(is.na(equity_rate_usda) & year > last_odt,
                           equity_last + s * equity_shift, equity_rate_usda),
       interest_rate = olympic7(fcs),
-      equity_rate = ifelse(year >= hb49_year, mean25_lag2(equity_in),
+      # By law the equity rate can't be lower than the loan rate
+      equity_rate = ifelse(year >= hb49_year,
+                           pmax(mean25_lag2(equity_in), interest_rate),
                            olympic7(equity_rate_bankrate)),
       additur = if_else(year > last_odt, additur_last + s * additur_shift,
                         tax_additur_odt),

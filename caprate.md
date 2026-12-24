@@ -82,7 +82,12 @@ values. In 2017, the ODT switched the equity yield to be a two year
 lagged 25-year average of the “Total rate of return on farm equity” from
 the [Economic Research
 Services](https://data.ers.usda.gov/reports.aspx?ID=17838) of the USDA.
-For example, the 2017 value used the ERS’s values from 1991 to 2015.
+For example, the 2017 value used the ERS’s values from 1991 to 2015. By
+law ([R.C.
+5715.01](https://codes.ohio.gov/ohio-revised-code/section-5715.01)), the
+equity yield also can’t be lower than the loan interest rate used that
+year: if the 25-year average is lower, the loan rate is used instead.
+That has not happened through 2026.
 
 Then, the equity buildup associated with a set time frame needs to be
 calculated. The equity buildup formula involves an associated interest
@@ -140,6 +145,6 @@ $$ {Tax Additur Adjustment}_t = \frac{0.35 \times {Statewide Millage}_{t-1} }{10
 | 2024 | 8.2%      | 8.2%     | 8.2% | 8.2% |
 | 2025 | 8.4%      | 8.4%     | 8.4% | 8.4% |
 | 2026 | 8.6%      | 8.6%     | 8.6% | 8.6% |
-| 2027 | \-        | 8.9%     | 9.1% | 8.7% |
-| 2028 | \-        | 9.1%     | 9.4% | 8.7% |
-| 2029 | \-        | 9.2%     | 9.7% | 8.7% |
+| 2027 | \-        | 8.9%     | 9.1% | 8.6% |
+| 2028 | \-        | 9.0%     | 9.5% | 8.7% |
+| 2029 | \-        | 9.2%     | 9.8% | 8.7% |

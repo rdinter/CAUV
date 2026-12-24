@@ -128,6 +128,7 @@ These are *Printed errors*: the values for each year follow the figures first pu
 | 2025 | 4 | Typo | "reduces this rate further to 39.83 mills … (0.35 x 39.84)/1000" | One figure; the additur used (0.013943) implies 39.84 |
 | 2024 | 6 | Typo | "updated from $1,000 to $,4,476" | $4,476 |
 | 2025 | 5 | Typo | "updated from $4,476 to $,4,583" | $4,583 |
+| 2022 | 3 | Typo | Sec. D: OSU crop budgets "for 2015-2021, inclusive" | 2016–2022, as in Exhibit D. The sentence is the TY2021 explainer's (p.3), not updated |
 | 2022 | 25 | Printed error | Comparison of inputs: cap-rate difference 2019–2022 "(0.02)" | (0.20): 7.8% − 8.0% |
 | 2026 | 27 | Printed error | Comparison of inputs: wheat additional-cost difference 2025–2026 "$0.10" | $0.11 using the $1.62 in the same table ($0.08 using the $1.59 in Sec. D) |
 | 2026 | 19 | Typo | Exhibit E footnote on the interest rate: "To calculate the weighted average price…" | Wording copied from the crop-price section; the interest rate is not a weighted average price |

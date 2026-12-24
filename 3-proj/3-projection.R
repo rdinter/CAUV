@@ -15,7 +15,9 @@
 # Scenarios: in the 2-calc/ scripts, the low and high projections
 #  replace the newest unknown value in each Olympic average with the one
 #  that would be dropped as lowest or highest; "low" and "high" refer to
-#  the resulting CAUV value. Only the newest year changes: when a window has
+#  the resulting CAUV value. If the newest value is already known (a published
+#  price or a final OSU budget), low and high use the expected value for that
+#  input. Only the newest year changes: when a window has
 #  several unknown years, the others stay at their expected values, and
 #  yields and rotation have no low or high case. So the range is not a
 #  limit on what could happen, especially two or three years ahead.

@@ -115,7 +115,9 @@ The goal is to reproduce ODT's numbers, so the **odt** section of the script mak
 
 Two differences are left as OSU has them, because the Olympic average drops them: 2026 corn and soybean labor ($50.88 and $32.56 in ODT, $49.52 and $31.20 in OSU) and 2026 machinery for all three crops. ODT probably used a slightly different revision of the 2026 sheets.
 
-Compared with the hand-entered CSV it replaces, the rebuilt CSV also fixes these entry errors: 2005 miscellaneous, 2006 machinery (it held the 2007 figure), 2006 corn repairs ($10.27 for $10.72), 2015 soybean P2O5 at medium yield, 2018 soybean P2O5 at high yield and the 2019 wheat high yield (89 for 90.4). The 2002 rows are gone; no tax year from 2010 on uses them, and OSU's 2002 budgets aren't on the server.
+The rebuilt CSV differs from the hand-entered one it replaces in 842 of the 2,382 rows they share. Most differences are tiny, mainly because the old file was rounded: 191 are over 1% and 104 over 5%. The largest group is **budget year 2021** (50 of those 104). The old file held OSU's first estimate for 2021, and the new one holds the final budget: corn N is $0.375 a pound instead of $0.27, for example, and corn crop insurance at the low yield is $19 an acre instead of $11. Budget year 2021 is in the averages through tax year 2027.
+
+The rebuilt CSV also fixes these entry errors: 2020 wheat variable miscellaneous ($10.70 for $3.00), 2005 miscellaneous, 2006 machinery (it held the 2007 figure), 2006 corn repairs ($10.27 for $10.72), 2015 soybean P2O5 at medium yield, 2018 soybean P2O5 at high yield and the 2019 wheat high yield (89 for 90.4). The 2002 rows are gone; no tax year from 2010 on uses them, and OSU's 2002 budgets aren't on the server.
 
 ## ODT's rules in `2-calc-nonland.R`
 

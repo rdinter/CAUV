@@ -11,6 +11,10 @@
 #  Where the two never differ (low-value soils at the minimum, for
 #  example) the soil is not organic, since the choice cannot matter.
 #
+# tests/validate-odt.R checks the formula against many of these same values,
+#  so for the organic soils its match is partly built in. 2017-2019 are the
+#  exception: they aren't used here, and they match too.
+#
 # This replaces flags inferred in 3-projection-2019.R from 2017-2018
 #  alone, which flagged 24 mineral soils (such as Fox and Xenia) and
 #  missed 17 flooded or pothole phases. Run from the repository root.

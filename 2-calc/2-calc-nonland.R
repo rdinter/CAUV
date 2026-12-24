@@ -366,6 +366,25 @@ non_land_costs <- non_land |>
   mutate_at(vars(contains("base")), round_half_up) |>
   mutate_at(vars(-group_cols()), round, 2)
 
+# The low and high costs replace the newest budget in the average. Once OSU
+#  has published its final budget for that year there is nothing left to
+#  guess, so for the projected tax years use the expected cost instead. An
+#  estimate doesn't count as final. (Past years keep the range they would have
+#  had before their last budget came out.)
+last_final <- tapply(j5$year, j5$crop, max)
+for (crop in names(last_final)) {
+  settled <- non_land_costs$year >= min(cauv_proj_years()) &
+    non_land_costs$year <= last_final[[crop]]
+  for (item in c("_cost_cauv", "_cost_add_cauv", "_base_cauv")) {
+    expected <- non_land_costs[[paste0(crop, item)]]
+    for (sfx in c("_l", "_h")) {
+      col <- paste0(crop, item, sfx)
+      non_land_costs[[col]] <- if_else(settled, expected,
+                                       non_land_costs[[col]])
+    }
+  }
+}
+
 write.csv(non_land_costs, paste0(nonland, "/ohio_forecast_nonland.csv"),
           row.names = F)
 write_rds(non_land_costs, paste0(nonland, "/ohio_forecast_nonland.rds"))

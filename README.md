@@ -2,20 +2,22 @@
 
 The purpose of this repository is to have open source documentation of the calculation for Ohio's Current Agricultural Use Value (CAUV) Program. Secondarily, this repository produces projections for future CAUV values for soil types in Ohio.
 
-The calculations and projections for each soil type in Ohio are based on the [2017 formulation](https://ofbf.org/2017/08/24/cauv-reform-passed/) which substantially changed the methodology for CAUV values from previous years. The Ohio Department of Taxation (ODT) provides an [overview of the calculation for CAUV values](https://tax.ohio.gov/government/real-state/cauv) which are used within this repository. Applied to ODT's own inputs, the formula code here reproduces ODT's published cropland value exactly for every soil checked in every tax year from 2010 to 2026 ([tests/validate-odt.R](tests/validate-odt.R)).
+The calculations and projections for each soil type in Ohio are based on the [2017 formulation](https://ofbf.org/2017/08/24/cauv-reform-passed/) which substantially changed the methodology for CAUV values from previous years. The Ohio Department of Taxation (ODT) provides an [overview of the calculation for CAUV values](https://tax.ohio.gov/government/real-state/cauv) which are used within this repository. Applied to ODT's own inputs, the formula code here reproduces ODT's published cropland value exactly for every soil checked in every tax year from 2010 to 2026 ([tests/validate-odt.R](tests/validate-odt.R)). ODT doesn't publish which soils it treats as organic, so that list (128 soils) is [inferred from the same published values](3-proj/3-organic.R), and for those soils the match is partly built in.
 
 <!-- projections: start -->
 
 ## Current projections: tax years 2027 to 2029
 
-Based on data through tax year 2026. Average value per acre of cropland across Ohio's soils:
+Based on data through tax year 2026. Simple average of cropland values across Ohio's soil types (not weighted by acres), in dollars per acre:
 
 | Tax year | Low | Expected | High |
 |---------:|----:|---------:|-----:|
 | 2026 (published) | | $1,354 | |
-| 2027 | $982 | $1,171 | $1,839 |
-| 2028 | $793 | $964 | $1,598 |
-| 2029 | $591 | $686 | $1,194 |
+| 2027 | $982 | $1,171 | $1,859 |
+| 2028 | $787 | $973 | $1,598 |
+| 2029 | $587 | $686 | $1,194 |
+
+These averages include soils at the minimum value of $350 an acre: 30% of soil types in 2026, and in the expected scenario 33% in 2027, 39% in 2028, 56% in 2029. The more soils reach the minimum, the less the average says about the better soils.
 
 The capitalization rate goes from 8.6% in 2026 to 9.2% in 2029 in the expected scenario.
 
@@ -28,9 +30,10 @@ The capitalization rate goes from 8.6% in 2026 to 9.2% in 2029 in the expected s
 Notes on the 2027–2029 projections, made in December 2026:
 
 - **Expected scenario:** values keep falling from their 2024 peak. Non-land costs rise as the high-cost 2022-2026 OSU budgets replace earlier years in the seven-year averages, prices fall as strong years such as 2022 drop out, and the capitalization rate rises.
-- **Low and high scenarios:** these show a range, not the limits of what could happen. For prices and non-land costs, each scenario changes only the newest unknown year in the average and leaves any other unknown year at its expected value. The cap-rate scenarios shift the unknown interest rates, equity returns and tax rates by fixed amounts. Yields and crop rotation have no low or high case. The uncertainty is therefore wider than the table shows, especially for 2028 and 2029. See [3-proj/3-projection.R](3-proj/3-projection.R).
-- **OSU budgets:** budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by $9, $40 and $50 for 2027–2029.
-- **Other inputs:** the expected scenario assumes later budgets, interest rates and equity returns stay at their latest values, so the projections will move as new data come out.
+- **Low and high scenarios:** these show a range, not the limits of what could happen. For prices and non-land costs, each scenario changes only the newest unknown year in the average and leaves any other unknown year at its expected value. The cap-rate scenarios shift the unknown interest rates, equity returns and tax rates by fixed amounts. Yields and crop rotation have no low or high case. The uncertainty is therefore wider than the table shows, especially for 2028 and 2029.
+- **Why the range is lopsided:** the high case is much further from the expected case than the low case is. That comes from the averaging; it isn't a forecast that values are more likely to come in high. The expected case repeats 2025 prices for 2026, and those are already near the bottom of the seven-year window. The formula drops the lowest year, so an even lower 2026 price would barely change the average, while a high one would raise it. Non-land costs work in a similar way, because recent budgets are near the top of their window. See [3-proj/3-projection.R](3-proj/3-projection.R).
+- **OSU budgets:** budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by $9, $41 and $50 for 2027–2029.
+- **Other inputs:** the expected scenario holds crop prices at their 2025 level, the latest full year. Later budgets, interest rates, equity returns and property tax rates also stay at their latest values. Yields and harvested acres for years with no data yet follow their 30-year trends. The projections will move as new data come out, and prices matter most.
 
 [![](3-proj/figures/cauv_expected_projections_currently.png)](3-proj/figures/cauv_expected_projections_currently.png)
 

@@ -278,7 +278,7 @@ proj <- list(
   # Fills in the projections section of README.md
   tar_target(readme,
              run_script(readme_script, "README.md", projection,
-                        odt_values, cauv_years_r, proj_years),
+                        odt_values, cauv_years_r, cauv_formula_r, proj_years),
              format = "file")
 )
 

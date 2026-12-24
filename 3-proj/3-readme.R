@@ -7,6 +7,7 @@
 
 library("tidyverse")
 source("R/cauv-years.R")
+source("R/cauv-formula.R") # cauv_minimum()
 
 readme <- "README.md"
 years  <- cauv_proj_years()
@@ -39,6 +40,16 @@ projected <- summary |>
   mutate(row = paste0("| ", year, " | ", low, " | ", expected, " | ",
                       high, " |"))
 
+# ---- minimum ------------------------------------------------------------
+
+# Share of soil types at the minimum value, published and expected
+soils <- read_csv(soils_file, show_col_types = F)
+at_minimum <- function(year, column) {
+  scales::percent(mean(soils[[column]] == cauv_minimum(year)), accuracy = 1)
+}
+min_published <- at_minimum(published$year, paste0("published_", published$year))
+min_expected  <- map_chr(years, ~ at_minimum(.x, paste0("expected_", .x)))
+
 # ---- text ---------------------------------------------------------------
 
 percent <- function(x) scales::percent(x, accuracy = 0.1)
@@ -56,13 +67,21 @@ link <- function(path) paste0("[", path, "](", path, ")")
 section <- c(
   paste0("## Current projections: tax years ", first, " to ", last),
   "",
-  paste0("Based on data through tax year ", published$year, ". Average ",
-         "value per acre of cropland across Ohio's soils:"),
+  paste0("Based on data through tax year ", published$year, ". Simple ",
+         "average of cropland values across Ohio's soil types (not weighted ",
+         "by acres), in dollars per acre:"),
   "",
   "| Tax year | Low | Expected | High |",
   "|---------:|----:|---------:|-----:|",
   published$row,
   projected$row,
+  "",
+  paste0("These averages include soils at the minimum value of ",
+         scales::dollar(cauv_minimum(last)), " an acre: ", min_published,
+         " of soil types in ", published$year, ", and in the expected ",
+         "scenario ", paste0(min_expected, " in ", years, collapse = ", "),
+         ". The more soils reach the minimum, the less the average says ",
+         "about the better soils."),
   "",
   paste0("The capitalization rate goes from ", percent(cap_published),
          " in ", published$year, " to ", percent(cap_last), " in ", last,
