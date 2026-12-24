@@ -18,3 +18,7 @@ tax_year,crop,item,level,val,calc,source
 2012,wheat,trucking,cost,0.0612,0.06,"TY2012 Exhibit D-3: trucking line $3.12 at 51 bu, as in TY2011"
 2015,soy,p2o5,l1_low,28.8,29.2,"TY2015 Exhibit D-2: $18.14 = 28.8 lb x $0.63 (TY2014's amount)"
 2015,soy,k2o,l1_low,52,51.1,"TY2015 Exhibit D-2: $23.92 = 52 lb x $0.46"
+2026,corn,yield,l1_low,145,147,"TY2026 Exhibit D-1 (p.16): base 145 bu, kept from TY2025 (2019-2025 budgets) instead of 2020-2026"
+2026,corn,n,l1_low,159.9,167.2,"TY2026 Exhibit D-1 (p.16): 159.90 lb, TY2025's 2019-2025 average with OSU's 2026 amount (145 lb) in place of the 170 lb of 2024 or 2025"
+2026,corn,p2o5,l1_low,50.5,51.6,"TY2026 Exhibit D-1 (p.16): 50.50 lb, kept from TY2025"
+2026,corn,k2o,l1_low,28.74,29.5,"TY2026 Exhibit D-1 (p.16): 28.74 lb, kept from TY2025"

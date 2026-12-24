@@ -43,11 +43,14 @@ dir.create(figures, showWarnings = FALSE, recursive = TRUE)
 proj_years <- cauv_proj_years()
 span       <- paste0(min(proj_years), "-", max(proj_years))
 
-# Non-land costs: 2-calc-nonland.R reproduces ODT's base costs within about
-#  $2 through 2025 but departs more in 2026, when ODT changed how it treats
-#  some budget lines (per-bushel repairs, fertilizer at the base yield). So
-#  anchor the projections to ODT's latest published costs: shift each
-#  projected cost by the calculation's gap from ODT in the last tax year.
+# Non-land costs: 2-calc-nonland.R reproduces ODT's base costs within $0.80
+#  in every year, including the cells ODT didn't update (listed in
+#  0-data/odt/odt_nonland_overrides.csv, which apply only to the tax year
+#  they are listed for). Anchor the projections to ODT's latest published
+#  costs: shift each projected cost by the small gap left between the
+#  calculation and ODT in the last tax year.
+#  The 2026 corn budget kept TY2025's base yield and fertilizer amounts.
+#  That is an override, so the mistake isn't carried into the projections.
 nonland <- read_rds("2-calc/nonland/ohio_forecast_nonland.rds")
 odt_last <- odt_inputs() |>
   filter(year == max(year))
