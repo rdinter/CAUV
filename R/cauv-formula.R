@@ -4,8 +4,8 @@
 #
 # The rules follow ODT's "Explanation of YYYY calculations" PDFs; see
 #  formula.md and the Validation section of AGENTS.md. Applied to ODT's
-#  own inputs, this reproduces 99.4-100% of ODT's published values exactly
-#  in every tax year 2010-2026.
+#  own inputs, this reproduces every published cropland value exactly in
+#  every tax year 2010-2026.
 
 library("dplyr")
 
@@ -63,13 +63,17 @@ cauv_values <- function(soils, inputs, by = "year") {
   soils |>
     inner_join(inputs, by = by, relationship = "many-to-many") |>
     mutate(
-      # Each soil's 1984 yield, scaled by the statewide 10-year average
-      corn_yield  = round_half_up(corn_base * in_corn_yield /
-                                    cauv_base_1984[["corn"]]),
-      soy_yield   = round_half_up(soy_base * in_soy_yield /
-                                    cauv_base_1984[["soy"]]),
-      wheat_yield = round_half_up(wheat_base * in_wheat_yield /
-                                    cauv_base_1984[["wheat"]]),
+      # Each soil's 1984 yield, scaled by the statewide 10-year average.
+      #  ODT rounds the factor (average / 1984 base) to six decimals, as
+      #  printed in Exhibit A, before multiplying. This decides soils whose
+      #  unrounded yield is exactly a half bushel (55 x 69.2 / 44 = 86.5,
+      #  but 55 x 1.572727 = 86.499985)
+      corn_yield  = round_half_up(corn_base * round_half_up(
+        in_corn_yield / cauv_base_1984[["corn"]], 6)),
+      soy_yield   = round_half_up(soy_base * round_half_up(
+        in_soy_yield / cauv_base_1984[["soy"]], 6)),
+      wheat_yield = round_half_up(wheat_base * round_half_up(
+        in_wheat_yield / cauv_base_1984[["wheat"]], 6)),
 
       # Revenue less the base cost and the cost of yield above the base
       net_corn  = corn_yield * in_corn_price -
