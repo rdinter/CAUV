@@ -6,7 +6,8 @@
 #  separate the two (0-data/0-county-soils.R). This script estimates the value of
 #  the soils alone in the other 79, and tests the estimate on those nine.
 #
-# It writes 3-proj/county_cauv.csv, with one row for each county.
+# It writes 3-proj/county_cauv.csv, with one row for each county, and
+#  3-proj/county_cauv_history.csv, a second look at how much land is farmed.
 
 # ---- start --------------------------------------------------------------
 
@@ -44,20 +45,25 @@ recorded <- county_parts |>
 
 # ---- soils --------------------------------------------------------------
 
-# The average value of the land that satellites see as farmed, and its value as
-#  woods, for each county and table
+# The average value of the land that satellites see as farmed, and of the rest as
+#  woods, for each county and table. The two are averaged over different land:
+#  in southern Ohio the farms are in the valleys and the woods are on the hills,
+#  which are worth much less. (Tables from 2024 on have one value for all woods.)
 county_soils <- soil_match |>
   filter(farmable %in% c("cropland", "pasture or woodland", "too steep")) |>
   mutate(county = str_to_lower(county),
-         farmed = acres_cropped + acres_hay_pasture) |>
-  select(county, farmable, id, farmed) |>
+         farmed = acres_cropped + acres_hay_pasture,
+         not_farmed = pmax(acres - farmed, 0)) |>
+  select(county, farmable, id, farmed, not_farmed) |>
   inner_join(select(cauv, id, value_year = year, cropland, woodland),
              by = "id", relationship = "many-to-many") |>
+  # ODT's older tables have no value for a few soils
+  filter(!is.na(cropland), !is.na(woodland)) |>
   mutate(cropland = if_else(farmable == "too steep", 350, cropland)) |>
   group_by(county, value_year) |>
   summarise(farmed_acres = sum(farmed),
             farmed_value = weighted.mean(cropland, farmed),
-            wooded_value = weighted.mean(woodland, farmed), .groups = "drop") |>
+            wooded_value = weighted.mean(woodland, not_farmed), .groups = "drop") |>
   inner_join(enrolled, by = "county")
 
 # Satellites see more farmed land than is enrolled, such as lawns, horse pasture
@@ -124,6 +130,44 @@ stopifnot(nrow(county_cauv) == 88, !anyNA(county_cauv))
 write_csv(county_cauv, "3-proj/county_cauv.csv")
 write_csv(mutate(county_test, error = round(error, 3)),
           "3-proj/county_cauv_test.csv")
+
+# ---- history ------------------------------------------------------------
+
+# A second way to find the share of enrolled land that's farmed. Each new ODT
+#  table changes the value of farmed land and woods by different amounts, so the
+#  way a county's total has moved shows how much of each it has. Fit a line across
+#  the tables since 2010: its slope is the farmed share. This works only where
+#  homesites are a small part of the total, because their value rises over time too.
+history <- pd32 |>
+  filter(year >= 2010) |>
+  arrange(county, year) |>
+  group_by(county) |>
+  mutate(value_year = if_else(is.na(appraisal), NA, year)) |>
+  fill(value_year) |>
+  group_by(county, value_year) |>
+  summarise(reported = sum(cauv) / 0.35 / sum(acres_cauv), .groups = "drop") |>
+  inner_join(select(county_soils, county, value_year, farmed_value,
+                    wooded_value), by = c("county", "value_year")) |>
+  mutate(above_woods = reported - wooded_value,
+         farmed_premium = farmed_value - wooded_value) |>
+  group_by(county) |>
+  summarise(tables = n(),
+            history_share = coef(lm(above_woods ~ farmed_premium))[[2]],
+            left_over = coef(lm(above_woods ~ farmed_premium))[[1]],
+            r_squared = cor(above_woods, farmed_premium)^2) |>
+  left_join(select(recorded, county, recorded_share = farmed_share),
+            by = "county") |>
+  mutate(across(c(history_share, r_squared, recorded_share), \(x) round(x, 2)),
+         left_over = round(left_over))
+write_csv(history, "3-proj/county_cauv_history.csv")
+
+cat("\nFarmed share from ODT's totals over time, against the records:\n")
+history |>
+  filter(!is.na(recorded_share) | county %in% c("gallia", "meigs", "pike")) |>
+  as.data.frame() |>
+  print()
+
+# ---- state --------------------------------------------------------------
 
 cat("\nState, dollars per enrolled acre:\n")
 county_cauv |>
