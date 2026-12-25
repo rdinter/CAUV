@@ -69,7 +69,7 @@ USDA will periodically make revisions to their official values, so it is necessa
 
 Each soil type has a corresponding base yield of production for each crop from 1984 -- which is the most recent comprehensive soil survey for the state of Ohio and separate from the base yield of non-land costs. Prior to 2006, ODT did not adjust for yield trends and calculated gross operating income for each soil type via their 1984 yields thus suppressing estimated revenues.
 
-ODT began adjusting for yield trends in 2006 through the current method of taking the 10-year average of state-wide yields (irrespective of soil type), dividing by the state-wide yields for each crop in 1984, then multiplying this value based on the 1984 crop yield for the particular soil type evaluated. Prior to 2014, the 10-year calculation involved a 2 year lag. In 2015 and beyond, there is only a one year lag. In contrast to most of the other calculated values, the yields are not Olympic averaged.
+ODT began adjusting for yield trends in 2006 through the current method of taking the 10-year average of state-wide yields (irrespective of soil type), dividing by the state-wide yields for each crop in 1984, then multiplying this value based on the 1984 crop yield for the particular soil type evaluated. Through tax year 2014, the 10-year calculation involved a two year lag: tax year 2014 used yields from calendar years 2003 through 2012. Since tax year 2015, there is only a one year lag: tax year 2015 used yields from calendar years 2005 through 2014. In contrast to most of the other calculated values, the yields are not Olympic averaged.
 
 
 # [Capitalization Rate](caprate)
