@@ -45,9 +45,9 @@ ODT tells county auditors to look up each soil on their county's map by name, an
 
 [tests/validate-soil-match.R](tests/validate-soil-match.R) makes four checks.
 
-**Parcel records.** Nine counties publish the soil, use, acres and value of every CAUV parcel: Clinton, Erie, Fairfield, Holmes, Logan, Morgan, Ottawa, Pickaway and Tuscarawas. **The match gives the auditor's own value on 97% of their cropland, about a million acres.** It ranges from 83% in Ottawa, where one common soil differs by $80, to more than 99% in Erie, Fairfield, Holmes, Pickaway and Tuscarawas. This leaves out some cropland (up to 27%, in Pickaway) where the auditor uses a map symbol that NRCS has since replaced.
+**Parcel records.** Ten counties publish the soil, use, acres and value of every CAUV parcel: Clinton, Erie, Fairfield, Holmes, Logan, Medina, Morgan, Ottawa, Pickaway and Tuscarawas. **The match gives the auditor's own value on 97% of their cropland, about 1.1 million acres.** It ranges from 83% in Ottawa, where one common soil differs by $80, to more than 99% in Erie, Fairfield, Holmes, Medina, Pickaway and Tuscarawas. This leaves out some cropland (up to 27%, in Pickaway) where the auditor uses a map symbol that NRCS has since replaced.
 
-**County auditors.** Five counties publish the values they use for each symbol on their soil maps. The matched soil has the same value for 95% of the farm soils in Ashtabula County (2026), 97% in Seneca (2017), 97% in Williams (2015), 97% in Wyandot (2025) and 93% in Hancock (2022). In the first three, five of the eight differences are soils that flood or have two names, where there's more than one reasonable choice. For its older lists (2011–2017), Ashtabula agrees for only 76–83% of soils. Hancock's 2016 values are all about 2% below ODT's table, and we don't know why. All five counties are in northern Ohio. Of the nine above, Morgan and Tuscarawas are in the hills of the southeast and east.
+**County auditors.** Five counties publish the values they use for each symbol on their soil maps. The matched soil has the same value for 95% of the farm soils in Ashtabula County (2026), 97% in Seneca (2017), 97% in Williams (2015), 97% in Wyandot (2025) and 93% in Hancock (2022). In the first three, five of the eight differences are soils that flood or have two names, where there's more than one reasonable choice. For its older lists (2011–2017), Ashtabula agrees for only 76–83% of soils. Hancock's 2016 values are all about 2% below ODT's table, and we don't know why. All five counties are in northern Ohio. Of the ten above, Morgan and Tuscarawas are in the hills of the southeast and east.
 
 **Productivity index.** NRCS has a productivity index for most Ohio map units, on the same scale as ODT's. For exact matches the two are equal 98% of the time. The index was used only to settle ties, and for unlisted series.
 
@@ -68,6 +68,6 @@ From the repository root:
 1. `0-data/0-soil-db.R` downloads NRCS's map units.
 2. `0-data/0-soil-grid.R` overlays the soil and crop maps.
 3. `1-tidy/1-tidy-soil-match.R` makes the match.
-4. `0-data/0-county-soils.R` downloads the nine counties' records.
+4. `0-data/0-county-soils.R` downloads the ten counties' records. Medina's has to be downloaded by hand first.
 5. `tests/validate-soil-match.R` checks the match.
 6. `3-proj/3-soil-map.R` draws the map, and `3-proj/3-county-cauv.R` makes the county estimates.

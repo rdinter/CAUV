@@ -3,9 +3,9 @@
 #  1-tidy/1-tidy-soil-match.R first.
 #
 # ODT reports the total CAUV of every county (pd32), but the total includes
-#  homesites, which are valued at market price. Nine counties publish records that
+#  homesites, which are valued at market price. Ten counties publish records that
 #  separate the two (0-data/0-county-soils.R). This script estimates the value of
-#  the soils alone in the other 79, and tests the estimate on those nine.
+#  the soils alone in the other 78, and tests the estimate on those ten.
 #
 # It writes 3-proj/county_cauv.csv, with one row for each county, and
 #  3-proj/county_cauv_history.csv, a second look at how much land is farmed.
@@ -35,7 +35,7 @@ enrolled <- pd32 |>
 
 # ---- recorded -----------------------------------------------------------
 
-# What the nine counties' records say: the share of enrolled land that's farmed,
+# What the ten counties' records say: the share of enrolled land that's farmed,
 #  and the value of the soils per enrolled acre
 recorded <- county_parts |>
   filter(!use %in% c("homesite", "other land")) |>
@@ -155,7 +155,7 @@ best_scale <- function(data) {
 
 # ---- test ---------------------------------------------------------------
 
-# Leave each county out, work out the scale from the other eight, and see how
+# Leave each county out, work out the scale from the others, and see how
 #  close the estimate comes
 county_test <- map(test_counties$county, function(x) {
   others <- filter(test_counties, county != x)

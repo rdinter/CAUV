@@ -11,6 +11,10 @@
 #
 # The downloads add up to about 1.5 GB, and are only made once. To get newer
 #  records, delete the county's folder in 0-data/soils/raw/counties.
+#
+# Medina's site has to be opened in a browser. Download its newest
+#  "Governmax land extract", and unzip it into
+#  0-data/soils/raw/counties/medina.
 
 # ---- start --------------------------------------------------------------
 
@@ -34,6 +38,7 @@ if (!file.exists(county_dir)) dir.create(county_dir, recursive = TRUE)
 #   agland     one table of soils, which has the homesites in it too
 #   access     the same as agland, inside a Microsoft Access database. Reading it
 #               needs mdb-export, from the mdbtools program.
+#   governmax  one table of every piece of land in the county, downloaded by hand
 sources <- tribble(
   ~county, ~kind, ~value_year, ~url,
   "clinton",    "xml",    2023, "https://clintoncountyauditor.org/api/Document/PublicRecordsXML.zip",
@@ -41,6 +46,7 @@ sources <- tribble(
   "fairfield",  "agland", 2025, "https://share.pivotpoint.us/oh/fairfield/cama/fairfieldaa407.zip",
   "holmes",     "xml",    2025, "https://www.holmescountyauditor.org/api/Document/PublicRecordsXml.zip",
   "logan",      "xml",    2025, "https://realestate.logancountyohio.gov/api/Document/PublicRecordsXML.zip",
+  "medina",     "governmax", 2025, "https://medinacountyauditor.org/download-data.htm",
   "morgan",     "xml",    2024, "https://www.morgancountyauditor.org/api/Document/XMLExtract.zip",
   "ottawa",     "xlsx",   2024, "https://auditor.co.ottawa.oh.us/api/Document/PublicRecordsExtract.zip",
   "pickaway",   "access", 2026, "https://share.pivotpoint.us/oh/pickaway/cama/pickawayoh.zip",
@@ -51,13 +57,18 @@ sources <- tribble(
 tables <- list(xml    = c("Parcel Soil.xml", "Parcel Land.xml"),
                xlsx   = c("Parcel Soil.xlsx", "Parcel Land.xlsx"),
                agland = "AGLAND.DAT",
-               access = "Pickawayoh.mdb")
+               access = "Pickawayoh.mdb",
+               governmax = "GovernmaxLandExtract.txt")
 
 pwalk(sources, function(county, kind, url, ...) {
   folder <- paste0(county_dir, "/", county)
   wanted <- tables[[kind]]
   soils  <- if (kind == "access") "agland.csv" else wanted
   if (all(file.exists(file.path(folder, soils)))) return(invisible())
+  if (kind == "governmax") {
+    stop("Download ", county, "'s land extract by hand from ", url,
+         " and unzip it into ", folder)
+  }
 
   dir.create(folder, showWarnings = FALSE)
   zipped <- tempfile(fileext = ".zip")
@@ -142,11 +153,39 @@ read_agland <- function(file) {
               acres = as.numeric(ACRES), value = as.numeric(SOILVAL))
 }
 
+# Medina lists the land of a CAUV parcel twice: at market value (AgUse is N) and
+#  by soil (AgUse is Y). The soils replace all of the market land except the
+#  homesites (land types 9 and 11) and the road (82), which has no value.
+read_governmax <- function(file) {
+  rows <- read_delim(file, delim = "|", quote = "", trim_ws = TRUE,
+                     col_types = cols(.default = "c"),
+                     name_repair = "unique_quiet") |>
+    transmute(parcel = PropertyNumber, tax_year = 2025, AgUse, LandType,
+              symbol = str_to_upper(SoilType), soil_name = NA_character_,
+              use = case_when(SoilType == "CRP"    ~ "conservation",
+                              LandUsageType == "C" ~ "cropland",
+                              LandUsageType == "P" ~ "pasture",
+                              LandUsageType == "W" ~ "woodland",
+                              TRUE                 ~ "other"),
+              acres = as.numeric(NumAcres),
+              # Slivers worth less than $5 have no value
+              value = coalesce(as.numeric(AssessValue), 0))
+  soils <- filter(rows, AgUse == "Y")
+  homes <- rows |>
+    filter(AgUse == "N", LandType %in% c("9", "11"),
+           parcel %in% soils$parcel) |>
+    mutate(use = "homesite")
+  bind_rows(soils, homes) |>
+    select(-AgUse, -LandType)
+}
+
 lines <- pmap(sources, function(county, kind, value_year, ...) {
   folder <- paste0(county_dir, "/", county)
   rows <- switch(kind,
                  agland = read_agland(paste0(folder, "/AGLAND.DAT")),
                  access = read_agland(paste0(folder, "/agland.csv")),
+                 governmax = read_governmax(paste0(folder, "/",
+                                                   tables[[kind]])),
                  read_parcel(folder, kind))
   mutate(rows, county = county, value_year = value_year)
 }) |>
