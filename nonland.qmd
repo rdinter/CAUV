@@ -1,41 +1,47 @@
 ---
 title: "Non-Land Costs"
-output: github_document
+format:
+  gfm:
+    wrap: none
+execute:
+  echo: false
+  message: false
+  warning: false
 ---
 
-<!-- nonland.md is generated from nonland.Rmd. Please edit nonland.Rmd for corrections file -->
+<!-- nonland.md is generated from nonland.qmd. Please edit nonland.qmd for corrections -->
 
-```{r setup, include = FALSE}
-library("lubridate")
+```{r}
+#| label: setup
+#| include: false
 library("knitr")
+library("lubridate")
 library("tidyverse")
-opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  message = FALSE,
-  echo = FALSE
-)
-```
 
-```{r chunked, include = FALSE}
-# Current calculation of nonland costs
+# The chunks below that have only a label run the section of this script
+#  with the same name ("# ---- corn ----")
 read_chunk("2-calc/2-calc-nonland.R")
 ```
 
-```{r start, include = FALSE}
+```{r}
+#| label: start
+#| include: false
 ```
 
-```{r data, include = FALSE}
+```{r}
+#| label: data
+#| include: false
 ```
 
-```{r calc-components, include = FALSE}
+```{r}
+#| label: calc-components
+#| include: false
 ```
 
-```{r calc-costs, include = FALSE}
+```{r}
+#| label: calc-costs
+#| include: false
 ```
-
-
-# Non-land Costs
 
 The non-land costs are calculated as 7-year Olympic averages for typical costs of producing each commodity (corn, soybeans, and wheat). The [Farm Office](https://farmoffice.osu.edu/farm-management-tools/farm-budgets) at The Ohio State University Extension conducts annual surveys for costs of production which serve as the yearly estimates that are used in the 7-year Olympic average. The first estimate of a year's budgets generally comes out in the fall of the prior year, updates may follow in the spring, and the final version is usually posted in May -- e.g. the first 2027 budgets came out in December 2026 and the final ones are expected around May 2027. ODT uses the final version. The [0-data/0-osu-budgets.R](0-data/0-osu-budgets.R) script downloads the budget spreadsheets, reads each cost and saves them in the [0-data/osu_budget/osu_budgets - R.csv](0-data/osu_budget/osu_budgets%20-%20R.csv) file. The one manual step is adding each new year's file names to the script, because OSU's names change every year. These budgets will include both fixed (machinery, equipment, labor, etc.) and variable (seeds, fertilizer, chemicals, hauling, etc.) costs involved in producing corn, wheat, or soybeans and each of these individual components are averaged for use in CAUV calculation.
 
@@ -76,25 +82,30 @@ Our current expectations for the base cost and additional cost of each commoditi
 
 ### Corn
 
-```{r corn-base}
+```{r}
+#| label: corn-base
 ```
 
-```{r corn-add}
+```{r}
+#| label: corn-add
 ```
 
 ### Soybeans
 
-```{r soy-base}
+```{r}
+#| label: soy-base
 ```
 
-```{r soy-add}
+```{r}
+#| label: soy-add
 ```
 
 ### Wheat
 
-```{r wheat-base}
+```{r}
+#| label: wheat-base
 ```
 
-```{r wheat-add}
+```{r}
+#| label: wheat-add
 ```
-

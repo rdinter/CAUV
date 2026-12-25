@@ -38,9 +38,9 @@
 #  4. Project each soil's value for the next three tax years, with low,
 #     expected and high cases, and draw the figure (3-proj/3-projection.R).
 #  5. Re-render the website pages whose tables changed (nonland.md, prices.md,
-#     rotation.md, yields.md, caprate.md). This needs pandoc, which comes with
-#     RStudio; without it this step is skipped. The projections section of
-#     README.md is updated too (3-proj/3-readme.R).
+#     rotation.md, yields.md, caprate.md, formula-history.md). This needs
+#     Quarto, which comes with RStudio; without it this step is skipped. The
+#     projections section of README.md is updated too (3-proj/3-readme.R).
 #
 # ---- Useful commands (in R, from the repository root) ----
 #

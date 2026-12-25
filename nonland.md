@@ -1,50 +1,17 @@
-Non-Land Costs
-================
+# Non-Land Costs
 
-<!-- nonland.md is generated from nonland.Rmd. Please edit nonland.Rmd for corrections file -->
 
-# Non-land Costs
+<!-- nonland.md is generated from nonland.qmd. Please edit nonland.qmd for corrections -->
 
-The non-land costs are calculated as 7-year Olympic averages for typical
-costs of producing each commodity (corn, soybeans, and wheat). The [Farm
-Office](https://farmoffice.osu.edu/farm-management-tools/farm-budgets)
-at The Ohio State University Extension conducts annual surveys for costs
-of production which serve as the yearly estimates that are used in the
-7-year Olympic average. The first estimate of a year’s budgets generally
-comes out in the fall of the prior year, updates may follow in the
-spring, and the final version is usually posted in May – e.g. the first
-2027 budgets came out in December 2026 and the final ones are expected
-around May 2027. ODT uses the final version. The
-[0-data/0-osu-budgets.R](0-data/0-osu-budgets.R) script downloads the
-budget spreadsheets, reads each cost and saves them in the
-[0-data/osu_budget/osu_budgets -
-R.csv](0-data/osu_budget/osu_budgets%20-%20R.csv) file. The one manual
-step is adding each new year’s file names to the script, because OSU’s
-names change every year. These budgets will include both fixed
-(machinery, equipment, labor, etc.) and variable (seeds, fertilizer,
-chemicals, hauling, etc.) costs involved in producing corn, wheat, or
-soybeans and each of these individual components are averaged for use in
-CAUV calculation.
+The non-land costs are calculated as 7-year Olympic averages for typical costs of producing each commodity (corn, soybeans, and wheat). The [Farm Office](https://farmoffice.osu.edu/farm-management-tools/farm-budgets) at The Ohio State University Extension conducts annual surveys for costs of production which serve as the yearly estimates that are used in the 7-year Olympic average. The first estimate of a year’s budgets generally comes out in the fall of the prior year, updates may follow in the spring, and the final version is usually posted in May – e.g. the first 2027 budgets came out in December 2026 and the final ones are expected around May 2027. ODT uses the final version. The [0-data/0-osu-budgets.R](0-data/0-osu-budgets.R) script downloads the budget spreadsheets, reads each cost and saves them in the [0-data/osu_budget/osu_budgets - R.csv](0-data/osu_budget/osu_budgets%20-%20R.csv) file. The one manual step is adding each new year’s file names to the script, because OSU’s names change every year. These budgets will include both fixed (machinery, equipment, labor, etc.) and variable (seeds, fertilizer, chemicals, hauling, etc.) costs involved in producing corn, wheat, or soybeans and each of these individual components are averaged for use in CAUV calculation.
 
-Prior to 2015, the non-land costs were lagged one year – i.e. tax year
-2014 used the values from budgets in 2007 to 2013. From 2015 onward, the
-current year values are included in the non-land cost calculations.
-Because of the nature of an Olympic average, the non-land costs used in
-2019 CAUV is bounded between a “high” and a “low” value by averaging the
-previous 6-years after dropping only the highest or lowest value
-respectively. In the event that the “high” value of our projected
-non-land costs occur, then this is where the 2019 non-land costs are all
-the lowest values in the previous 7-years which causes the CAUV to be a
-higher value. The opposite is true for the “low” value in that the
-non-land costs are all 7-year highs.
+Prior to 2015, the non-land costs were lagged one year – i.e. tax year 2014 used the values from budgets in 2007 to 2013. From 2015 onward, the current year values are included in the non-land cost calculations. Because of the nature of an Olympic average, the non-land costs used in 2019 CAUV is bounded between a “high” and a “low” value by averaging the previous 6-years after dropping only the highest or lowest value respectively. In the event that the “high” value of our projected non-land costs occur, then this is where the 2019 non-land costs are all the lowest values in the previous 7-years which causes the CAUV to be a higher value. The opposite is true for the “low” value in that the non-land costs are all 7-year highs.
 
-Data description of each item in the budget can be found [in the README
-for the folder](0-data/osu_budget/).
+Data description of each item in the budget can be found [in the README for the folder](0-data/osu_budget/).
 
 ## Timing of Values
 
-The non-land costs years of OSU Crop Budgets used to calculate a tax
-year’s non-land cost are as follows:
+The non-land costs years of OSU Crop Budgets used to calculate a tax year’s non-land cost are as follows:
 
 | Tax Year | Non-Land Costs      |
 |---------:|:--------------------|
@@ -69,25 +36,9 @@ year’s non-land cost are as follows:
 
 ## Current Projections
 
-Because of the Olympic averaging nature of the non-land costs,
-projecting one year into the future for non-land costs has an upper
-bound and a lower bound even without knowing what the OSU crop budgets
-are. This is because the highest and lowest values are always discarded
-in calculating the non-land costs component of CAUV. If the missing year
-ends up with extremely high costs, then that value will be omitted and
-the previous 6 years of data (minus the lowest costs) are then averaged.
-The reverse can be said if the missing year ends up with extremely low
-costs. Therefore, we can have an upper bound and a lower bound one year
-ahead. Further ahead, more than one year is missing and the “low” and
-“high” columns change only the newest one, so actual values can fall
-outside them. In addition, we construct what we “expect” to be the
-non-land costs using OSU’s newest estimate for a budget year that has no
-final version yet, and carrying forward the latest budget for years with
-no estimate.
+Because of the Olympic averaging nature of the non-land costs, projecting one year into the future for non-land costs has an upper bound and a lower bound even without knowing what the OSU crop budgets are. This is because the highest and lowest values are always discarded in calculating the non-land costs component of CAUV. If the missing year ends up with extremely high costs, then that value will be omitted and the previous 6 years of data (minus the lowest costs) are then averaged. The reverse can be said if the missing year ends up with extremely low costs. Therefore, we can have an upper bound and a lower bound one year ahead. Further ahead, more than one year is missing and the “low” and “high” columns change only the newest one, so actual values can fall outside them. In addition, we construct what we “expect” to be the non-land costs using OSU’s newest estimate for a budget year that has no final version yet, and carrying forward the latest budget for years with no estimate.
 
-Our current expectations for the base cost and additional cost of each
-commodities in the CAUV formula, using ODT’s figures through tax year
-2026.
+Our current expectations for the base cost and additional cost of each commodities in the CAUV formula, using ODT’s figures through tax year 2026.
 
 ### Corn
 

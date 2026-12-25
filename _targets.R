@@ -43,22 +43,6 @@ run_script <- function(script, outputs, ...) {
   outputs
 }
 
-# Re-render one page of the website from its .Rmd, in a fresh R process
-render_page <- function(rmd, outputs, ...) {
-  log_dir <- "_targets/user/logs"
-  dir.create(log_dir, recursive = TRUE, showWarnings = FALSE)
-  callr::r(function(rmd, html) {
-    # GitHub Pages builds the site from the .md file
-    rmarkdown::render(rmd, rmarkdown::github_document(html_preview = FALSE),
-                      quiet = TRUE)
-    # yields and caprate also keep an .html copy in the repository
-    if (html) rmarkdown::render(rmd, "html_document", quiet = TRUE)
-  }, args = list(rmd = rmd, html = any(grepl("\\.html$", outputs))),
-  stdout = file.path(log_dir, sub("\\.Rmd$", "-page.log", rmd)),
-  stderr = "2>&1")
-  outputs
-}
-
 # A file target for a raw input. With downloads on, it waits for the
 #  download stage that writes it.
 input_file <- function(name, path, stage = NULL) {
@@ -303,8 +287,13 @@ proj <- list(
 
 # ---- pages --------------------------------------------------------------
 
-# The formula history is a Quarto page, so it needs quarto (RStudio includes
-#  it). Set QUARTO_PATH if quarto isn't on the PATH.
+# The website's pages with tables and charts are Quarto pages. GitHub Pages
+#  builds the site from the .md files that Quarto writes. The component pages
+#  borrow code from their 2-calc/ scripts to make their tables, so a page is
+#  re-rendered when its text, that script or the script's results change.
+#
+# Rendering needs quarto (RStudio includes it); without it the pages are left
+#  as they are. Set QUARTO_PATH if quarto isn't on the PATH.
 find_quarto <- function() {
   unname(Sys.getenv("QUARTO_PATH", unset = Sys.which("quarto")))
 }
@@ -319,51 +308,41 @@ render_quarto <- function(qmd, outputs, ...) {
   outputs
 }
 
-quarto_pages <- if (nzchar(find_quarto())) list(
+pages <- if (nzchar(find_quarto())) list(
+  tar_target(caprate_qmd, "caprate.qmd", format = "file"),
   tar_target(history_qmd, "formula-history.qmd", format = "file"),
+  tar_target(nonland_qmd, "nonland.qmd", format = "file"),
+  tar_target(prices_qmd, "prices.qmd", format = "file"),
+  tar_target(rotation_qmd, "rotation.qmd", format = "file"),
+  tar_target(yields_qmd, "yields.qmd", format = "file"),
+  tar_target(page_caprate,
+             render_quarto(caprate_qmd, "caprate.md",
+                           caprate_script, calc_caprate),
+             format = "file"),
   tar_target(page_history,
              render_quarto(history_qmd,
                            c("formula-history.md", "formula-history_files"),
                            cauv_soils, cauv_index_history, woodland_costs),
-             format = "file")
-) else {
-  message("quarto not found: formula-history.md won't be re-rendered")
-  NULL
-}
-
-# The website's component pages. Each .Rmd borrows code from its 2-calc/
-#  script to make its tables, so a page is re-rendered when its text, that
-#  script or the script's results change. Rendering needs pandoc, which comes
-#  with RStudio; without it the pages are left as they are.
-pages <- c(quarto_pages, if (rmarkdown::pandoc_available()) list(
-  tar_target(caprate_rmd, "caprate.Rmd", format = "file"),
-  tar_target(nonland_rmd, "nonland.Rmd", format = "file"),
-  tar_target(prices_rmd, "prices.Rmd", format = "file"),
-  tar_target(rotation_rmd, "rotation.Rmd", format = "file"),
-  tar_target(yields_rmd, "yields.Rmd", format = "file"),
-  tar_target(page_caprate,
-             render_page(caprate_rmd, c("caprate.md", "caprate.html"),
-                         caprate_script, calc_caprate),
              format = "file"),
   tar_target(page_nonland,
-             render_page(nonland_rmd, "nonland.md",
-                         nonland_script, calc_nonland),
+             render_quarto(nonland_qmd, "nonland.md",
+                           nonland_script, calc_nonland),
              format = "file"),
   tar_target(page_prices,
-             render_page(prices_rmd, "prices.md",
-                         prices_script, calc_prices),
+             render_quarto(prices_qmd, "prices.md",
+                           prices_script, calc_prices),
              format = "file"),
   tar_target(page_rotation,
-             render_page(rotation_rmd, "rotation.md",
-                         rot_script, calc_rot),
+             render_quarto(rotation_qmd, "rotation.md",
+                           rot_script, calc_rot),
              format = "file"),
   tar_target(page_yields,
-             render_page(yields_rmd, c("yields.md", "yields.html"),
-                         yields_script, calc_yields),
+             render_quarto(yields_qmd, "yields.md",
+                           yields_script, calc_yields),
              format = "file")
 ) else {
-  message("pandoc not found: the website pages won't be re-rendered")
+  message("quarto not found: the website pages won't be re-rendered")
   NULL
-})
+}
 
 c(downloads, inputs, odt, budgets, tidy_stage, calc, check, proj, pages)

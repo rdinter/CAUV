@@ -4,21 +4,14 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-{% comment %} Load MathJax only on the pages with equations. On the others it
-  would read "$10 to $30" as an equation and drop the dollar signs. {% endcomment %}
-{% assign math_pages = "caprate.md,formula.md,yields.md" | split: "," %}
-{% if math_pages contains page.path %}
+{% comment %} Equations are written as $$x$$ in the Markdown files, and GitHub
+  Pages turns them into \(x\) or \[x\]. Single dollar signs are left out here
+  so that MathJax doesn't read "$10 to $30" as an equation. {% endcomment %}
 <script type="text/x-mathjax-config"> MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "all" } } }); </script>
 <script type="text/x-mathjax-config">
-  MathJax.Hub.Config({
-    tex2jax: {
-      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-      processEscapes: true
-      }
-      });
+  MathJax.Hub.Config({ tex2jax: { inlineMath: [ ["\\(","\\)"] ] } });
 </script>
 <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
-{% endif %}
 {% seo %}
     <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
     <!--[if lt IE 9]>
