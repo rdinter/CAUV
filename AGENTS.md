@@ -35,6 +35,19 @@ targets::tar_outdated()   # what would rerun, without running it
 | 3 | [3-proj/](3-proj/) | Combines the components into projected CAUV values per soil type, and makes the figures. |
 | 4 | [4-presentations/](4-presentations/) | R Markdown talks and write-ups built from the outputs. |
 
+### Automatic updates
+
+[.github/workflows/update-data.yml](.github/workflows/update-data.yml) runs on GitHub's servers every Tuesday, or from the Actions tab (Update data, then Run workflow). It never merges anything.
+
+1. `automation/check-new-files.R` looks for ODT and OSU files that have to be added by hand, because their names change every year. If it finds any, the job opens an issue with a to-do list.
+2. `Rscript automated.R --download` fetches new NASS, ERS and Chicago Fed data and reruns the pipeline. If a validation fails, the job stops and GitHub emails the owner.
+3. `automation/summarize-changes.R` compares the `.csv` files with the committed ones, ignoring differences in the last digits, and puts back every file whose numbers didn't change.
+4. If any numbers did change, the job opens a pull request from an `automatic-update-` branch, with the projections before and after. If the last one is still open, it adds to that one.
+
+- The job needs the NASS key as a repository secret named `NASS_KEY`.
+- It installs the packages in `renv.lock`, except the ones for the soil maps. If a new package needs a system library, add it to the workflow's list. The R version is also set in the workflow, so change it there when `renv.lock` moves to a new one.
+- GitHub turns off scheduled jobs in public repositories after 60 days without any activity in the repository, and sends an email first. They can be turned back on in the Actions tab.
+
 ### Data sources (stage 0)
 
 | Input | Script | Source | How it updates |
