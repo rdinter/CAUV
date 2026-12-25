@@ -85,7 +85,7 @@ Most of these counties have small farms, expensive land, or both.
 
 ## Counties below their estimate
 
-Thirteen counties report less CAUV than the estimate for their soils. Twelve are within about 8%, close to the largest error in the test above. Most are in the flat northwest, where homesites are a small part of the total. The other is Wyandot, at 11% below. [One soil seems to be undervalued there](#wyandot-flat-blount-soil).
+Thirteen counties report less CAUV than the estimate for their soils. Twelve are within about 8%, close to the largest error in the test above. Most are in the flat northwest, where homesites are a small part of the total. The other is Wyandot, at 11% below. [One soil's new value may not have been used there](#wyandot-flat-blount-soil-2025).
 
 ### Meigs, Vinton and Pike
 
@@ -103,25 +103,67 @@ Earlier versions of this page showed these three far below their estimates. **Th
 
 *The history check* is in [3-proj/county_cauv_history.csv](3-proj/county_cauv_history.csv). Each new ODT table changes farmed land and woods by different amounts, so the way a county's total moves shows how much of each it has. In the nine counties with records, it came within 0.08 of the farmed share in five. In the others it was 0.13 to 0.50 too high, the most where homesites are a large part of the total.
 
-## Soil values to ask two counties about
+## Did counties use ODT's value for every soil?
 
-### Wyandot: flat Blount soil
+Auditors enter ODT's soil values into their own systems. [3-proj/3-township-check.R](3-proj/3-township-check.R) looks for soils that may have been given a different value:
 
-Wyandot's 2025 total looks as if **Blount silt loam on 0 to 2% slopes was valued at about $1,700 an acre instead of ODT's $2,710.** We haven't seen the county's records, so this is a conclusion from ODT's totals, not proof.
+1. ODT reports CAUV by taxing district, which adds up to townships ([township_cauv.csv](0-data/soils/township_cauv.csv)).
+2. When a county gets a new soil table, the script compares how much each township's CAUV per acre rose with how much ODT's tables say it should have. Homesites mostly cancel out.
+3. If one soil has the wrong value, townships with more of it are further off.
 
-ODT reports CAUV by taxing district, so we compared how much each of the 13 townships rose in the 2025 reappraisal with how much ODT's new table says it should have:
+It covers 120 reappraisals and updates in 48 counties since 2018. Five more counties mark their CAUV parcels but have too few usable townships. It flagged ten. We could compare seven of them with the auditor's own values:
 
-- Townships with little flat Blount rose about as much as expected: Sycamore, with none, rose $583 an acre against an expected $578.
-- Townships with a lot fell far short: Ridge, with 31%, rose $346 against an expected $646.
-- This one soil explains 93% of the difference between townships. It falls short by about $1,025 an acre (likely range $840 to $1,210). Blount on 2 to 4% slopes shows no shortfall, and neither did flat Blount in the 2022 update.
+| County | Year | Soil | ODT's value | Auditor's value | Estimated difference | Result |
+|---|---|---|---|---|---|---|
+| Clinton | 2023 | Xenia silt loam, 2–6%, eroded | $2,210 | $230 | −$2,243 | **Confirmed** |
+| Wyandot | 2022 | Milford silty clay loam | $2,910 | $2,290 | −$629 | **Confirmed** |
+| Crawford | 2021 | Condit-Bennington silt loams | $470 | $350 | −$158 | **Confirmed** |
+| Wyandot | 2025 | Blount silt loam, 0–2% | $2,710 | $2,710 | −$1,025 | List is right, but the totals aren't |
+| Hancock | 2022 | Glynwood silt loam, 2–6% | $1,120 | $1,120 | −$558 | List is right. Maybe a changed soil map |
+| Crawford | 2024 | Pewamo silty clay loam | $3,870 | $3,870 | −$215 | False alarm |
+| Tuscarawas | 2025 | Coshocton-Guernsey, 8–15% | $1,180 | $1,180 | +$1,698 | False alarm, probably homesites |
+| Defiance | 2023 | Hoytville clay | $3,440 | not known | −$1,318 | Worth asking |
+| Huron | 2021 | Pewamo silty clay loam | $2,240 | not known | +$203 | Weak |
+| Fulton | 2020 | Latty silty clay | $1,360 | not known | +$273 | Weak |
 
-A rate entered as $1,710 instead of $2,710 would fit best. The old value of $1,950 left in place fits less well. It covers about 32,000 acres of farmed land in CAUV, so at $1,710 the county's total would be about $32 million (7%) too low. That would leave Wyandot about 5% below its estimate, similar to its neighbors.
+**A flag is a reason to ask, not proof.** In three of the seven, the auditor did use a different value. Hancock's list has no value before 2022 for its flagged soil's main map symbol, so that land may have been mapped as another soil until then. The check also misses things:
 
-The auditor publishes its own list of rates, "2025 Historical CAUV Rates", which would settle it. Its website blocks scripts, so it has to be opened in a browser. [3-proj/3-wyandot-townships.R](3-proj/3-wyandot-townships.R) makes the comparison, and [wyandot_townships.csv](3-proj/wyandot_townships.csv) has the results.
+- It can only see soils that cover a lot of land.
+- It can't see a value that was already wrong before the update, because that cancels out.
 
-### Clinton: eroded Xenia soil
+All 120 results are in [township_check.csv](3-proj/township_check.csv). The auditors' values come from [Wyandot](https://wyandotcountyauditor.us)'s "2025 Historical CAUV Rates", [Hancock's list](https://www.co.hancock.oh.us/DocumentCenter/View/343/Soil-Values-From-2007-Through-2022-PDF), [a Crawford presentation](https://ccauditor.crawford-co.org/wp-content/uploads/2024/09/4Presentation-Crawford.pdf), and the parcel records described above.
+
+### Wyandot: flat Blount soil, 2025
+
+An earlier version of this page said that Wyandot seemed to value flat Blount soil at about $1,700 in 2025. **The auditor's list doesn't support that.** It has $2,710, the same as ODT.
+
+But the county's totals still don't add up with $2,710:
+
+- Townships with little flat Blount rose about as much as expected: Sycamore, with none, rose $583 an acre against an expected $585.
+- Townships with a lot fell far short: Ridge, with 31%, rose $346 against an expected $653.
+- Using the auditor's own list for every soil, flat Blount explains 96% of the difference between townships. It falls short by about $890 an acre (likely range $780 to $1,010).
+
+That's a little more than the $760 difference between the new value and the old one ($1,950). So one explanation is that **the new value is on the list but wasn't used for the 2025 totals.** We can't tell from here, and the auditor could. It covers about 32,000 acres of farmed land in CAUV. At the old value, the county's total would be about $24 million too low, and Wyandot would be about 7% below its estimate, similar to its neighbors. [wyandot_townships.csv](3-proj/wyandot_townships.csv) has each township.
+
+### Wyandot: Milford soil, 2022
+
+The auditor's list has $2,290 for Milford silty clay loam in 2022, where ODT has $2,910. The totals agree with the list. It covers about 10,300 acres, so the county's CAUV was about $6 million lower than with ODT's value in 2022–2024. The 2025 value matches ODT's.
+
+Six other soils with more than 200 acres differ from ODT's table by $210 to $430 in 2022 or 2025. Some are higher and some are lower.
+
+### Clinton: eroded Xenia soil, 2023
 
 Clinton's records value Xenia silt loam, eroded (map symbol XaB2) at **$230 an acre** for every use, in 2023, 2024 and 2025. ODT's 2023 table has $2,210 for that soil as cropland. $230 is the value for woods and conservation land. It covers about 7,700 acres of cropland, so the county's CAUV would be about $15 million (3%) higher with ODT's value. It looks like an entry error, but the auditor may have a reason that the records don't show.
+
+### Crawford: Condit-Bennington soil, 2021
+
+The auditor's slide has $350 in 2021 for map symbol Cr, where ODT has $470. $350 is the lowest value for cropland. It covers about 19,600 acres, so the county's CAUV was about $2 million lower than with ODT's value in 2021–2023. The 2024 value matches ODT's.
+
+The same slide gives flat Tiro soil (TrA) the values ODT has for Tiro on 2 to 6% slopes, in both years. The township totals don't show a shortfall, so that may only be a mistake on the slide.
+
+### Defiance: Hoytville clay, 2023
+
+Hoytville clay rose from $1,930 to $3,440 in ODT's 2023 table, but the totals look as if it barely changed. It covers about 5,800 acres, so the old value would make the county's total about $9 million too low. We haven't seen the county's values, so this is only inferred. The [auditor's page](https://defiance-county.com/auditor/current-agriculuture-use-value.php) links to a "CAUV Soil Types History Chart" that would show its listed value, but the link was broken in December 2026.
 
 ## What this means for using the data
 

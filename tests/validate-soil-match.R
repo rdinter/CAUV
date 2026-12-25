@@ -2,7 +2,7 @@
 # Run 1-tidy/1-tidy-soil-match.R first.
 #
 # There are four checks:
-#   1. County auditors look up their own soils in ODT's table. Three publish the
+#   1. County auditors look up their own soils in ODT's table. Six publish the
 #      values they use for each symbol on their soil map. How many are the same?
 #   2. NRCS has its own productivity index for most map units, and it's the
 #      same index ODT uses. Does it agree with the matched soil's?
@@ -28,6 +28,13 @@ cauv       <- read_rds("0-data/soils/cauv_soils.rds")
 #   Ashtabula "CAUV Soil Type Values Over the Years 2011-2026"
 #   Seneca    "2017 CAUV and woodland values"
 #   Williams  "Chart of CAUV Values by Soil Types" (2015)
+#   Wyandot   "2025 Historical CAUV Rates"
+#   Hancock   "Soil Values From 2007 Through 2022". It lists Blg1A1 twice. The
+#             second has the values of Blg1B1, so it's saved as that.
+#   Crawford  A slide in the auditor's 2024 CAUV presentation, with ten soils.
+#             That's too few to pass or fail, so it's only printed.
+# Hancock's 2016 values are all about 2 percent below ODT's table. We don't know
+#  why. Its 2019 and 2022 values match.
 auditors <- read_csv("0-data/soils/offline/county_auditor_values.csv",
                      show_col_types = FALSE)
 
@@ -46,7 +53,7 @@ auditor_check <- auditors |>
 auditor_summary <- auditor_check |>
   group_by(county, year) |>
   summarise(soils = n(), same = mean(same), .groups = "drop")
-print(auditor_summary, n = 20)
+print(auditor_summary, n = 40)
 
 cat("\nDifferences in each county's newest list:\n")
 auditor_check |>
@@ -172,7 +179,10 @@ write_csv(county_check |> mutate(across(where(is.numeric),
 
 # ---- pass-or-fail -------------------------------------------------------
 
-newest <- auditor_summary |> group_by(county) |> filter(year == max(year))
+newest <- auditor_summary |>
+  filter(soils >= 20) |>
+  group_by(county) |>
+  filter(year == max(year))
 exact  <- filter(index_check, match == "exact")
 stopifnot(min(newest$same) >= 0.9, exact$same >= 0.9,
           cropland_same$same >= 0.9)

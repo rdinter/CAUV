@@ -23,6 +23,7 @@ There are scripts which download information:
 - [0-ohio-taxation.R](0-ohio-taxation.R) - an older version of the scripts above, kept for reference. It no longer runs because ODT removed the web pages it reads.
 - [0-soil-db.R](0-soil-db.R) - query Soil Data Access (SDA) Web-Service for the soil types across Ohio. `nrcs_map_units.csv` has one row for each soil on NRCS's maps, and is what gets [matched to ODT's CAUV table](../soil-map.md).
 - [0-cauv-parcels.R](0-cauv-parcels.R) - the acres of each soil inside each county's CAUV parcels, from Ohio's [statewide parcel map](https://ohioparcels-geohio.hub.arcgis.com), split into cropped, hay and pasture, and other. Some counties don't mark their CAUV parcels, or mark only some. The results are in [cauv_parcel_soils.csv](soils/cauv_parcel_soils.csv).
+- [0-townships.R](0-townships.R) - ODT's CAUV acres and value by township since 2017, for the counties that mark their CAUV parcels ([township_cauv.csv](soils/township_cauv.csv)).
 - [0-county-soils.R](0-county-soils.R) - the CAUV that nine county auditors assign to each soil, added up from their public parcel records. [county_soil_use.csv](soils/county_soil_use.csv) has the acres and value by soil and use, and [county_cauv_parts.csv](soils/county_cauv_parts.csv) splits each county's total into soils, homesites and other land. See [What's in a County's CAUV Total](../county-cauv.md).
 - [0-soil-grid.R](0-soil-grid.R) - overlays NRCS's soil map with USDA's Cropland Data Layer, to find how many acres of each soil grow crops (`nrcs_soil_use.csv`).
 
