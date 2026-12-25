@@ -63,3 +63,33 @@ map2(expl_urls, expl_local, function(x, file_name) {
              })
   }
 })
+
+# ---- text ---------------------------------------------------------------
+
+# Save the text of each PDF, for 0-odt-values.R to read, with the pages
+#  marked the same way as in the OCR files. The PDFs before 2020 are scans
+#  with no usable text: see explainers/ocr/. This needs pdftotext (from
+#  poppler-utils), but only for a PDF that is new.
+text_dir <- folder_create("/text", explainers)
+
+save_text <- function(pdf, text) {
+  if (Sys.which("pdftotext") == "") {
+    warning("Install poppler-utils (pdftotext) to save the text of ", pdf)
+    return(invisible())
+  }
+  lines <- system2("pdftotext", c("-layout", "-enc", "UTF-8",
+                                  shQuote(pdf), "-"), stdout = TRUE)
+  # pdftotext starts each new page with a form feed, and ends with one
+  if (last(lines) == "\f") lines <- head(lines, -1)
+  page   <- cumsum(str_count(lines, "\f")) + 1
+  starts <- which(!duplicated(page))
+  lines  <- str_remove_all(lines, "\f")
+  lines[starts] <- paste0("===== PAGE ", page[starts], " =====\n",
+                          lines[starts])
+  write_lines(str_trim(lines, "right"), text)
+}
+
+expl_text <- paste0(text_dir, "/", names(expl_files), ".txt")
+to_save   <- names(expl_files) >= "2020" & file.exists(expl_local) &
+  !file.exists(expl_text)
+walk2(expl_local[to_save], expl_text[to_save], save_text)

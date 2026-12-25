@@ -132,6 +132,8 @@ These are *Printed errors*: the values for each year follow the figures first pu
 | 2022 | 25 | Printed error | Comparison of inputs: cap-rate difference 2019–2022 "(0.02)" | (0.20): 7.8% − 8.0% |
 | 2026 | 27 | Printed error | Comparison of inputs: wheat additional-cost difference 2025–2026 "$0.10" | $0.11 using the $1.62 in the same table ($0.08 using the $1.59 in Sec. D) |
 | 2026 | 19 | Typo | Exhibit E footnote on the interest rate: "To calculate the weighted average price…" | Wording copied from the crop-price section; the interest rate is not a weighted average price |
+| 2020 | 15, 17 | Printed error | 2017 sample calculations: base cap rate 0.062, giving $4,730 (Millgrove) and $2,160 (Miami) | 0.080, as in the TY2017 explainer, giving $3,660 and $1,680. 6.2% is the TY2014 rate |
+| 2026 | 23 | Printed error | 2023 sample calculation (Miami): corn price "$4.49" | $4.21, as on the page's own gross income ($669.39 for 159 bu) and in the TY2023 explainer. $4.49 is the 2026 price |
 | 2020 | 3 | Typo | "in 2019, a minimum value of $350 is used" | 2020 |
 | 2020 | 6 | Typo | Exhibit A: "for use in TY 2019 CAUV land values" | TY 2020 |
 | 2026 | 2 | Typo | "in 2025, a minimum value of $350 is used" | 2026 |
