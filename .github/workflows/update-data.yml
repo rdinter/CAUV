@@ -46,11 +46,12 @@ jobs:
 
       - uses: quarto-dev/quarto-actions/setup@v2
 
-      # pdftotext reads ODT's explainers
-      - name: Install poppler
+      # poppler reads ODT's explainers; the rest are for R packages
+      - name: Install system libraries
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq poppler-utils
+          sudo apt-get install -y -qq poppler-utils libfribidi0 libglpk40 \
+            libharfbuzz0b libuv1t64 libwebpmux3
 
       - uses: actions/cache@v6
         with:
