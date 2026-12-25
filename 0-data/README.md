@@ -6,7 +6,9 @@ There are scripts which download information:
 
 - [0-ohio-cauv.R](0-ohio-cauv.R) - downloads the CAUV values for each soil types since 2009 as well as county level averages for taxes collected related to CAUV.
 - [0-ohio-nass.R](0-ohio-nass.R) - uses the [usdarnass package](https://rdinter.github.io/usdarnass) to download official USDA statistics for prices, yields,and harvested acreage in Ohio.
-- `0-odt-*.R` - property tax datasets from the Ohio Department of Taxation (ODT). Each script downloads its files to `odt/raw/` (not committed) and, except where noted, saves a `.csv` in [odt](odt/):
+- [0-odt-explanations.R](0-odt-explanations.R) - downloads ODT's yearly explainers (PDF) to [odt/explainers](odt/explainers/) and saves their text.
+- [0-odt-values.R](0-odt-values.R) - reads the yields, prices, costs, rotation and capitalization rate ODT used each year out of the explainers, and writes [odt_values_used.csv](odt/odt_values_used.csv). Don't edit that file by hand: the script overwrites it. Where an explainer prints a figure two ways, the choice and the reason go in [odt_values_by_hand.csv](odt/odt_values_by_hand.csv).
+- The other `0-odt-*.R` scripts - property tax datasets from the Ohio Department of Taxation (ODT). Each script downloads its files to `odt/raw/` (not committed) and, except where noted, saves a `.csv` in [odt](odt/):
     - [0-odt-pd30.R](0-odt-pd30.R) - assessed value and taxes levied by county, through tax year 2018. ODT discontinued this table.
     - [0-odt-rpuabs.R](0-odt-rpuabs.R) - continues `pd30` from ODT's Abstract of the Tax Duplicate, added up from taxing districts. It has tax year 2018 on, and matches `pd30` for 2018.
     - [0-odt-pd31.R](0-odt-pd31.R) - taxable value by class of property and county.

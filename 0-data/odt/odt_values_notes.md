@@ -4,6 +4,17 @@ Errors and inconsistencies found in ODT's explainers are collected on [the errat
 
 Tax years 2021–2026 in `odt_values_used.csv` and the ODT columns of `../cap_rate/capitalization_rate.csv` come from the explainer PDFs in `explainers/`. `odt_values_sources.csv` lists every value (plus the 2020 mills and additur) with its PDF, its page (the PDF page number, not the printed one), and the text as printed there.
 
+## How the file is made
+
+`../0-odt-values.R` writes `odt_values_used.csv`. ODT prints each figure in several places: the tables of Sections A to D, the exhibits, and the sample calculations, which a later explainer repeats. The script reads all of them, lists them in `odt_values_readings.csv`, and stops if they disagree. The choices made where they do, and the few figures that can't be read, are in `odt_values_by_hand.csv`.
+
+Until December 2026 the file was typed in by hand. The script gives the same values for every year from 2009 to 2026. It corrected two earlier rows, which aren't used in any calculation:
+
+- 2006 and 2007 yields had been rounded to whole bushels. They now have one decimal, like the other years.
+- The 2007 rotation was the one for sloping soils (37% soybeans, 13% hay). It is now the one for flat soils (45% and 5%), as in 2006, 2008 and 2009.
+
+`odt_values_sources.csv` was written by hand for the same figures and for the ODT columns of `../cap_rate/capitalization_rate.csv`, which are still entered by hand. The script doesn't update it.
+
 ## Column mapping
 
 The mapping follows the 2019 and 2020 rows and their PDFs.

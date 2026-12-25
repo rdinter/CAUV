@@ -73,7 +73,7 @@ The repository uses the [`{targets}`](https://docs.ropensci.org/targets/) packag
 
 What `{targets}` adds is bookkeeping. [`_targets.R`](_targets.R) lists every script, the files it reads and the files it writes. Each piece of that list is called a *target*. After a run, `{targets}` remembers the state of every file. On the next run it compares them and reruns a script only if the script itself or one of the files it reads has changed. Everything downstream of that script reruns too, but only if the script's output actually changed. For example:
 
-- Editing `0-data/odt/odt_values_used.csv` reruns the tidy step, the organic-soil step, the validation and every calculation downstream of them, up to the projections.
+- Editing `0-data/odt/odt_values_by_hand.csv` rereads ODT's explainers. If that changes a value in `odt_values_used.csv`, it also reruns the tidy step, the organic-soil step, the validation and every calculation downstream of them, up to the projections.
 - Editing `2-calc/2-calc-prices.R` reruns the price projections and then the soil projections, and nothing else.
 - If nothing changed, nothing runs.
 
@@ -104,7 +104,7 @@ Two steps are checks rather than calculations. `validation` (`tests/validate-odt
 
 By default the pipeline uses the data already saved in the repository and does not go online. To refresh the data from NASS, ODT and ERS as well, run `Rscript automated.R --download` (or, in R, `Sys.setenv(CAUV_DOWNLOAD = "true")` and then `targets::tar_make()`). The NASS download needs an API key (below) and takes 5–10 minutes.
 
-Some inputs are updated by hand, such as ODT's official figures from each year's explainer and the list of OSU budget files. [`AGENTS.md`](AGENTS.md) lists them, along with known issues.
+Some inputs are updated by hand, such as the list of OSU budget files and ODT's capitalization rate details. [`AGENTS.md`](AGENTS.md) lists them, along with known issues.
 
 Package versions are pinned in [`renv.lock`](renv.lock); `renv::restore()` installs them. The [usdarnass package](https://github.com/rdinter/usdarnass), which downloads USDA-NASS data, can also be installed with:
 
@@ -116,7 +116,7 @@ It needs a free [NASS Quick Stats API key](https://quickstats.nass.usda.gov/api)
 
 # Organization:
 
-- [0-data/](0-data/) - one script per source (`0-ohio-cauv.R` for ODT's soil tables, `0-odt-explanations.R` for ODT's explainer PDFs, `0-ohio-nass.R` for USDA-NASS, `0-cap-rate.R` for ERS and Federal Reserve rates) and their outputs. Raw downloads go in `raw/` folders; data that cannot be downloaded lives in `offline/` folders. ODT's official formula inputs are in `odt/odt_values_used.csv`, with their sources in `odt/odt_values_sources.csv`; OSU Extension budgets are in `osu_budget/`.
+- [0-data/](0-data/) - one script per source (`0-ohio-cauv.R` for ODT's soil tables, `0-odt-explanations.R` for ODT's explainer PDFs, `0-odt-values.R` to read the figures in them, `0-ohio-nass.R` for USDA-NASS, `0-cap-rate.R` for ERS and Federal Reserve rates) and their outputs. Raw downloads go in `raw/` folders; data that cannot be downloaded lives in `offline/` folders. ODT's official formula inputs are in `odt/odt_values_used.csv`, and every page they are printed on is in `odt/odt_values_readings.csv`; OSU Extension budgets are in `osu_budget/`.
 - [1-tidy/](1-tidy/) - `1-tidy-cauv.R` joins ODT's official values with the raw data for each component (prices, yields, rotation, non-land costs, capitalization rate).
 - [2-calc/](2-calc/) - one script per component that reproduces ODT's calculation and projects it forward, with low, expected and high cases.
 - [3-proj/](3-proj/) - `3-projection.R` projects each soil's value from the component projections; `3-organic.R` infers which soils ODT values as organic. Outputs are in `future/` and `figures/`. The older `3-projection-2019.R` and `3-projection-2020.R` are kept for reference.
