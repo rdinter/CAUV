@@ -15,7 +15,7 @@
 
 library("tidyverse")
 library("httr")
-library("sf")     # sf and terra aren't in renv.lock, so install them first
+library("sf")
 library("terra")
 
 # Create a directory for the data

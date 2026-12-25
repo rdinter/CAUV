@@ -1,6 +1,5 @@
 # Map the CAUV of Ohio's cropland
-# Run 1-tidy/1-tidy-soil-match.R and 0-data/0-soil-grid.R first. The terra and sf
-#  packages are not in renv.lock, so install them first.
+# Run 1-tidy/1-tidy-soil-match.R and 0-data/0-soil-grid.R first.
 #
 # Every 30-meter square of cropland gets the CAUV of the soil under it. The map
 #  shows averages over 300-meter squares, which are about 22 acres each.

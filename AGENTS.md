@@ -53,13 +53,15 @@ targets::tar_outdated()   # what would rerun, without running it
 
 ## Setup
 
-`renv.lock` pins the package versions the pipeline was last run with (R 4.6.2, 155 packages, `usdarnass` 0.1.2 from GitHub). To install exactly those versions:
+`renv.lock` pins the package versions the pipeline was last run with (R 4.6.2, 165 packages, `usdarnass` 0.1.2 from GitHub). To install exactly those versions:
 
 ```r
 renv::restore()
 ```
 
-The project doesn't activate a separate renv library, so scripts use your normal R library. After updating packages and checking that the pipeline still runs, refresh the lockfile with `renv::snapshot(library = .libPaths(), type = "implicit")`.
+The project doesn't activate a separate renv library, so scripts use your normal R library. After updating packages and checking that the pipeline still runs, refresh the lockfile with `renv::snapshot(library = .libPaths(), type = "implicit")`. Read the diff before committing: if `usdarnass` was installed from a local folder, the snapshot replaces its GitHub source, and `renv::restore()` then fails on other computers. It also drops packages that no script loads by name.
+
+`terra` and `sf` (used for the soil maps) are in the lockfile too. On Linux they may need system libraries first (GDAL, GEOS, PROJ and udunits).
 
 Or install the packages directly:
 
@@ -69,7 +71,7 @@ install.packages(c("tidyverse", "httr", "readxl", "rvest", "zoo", "scales",
                    "ggrepel", "viridis", "lubridate", "broom", "knitr",
                    "kableExtra", "gganimate", "maps", "car", "soilDB",
                    "plyr", "gdata", "bookdown", "revealjs", "targets",
-                   "tarchetypes"))
+                   "tarchetypes", "terra", "sf"))
 ```
 
 `usdarnass` needs a NASS Quick Stats API key (free from https://quickstats.nass.usda.gov/api) in the `NASS_KEY` environment variable. Put it in `~/.Renviron` as `NASS_KEY='...'`, and never commit it. Avoid `usdarnass::nass_set_key(key, overwrite = TRUE)`: when `~/.Renviron` exists but has no `NASS_KEY` line, it overwrites the whole file.

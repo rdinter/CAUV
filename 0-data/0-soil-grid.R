@@ -14,7 +14,7 @@
 library("tidyverse")
 library("httr")
 library("soilDB")
-library("terra")  # not in renv.lock, so install it first
+library("terra")
 
 # Create a directory for the data
 local_dir <- "0-data/soils"
