@@ -6,8 +6,8 @@
 #      values they use for each symbol on their soil map. How many are the same?
 #   2. NRCS has its own productivity index for most map units, and it's the
 #      same index ODT uses. Does it agree with the matched soil's?
-#   3. Fourteen auditors publish the value and acres of every soil line on every CAUV
-#      parcel (0-data/0-county-soils.R). On how many acres is it the same?
+#   3. Twenty-four auditors publish the value and acres of every soil line on
+#      every CAUV parcel (0-data/0-county-soils.R). On how many acres is it the same?
 #   4. ODT reports the CAUV and acres of enrolled farmland for every county. Is the
 #      average value close to what the matched soils give?
 #

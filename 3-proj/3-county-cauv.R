@@ -3,9 +3,10 @@
 #  1-tidy/1-tidy-soil-match.R first.
 #
 # ODT reports the total CAUV of every county (pd32), but the total includes
-#  homesites, which are valued at market price. Fifteen counties publish records that
-#  separate the two (0-data/0-county-soils.R). This script estimates the value of
-#  the soils alone in the other 73, and tests the estimate on those 15.
+#  homesites, which are valued at market price. Twenty-five counties publish
+#  records that separate the two (0-data/0-county-soils.R). This script
+#  estimates the value of the soils alone in the other 63, and tests the
+#  estimate on those 25.
 #
 # It writes 3-proj/county_cauv.csv, with one row for each county, and
 #  3-proj/county_cauv_history.csv, a second look at how much land is farmed.
@@ -35,7 +36,7 @@ enrolled <- pd32 |>
 
 # ---- recorded -----------------------------------------------------------
 
-# What the 15 counties' records say: the share of enrolled land that's farmed,
+# What the 25 counties' records say: the share of enrolled land that's farmed,
 #  and the value of the soils per enrolled acre
 recorded <- county_parts |>
   filter(!use %in% c("homesite", "other land")) |>
