@@ -55,7 +55,7 @@ $$
 {GOI}_{s,c,t} = {Price}_{c,Ohio,t} \times \left( \frac{ {Yield}_{c,Ohio,t} }{ {Yield}_{c,Ohio,1984} } \times {Yield}_{c,s,1984} \right)
 $$
 
-where $Yield_{c,Ohio,t}$ is an Olympic average for state-wide yields in Ohio and $Price_{c,Ohio,t}$ is a weighted Olympic average for state-wide prices in Ohio. Prior to 2015, both yield and price were lagged two years in its calculation. Since 2015, yields and prices have a one year lag. The prices are based on 7-year Olympic averages while yields are based on a 10-year average. The $Yield_{c,Ohio,1984}$ variable is a state-wide adjustment for the yields of each crop (corn, soybeans, and wheat) in 1984 to account for yield increases. And the $Yield_{c,s,1984}$ is the yield for each soil type ($s$) for each crop in 1984 to account for differences in soil productivity.
+where $Yield_{c,Ohio,t}$ is a 10-year average of state-wide yields in Ohio and $Price_{c,Ohio,t}$ is a weighted Olympic average for state-wide prices in Ohio. Prior to 2015, both yield and price were lagged two years in its calculation. Since 2015, yields and prices have a one year lag. The prices are based on 7-year Olympic averages while yields are based on a 10-year average. The $Yield_{c,Ohio,1984}$ variable is a state-wide adjustment for the yields of each crop (corn, soybeans, and wheat) in 1984 to account for yield increases. And the $Yield_{c,s,1984}$ is the yield for each soil type ($s$) for each crop in 1984 to account for differences in soil productivity.
 
 Each soil type has an expected yield for each year, which will impact the expected revenues but is also an important note for the cost section as costs rise with yields.
 
@@ -69,7 +69,7 @@ USDA will periodically make revisions to their official values, so it is necessa
 
 Each soil type has a corresponding base yield of production for each crop from 1984 -- which is the most recent comprehensive soil survey for the state of Ohio and separate from the base yield of non-land costs. Prior to 2006, ODT did not adjust for yield trends and calculated gross operating income for each soil type via their 1984 yields thus suppressing estimated revenues.
 
-ODT began adjusting for yield trends in 2006 through the current method of taking the 7-year average of state-wide yields (irrespective of soil type), dividing by the state-wide yields for each crop in 1984, then multiplying this value based on the 1984 crop yield for the particular soil type evaluated. Prior to 2014, the 7-year calculation involved a 2 year lag. In 2015 and beyond, there is only a one year lag. In contrast to most of the other calculated values, the yields are not Olympic averaged.
+ODT began adjusting for yield trends in 2006 through the current method of taking the 10-year average of state-wide yields (irrespective of soil type), dividing by the state-wide yields for each crop in 1984, then multiplying this value based on the 1984 crop yield for the particular soil type evaluated. Prior to 2014, the 10-year calculation involved a 2 year lag. In 2015 and beyond, there is only a one year lag. In contrast to most of the other calculated values, the yields are not Olympic averaged.
 
 
 # [Capitalization Rate](caprate)
