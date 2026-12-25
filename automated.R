@@ -38,9 +38,9 @@
 #  4. Project each soil's value for the next three tax years, with low,
 #     expected and high cases, and draw the figure (3-proj/3-projection.R).
 #  5. Re-render the website pages whose tables changed (nonland.md, prices.md,
-#     rotation.md, yields.md, caprate.md). This needs pandoc, which comes with
-#     RStudio; without it this step is skipped. The projections section of
-#     README.md is updated too (3-proj/3-readme.R).
+#     rotation.md, yields.md, caprate.md, formula-history.md). This needs
+#     Quarto, which comes with RStudio; without it this step is skipped. The
+#     projections section of README.md is updated too (3-proj/3-readme.R).
 #
 # ---- Useful commands (in R, from the repository root) ----
 #
@@ -55,7 +55,8 @@
 #
 # ---- Inputs updated by hand (see AGENTS.md) ----
 #
-# - 0-data/odt/odt_values_used.csv: ODT's figures from each explainer PDF
+# - 0-data/odt/odt_values_by_hand.csv: only for the figures an explainer
+#   prints two ways. 0-data/0-odt-values.R reads the rest from the PDFs.
 # - 0-data/cap_rate/capitalization_rate.csv: the ODT columns
 # - budget_files in 0-data/0-osu-budgets.R: each new year's OSU budget file
 #   names; and 0-data/osu_budget/osu_budgets - odt adjustments.csv

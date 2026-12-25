@@ -1,0 +1,157 @@
+# Check for new data once a week. The job downloads the data, reruns the
+#  pipeline and, if any numbers changed, opens a pull request to review.
+#  It never merges anything. If ODT or OSU has posted a file that has to be
+#  added by hand, it opens an issue instead. AGENTS.md has more details.
+#
+# It needs a NASS key, saved on GitHub as a repository secret named NASS_KEY
+#  (Settings > Secrets and variables > Actions).
+#
+# To run it at another time: the Actions tab > Update data > Run workflow.
+
+name: Update data
+
+on:
+  schedule:
+    - cron: "37 9 * * 2" # Tuesdays at 9:37 UTC (4:37 or 5:37 am in Ohio)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+# Never two runs at once
+concurrency: update-data
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # ---- setup ----
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.2" # as in renv.lock
+          use-public-rspm: true
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      # poppler reads ODT's explainers; the rest are for R packages
+      #  (renv prints the list when one is missing)
+      - name: Install system libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils cmake \
+            libcurl4-openssl-dev libfontconfig1-dev libfreetype6-dev \
+            libfribidi-dev libglpk-dev libharfbuzz-dev libjpeg-dev \
+            libpng-dev libtiff-dev libuv1-dev libwebp-dev libx11-dev
+
+      - uses: actions/cache@v6
+        with:
+          path: ${{ env.R_LIBS_USER }}
+          key: r-4.6.2-${{ hashFiles('renv.lock') }}
+
+      # The versions in renv.lock, without the packages for the soil maps,
+      #  which the pipeline doesn't use
+      - name: Install R packages
+        shell: Rscript {0}
+        run: |
+          if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv")
+          options(renv.consent = TRUE)
+          renv::restore(library = .libPaths()[1], repos = getOption("repos"),
+                        exclude = c("sf", "soilDB", "terra"), prompt = FALSE)
+        env:
+          GITHUB_PAT: ${{ github.token }}
+
+      # ---- files to add by hand ----
+
+      - name: Look for files to add by hand
+        run: Rscript automation/check-new-files.R "$RUNNER_TEMP/new-files.md"
+
+      # One issue at a time. If the list is the same as in the latest issue,
+      #  even a closed one, do nothing.
+      - name: Open an issue if there are any
+        run: |
+          list="$RUNNER_TEMP/new-files.md"
+          title="New files to add by hand"
+          [ -f "$list" ] || exit 0
+          latest=$(gh issue list --app github-actions --state all --limit 100 \
+            --json number,state,title,body |
+            jq --arg title "$title" '[.[] | select(.title == $title)][0]')
+          body=$(jq -r '.body // ""' <<< "$latest" | tr -d '\r')
+          number=$(jq -r '.number // ""' <<< "$latest")
+          state=$(jq -r '.state // ""' <<< "$latest")
+          if [ "$body" = "$(cat "$list")" ]; then
+            echo "Issue #$number already has this list."
+          elif [ "$state" = "OPEN" ]; then
+            gh issue edit "$number" --body-file "$list"
+            gh issue comment "$number" --body "The list above has changed."
+          else
+            gh issue create --title "$title" --body-file "$list"
+          fi
+
+      # ---- update ----
+
+      # If the last update hasn't been merged yet, add to it. Where it
+      #  conflicts with main, main wins: the pipeline makes the rest again.
+      - name: Start from an open update, if there is one
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          branch=$(gh pr list --state open --app github-actions --limit 100 \
+            --json headRefName,isCrossRepository --jq '[.[]
+              | select(.isCrossRepository | not) | .headRefName
+              | select(startswith("automatic-update-"))][0] // ""')
+          if [ -n "$branch" ]; then
+            git switch "$branch"
+            git merge --no-edit -X theirs origin/main
+          fi
+          echo "BRANCH=$branch" >> "$GITHUB_ENV"
+
+      - name: Download the data and run the pipeline
+        run: |
+          if [ -z "$NASS_KEY" ]; then
+            echo "::error::Add the NASS key as a repository secret, NASS_KEY"
+            exit 1
+          fi
+          Rscript automated.R --download
+        env:
+          NASS_KEY: ${{ secrets.NASS_KEY }}
+
+      - name: See what changed
+        run: |
+          git status --short
+          Rscript automation/summarize-changes.R origin/main \
+            "$RUNNER_TEMP/summary.md"
+
+      - name: Open or update the pull request
+        run: |
+          summary="$RUNNER_TEMP/summary.md"
+          if [ -f "$summary" ]; then
+            if [ -z "$BRANCH" ]; then
+              new="automatic-update-$(date +%F)-$GITHUB_RUN_NUMBER"
+              git switch -c "$new"
+            fi
+            git commit --all --message "Update the data and projections"
+          fi
+          if [ -n "$BRANCH" ]; then
+            git push origin "$BRANCH"
+            if [ -f "$summary" ]; then
+              gh pr edit "$BRANCH" --body-file "$summary"
+            fi
+          elif [ -f "$summary" ]; then
+            git push origin "$new"
+            gh pr create --base main --head "$new" --body-file "$summary" \
+              --title "Update the data and projections, $(date +%F)"
+          else
+            echo "Nothing to update."
+          fi

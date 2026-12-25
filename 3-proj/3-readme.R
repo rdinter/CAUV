@@ -23,6 +23,10 @@ inputs_file <- paste0("3-proj/future/projections_inputs_", first, "-", last,
 soils_file  <- paste0("3-proj/future/projections_", first, "-", last, ".csv")
 inputs      <- read_csv(inputs_file, show_col_types = F)
 
+# Dollar amounts with the $ escaped, so Markdown doesn't read "$10 to $30" as
+#  an equation
+dollars <- function(x) paste0("\\", scales::dollar(x, accuracy = 1))
+
 # ---- table --------------------------------------------------------------
 
 # The latest year ODT has published, then the projected years
@@ -30,11 +34,11 @@ published <- summary |>
   filter(scenario == "published") |>
   slice_max(year, n = 1) |>
   mutate(row = paste0("| ", year, " (published) | | ",
-                      scales::dollar(val, accuracy = 1), " | |"))
+                      dollars(val), " | |"))
 
 projected <- summary |>
   filter(scenario != "published") |>
-  mutate(val = scales::dollar(val, accuracy = 1)) |>
+  mutate(val = dollars(val)) |>
   pivot_wider(names_from = scenario, values_from = val) |>
   arrange(year) |>
   mutate(row = paste0("| ", year, " | ", low, " | ", expected, " | ",
@@ -77,7 +81,7 @@ section <- c(
   projected$row,
   "",
   paste0("These averages include soils at the minimum value of ",
-         scales::dollar(cauv_minimum(last)), " an acre: ", min_published,
+         dollars(cauv_minimum(last)), " an acre: ", min_published,
          " of soil types in ", published$year, ", and in the expected ",
          "scenario ", paste0(min_expected, " in ", years, collapse = ", "),
          ". The more soils reach the minimum, the less the average says ",

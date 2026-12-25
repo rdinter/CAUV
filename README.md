@@ -12,12 +12,12 @@ Based on data through tax year 2026. Simple average of cropland values across Oh
 
 | Tax year | Low | Expected | High |
 |---------:|----:|---------:|-----:|
-| 2026 (published) | | $1,354 | |
-| 2027 | $982 | $1,171 | $1,859 |
-| 2028 | $787 | $973 | $1,598 |
-| 2029 | $587 | $686 | $1,194 |
+| 2026 (published) | | \$1,354 | |
+| 2027 | \$982 | \$1,171 | \$1,859 |
+| 2028 | \$787 | \$973 | \$1,598 |
+| 2029 | \$587 | \$686 | \$1,194 |
 
-These averages include soils at the minimum value of $350 an acre: 30% of soil types in 2026, and in the expected scenario 33% in 2027, 39% in 2028, 56% in 2029. The more soils reach the minimum, the less the average says about the better soils.
+These averages include soils at the minimum value of \$350 an acre: 30% of soil types in 2026, and in the expected scenario 33% in 2027, 39% in 2028, 56% in 2029. The more soils reach the minimum, the less the average says about the better soils.
 
 The capitalization rate goes from 8.6% in 2026 to 9.2% in 2029 in the expected scenario.
 
@@ -32,7 +32,7 @@ Notes on the 2027–2029 projections, made in December 2026:
 - **Expected scenario:** values keep falling from their 2024 peak. Non-land costs rise as the high-cost 2022-2026 OSU budgets replace earlier years in the seven-year averages, prices fall as strong years such as 2022 drop out, and the capitalization rate rises.
 - **Low and high scenarios:** these show a range, not the limits of what could happen. For prices and non-land costs, each scenario changes only the newest unknown year in the average and leaves any other unknown year at its expected value. The cap-rate scenarios shift the unknown interest rates, equity returns and tax rates by fixed amounts. Yields and crop rotation have no low or high case. The uncertainty is therefore wider than the table shows, especially for 2028 and 2029.
 - **Why the range is lopsided:** the high case is much further from the expected case than the low case is. That comes from the averaging; it isn't a forecast that values are more likely to come in high. The expected case repeats 2025 prices for 2026, and those are already near the bottom of the seven-year window. The formula drops the lowest year, so an even lower 2026 price would barely change the average, while a high one would raise it. Non-land costs work in a similar way, because recent budgets are near the top of their window. See [3-proj/3-projection.R](3-proj/3-projection.R).
-- **OSU budgets:** budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by $9, $41 and $50 for 2027–2029.
+- **OSU budgets:** budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by \$9, \$41 and \$50 for 2027–2029.
 - **Other inputs:** the expected scenario holds crop prices at their 2025 level, the latest full year. Later budgets, interest rates, equity returns and property tax rates also stay at their latest values. Yields and harvested acres for years with no data yet follow their 30-year trends. The projections will move as new data come out, and prices matter most.
 
 [![](3-proj/figures/cauv_expected_projections_currently.png)](3-proj/figures/cauv_expected_projections_currently.png)
@@ -59,6 +59,8 @@ The [soil map page](soil-map) matches ODT's values to the soils on NRCS's maps, 
 
 ODT's yearly explainers contain a number of typos, miscalculations and unannounced changes. They are documented on the [errata page](errata). Errors in ODT's county property tax tables have [their own page](errata-tax-data).
 
+The [formula history](formula-history) lists how ODT's method has changed since 2006, with the source of each change.
+
 # Running the pipeline
 
 The whole calculation, from raw data to projected values, runs with one command. Open `CAUV.Rproj` in RStudio (or set R's working directory to the repository root) and run:
@@ -75,11 +77,15 @@ The repository uses the [`{targets}`](https://docs.ropensci.org/targets/) packag
 
 What `{targets}` adds is bookkeeping. [`_targets.R`](_targets.R) lists every script, the files it reads and the files it writes. Each piece of that list is called a *target*. After a run, `{targets}` remembers the state of every file. On the next run it compares them and reruns a script only if the script itself or one of the files it reads has changed. Everything downstream of that script reruns too, but only if the script's output actually changed. For example:
 
-- Editing `0-data/odt/odt_values_used.csv` reruns the tidy step, the organic-soil step, the validation and every calculation downstream of them, up to the projections.
+- Editing `0-data/odt/odt_values_by_hand.csv` rereads ODT's explainers. If that changes a value in `odt_values_used.csv`, it also reruns the tidy step, the organic-soil step, the validation and every calculation downstream of them, up to the projections.
 - Editing `2-calc/2-calc-prices.R` reruns the price projections and then the soil projections, and nothing else.
 - If nothing changed, nothing runs.
 
-The pipeline also re-renders the website pages for each component (`nonland.md`, `prices.md`, `rotation.md`, `yields.md` and `caprate.md`) when their numbers change. To change the text of a page, edit its `.Rmd` file, not the `.md`. This step needs [pandoc](https://pandoc.org), which comes with RStudio, and is skipped if pandoc isn't found. The projections section at the top of this README (heading, table and file links) is filled in the same way, by [`3-proj/3-readme.R`](3-proj/3-readme.R).
+The pipeline also re-renders the website pages for each component (`nonland.md`, `prices.md`, `rotation.md`, `yields.md` and `caprate.md`) when their numbers change. To change the text of a page, edit its `.qmd` file, not the `.md`. The formula history page works the same way, from [`formula-history.qmd`](formula-history.qmd). This step needs [Quarto](https://quarto.org), which comes with RStudio, and is skipped if Quarto isn't found. The projections section at the top of this README (heading, table and file links) is filled in the same way, by [`3-proj/3-readme.R`](3-proj/3-readme.R).
+
+## Automatic updates
+
+Once a week, a job on GitHub downloads new data and reruns the pipeline. If any numbers change, it opens a pull request that shows the projections before and after, and nothing changes until somebody reviews and merges it. A few files have to be added by hand, because ODT and OSU change their names every year. When one of those comes out, the job opens an issue to say so. The job is defined in [`.github/workflows/update-data.yml`](.github/workflows/update-data.yml).
 
 ## Everyday commands
 
@@ -106,7 +112,7 @@ Two steps are checks rather than calculations. `validation` (`tests/validate-odt
 
 By default the pipeline uses the data already saved in the repository and does not go online. To refresh the data from NASS, ODT and ERS as well, run `Rscript automated.R --download` (or, in R, `Sys.setenv(CAUV_DOWNLOAD = "true")` and then `targets::tar_make()`). The NASS download needs an API key (below) and takes 5–10 minutes.
 
-Some inputs are updated by hand, such as ODT's official figures from each year's explainer and the list of OSU budget files. [`AGENTS.md`](AGENTS.md) lists them, along with known issues.
+Some inputs are updated by hand, such as the list of OSU budget files and ODT's capitalization rate details. [`AGENTS.md`](AGENTS.md) lists them, along with known issues.
 
 Package versions are pinned in [`renv.lock`](renv.lock); `renv::restore()` installs them. The [usdarnass package](https://github.com/rdinter/usdarnass), which downloads USDA-NASS data, can also be installed with:
 
@@ -118,7 +124,7 @@ It needs a free [NASS Quick Stats API key](https://quickstats.nass.usda.gov/api)
 
 # Organization:
 
-- [0-data/](0-data/) - one script per source (`0-ohio-cauv.R` for ODT's soil tables, `0-odt-explanations.R` for ODT's explainer PDFs, `0-ohio-nass.R` for USDA-NASS, `0-cap-rate.R` for ERS and Federal Reserve rates) and their outputs. Raw downloads go in `raw/` folders; data that cannot be downloaded lives in `offline/` folders. ODT's official formula inputs are in `odt/odt_values_used.csv`, with their sources in `odt/odt_values_sources.csv`; OSU Extension budgets are in `osu_budget/`.
+- [0-data/](0-data/) - one script per source (`0-ohio-cauv.R` for ODT's soil tables, `0-odt-explanations.R` for ODT's explainer PDFs, `0-odt-values.R` to read the figures in them, `0-ohio-nass.R` for USDA-NASS, `0-cap-rate.R` for ERS and Federal Reserve rates) and their outputs. Raw downloads go in `raw/` folders; data that cannot be downloaded lives in `offline/` folders. ODT's official formula inputs are in `odt/odt_values_used.csv`, and every page they are printed on is in `odt/odt_values_readings.csv`; OSU Extension budgets are in `osu_budget/`.
 - [1-tidy/](1-tidy/) - `1-tidy-cauv.R` joins ODT's official values with the raw data for each component (prices, yields, rotation, non-land costs, capitalization rate).
 - [2-calc/](2-calc/) - one script per component that reproduces ODT's calculation and projects it forward, with low, expected and high cases.
 - [3-proj/](3-proj/) - `3-projection.R` projects each soil's value from the component projections; `3-organic.R` infers which soils ODT values as organic. Outputs are in `future/` and `figures/`. The older `3-projection-2019.R` and `3-projection-2020.R` are kept for reference.

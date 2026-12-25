@@ -1,26 +1,11 @@
-Rotations
-================
-
-<!-- rotation.md is generated from rotation.Rmd. Please edit rotation.Rmd for corrections file -->
-
 # Rotation
 
-The rotation between corn, soybeans, and wheat come from official USDA
-data which are automatically downloaded with the
-[0-data/0-ohio-nass.R](0-data/0-ohio-nass.R) script. These data
-technically come from [Crop Production
-Reports](https://usda.mannlib.cornell.edu/MannUsda/viewDocumentInfo.do?documentID=1046).
-Typically there is an August, September, October, and November forecast.
-Then [finalized
-values](https://usda.mannlib.cornell.edu/MannUsda/viewDocumentInfo.do?documentID=1047)
-occur in January of the following year. The USDA Quick Stats API will
-incorrectly place the most recent forecast value for the current year in
-the “YEAR” reference period. This needs to be accounted for when looking
-at projections.
 
-Rotation is one of the components which does not use Olympic averaging,
-which makes projecting the component forward more sensitive to new
-values.
+<!-- rotation.md is generated from rotation.qmd. Please edit rotation.qmd for corrections -->
+
+The rotation between corn, soybeans, and wheat come from official USDA data which are automatically downloaded with the [0-data/0-ohio-nass.R](0-data/0-ohio-nass.R) script. These data technically come from [Crop Production Reports](https://usda.mannlib.cornell.edu/MannUsda/viewDocumentInfo.do?documentID=1046). Typically there is an August, September, October, and November forecast. Then [finalized values](https://usda.mannlib.cornell.edu/MannUsda/viewDocumentInfo.do?documentID=1047) occur in January of the following year. The USDA Quick Stats API will incorrectly place the most recent forecast value for the current year in the “YEAR” reference period. This needs to be accounted for when looking at projections.
+
+Rotation is one of the components which does not use Olympic averaging, which makes projecting the component forward more sensitive to new values.
 
 | Tax Year | Rotation                |
 |---------:|:------------------------|
@@ -45,16 +30,9 @@ values.
 
 ## Current Projections
 
-The rotation values are based on the harvested acreage of each crop from
-USDA. USDA provides updates for each of the crops in the Summer time
-until they denote their official estimates in January or February of the
-following year. In projecting forward, the missing years of harvested
-acreage are replaced with the 30-year trend for the crop in question, as
-is done for yields. There is no “high” or “low” value in projections for
-rotations.
+The rotation values are based on the harvested acreage of each crop from USDA. USDA provides updates for each of the crops in the Summer time until they denote their official estimates in January or February of the following year. In projecting forward, the missing years of harvested acreage are replaced with the 30-year trend for the crop in question, as is done for yields. There is no “high” or “low” value in projections for rotations.
 
-Our current expectations for the rotation of corn, soybeans, and wheat
-in the CAUV formula, using ODT’s figures through tax year 2026.
+Our current expectations for the rotation of corn, soybeans, and wheat in the CAUV formula, using ODT’s figures through tax year 2026.
 
 ### Corn
 

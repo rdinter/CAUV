@@ -8,7 +8,7 @@ An open-source reproduction of the calculation behind Ohio's **Current Agricultu
 
 In short, a soil's CAUV is the expected net return from a corn–soybean–wheat rotation on an acre of that soil, divided by a capitalization rate. The repository uses the 2017 formula (after the CAUV reform). See [formula.md](formula.md) and the component pages: [rotation](rotation.md), [yields](yields.md), [prices](prices.md), [non-land costs](nonland.md), [capitalization rate](caprate.md).
 
-The root `.md`/`.Rmd` files, together with `_config.yml`, `_layouts/` and `_includes/`, make up a GitHub Pages site.
+The root `.md` and `.qmd` files, together with `_config.yml`, `_layouts/` and `_includes/`, make up a GitHub Pages site.
 
 ## Pipeline
 
@@ -24,7 +24,7 @@ targets::tar_outdated()   # what would rerun, without running it
 - Files are compared by content, so a timestamp-only change (`touch`) reruns nothing.
 - The download scripts (stage 0) call NASS, ODT and ERS, so they are left out unless you opt in with `Rscript automated.R --download` or `Sys.setenv(CAUV_DOWNLOAD = "true")`. With downloads on, they run on every `tar_make()`.
 - `tests/validate-odt.R` must pass before the projection runs.
-- The `page_*` targets re-render the component pages (`nonland.md`, `prices.md`, `rotation.md`, `yields.md`, `caprate.md`) when the page's `.Rmd`, its `2-calc/` script or that script's outputs change. Edit the `.Rmd`, never the `.md`. They need pandoc and are left out if it isn't found. The `readme` target (`3-proj/3-readme.R`) fills in the projections section of `README.md` (heading, table, cap rates and file links). The dated notes below that section are typed by hand, so rewrite them when the projections change.
+- The `page_*` targets re-render the component pages (`nonland.md`, `prices.md`, `rotation.md`, `yields.md`, `caprate.md`) when the page's `.qmd`, its `2-calc/` script or that script's outputs change. `page_history` does the same for `formula-history.md`. Edit the `.qmd`, never the `.md`. They need [Quarto](https://quarto.org) (on the PATH, or its location in `QUARTO_PATH`) and are left out without it. The `readme` target (`3-proj/3-readme.R`) fills in the projections section of `README.md` (heading, table, cap rates and file links). The dated notes below that section are typed by hand, so rewrite them when the projections change.
 - The `{targets}` store and the stage logs are in `_targets/` (ignored by git; logs in `_targets/user/logs/`).
 
 | Stage | Folder | What it does |
@@ -35,13 +35,26 @@ targets::tar_outdated()   # what would rerun, without running it
 | 3 | [3-proj/](3-proj/) | Combines the components into projected CAUV values per soil type, and makes the figures. |
 | 4 | [4-presentations/](4-presentations/) | R Markdown talks and write-ups built from the outputs. |
 
+### Automatic updates
+
+[.github/workflows/update-data.yml](.github/workflows/update-data.yml) runs on GitHub's servers every Tuesday, or from the Actions tab (Update data, then Run workflow). It never merges anything.
+
+1. `automation/check-new-files.R` looks for ODT and OSU files that have to be added by hand, because their names change every year. If it finds any, the job opens an issue with a to-do list.
+2. `Rscript automated.R --download` fetches new NASS, ERS and Chicago Fed data and reruns the pipeline. If a validation fails, the job stops and GitHub emails the owner.
+3. `automation/summarize-changes.R` compares the `.csv` files with the committed ones, ignoring differences in the last digits, and puts back every file whose numbers didn't change.
+4. If any numbers did change, the job opens a pull request from an `automatic-update-` branch, with the projections before and after. If the last one is still open, it adds to that one.
+
+- The job needs the NASS key as a repository secret named `NASS_KEY`.
+- It installs the packages in `renv.lock`, except the ones for the soil maps. If a new package needs a system library, add it to the workflow's list. The R version is also set in the workflow, so change it there when `renv.lock` moves to a new one.
+- GitHub turns off scheduled jobs in public repositories after 60 days without any activity in the repository, and sends an email first. They can be turned back on in the Actions tab.
+
 ### Data sources (stage 0)
 
 | Input | Script | Source | How it updates |
 |---|---|---|---|
 | Prices, yields, acreage, sales | `0-ohio-nass.R` | USDA NASS Quick Stats API, through `usdarnass` | Automatic |
 | CAUV value per soil type | `0-ohio-cauv.R` | ODT soil tables (Excel), one per tax year | Semi-automatic: each file's URL is listed in the script |
-| Official values ODT used | `0-data/odt/odt_values_used.csv` | ODT "Explanation of YYYY calculations" PDFs in `0-data/odt/explainers/` | Manual. Page-level sources for 2021 on are in `odt_values_sources.csv`, and conventions and caveats in `odt_values_notes.md` |
+| Official values ODT used | `0-data/odt/odt_values_used.csv` | ODT "Explanation of YYYY calculations" PDFs in `0-data/odt/explainers/` | `0-data/0-odt-values.R` reads them from the PDFs' text and compares every place each figure is printed (`odt_values_readings.csv`). It stops if they disagree; settle that in `odt_values_by_hand.csv`, with the reason. Don't edit `odt_values_used.csv`: the script overwrites it. Conventions and caveats are in `odt_values_notes.md` |
 | Property tax tables | `0-odt-pd30.R`, `-rpuabs`, `-pd31`, `-pd32`, `-pr6`, `-td1`, `-dte27`, `-dte93` | ODT tax data series (Excel), one file per year | Automatic. Not part of `automated.R`. Shared steps are in `0-odt-functions.R` |
 | Capitalization rate | `0-cap-rate.R` and `0-data/cap_rate/capitalization_rate.csv` | ERS farm income and wealth statistics (scraped), Fed loan rates, ODT explainers | Partly automatic |
 | Non-land costs | `0-data/osu_budget/osu_budgets - R.csv` | OSU Extension crop budgets (Excel) | `0-data/0-osu-budgets.R` (add each year's final file names). See `0-data/osu_budget/README.md` |
@@ -87,7 +100,7 @@ Quick Stats sits behind a gateway that blocks bursts of requests with HTTP 403, 
 2. **Projection years (fixed).** `R/cauv-years.R` sets the projected tax years: the three after the latest ODT tax year in `odt_values_used.csv`, or the `CAUV_PROJ_YEARS` environment variable. The `2-calc/` scripts project through the last of them, and `3-proj/3-projection.R` builds the soil projections. The older `3-projection-2019.R`/`3-projection-2020.R` and the unadjusted 2017–2019 values in `0-ohio-cauv.R` are kept for reference.
 3. **OSU budgets need one hand step a year.** `0-data/0-osu-budgets.R` downloads and reads every OSU budget from 2003 on and writes `osu_budgets - R.csv`, but OSU's file names change every year, so each year's names must be added to `budget_files`. Use OSU's **final** budget (usually May), not the fall first estimate or the spring updates: ODT uses the final one. List the first estimate and spring updates in `estimate_files` instead; they go to `osu_budgets - estimates.csv`, and `2-calc-nonland.R` uses the newest one for a budget year with no final yet. Check the new year against the next ODT explainer's Exhibit D, and put any value ODT took from elsewhere in `0-data/osu_budget/osu_budgets - odt adjustments.csv`, with its source.
 4. **Cap-rate years are offset.** ODT's tax year does not line up with the year of the source data. For example, the tax-year-2019 rollbacks come from ODT's 2018 values. See the notes at the top of `0-cap-rate.R` and [caprate.md](caprate.md).
-5. **The formula has changed in small ways since 2017.** The core cropland formula is unchanged through 2026. Since 2022 the tax additur is no longer rounded to 1.6%, and the 2026 sample calculation uses unrounded prices and a $1.59 wheat add-on cost that the published soil values do not (they use the rounded prices and $1.62). Woodland conversion costs and the treatment of permanent pasture also changed in 2024–2026. See `0-data/odt/odt_values_notes.md`, and check each new explainer.
+5. **The formula has changed in small ways since 2017.** The core cropland formula is unchanged through 2026. Since 2022 the tax additur is no longer rounded to 1.6%, and the 2026 sample calculation uses unrounded prices and a $1.59 wheat add-on cost that the published soil values do not (they use the rounded prices and $1.62). Woodland conversion costs and the treatment of permanent pasture also changed in 2024–2026. See `0-data/odt/odt_values_notes.md`, and check each new explainer. [formula-history.qmd](formula-history.qmd) lists every change since 2006 by tax year: add any new one there, with its page.
 6. **Organic soil flags (fixed).** ODT doesn't publish which soils it values as organic (50% corn, 50% soybeans). `3-proj/3-organic.R` infers the list from ODT's published values for 2010–2016 and 2020–2026, and finds 128 organic soils. The old flags came from 2017–2018 alone; they included 24 mineral soils (such as Fox and Xenia) and missed 17 flooded or pothole phases. Rerun `3-organic.R` when a new tax year is added.
 7. **Large outputs are committed.** The repository is about 230 MB, mostly generated `.csv`/`.rds` files, Excel files, PDFs and rendered HTML. Every rerun adds to the history.
 8. **The 2022 Census of Agriculture added new breakdowns.** Owned and rented acres now come with an all-farm total and a female-principal-producer breakdown. `0-ohio-nass.R` keeps the part-owner series used in earlier years. Other Census items may need the same kind of filter.
@@ -119,11 +132,11 @@ The latest published tax year is 2026, so the next projections cover 2027–2029
 
 1. **Environment (done).** All packages are installed, and the versions are pinned in `renv.lock`.
 2. **Data sources.** ODT links fixed, the 2024–2026 soil values and explainers downloaded, and NASS data refreshed through 2026 (done).
-3. **ODT official figures.** Extract tax years 2021–2026 from the explainer PDFs into `odt_values_used.csv` and `capitalization_rate.csv` (done).
+3. **ODT official figures.** `0-data/0-odt-values.R` reads `odt_values_used.csv` from the explainer PDFs. The ODT columns of `capitalization_rate.csv` are still entered by hand (done through 2026).
 4. **Validation (done).** `tests/validate-odt.R` applies the formula in `R/cauv-formula.R` to ODT's official inputs and compares the result with ODT's published soil values. Every published cropland value from 2010 to 2026 matches exactly. The script fails if any year drops below 99%. Rerun it after changing the formula code or `odt_values_used.csv`.
 5. **Year as an input (done).** One projection script and a shared horizon (`R/cauv-years.R`) replace the per-year scripts. The pipeline now runs with `{targets}` (`_targets.R`), so only the stages whose inputs changed get rerun. `automated.R` is a thin wrapper around `tar_make()`.
 6. **OSU budgets (done).** The whole CSV is now built by `0-data/0-osu-budgets.R` from OSU's final spreadsheets for 2003–2026. `2-calc/2-calc-nonland.R` reproduces ODT's 2011–2026 base costs within $0.80 for every crop and year. For 2026 corn, ODT kept the TY2025 base yield (145 bushels) and fertilizer amounts; these are overrides for 2026 only, so the projections use the correct averages (see `0-data/osu_budget/README.md`). `3-projection.R` therefore anchors projected costs to ODT's latest published values.
-7. **Projections (done).** `3-proj/3-projection.R` projects 2027–2029 under low, expected and high scenarios. The README shows the results, and the component pages (`prices.md`, `yields.md`, `rotation.md`, `nonland.md`, `caprate.md`) are re-rendered by the pipeline. When ODT publishes tax year 2027 (usually July–August), update the manual inputs and run `Rscript automated.R --download`.
+7. **Projections (done).** `3-proj/3-projection.R` projects 2027–2029 under low, expected and high scenarios. The README shows the results, and the component pages (`prices.md`, `yields.md`, `rotation.md`, `nonland.md`, `caprate.md`) are re-rendered by the pipeline. When ODT publishes tax year 2027 (usually July–August), add its PDF to `0-data/0-odt-explanations.R` and its soil table to `0-ohio-cauv.R`, update the remaining manual inputs (such as the ODT columns of `capitalization_rate.csv`) and run `Rscript automated.R --download`. This needs `pdftotext` (poppler-utils) to read the new PDF.
 8. **ODT errata, all years (mostly done).** The 2009–2019 explainers are OCR'd into `0-data/odt/explainers/ocr/`. Their sample calculations confirm every 2009–2019 row of `odt_values_used.csv`, the cap-rate blocks reproduce, and the findings are on [errata.md](errata.md), each tagged with its impact (value error, unstated method, printed error or typo). Still open: a cell-by-cell check of the 2009–2014 exhibit tables.
 
 Work on new data happened on the `data-update-2026` branch and the branches stacked on it; `projections-2027` contains all of it.
@@ -157,4 +170,6 @@ Woodland is checked separately by `Rscript tests/validate-odt-woodland.R` (the `
 - Run every script from the repository root.
 - Raw downloads go in `*/raw/`. Data that can't be downloaded lives in `*/offline/`.
 - Each script writes both `.csv` (readable, easy to diff) and `.rds` (keeps R types) for each output.
+- In Markdown pages, write dollar amounts as `\$10`, not `$10`, so `$10 to $30` isn't read as an equation. (Not needed inside code.) GitHub Pages drops the backslash when it builds the site, so MathJax is set up in `_layouts/default.html` to ignore single dollar signs.
+- Write every equation with double dollar signs, also inside a sentence: `$$x_t$$`, not `$x_t$`. GitHub shows both, but on the website `$x_t$` would stay as plain text.
 - Code sections use RStudio `# ---- name ----` headers.

@@ -35,6 +35,9 @@ if (!file.exists(local_dir)) dir.create(local_dir, recursive = T)
 if (!file.exists(data_source)) dir.create(data_source, recursive = T)
 
 
+# "JAN" to 1, "FEB" to 2 and so on. 13 is for values that cover a whole year.
+month_number <- function(x) coalesce(match(x, toupper(month.abb)), 13)
+
 # ---- prices -------------------------------------------------------------
 
 prices <- map(c("CORN", "HAY", "SOYBEANS", "WHEAT"), function(x){
@@ -56,13 +59,7 @@ prices_data <- prices |>
   bind_rows() |> 
   rename(time = reference_period_desc) |> 
   mutate(year = as.numeric(year),
-         time = case_when(.$time == "JAN" ~ 1, .$time == "FEB" ~ 2,
-                          .$time == "MAR" ~ 3, .$time == "APR" ~ 4,
-                          .$time == "MAY" ~ 5, .$time == "JUN" ~ 6,
-                          .$time == "JUL" ~ 7, .$time == "AUG" ~ 8,
-                          .$time == "SEP" ~ 9, .$time == "OCT" ~ 10,
-                          .$time == "NOV" ~ 11, .$time == "DEC" ~ 12,
-                          TRUE ~ 13),
+         time = month_number(time),
          short_desc = factor(short_desc,
                              levels = from_price, labels = to_price),
          date = as.Date(paste0(year, "-", time, "-1"),
@@ -99,13 +96,7 @@ sales_data <- sales |>
   bind_rows() |> 
   rename(time = reference_period_desc) |> 
   mutate(year = as.numeric(year),
-         time = case_when(.$time == "JAN" ~ 1, .$time == "FEB" ~ 2,
-                          .$time == "MAR" ~ 3, .$time == "APR" ~ 4,
-                          .$time == "MAY" ~ 5, .$time == "JUN" ~ 6,
-                          .$time == "JUL" ~ 7, .$time == "AUG" ~ 8,
-                          .$time == "SEP" ~ 9, .$time == "OCT" ~ 10,
-                          .$time == "NOV" ~ 11, .$time == "DEC" ~ 12,
-                          TRUE ~ 13),
+         time = month_number(time),
          short_desc = factor(short_desc,
                              levels = from_sales, labels = to_sales),
          date = as.Date(paste0(year, "-", time, "-1"),
