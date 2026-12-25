@@ -55,9 +55,9 @@ An oversimplified description of how to calculate the CAUV value for a particula
 4. [Non-Land Costs](nonland)
 5. [Capitalization Rate](caprate)
 
-The [formula history](formula-history) lists how ODT's method has changed since 2006, with the source of each change.
-
 ODT's yearly explainers contain a number of typos, miscalculations and unannounced changes. They are documented on the [errata page](errata). Errors in ODT's county property tax tables have [their own page](errata-tax-data).
+
+The [formula history](formula-history) lists how ODT's method has changed since 2006, with the source of each change.
 
 # Running the pipeline
 
