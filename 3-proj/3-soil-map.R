@@ -53,24 +53,19 @@ counties <- maps::map("county", "ohio", plot = FALSE, fill = TRUE) |>
   st_as_sf() |>
   st_transform(ohio_projection)
 
-breaks <- c(0, 500, 1000, 1500, 2000, 2500, 3000, Inf)
-labels <- c("under $500", "$500 to 999", "$1,000 to 1,499", "$1,500 to 1,999",
-            "$2,000 to 2,499", "$2,500 to 2,999", "$3,000 or more")
-# One color, from light to dark
-blues  <- c("#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac",
-            "#0e3d7e")
-
 squares <- as.data.frame(value_map, xy = TRUE) |>
   set_names(c("x", "y", "value")) |>
-  mutate(x = round(x), y = round(y),
-         group = cut(value, breaks, labels, right = FALSE))
+  mutate(x = round(x), y = round(y))
 
 soil_map <- ggplot() +
   geom_sf(data = counties, fill = "#f4f4f1", color = NA) +
-  geom_raster(data = squares, aes(x, y, fill = group)) +
+  geom_raster(data = squares, aes(x, y, fill = value)) +
   geom_sf(data = counties, fill = NA, color = "#8a8a85", linewidth = 0.2) +
-  scale_fill_manual(values = set_names(blues, labels), drop = FALSE,
-                    name = "CAUV per acre") +
+  # Colors that color-blind readers can tell apart. Darker is a higher value.
+  scale_fill_viridis_c(name = "CAUV per acre", direction = -1,
+                       labels = scales::label_dollar(),
+                       breaks = seq(0, 5000, 500),
+                       guide = guide_colorbar(barheight = 18)) +
   coord_sf(crs = ohio_projection, expand = FALSE) +
   labs(title = paste0("CAUV of Ohio's cropland, tax year ", map_year, " table"),
        subtitle = paste0("Average over 300-meter squares where crops were ",

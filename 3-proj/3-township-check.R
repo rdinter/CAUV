@@ -10,7 +10,9 @@
 #
 # A flag is a reason to ask, not proof. A soil map that changed, homesites that
 #  were reappraised, or a soil that's found alongside the real problem can all
-#  look the same. So where an auditor's own value is available, it's shown too.
+#  look the same. So where an auditor's own value is available, it's shown too,
+#  with its actual difference from ODT's (actual_off_by). The results are
+#  explained in county-soil-values.md.
 #
 # It writes:
 #  - 3-proj/township_check.csv, the soil that fits best in each county and year
@@ -170,9 +172,13 @@ results <- best |>
   left_join(auditor_values, by = c("county", "year", "id")) |>
   arrange(p) |>
   mutate(across(c(off_by, low, high, gap_before, gap_after, acres), round),
-         explained = round(explained, 2), p = signif(p, 2)) |>
+         explained = round(explained, 2), p = signif(p, 2),
+         # How far the auditor's value really is from ODT's. off_by is only
+         #  what the township totals suggest, so the two can differ.
+         actual_off_by = auditor - odt_after) |>
   select(county, year, id, townships, acres, odt_before, odt_after, auditor,
-         off_by, low, high, explained, p, gap_before, gap_after, flagged)
+         actual_off_by, off_by, low, high, explained, p, gap_before, gap_after,
+         flagged)
 write_csv(results, "3-proj/township_check.csv")
 
 cat(nrow(tests), "tests in", n_distinct(tests$county), "counties and",
