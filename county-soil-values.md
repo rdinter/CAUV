@@ -8,7 +8,7 @@ The Ohio Department of Taxation (ODT) publishes a CAUV for each soil, and county
 
 ## The township check
 
-Most counties don't publish the value they used for each soil. ODT does publish each township's total CAUV ([township_cauv.csv](0-data/soils/township_cauv.csv)), and we know which soils each township has. So [3-proj/3-township-check.R](3-proj/3-township-check.R) looks for a soil whose townships didn't change as they should have when the county got a new soil table.
+Most counties don't publish the value they used for each soil. ODT does publish each township's total CAUV ([township_cauv.csv](0-data/soils/township_cauv.csv)), and we can work out from maps roughly how much of each soil a township has. So [3-proj/3-township-check.R](3-proj/3-township-check.R) looks for a soil whose townships didn't change as they should have when the county got a new soil table.
 
 ### An example
 
@@ -26,6 +26,26 @@ ODT's value for Milford silty clay loam rose from \$2,750 to \$2,910 in Wyandot 
 3. **The township estimate** is how far off Milford's value would have to be to cause those gaps by itself. In Pitt, a gap of \$105 on 16.8% of the land is \$105 ÷ 0.168, or about \$625 for each acre of Milford. A line fitted through all 13 townships gives \$629 too low.
 
 The auditor's own list has \$2,290 for Milford, which is \$620 below ODT's \$2,910. So here the estimate was right.
+
+### Where each township's soils come from
+
+No one publishes a list of soils by township, so we work it out by laying four maps over each other:
+
+| Map | What it tells us |
+|---|---|
+| [Ohio's statewide parcel map](https://ohioparcels-geohio.hub.arcgis.com) | Which parcels are in CAUV. It has **no soils** |
+| NRCS's soil survey map (gSSURGO) | The soil in each 30-meter square of land |
+| USDA's Cropland Data Layer, 2020–2023 | Whether satellites saw crops, hay or pasture there, or something else, such as woods |
+| Ohio Department of Natural Resources' township map | Which township it's in |
+
+For every square inside a CAUV parcel, the scripts look up the soil, the land use and the township, then add up the acres. NRCS's soil names are then [matched to ODT's](soil-map.md), which gives each soil's CAUV.
+
+**These are estimates, not the auditors' own acres.** Two comparisons show how close they are:
+
+- **Total acres:** we only use townships where the CAUV parcels on the map add up to about the acres ODT reports (from 15% less to 18% more). That's 718 of 797 townships in the 53 counties that mark their CAUV parcels. In all 13 of Wyandot's, the two are within 3%.
+- **Acres of each soil:** 15 of those counties also publish parcel records that list the acres of each soil. For the 453 soils with more than 1,000 acres that both sources have under the same symbol, the map's acres are typically within 5% of the auditor's. For farmed acres, it's 7%. We can only check this for whole counties, not townships, and Wyandot isn't one of the 15. [tests/validate-soil-match.R](tests/validate-soil-match.R) makes the comparison.
+
+The maps can be off in a few ways. The parcels are the ones marked now, and we use them for every year back to 2017. The soil survey also draws each area as one soil, though it can have small patches of others. And satellites and auditors don't always agree on what's farmed.
 
 ### When it's wrong
 
@@ -49,13 +69,7 @@ The script tried every common soil in 120 reappraisals and updates since 2018, i
 
 **Three of the seven flags were wrong, so a flag is a reason to ask, not proof.** Where we have the auditor's value, use that and not the township estimate. Hancock's list has no value before 2022 for its flagged soil's main map symbol, so that land may have been mapped as another soil until then.
 
-For the other three we don't have the auditor's value, so we can't say whether it's different:
-
-| County | Year | Soil | ODT's value | Township estimate | How strong is it? |
-|---|---|---|---|---|---|
-| Defiance | 2023 | Hoytville clay | \$3,440 | −\$1,318 | Worth asking. No other soil fits nearly as well |
-| Huron | 2021 | Pewamo silty clay loam | \$2,240 | +\$203 | Weak. It depends mostly on two townships, Lyme and Ridgefield |
-| Fulton | 2020 | Latty silty clay | \$1,360 | +\$273 | Weak. Three other soils in the same townships fit almost as well |
+For the other three we don't have the auditor's value. **Defiance's Hoytville clay (2023) is worth asking about:** the estimate is \$1,318 below ODT's \$3,440, and no other soil fits nearly as well ([more below](#defiance-hoytville-clay-2023)). The evidence for the other two is too weak to list them here.
 
 All 120 results are in [township_check.csv](3-proj/township_check.csv), where `off_by` is the township estimate and `actual_off_by` is the auditor's value less ODT's. The `low` and `high` columns only allow for chance. They assume that no other cause is at work, so don't read them as the range that the auditor's value must be in. The auditors' values come from [Wyandot](https://wyandotcountyauditor.us)'s "2025 Historical CAUV Rates", [Hancock's list](https://www.co.hancock.oh.us/DocumentCenter/View/343/Soil-Values-From-2007-Through-2022-PDF), [a Crawford presentation](https://ccauditor.crawford-co.org/wp-content/uploads/2024/09/4Presentation-Crawford.pdf), [the parcel records](county-cauv.md#what-county-records-show), and four parcels on Wyandot's website. The `auditor` column has the list's \$2,710 for Wyandot's Blount soil, not the \$1,820 on the parcels, so its `actual_off_by` is 0.
 
