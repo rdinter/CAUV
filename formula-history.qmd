@@ -124,10 +124,10 @@ The chart shows when the formula changed, not how much each change mattered. Val
 | Tax year | What changed | Source |
 |---|---|---|
 | 2006 | **Yields brought up to date.** Each soil's 1984 yield is scaled by the average statewide yield of the last ten years, divided by the statewide yield in 1984. Before, the 1984 yields were used as they were. | TY2010 p.1 ("updated annually since 2006") |
-| 2009 | **Higher minimum.** The lowest cropland value goes from $100 to $170. It was $180 to $200 for soils on gentler slopes. | TY2009 pp.4, 19; ODT's 2009 soil table |
+| 2009 | **Higher minimum.** The lowest cropland value goes from \$100 to \$170. It was \$180 to \$200 for soils on gentler slopes. | TY2009 pp.4, 19; ODT's 2009 soil table |
 | 2009 | **Management factor gone.** In 2006–2008, the capitalization rate of the best soils was multiplied by 0.95, which raised their values about 5%. | Examples in TY2009 pp.14–15, TY2010 p.14 and TY2011 p.14 |
 | 2010 | **One rotation for the whole state, without hay.** The rotation is now each crop's share of the corn, soybean and wheat acres harvested in Ohio over five years. Before, ODT set a fixed rotation by slope, including hay (below). | TY2009 pp.1–2, TY2010 p.1 |
-| 2010–2012 | **Higher minimums.** Cropland: $200 in 2010, $300 in 2011, $350 in 2012. It has been $350 since. | TY2010 p.4, TY2011 p.4, TY2012 p.4 |
+| 2010–2012 | **Higher minimums.** Cropland: \$200 in 2010, \$300 in 2011, \$350 in 2012. It has been \$350 since. | TY2010 p.4, TY2011 p.4, TY2012 p.4 |
 | 2011 | **Poor soils go straight to the minimum.** Soils with a productivity index of 55 or less all get the minimum value. ODT's 2010 document says this too, but the 2010 values follow the formula. | TY2011 p.2; `tests/validate-odt.R` |
 | 2012 | **Crop insurance** is added to the non-land costs. | TY2012 p.2 |
 | 2015 | **Newer data.** Yields, prices, acres and property tax rates are one year old instead of two. OSU's crop budgets are the current year's instead of the year before's. | TY2014 and TY2015 pp.1–3 |
@@ -137,8 +137,8 @@ The chart shows when the formula changed, not how much each change mattered. Val
 | 2017 | **Conservation land** gets the lowest value of any soil. This covers land in federal conservation programs and land used for conservation practices. | TY2017 p.1 |
 | 2022 | **Tax rate no longer rounded.** The property tax part of the capitalization rate was rounded to a tenth of a percent (1.6%). It is now used with more digits (1.5516% in 2022). | TY2021 p.4, TY2022 p.4 |
 | 2022 | **Rotation averaged differently.** It is the average of the five yearly shares, instead of the shares of the five-year average acres. ODT doesn't mention this. It moves a share by a tenth of a point at most. | Exhibit B; [errata](errata) |
-| 2024 | **Woodland clearing cost** goes from $1,000 to $4,476 an acre (below). | TY2024 pp.5–6 |
-| 2026 | **Permanent pasture** is valued like woodland, with a $230 minimum. Before, it was valued as cropland. | TY2026 p.6 |
+| 2024 | **Woodland clearing cost** goes from \$1,000 to \$4,476 an acre (below). | TY2024 pp.5–6 |
+| 2026 | **Permanent pasture** is valued like woodland, with a \$230 minimum. Before, it was valued as cropland. | TY2026 p.6 |
 
 ## By component
 
@@ -208,7 +208,7 @@ soils |>
   kable(align = "lrr")
 ```
 
-These are for slopes of 25% or less. ODT's 2009 text gives $170 for cropland, but the published values stop at $200, $190, $180 or $170, depending on slope.
+These are for slopes of 25% or less. ODT's 2009 text gives \$170 for cropland, but the published values stop at \$200, \$190, \$180 or \$170, depending on slope.
 
 ### Woodland
 
@@ -232,7 +232,7 @@ The surface drainage cost applies to a list of soil series, cut from 37 to 28 in
 |---|---|
 | 2009–2012 | Cropland value, less any clearing or drainage it would need |
 | 2013–2025 | Cropland value |
-| 2026 | Woodland value, with a $230 minimum |
+| 2026 | Woodland value, with a \$230 minimum |
 
 ## What isn't known
 

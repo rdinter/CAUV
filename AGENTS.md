@@ -148,4 +148,5 @@ Woodland is checked separately by `Rscript tests/validate-odt-woodland.R` (the `
 - Run every script from the repository root.
 - Raw downloads go in `*/raw/`. Data that can't be downloaded lives in `*/offline/`.
 - Each script writes both `.csv` (readable, easy to diff) and `.rds` (keeps R types) for each output.
+- In Markdown pages, write dollar amounts as `\$10`, not `$10`, so `$10 to $30` isn't read as an equation. (Not needed inside code.) GitHub Pages drops the backslash when it builds the site, so `_layouts/default.html` also loads MathJax only on the pages with equations. Add a new page to its `math_pages` list if it has any.
 - Code sections use RStudio `# ---- name ----` headers.
