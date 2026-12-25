@@ -1,12 +1,16 @@
 county,value_year,basis,actual,estimate,error,actual_share,farmed_share
-clinton,2023,parcel map,2417,2530,0.047,0.91,0.92
-erie,2024,parcel map,2181,2360,0.082,0.79,0.89
-fairfield,2025,parcel map,1761,1819,0.033,0.76,0.79
-holmes,2025,parcel map,1032,998,-0.033,0.65,0.61
-logan,2025,estimate,2052,2090,0.019,0.84,0.88
-medina,2025,parcel map,1334,1182,-0.114,0.78,0.68
-morgan,2024,estimate,489,489,0,0.33,0.32
-ottawa,2024,parcel map,2685,2676,-0.003,0.9,0.9
-pickaway,2026,estimate,2261,2292,0.014,0.92,0.91
-stark,2024,parcel map,1442,1458,0.011,0.73,0.75
-tuscarawas,2025,parcel map,640,642,0.003,0.47,0.42
+champaign,2025,parcel map,2159,2325,0.077,0.86,0.93
+clinton,2023,parcel map,2417,2541,0.051,0.91,0.93
+erie,2024,parcel map,2181,2323,0.065,0.79,0.87
+fairfield,2025,parcel map,1761,1795,0.019,0.76,0.78
+holmes,2025,parcel map,1032,984,-0.047,0.65,0.6
+logan,2025,estimate,2052,2063,0.005,0.84,0.87
+medina,2025,parcel map,1334,1174,-0.12,0.78,0.67
+morgan,2024,estimate,489,485,-0.008,0.33,0.32
+ottawa,2024,parcel map,2685,2627,-0.022,0.9,0.89
+pickaway,2026,estimate,2261,2391,0.057,0.92,0.95
+richland,2026,parcel map,1375,1380,0.004,0.76,0.7
+stark,2024,parcel map,1442,1440,-0.001,0.73,0.74
+tuscarawas,2025,parcel map,640,636,-0.006,0.47,0.41
+van wert,2026,parcel map,2847,2746,-0.035,0.95,0.92
+washington,2025,estimate,558,535,-0.041,0.4,0.34

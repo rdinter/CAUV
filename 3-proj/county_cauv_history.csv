@@ -9,7 +9,7 @@ belmont,5,0.87,-9,0.92,NA
 brown,5,0.72,110,0.98,NA
 butler,5,0.71,578,1,NA
 carroll,6,0.73,30,0.9,NA
-champaign,6,0.96,-19,0.99,NA
+champaign,6,0.96,-19,0.99,0.86
 clark,6,1,77,1,NA
 clermont,5,0.4,533,0.81,NA
 clinton,5,0.89,69,0.99,0.91
@@ -68,7 +68,7 @@ pike,5,0.13,198,0.06,NA
 portage,5,0.62,359,0.98,NA
 preble,5,0.84,184,1,NA
 putnam,5,0.89,40,0.99,NA
-richland,5,0.73,149,0.97,NA
+richland,5,0.73,149,0.97,0.76
 ross,6,0.48,71,0.74,NA
 sandusky,5,0.88,97,1,NA
 scioto,6,0.32,130,0.95,NA
@@ -79,10 +79,10 @@ summit,5,1.22,860,0.41,NA
 trumbull,5,0.26,512,0.31,NA
 tuscarawas,6,0.61,90,0.75,0.47
 union,6,0.77,167,0.98,NA
-van wert,5,0.93,-4,0.98,NA
+van wert,5,0.93,-4,0.98,0.95
 vinton,5,0.34,5,0.97,NA
 warren,5,0.61,303,0.87,NA
-washington,6,0.49,56,0.67,NA
+washington,6,0.49,56,0.67,0.4
 wayne,5,0.95,310,0.83,NA
 williams,5,0.82,47,1,NA
 wood,5,0.92,103,0.98,NA

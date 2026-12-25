@@ -49,7 +49,7 @@ targets::tar_outdated()   # what would rerun, without running it
 | Crops grown on each soil | `0-soil-grid.R` | NRCS soil map and USDA Cropland Data Layer | Automatic, but slow (about 10 minutes). Not part of `automated.R` |
 | Which land is in CAUV | `0-cauv-parcels.R` | Ohio's statewide parcel map | Automatic, but slow (about 15 minutes). Run `0-soil-grid.R` first. Not part of `automated.R` |
 | CAUV by township | `0-townships.R` | ODT's district files, already downloaded by `0-odt-pd32.R` and `0-odt-rpuabs.R`, and Ohio DNR's township map | Automatic (a few minutes). Run `0-cauv-parcels.R` first. Not part of `automated.R`. Update the years in the script when ODT adds one |
-| County auditors' soil records | `0-county-soils.R` | Eleven auditors' public download pages | Automatic, except Medina's and Stark's, which are downloaded by hand. Not part of `automated.R`. The files change nightly, and `value_year` in the script must be updated when a county moves to a new table |
+| County auditors' soil records | `0-county-soils.R` | Fifteen auditors' public download pages | Automatic for nine. The other six are downloaded by hand (see the top of the script). Not part of `automated.R`. The files change nightly, and `value_year` in the script must be updated when a county moves to a new table |
 
 ## Setup
 

@@ -12,11 +12,15 @@
 # The downloads add up to about 1.5 GB, and are only made once. To get newer
 #  records, delete the county's folder in 0-data/soils/raw/counties.
 #
-# Two counties' sites have to be opened in a browser:
-#  - Medina: download its newest "Governmax land extract", and unzip it into
-#    0-data/soils/raw/counties/medina.
-#  - Stark: download cama_data_stark_oh.zip, and put it in
-#    0-data/soils/raw/counties/stark. Don't unzip it, because it has names.
+# Six counties' sites have to be opened in a browser. Download the zip file, and
+#  put only these files in 0-data/soils/raw/counties/<county>. The other files
+#  have names in them.
+#   Champaign   Parcel Soil.xml and Parcel Land.xml, from champaignoh.zip
+#   Medina      GovernmaxLandExtract.txt, from its newest "land extract"
+#   Richland    AGLAND.DAT, from the "Regional" folder
+#   Stark       the whole file, cama_data_stark_oh.zip, still zipped
+#   Van Wert    LandAg.txt and Land.txt, from VANWERT_OH.zip
+#   Washington  TB_ARC_Land.txt, from cama_data.zip
 
 # ---- start --------------------------------------------------------------
 
@@ -35,16 +39,20 @@ if (!file.exists(county_dir)) dir.create(county_dir, recursive = TRUE)
 # Links from each auditor's own download page, December 2026.
 #  value_year is the year of the ODT table the records use: the county's last
 #  reappraisal or update. Change it when a county moves to a new table.
-#  Three kinds of files:
+#  by_hand is TRUE for the counties whose files have to be downloaded in a
+#  browser.
+#  Kinds of files:
 #   xml, xlsx  "Parcel Soil" and "Parcel Land" tables
 #   agland     one table of soils, which has the homesites in it too
 #   access     the same as agland, inside a Microsoft Access database. Reading it
 #               needs mdb-export, from the mdbtools program.
-#   governmax  one table of every piece of land in the county, downloaded by hand
-#   stark      the land and total value of every parcel, but not its soils, also
-#               downloaded by hand
+#   governmax  one table of every piece of land in the county
+#   stark      the land and total value of every parcel, but not its soils
+#   vision     a table of soils, and another of all land with the soils' names
+#   arc        one table of every piece of land in the county
 sources <- tribble(
   ~county, ~kind, ~value_year, ~url,
+  "champaign",  "xml",    2025, "https://auditor.co.champaign.oh.us/Posts?category=CAMA+Data",
   "clinton",    "xml",    2023, "https://clintoncountyauditor.org/api/Document/PublicRecordsXML.zip",
   "erie",       "xml",    2024, "https://auditor.eriecounty.oh.gov/api/Document/PublicRecordsRequest.zip",
   "fairfield",  "agland", 2025, "https://share.pivotpoint.us/oh/fairfield/cama/fairfieldaa407.zip",
@@ -54,8 +62,13 @@ sources <- tribble(
   "morgan",     "xml",    2024, "https://www.morgancountyauditor.org/api/Document/XMLExtract.zip",
   "ottawa",     "xlsx",   2024, "https://auditor.co.ottawa.oh.us/api/Document/PublicRecordsExtract.zip",
   "pickaway",   "access", 2026, "https://share.pivotpoint.us/oh/pickaway/cama/pickawayoh.zip",
+  "richland",   "agland", 2026, "https://www.richlandcountyoh.gov/departments/auditor/camadata",
   "stark",      "stark",  2024, "https://portal-starkcountyohio.opendata.arcgis.com/pages/data-downloads",
-  "tuscarawas", "xml",    2025, "https://auditor.co.tuscarawas.oh.us/media/Documents/PublicRecordsXML.zip")
+  "tuscarawas", "xml",    2025, "https://auditor.co.tuscarawas.oh.us/media/Documents/PublicRecordsXML.zip",
+  "van wert",   "vision", 2026, "https://auditor.vanwertcountyohio.gov/Posts",
+  "washington", "arc",    2025, "https://auditorwashingtoncountyohio.gov/Posts?category=Data+Downloads") |>
+  mutate(by_hand = county %in% c("champaign", "medina", "richland", "stark",
+                                 "van wert", "washington"))
 
 # ---- download -----------------------------------------------------------
 
@@ -64,16 +77,18 @@ tables <- list(xml    = c("Parcel Soil.xml", "Parcel Land.xml"),
                agland = "AGLAND.DAT",
                access = "Pickawayoh.mdb",
                governmax = "GovernmaxLandExtract.txt",
-               stark  = "cama_data_stark_oh.zip")
+               stark  = "cama_data_stark_oh.zip",
+               vision = c("LandAg.txt", "Land.txt"),
+               arc    = "TB_ARC_Land.txt")
 
-pwalk(sources, function(county, kind, url, ...) {
+pwalk(sources, function(county, kind, url, by_hand, ...) {
   folder <- paste0(county_dir, "/", county)
   wanted <- tables[[kind]]
   soils  <- if (kind == "access") "agland.csv" else wanted
   if (all(file.exists(file.path(folder, soils)))) return(invisible())
-  if (kind %in% c("governmax", "stark")) {
+  if (by_hand) {
     stop("Download ", county, "'s records by hand from ", url, " and put ",
-         wanted, " in ", folder)
+         paste(wanted, collapse = " and "), " in ", folder)
   }
 
   dir.create(folder, showWarnings = FALSE)
@@ -155,6 +170,7 @@ read_agland <- function(file) {
               use = case_when(SOIL %in% c("HOME", "HM1") ~ "homesite",
                               SOIL %in% c("RES", "PRIME", "SCND", "PR1", "PR2") ~
                                 "other land",
+                              str_detect(SOIL, "^CRP") ~ "crp",
                               TRUE ~ USE),
               acres = as.numeric(ACRES), value = as.numeric(SOILVAL))
 }
@@ -183,6 +199,67 @@ read_governmax <- function(file) {
     mutate(use = "homesite")
   bind_rows(soils, homes) |>
     select(-AgUse, -LandType)
+}
+
+# Read a table with | between the columns, as text
+read_bars <- function(file) {
+  read_delim(file, delim = "|", col_types = cols(.default = "c"),
+             name_repair = "unique_quiet")
+}
+
+# Van Wert's table of soils has the CAUV values, and its table of all land has
+#  the soils' names. Land that's only in the second table isn't priced by its
+#  soil.
+read_vision <- function(folder) {
+  land <- read_bars(paste0(folder, "/Land.txt")) |>
+    transmute(parcel = LND_PID, line = LND_LINE_NUM, symbol = LND_LOT_TYPE,
+              soil_name = LND_LOT_TYPE_DESC,
+              # Some lines are measured in feet
+              land_acres = if_else(LND_UNIT_TYPE == "AC",
+                                   as.numeric(LND_UNITS), 0),
+              land_value = as.numeric(LND_APPRAIS_VAL))
+  soils <- read_bars(paste0(folder, "/LandAg.txt")) |>
+    filter(LDA_SRC == "A") |>
+    transmute(parcel = LDA_PID, line = LDA_MKT_LINE_NUM, type = LDA_TYPE,
+              acres = as.numeric(LDA_ACRES),
+              rate = as.numeric(LDA_UNIT_PRICE),
+              value = as.numeric(LDA_APPRAIS_VAL))
+  other <- land |>
+    filter(parcel %in% soils$parcel) |>
+    anti_join(soils, by = c("parcel", "line")) |>
+    filter(land_value > 0) |>
+    transmute(parcel, use = if_else(symbol %in% "HS", "homesite", "other land"),
+              acres = land_acres, value = land_value)
+  soils |>
+    left_join(select(land, parcel, line, symbol, soil_name),
+              by = c("parcel", "line")) |>
+    # Cropland is worth at least $350, so $230 means it's in a conservation
+    #  program
+    mutate(use = if_else(type == "C" & rate == 230, "conservation", type)) |>
+    select(parcel, symbol, soil_name, use, acres, value) |>
+    bind_rows(other) |>
+    mutate(tax_year = 2026)
+}
+
+# Washington has its own numbers for soils, which aren't on NRCS's maps. The file
+#  doesn't have a year. It's from December 2026.
+read_arc <- function(file) {
+  rows <- read_bars(file) |>
+    filter(Code != "ADJ")
+  in_cauv <- unique(rows$Parcel[rows$`Qualifies For CAUV` == "1"])
+  rows |>
+    filter(Parcel %in% in_cauv) |>
+    transmute(parcel = Parcel, tax_year = 2026, symbol = Soil,
+              soil_name = `Soil Description`,
+              use = case_when(Code == "HS"                   ~ "homesite",
+                              `Qualifies For CAUV` != "1"    ~ "other land",
+                              Code == "CR"                   ~ "cropland",
+                              Code %in% c("PA", "PA2")       ~ "pasture",
+                              Code == "WD"                   ~ "woodland",
+                              TRUE                           ~ "other"),
+              acres = as.numeric(Acres),
+              value = if_else(use %in% c("homesite", "other land"),
+                              as.numeric(Value), as.numeric(`CAUV Value`)))
 }
 
 # Stark doesn't say which soils a parcel has. But it lists every piece of land at
@@ -249,6 +326,8 @@ lines <- pmap(sources, function(county, kind, value_year, ...) {
                  governmax = read_governmax(paste0(folder, "/",
                                                    tables[[kind]])),
                  stark = read_stark(paste0(folder, "/", tables[[kind]])),
+                 vision = read_vision(folder),
+                 arc = read_arc(paste0(folder, "/", tables[[kind]])),
                  read_parcel(folder, kind))
   mutate(rows, county = county, value_year = value_year)
 }) |>
@@ -263,7 +342,7 @@ lines <- lines |>
     # Stark's cropland and pasture can't be separated, so they're "farmed"
     use %in% c("homesite", "other land", "farmed") ~ use,
     str_detect(use, "(?i)crop|till|^c$")      ~ "cropland",
-    str_detect(use, "(?i)past")               ~ "pasture",
+    str_detect(use, "(?i)past|^p$")           ~ "pasture",
     str_detect(use, "(?i)wood|^w$")           ~ "woodland",
     # CRP and WRP are federal conservation programs. Pickaway's code R isn't
     #  explained, but all of its land gets the conservation value, whatever the soil

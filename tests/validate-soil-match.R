@@ -6,7 +6,7 @@
 #      values they use for each symbol on their soil map. How many are the same?
 #   2. NRCS has its own productivity index for most map units, and it's the
 #      same index ODT uses. Does it agree with the matched soil's?
-#   3. Ten auditors publish the value and acres of every soil line on every CAUV
+#   3. Fourteen auditors publish the value and acres of every soil line on every CAUV
 #      parcel (0-data/0-county-soils.R). On how many acres is it the same?
 #   4. ODT reports the CAUV and acres of enrolled farmland for every county. Is the
 #      average value close to what the matched soils give?
@@ -91,9 +91,11 @@ record_check <- county_soils |>
             by = c("county", "symbol")) |>
   left_join(select(cauv, id, value_year = year, cropland, woodland),
             by = c("id", "value_year")) |>
-  mutate(ours = if_else(use == "woodland", woodland, cropland),
+  # ODT has valued pasture the same as woods since the 2026 table
+  mutate(like_woods = use == "woodland" | (use == "pasture" & value_year >= 2026),
+         ours = if_else(like_woods, woodland, cropland),
          # Farmed land that's too steep for the table gets the lowest value
-         ours = if_else(farmable == "too steep" & use != "woodland", 350, ours),
+         ours = if_else(farmable == "too steep" & !like_woods, 350, ours),
          # The rates are worked out from rounded values, so allow $10
          same = abs(rate - ours) <= 10)
 
