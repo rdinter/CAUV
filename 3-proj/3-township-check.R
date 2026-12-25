@@ -107,7 +107,8 @@ add_share <- function(townships, land, chosen) {
 }
 
 # How far off is a soil's value, in dollars an acre, if it alone explains the
-#  differences between townships?
+#  differences between townships? `low` and `high` only allow for chance. They
+#  don't cover the case where something else is part of the reason.
 fit_soil <- function(townships, outcome = "difference") {
   line <- lm(reformulate("share", outcome), townships, weights = mapped)
   range <- confint(line)["share", ]
@@ -153,7 +154,9 @@ tests <- pmap(updates, check_update) |>
   bind_rows()
 
 # With this many tests, some look unusual by luck. Dividing the usual 5% by the
-#  number of tests makes even one false flag from luck unlikely.
+#  number of tests makes even one false flag from luck unlikely. It doesn't
+#  protect against other causes, such as homesites: of the seven flags that
+#  could be compared with the auditor's value, three were wrong.
 best <- tests |>
   slice_min(p, by = c(county, year)) |>
   mutate(flagged = p < 0.05 / nrow(tests))

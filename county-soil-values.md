@@ -8,35 +8,56 @@ The Ohio Department of Taxation (ODT) publishes a CAUV for each soil, and county
 
 ## The township check
 
-[3-proj/3-township-check.R](3-proj/3-township-check.R) looks for soils that may have been given a different value:
+Most counties don't publish the value they used for each soil. ODT does publish each township's total CAUV ([township_cauv.csv](0-data/soils/township_cauv.csv)), and we know which soils each township has. So [3-proj/3-township-check.R](3-proj/3-township-check.R) looks for a soil whose townships didn't change as they should have when the county got a new soil table.
 
-1. ODT reports CAUV by taxing district, which adds up to townships ([township_cauv.csv](0-data/soils/township_cauv.csv)).
-2. When a county gets a new soil table, the script compares how much each township's CAUV per acre rose with how much ODT's tables say it should have. Homesites mostly cancel out.
-3. If one soil has the wrong value, townships with more of it are further off.
+### An example
 
-It covers 120 reappraisals and updates in 48 counties since 2018. Five more counties mark their CAUV parcels but have too few usable townships. It flagged ten. We could compare seven of them with the auditor's own values:
+ODT's value for Milford silty clay loam rose from \$2,750 to \$2,910 in Wyandot County's 2022 update. These are four of the county's 13 townships:
 
-| County | Year | Soil | ODT's value | Auditor's value | Actual difference | Difference the townships suggest (likely range) | Result |
+| Township | Share of CAUV land that's farmed Milford soil | Expected rise per acre | Actual rise per acre | Gap |
+|---|---|---|---|---|
+| Eden | 0.2% | \$149 | \$151 | +\$2 |
+| Mifflin | 5.7% | \$151 | \$112 | −\$39 |
+| Tymochtee | 7.5% | \$158 | \$98 | −\$60 |
+| Pitt | 16.8% | \$157 | \$52 | −\$105 |
+
+1. **The expected rise** is what the township's CAUV per acre should have gained if the auditor used ODT's new value for every soil.
+2. **The gap** is the actual rise less the expected rise. It's larger where there's more Milford soil, which makes Milford a suspect.
+3. **The township estimate** is how far off Milford's value would have to be to cause those gaps by itself. In Pitt, a gap of \$105 on 16.8% of the land is \$105 ÷ 0.168, or about \$625 for each acre of Milford. A line fitted through all 13 townships gives \$629 too low.
+
+The auditor's own list has \$2,290 for Milford, which is \$620 below ODT's \$2,910. So here the estimate was right.
+
+### When it's wrong
+
+**The estimate blames one soil for the whole gap.** Anything else that changed more in the townships with that soil gets counted too, such as homesites, a new soil map, or a second soil with a wrong value. In Tuscarawas County's 2025 update, Sugar Creek Township has the flagged soil on 14.6% of its land, and rose \$366 an acre more than expected. But the parcel records show that the auditor used ODT's value for that soil. Townships where it covers less than 1% also rose more than expected, by \$14 to \$106, so something else was going on, probably homesites.
+
+It also assumes that the county used ODT's value before the update. A value that was already wrong by the same amount doesn't show up at all. And it can only see soils that cover a lot of land.
+
+### What it flagged
+
+The script tried every common soil in 120 reappraisals and updates since 2018, in 48 counties. Five more counties mark their CAUV parcels but have too few usable townships. It flagged ten soils. For seven, we found the auditor's own value:
+
+| County | Year | Soil | ODT's value | Auditor's value | Auditor's less ODT's | Township estimate | Was the flag right? |
 |---|---|---|---|---|---|---|---|
-| Clinton | 2023 | Xenia silt loam, 2–6%, eroded | \$2,210 | \$230 | −\$1,980 | −\$2,243 (−\$2,805 to −\$1,681) | **Confirmed** |
-| Wyandot | 2025 | Blount silt loam, 0–2% | \$2,710 | \$1,820 on parcels (\$2,710 on its list) | −\$890 | −\$1,025 (−\$1,213 to −\$838) | **Confirmed** |
-| Wyandot | 2022 | Milford silty clay loam | \$2,910 | \$2,290 | −\$620 | −\$629 (−\$755 to −\$503) | **Confirmed** |
-| Crawford | 2021 | Condit-Bennington silt loams | \$470 | \$350 | −\$120 | −\$158 (−\$194 to −\$122) | **Confirmed** |
-| Hancock | 2022 | Glynwood silt loam, 2–6% | \$1,120 | \$1,120 | \$0 | −\$558 (−\$681 to −\$435) | List is right. Maybe a changed soil map |
-| Crawford | 2024 | Pewamo silty clay loam | \$3,870 | \$3,870 | \$0 | −\$215 (−\$285 to −\$145) | False alarm |
-| Tuscarawas | 2025 | Coshocton-Guernsey, 8–15% | \$1,180 | \$1,180 | \$0 | +\$1,698 (\$1,193 to \$2,203) | False alarm, probably homesites |
-| Defiance | 2023 | Hoytville clay | \$3,440 | not known | not known | −\$1,318 (−\$1,509 to −\$1,127) | Worth asking |
-| Huron | 2021 | Pewamo silty clay loam | \$2,240 | not known | not known | +\$203 (\$141 to \$264) | Weak |
-| Fulton | 2020 | Latty silty clay | \$1,360 | not known | not known | +\$273 (\$204 to \$342) | Weak |
+| Clinton | 2023 | Xenia silt loam, 2–6%, eroded | \$2,210 | \$230 | −\$1,980 | −\$2,243 | **Yes** |
+| Wyandot | 2025 | Blount silt loam, 0–2% | \$2,710 | \$1,820 on parcels (\$2,710 on its list) | −\$890 | −\$1,025 | **Yes** |
+| Wyandot | 2022 | Milford silty clay loam | \$2,910 | \$2,290 | −\$620 | −\$629 | **Yes** |
+| Crawford | 2021 | Condit-Bennington silt loams | \$470 | \$350 | −\$120 | −\$158 | **Yes** |
+| Hancock | 2022 | Glynwood silt loam, 2–6% | \$1,120 | \$1,120 | \$0 | −\$558 | No. Maybe a changed soil map |
+| Crawford | 2024 | Pewamo silty clay loam | \$3,870 | \$3,870 | \$0 | −\$215 | No |
+| Tuscarawas | 2025 | Coshocton-Guernsey, 8–15% | \$1,180 | \$1,180 | \$0 | +\$1,698 | No. Probably homesites |
 
-**The two difference columns aren't the same thing.** The actual difference is the auditor's value less ODT's. The other is an estimate made from the township totals alone, without using the auditor's value: how far off the soil would have to be to explain why some townships rose more than others. Something else can cause that, so the estimate can be wrong. It was wrong for the three soils where the auditor's value is the same as ODT's. For the four confirmed soils it was close, though Crawford's actual difference is just outside the likely range.
+**Three of the seven flags were wrong, so a flag is a reason to ask, not proof.** Where we have the auditor's value, use that and not the township estimate. Hancock's list has no value before 2022 for its flagged soil's main map symbol, so that land may have been mapped as another soil until then.
 
-**A flag is a reason to ask, not proof.** In four of the seven, the auditor did use a different value. Hancock's list has no value before 2022 for its flagged soil's main map symbol, so that land may have been mapped as another soil until then. The check also misses things:
+For the other three we don't have the auditor's value, so we can't say whether it's different:
 
-- It can only see soils that cover a lot of land.
-- It can't see a value that was already wrong before the update, because that cancels out.
+| County | Year | Soil | ODT's value | Township estimate | How strong is it? |
+|---|---|---|---|---|---|
+| Defiance | 2023 | Hoytville clay | \$3,440 | −\$1,318 | Worth asking. No other soil fits nearly as well |
+| Huron | 2021 | Pewamo silty clay loam | \$2,240 | +\$203 | Weak. It depends mostly on two townships, Lyme and Ridgefield |
+| Fulton | 2020 | Latty silty clay | \$1,360 | +\$273 | Weak. Three other soils in the same townships fit almost as well |
 
-All 120 results are in [township_check.csv](3-proj/township_check.csv), where `off_by` is the difference the townships suggest and `actual_off_by` is the actual difference. The auditors' values come from [Wyandot](https://wyandotcountyauditor.us)'s "2025 Historical CAUV Rates", [Hancock's list](https://www.co.hancock.oh.us/DocumentCenter/View/343/Soil-Values-From-2007-Through-2022-PDF), [a Crawford presentation](https://ccauditor.crawford-co.org/wp-content/uploads/2024/09/4Presentation-Crawford.pdf), [the parcel records](county-cauv.md#what-county-records-show), and four parcels on Wyandot's website. The `auditor` column has the list's \$2,710 for Wyandot's Blount soil, not the \$1,820 on the parcels, so its `actual_off_by` is 0.
+All 120 results are in [township_check.csv](3-proj/township_check.csv), where `off_by` is the township estimate and `actual_off_by` is the auditor's value less ODT's. The `low` and `high` columns only allow for chance. They assume that no other cause is at work, so don't read them as the range that the auditor's value must be in. The auditors' values come from [Wyandot](https://wyandotcountyauditor.us)'s "2025 Historical CAUV Rates", [Hancock's list](https://www.co.hancock.oh.us/DocumentCenter/View/343/Soil-Values-From-2007-Through-2022-PDF), [a Crawford presentation](https://ccauditor.crawford-co.org/wp-content/uploads/2024/09/4Presentation-Crawford.pdf), [the parcel records](county-cauv.md#what-county-records-show), and four parcels on Wyandot's website. The `auditor` column has the list's \$2,710 for Wyandot's Blount soil, not the \$1,820 on the parcels, so its `actual_off_by` is 0.
 
 ## Wyandot: flat Blount soil, 2025
 
@@ -58,11 +79,11 @@ All seven of the other soils match the 2025 list, so the parcels are using that 
 
 - Townships with little flat Blount rose about as much as expected in 2025: Sycamore, with none, rose \$583 an acre against an expected \$585.
 - Townships with a lot fell far short: Ridge, with 31%, rose \$346 against an expected \$653.
-- Using the auditor's list for every soil, flat Blount explains 96% of the difference between townships. It falls short by about \$890 an acre (likely range \$780 to \$1,010), and \$2,710 less \$1,820 is \$890.
+- Using the auditor's list for every soil, flat Blount explains 96% of the difference between townships. It falls short by about \$890 an acre (\$780 to \$1,010, allowing for chance), and \$2,710 less \$1,820 is \$890.
 
 It covers about 32,000 acres of farmed land in CAUV, so the county's 2025 total is about **\$28 million too low** (\$10 million in taxable value). With \$1,820 in the estimate, Wyandot is about 6% below it instead of 11%, similar to its neighbors. [wyandot_townships.csv](3-proj/wyandot_townships.csv) has each township.
 
-**The sloped soil is less certain.** Only one parcel had it, on 3.5 acres. The townships suggest it's too high by about \$290 an acre, but the likely range runs from −\$30 to \$620. If \$3,020 is used on all 16,000 farmed acres, it adds back about \$10 million.
+**The sloped soil is less certain.** Only one parcel had it, on 3.5 acres. The townships suggest it's too high by about \$290 an acre, but allowing for chance it could be anywhere from \$30 too low to \$620 too high. If \$3,020 is used on all 16,000 farmed acres, it adds back about \$10 million.
 
 The website shows 2026 values. Wyandot's last update was in 2025, so the same table applies to both years.
 
