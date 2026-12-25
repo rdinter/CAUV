@@ -68,6 +68,6 @@ From the repository root:
 1. `0-data/0-soil-db.R` downloads NRCS's map units.
 2. `0-data/0-soil-grid.R` overlays the soil and crop maps.
 3. `1-tidy/1-tidy-soil-match.R` makes the match.
-4. `0-data/0-county-soils.R` downloads the ten counties' records. Medina's has to be downloaded by hand first.
+4. `0-data/0-county-soils.R` downloads the counties' records. Medina's and Stark's have to be downloaded by hand first.
 5. `tests/validate-soil-match.R` checks the match.
 6. `3-proj/3-soil-map.R` draws the map, and `3-proj/3-county-cauv.R` makes the county estimates.

@@ -12,9 +12,11 @@
 # The downloads add up to about 1.5 GB, and are only made once. To get newer
 #  records, delete the county's folder in 0-data/soils/raw/counties.
 #
-# Medina's site has to be opened in a browser. Download its newest
-#  "Governmax land extract", and unzip it into
-#  0-data/soils/raw/counties/medina.
+# Two counties' sites have to be opened in a browser:
+#  - Medina: download its newest "Governmax land extract", and unzip it into
+#    0-data/soils/raw/counties/medina.
+#  - Stark: download cama_data_stark_oh.zip, and put it in
+#    0-data/soils/raw/counties/stark. Don't unzip it, because it has names.
 
 # ---- start --------------------------------------------------------------
 
@@ -39,6 +41,8 @@ if (!file.exists(county_dir)) dir.create(county_dir, recursive = TRUE)
 #   access     the same as agland, inside a Microsoft Access database. Reading it
 #               needs mdb-export, from the mdbtools program.
 #   governmax  one table of every piece of land in the county, downloaded by hand
+#   stark      the land and total value of every parcel, but not its soils, also
+#               downloaded by hand
 sources <- tribble(
   ~county, ~kind, ~value_year, ~url,
   "clinton",    "xml",    2023, "https://clintoncountyauditor.org/api/Document/PublicRecordsXML.zip",
@@ -50,6 +54,7 @@ sources <- tribble(
   "morgan",     "xml",    2024, "https://www.morgancountyauditor.org/api/Document/XMLExtract.zip",
   "ottawa",     "xlsx",   2024, "https://auditor.co.ottawa.oh.us/api/Document/PublicRecordsExtract.zip",
   "pickaway",   "access", 2026, "https://share.pivotpoint.us/oh/pickaway/cama/pickawayoh.zip",
+  "stark",      "stark",  2024, "https://portal-starkcountyohio.opendata.arcgis.com/pages/data-downloads",
   "tuscarawas", "xml",    2025, "https://auditor.co.tuscarawas.oh.us/media/Documents/PublicRecordsXML.zip")
 
 # ---- download -----------------------------------------------------------
@@ -58,16 +63,17 @@ tables <- list(xml    = c("Parcel Soil.xml", "Parcel Land.xml"),
                xlsx   = c("Parcel Soil.xlsx", "Parcel Land.xlsx"),
                agland = "AGLAND.DAT",
                access = "Pickawayoh.mdb",
-               governmax = "GovernmaxLandExtract.txt")
+               governmax = "GovernmaxLandExtract.txt",
+               stark  = "cama_data_stark_oh.zip")
 
 pwalk(sources, function(county, kind, url, ...) {
   folder <- paste0(county_dir, "/", county)
   wanted <- tables[[kind]]
   soils  <- if (kind == "access") "agland.csv" else wanted
   if (all(file.exists(file.path(folder, soils)))) return(invisible())
-  if (kind == "governmax") {
-    stop("Download ", county, "'s land extract by hand from ", url,
-         " and unzip it into ", folder)
+  if (kind %in% c("governmax", "stark")) {
+    stop("Download ", county, "'s records by hand from ", url, " and put ",
+         wanted, " in ", folder)
   }
 
   dir.create(folder, showWarnings = FALSE)
@@ -179,6 +185,62 @@ read_governmax <- function(file) {
     select(-AgUse, -LandType)
 }
 
+# Stark doesn't say which soils a parcel has. But it lists every piece of land at
+#  market price, and the parcel's total with CAUV. Only the tillable land,
+#  pasture and woods get CAUV values. Everything else stays at market price, so
+#  taking that away from the total leaves the value of the soils.
+read_stark <- function(file) {
+  # Read only the columns we need, and leave the names in the zip file
+  parcels <- read_csv(unz(file, "SC_EXP_BASE.csv"),
+                      col_select = c(PARCEL_ID, APPR_LAND_VAL,
+                                     CAUV_MKT_VAL_DEFERRED),
+                      col_types = cols(PARCEL_ID = "c", .default = "d")) |>
+    filter(CAUV_MKT_VAL_DEFERRED != 0) |>
+    distinct(PARCEL_ID, .keep_all = TRUE)
+  land <- read_csv(unz(file, "SC_EXP_LAND.csv"),
+                   col_types = cols(PARCEL_ID = "c", LAND_TYPE = "c",
+                                    METHOD = "c", ROLL_TYPE = "c",
+                                    ADJ_REASON = "c", .default = "d")) |>
+    semi_join(parcels, by = "PARCEL_ID") |>
+    mutate(type = str_sub(LAND_TYPE, 1, 2),
+           use = case_when(type %in% c("90", "45") ~ "farmed",
+                           type == "97"            ~ "woodland",
+                           type %in% c("01", "02") ~ "homesite",
+                           TRUE                    ~ "other land"),
+           acres = coalesce(ACRES, 0),
+           value = coalesce(OVERRIDE_VAL, PRICE, 0))
+  
+  soils <- land |>
+    group_by(PARCEL_ID) |>
+    summarise(farmed = sum(acres[use == "farmed"]),
+              woodland = sum(acres[use == "woodland"]),
+              market = sum(value[use %in% c("homesite", "other land")])) |>
+    inner_join(parcels, by = "PARCEL_ID") |>
+    mutate(soil_value = APPR_LAND_VAL - market)
+  
+  # Test it on parcels where the only CAUV land is woods. ODT's value for those
+  #  is $230 an acre.
+  woods <- filter(soils, farmed == 0, woodland > 5)
+  stopifnot(nrow(woods) > 100,
+            abs(median(woods$soil_value / woods$woodland) - 230) < 5)
+  
+  bind_rows(
+    # Woods are worth $230 an acre, and the farmed land is the rest
+    soils |>
+      mutate(woodland_value = pmin(230 * woodland, soil_value),
+             farmed_value = soil_value - woodland_value) |>
+      select(PARCEL_ID, farmed, woodland, farmed_value, woodland_value) |>
+      pivot_longer(c(farmed, woodland), names_to = "use",
+                   values_to = "acres") |>
+      mutate(value = if_else(use == "farmed", farmed_value, woodland_value)) |>
+      filter(acres > 0 | value > 0),
+    filter(land, use %in% c("homesite", "other land"))
+  ) |>
+    transmute(parcel = PARCEL_ID, tax_year = max(land$TAX_YEAR),
+              symbol = NA_character_, soil_name = NA_character_, use, acres,
+              value)
+}
+
 lines <- pmap(sources, function(county, kind, value_year, ...) {
   folder <- paste0(county_dir, "/", county)
   rows <- switch(kind,
@@ -186,6 +248,7 @@ lines <- pmap(sources, function(county, kind, value_year, ...) {
                  access = read_agland(paste0(folder, "/agland.csv")),
                  governmax = read_governmax(paste0(folder, "/",
                                                    tables[[kind]])),
+                 stark = read_stark(paste0(folder, "/", tables[[kind]])),
                  read_parcel(folder, kind))
   mutate(rows, county = county, value_year = value_year)
 }) |>
@@ -197,7 +260,8 @@ lines <- pmap(sources, function(county, kind, value_year, ...) {
 lines <- lines |>
   filter(!is.na(acres)) |>
   mutate(use = case_when(
-    use %in% c("homesite", "other land")      ~ use,
+    # Stark's cropland and pasture can't be separated, so they're "farmed"
+    use %in% c("homesite", "other land", "farmed") ~ use,
     str_detect(use, "(?i)crop|till|^c$")      ~ "cropland",
     str_detect(use, "(?i)past")               ~ "pasture",
     str_detect(use, "(?i)wood|^w$")           ~ "woodland",
@@ -209,9 +273,9 @@ lines <- lines |>
 
 # ---- save ---------------------------------------------------------------
 
-# By soil and use
+# By soil and use. Stark isn't in this one.
 county_soils <- lines |>
-  filter(!use %in% c("homesite", "other land")) |>
+  filter(!use %in% c("homesite", "other land"), county != "stark") |>
   group_by(county, tax_year, value_year, symbol, use) |>
   summarise(soil_name = first(na.omit(soil_name)), parcels = n_distinct(parcel),
             # The value per acre, from lines big enough for rounding not to matter
@@ -229,7 +293,8 @@ county_parts <- lines |>
   arrange(county, use)
 
 # Stop if a county's records weren't read
-stopifnot(setequal(county_soils$county, sources$county),
+stopifnot(setequal(county_parts$county, sources$county),
+          setequal(county_soils$county, setdiff(sources$county, "stark")),
           all(county_parts$acres >= 0))
 
 write_csv(county_soils, paste0(local_dir, "/county_soil_use.csv"))
