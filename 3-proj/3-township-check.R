@@ -214,7 +214,9 @@ stopifnot(nrow(blount) == 13)
 print(as.data.frame(fit_soil(blount)), digits = 3)
 
 # How well does each possible value for flat Blount fit? The list and ODT have
-#  $2,710 for 2025. The 2022 value was $1,950.
+#  $2,710 for 2025, and the 2022 value was $1,950. Three farm parcels looked up
+#  on the auditor's website in December 2026 have $1,820, which is the list's
+#  value for another soil (Bennington silt loam, 2 to 6% slopes).
 cat("\nLeftover error in dollars an acre, if flat Blount got this value:\n")
 map(c(2710, 2100, 1950, 1820, 1710), function(value) {
   left <- blount$difference - (value - 2710) * blount$share
@@ -227,8 +229,19 @@ map(c(2710, 2100, 1950, 1820, 1710), function(value) {
 
 blount_acres <- sum(blount$soil_acres, na.rm = TRUE)
 cat("\nFarmed flat Blount in CAUV: ", round(blount_acres), " acres. ",
-    "At $1,950 the total is $",
-    round(blount_acres * (2710 - 1950) / 1e6), " million lower.\n", sep = "")
+    "At $1,820 the total is $",
+    round(blount_acres * (2710 - 1820) / 1e6), " million lower.\n", sep = "")
+
+# One of those parcels also has sloped Blount soil, at $3,020. The list and ODT
+#  have $2,420. Do the townships show that too? Fit both soils at once.
+sloped <- wyandot(2025, 2022, "BLOUNTSIL2-4SSWP") |>
+  select(township, sloped_share = share, sloped_acres = soil_acres)
+both <- left_join(blount, sloped, by = "township")
+both_fit <- lm(difference ~ share + sloped_share, both, weights = mapped)
+cat("\nFlat (share) and sloped Blount together:\n")
+print(cbind(off_by = coef(both_fit), confint(both_fit)), digits = 3)
+cat("Farmed sloped Blount in CAUV: ",
+    round(sum(both$sloped_acres, na.rm = TRUE)), " acres\n", sep = "")
 
 blount |>
   arrange(share) |>
