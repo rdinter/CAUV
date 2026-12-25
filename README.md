@@ -81,6 +81,10 @@ What `{targets}` adds is bookkeeping. [`_targets.R`](_targets.R) lists every scr
 
 The pipeline also re-renders the website pages for each component (`nonland.md`, `prices.md`, `rotation.md`, `yields.md` and `caprate.md`) when their numbers change. To change the text of a page, edit its `.qmd` file, not the `.md`. The formula history page works the same way, from [`formula-history.qmd`](formula-history.qmd). This step needs [Quarto](https://quarto.org), which comes with RStudio, and is skipped if Quarto isn't found. The projections section at the top of this README (heading, table and file links) is filled in the same way, by [`3-proj/3-readme.R`](3-proj/3-readme.R).
 
+## Automatic updates
+
+Once a week, a job on GitHub downloads new data and reruns the pipeline. If any numbers change, it opens a pull request that shows the projections before and after, and nothing changes until somebody reviews and merges it. A few files have to be added by hand, because ODT and OSU change their names every year. When one of those comes out, the job opens an issue to say so. The job is defined in [`.github/workflows/update-data.yml`](.github/workflows/update-data.yml).
+
 ## Everyday commands
 
 Run these in R from the repository root.

@@ -75,6 +75,10 @@ keep <- c(real, rds)
 if (length(real) > 0) {
   keep <- c(keep, str_subset(touched, "\\.(md|png)$"))
 }
+# The chart on the history page only uses the soil values
+if (!"0-data/soils/cauv_soils.csv" %in% real) {
+  keep <- str_subset(keep, "^formula-history_files/", negate = TRUE)
+}
 put_back <- setdiff(touched, keep)
 if (length(put_back) > 0) {
   git("checkout", "HEAD", "--", shQuote(put_back))
@@ -132,11 +136,19 @@ changed_cells <- function(file, label) {
       rename(year = 1) |>
       pivot_longer(-year, names_to = "column", values_to = name)
   }
-  empty <- function(x) coalesce(if_else(x %in% c("NA", ""), NA, x), "none")
+  # Shown to six decimals, and "none" for a missing value
+  tidy <- function(x) {
+    number <- suppressWarnings(as.numeric(x))
+    case_when(is.na(x) | x %in% c("NA", "") ~ "none",
+              !is.na(number) ~ format(round(number, 6), trim = TRUE,
+                                      digits = 15, drop0trailing = TRUE,
+                                      scientific = FALSE),
+              TRUE ~ x)
+  }
   full_join(long(read_old(file, base), "old"), long(read_text(file), "new"),
             by = c("year", "column")) |>
-    mutate(across(c(old, new), empty)) |>
-    filter(differs(old, new)) |>
+    mutate(across(c(old, new), tidy)) |>
+    filter(old != new) |>
     arrange(desc(year), column) |>
     mutate(row = paste0("| ", label, " | ", year, " | `", column, "` | ",
                         old, " | ", new, " |")) |>

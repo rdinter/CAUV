@@ -14,8 +14,6 @@ on:
   schedule:
     - cron: "37 9 * * 2" # Tuesdays at 9:37 UTC (4:37 or 5:37 am in Ohio)
   workflow_dispatch:
-  push: # TEMPORARY, for testing
-    branches: [automate]
 
 permissions:
   contents: write
@@ -121,10 +119,6 @@ jobs:
 
       - name: Download the data and run the pipeline
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then # TEMPORARY
-            Rscript automated.R
-            exit
-          fi
           if [ -z "$NASS_KEY" ]; then
             echo "::error::Add the NASS key as a repository secret, NASS_KEY"
             exit 1
@@ -142,9 +136,6 @@ jobs:
       - name: Open or update the pull request
         run: |
           summary="$RUNNER_TEMP/summary.md"
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then # TEMPORARY
-            exit
-          fi
           if [ -f "$summary" ]; then
             if [ -z "$BRANCH" ]; then
               new="automatic-update-$(date +%F)-$GITHUB_RUN_NUMBER"
