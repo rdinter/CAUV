@@ -303,11 +303,39 @@ proj <- list(
 
 # ---- pages --------------------------------------------------------------
 
+# The formula history is a Quarto page, so it needs quarto (RStudio includes
+#  it). Set QUARTO_PATH if quarto isn't on the PATH.
+find_quarto <- function() {
+  unname(Sys.getenv("QUARTO_PATH", unset = Sys.which("quarto")))
+}
+
+render_quarto <- function(qmd, outputs, ...) {
+  log_dir <- "_targets/user/logs"
+  dir.create(log_dir, recursive = TRUE, showWarnings = FALSE)
+  log <- file.path(log_dir, sub("\\.qmd$", "-page.log", qmd))
+  status <- system2(find_quarto(), c("render", qmd), stdout = log,
+                    stderr = log)
+  if (status != 0) stop(qmd, " failed to render; see ", log, call. = FALSE)
+  outputs
+}
+
+quarto_pages <- if (nzchar(find_quarto())) list(
+  tar_target(history_qmd, "formula-history.qmd", format = "file"),
+  tar_target(page_history,
+             render_quarto(history_qmd,
+                           c("formula-history.md", "formula-history_files"),
+                           cauv_soils, cauv_index_history, woodland_costs),
+             format = "file")
+) else {
+  message("quarto not found: formula-history.md won't be re-rendered")
+  NULL
+}
+
 # The website's component pages. Each .Rmd borrows code from its 2-calc/
 #  script to make its tables, so a page is re-rendered when its text, that
 #  script or the script's results change. Rendering needs pandoc, which comes
 #  with RStudio; without it the pages are left as they are.
-pages <- if (rmarkdown::pandoc_available()) list(
+pages <- c(quarto_pages, if (rmarkdown::pandoc_available()) list(
   tar_target(caprate_rmd, "caprate.Rmd", format = "file"),
   tar_target(nonland_rmd, "nonland.Rmd", format = "file"),
   tar_target(prices_rmd, "prices.Rmd", format = "file"),
@@ -336,6 +364,6 @@ pages <- if (rmarkdown::pandoc_available()) list(
 ) else {
   message("pandoc not found: the website pages won't be re-rendered")
   NULL
-}
+})
 
 c(downloads, inputs, odt, budgets, tidy_stage, calc, check, proj, pages)
