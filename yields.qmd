@@ -1,37 +1,39 @@
 ---
 title: "Yields"
-output: html_document
+format:
+  gfm:
+    wrap: none
+execute:
+  echo: false
+  message: false
+  warning: false
 ---
 
-<!-- yields.md is generated from yields.Rmd. Please edit yields.Rmd for corrections file -->
+<!-- yields.md is generated from yields.qmd. Please edit yields.qmd for corrections -->
 
-```{r setup, include = FALSE}
-library("lubridate")
+```{r}
+#| label: setup
+#| include: false
 library("knitr")
+library("lubridate")
 library("tidyverse")
-opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  message = FALSE,
-  echo = FALSE
-)
-```
 
-```{r chunked, include = FALSE}
-# Current calculation of yields
+# The chunks below that have only a label run the section of this script
+#  with the same name ("# ---- corn ----")
 read_chunk("2-calc/2-calc-yields.R")
 ```
 
-```{r start, include = FALSE}
+```{r}
+#| label: start
+#| include: false
 ```
 
-```{r calc, include = FALSE}
+```{r}
+#| label: calc
+#| include: false
 ```
 
-
-# Yields
-
-Each soil type has a corresponding [base yield of production for each commodity from 1984](0-data/soils/offline/pi_dat_orig84.csv) -- which is the most recent comprehensive soil survey for the state of Ohio and separate from the base yield of non-land costs. Prior to 2006, Ohio Department of Taxation (ODT) did not adjust for yield trends and calculated gross operating income for each soil type via their 1984 yields which suppressed revenues -- in the formula this would effectively mean that the $\widehat{Yield_{c,Ohio,t}}$ equaled $Yield_{c,Ohio,1984}$ instead of varying:
+Each soil type has a corresponding [base yield of production for each commodity from 1984](0-data/soils/offline/pi_dat_orig84.csv) -- which is the most recent comprehensive soil survey for the state of Ohio and separate from the base yield of non-land costs. Prior to 2006, Ohio Department of Taxation (ODT) did not adjust for yield trends and calculated gross operating income for each soil type via their 1984 yields which suppressed revenues -- in the formula this would effectively mean that the $$\widehat{Yield_{c,Ohio,t}}$$ equaled $$Yield_{c,Ohio,1984}$$ instead of varying:
 
 $$
 Adjustment_{c,s,t} = \left( \frac{\widehat{Yield_{c,Ohio,t}}}{Yield_{c,Ohio,1984}} \times Yield_{c,s,1984} \right)
@@ -76,15 +78,18 @@ Our current expectations for the yields of corn, soybeans, and wheat in the CAUV
 
 ### Corn
 
-```{r corn}
+```{r}
+#| label: corn
 ```
 
 ### Soybeans
 
-```{r soy}
+```{r}
+#| label: soy
 ```
 
 ### Wheat
 
-```{r wheat}
+```{r}
+#| label: wheat
 ```

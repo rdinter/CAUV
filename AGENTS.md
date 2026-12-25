@@ -8,7 +8,7 @@ An open-source reproduction of the calculation behind Ohio's **Current Agricultu
 
 In short, a soil's CAUV is the expected net return from a corn–soybean–wheat rotation on an acre of that soil, divided by a capitalization rate. The repository uses the 2017 formula (after the CAUV reform). See [formula.md](formula.md) and the component pages: [rotation](rotation.md), [yields](yields.md), [prices](prices.md), [non-land costs](nonland.md), [capitalization rate](caprate.md).
 
-The root `.md`, `.Rmd` and `.qmd` files, together with `_config.yml`, `_layouts/` and `_includes/`, make up a GitHub Pages site.
+The root `.md` and `.qmd` files, together with `_config.yml`, `_layouts/` and `_includes/`, make up a GitHub Pages site.
 
 ## Pipeline
 
@@ -24,7 +24,7 @@ targets::tar_outdated()   # what would rerun, without running it
 - Files are compared by content, so a timestamp-only change (`touch`) reruns nothing.
 - The download scripts (stage 0) call NASS, ODT and ERS, so they are left out unless you opt in with `Rscript automated.R --download` or `Sys.setenv(CAUV_DOWNLOAD = "true")`. With downloads on, they run on every `tar_make()`.
 - `tests/validate-odt.R` must pass before the projection runs.
-- The `page_*` targets re-render the component pages (`nonland.md`, `prices.md`, `rotation.md`, `yields.md`, `caprate.md`) when the page's `.Rmd`, its `2-calc/` script or that script's outputs change. Edit the `.Rmd`, never the `.md`. They need pandoc and are left out if it isn't found. `page_history` does the same for `formula-history.md`, from `formula-history.qmd`. It needs [Quarto](https://quarto.org) (on the PATH, or its location in `QUARTO_PATH`) and is left out without it. The `readme` target (`3-proj/3-readme.R`) fills in the projections section of `README.md` (heading, table, cap rates and file links). The dated notes below that section are typed by hand, so rewrite them when the projections change.
+- The `page_*` targets re-render the component pages (`nonland.md`, `prices.md`, `rotation.md`, `yields.md`, `caprate.md`) when the page's `.qmd`, its `2-calc/` script or that script's outputs change. `page_history` does the same for `formula-history.md`. Edit the `.qmd`, never the `.md`. They need [Quarto](https://quarto.org) (on the PATH, or its location in `QUARTO_PATH`) and are left out without it. The `readme` target (`3-proj/3-readme.R`) fills in the projections section of `README.md` (heading, table, cap rates and file links). The dated notes below that section are typed by hand, so rewrite them when the projections change.
 - The `{targets}` store and the stage logs are in `_targets/` (ignored by git; logs in `_targets/user/logs/`).
 
 | Stage | Folder | What it does |
@@ -148,5 +148,6 @@ Woodland is checked separately by `Rscript tests/validate-odt-woodland.R` (the `
 - Run every script from the repository root.
 - Raw downloads go in `*/raw/`. Data that can't be downloaded lives in `*/offline/`.
 - Each script writes both `.csv` (readable, easy to diff) and `.rds` (keeps R types) for each output.
-- In Markdown pages, write dollar amounts as `\$10`, not `$10`, so `$10 to $30` isn't read as an equation. (Not needed inside code.) GitHub Pages drops the backslash when it builds the site, so `_layouts/default.html` also loads MathJax only on the pages with equations. Add a new page to its `math_pages` list if it has any.
+- In Markdown pages, write dollar amounts as `\$10`, not `$10`, so `$10 to $30` isn't read as an equation. (Not needed inside code.) GitHub Pages drops the backslash when it builds the site, so MathJax is set up in `_layouts/default.html` to ignore single dollar signs.
+- Write every equation with double dollar signs, also inside a sentence: `$$x_t$$`, not `$x_t$`. GitHub shows both, but on the website `$x_t$` would stay as plain text.
 - Code sections use RStudio `# ---- name ----` headers.

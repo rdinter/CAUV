@@ -1,36 +1,37 @@
 ---
-tile: "Prices"
-output: github_document
+title: "Prices"
+format:
+  gfm:
+    wrap: none
+execute:
+  echo: false
+  message: false
+  warning: false
 ---
 
-<!-- prices.md is generated from prices.Rmd. Please edit prices.Rmd for corrections file -->
+<!-- prices.md is generated from prices.qmd. Please edit prices.qmd for corrections -->
 
-```{r setup, include = FALSE}
-library("lubridate")
+```{r}
+#| label: setup
+#| include: false
 library("knitr")
+library("lubridate")
 library("tidyverse")
-opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  message = FALSE,
-  echo = FALSE
-)
-```
 
-```{r chunked, include = FALSE}
-# Current calculation of prices costs
+# The chunks below that have only a label run the section of this script
+#  with the same name ("# ---- corn ----")
 read_chunk("2-calc/2-calc-prices.R")
 ```
 
-```{r start, include = FALSE}
+```{r}
+#| label: start
+#| include: false
 ```
 
-```{r calc, include = FALSE}
+```{r}
+#| label: calc
+#| include: false
 ```
-
-
-
-# Prices
 
 Price for each commodity is a 7-year Olympic average of past marketing year prices that is also weighted by total production as measured in bushels for each marketing year with 5\% subtracted from the price to account for management costs. Both the price and production values are from USDA-NASS reports. The prices for corn, soybeans, and wheat come from official USDA data which are automatically downloaded with the [0-data/0-ohio-nass.R](0-data/0-ohio-nass.R) script. These data technically come from [NASS Price Program ](https://www.nass.usda.gov/Surveys/Guide_to_NASS_Surveys/Prices/) which are also historically available from [Cornell](https://usda.library.cornell.edu/concern/publications/c821gj76b?locale=en). Data are provided for every month but the year for prices are related to the marketing year, which requires the knowledge of how much volume was sold for each month to calculate the marketing year price. 
 
@@ -73,15 +74,18 @@ Our current expectations for the prices of corn, soybeans, and wheat in the CAUV
 
 ### Corn
 
-```{r corn}
+```{r}
+#| label: corn
 ```
 
 ### Soybeans
 
-```{r soy}
+```{r}
+#| label: soy
 ```
 
 ### Wheat
 
-```{r wheat}
+```{r}
+#| label: wheat
 ```
