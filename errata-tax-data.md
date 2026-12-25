@@ -35,12 +35,12 @@ Class 1 is residential and agricultural property. Class 2 is all other real prop
 | Tax year | County | Problem | Effect |
 |---|---|---|---|
 | 2023 | Pickaway | 2022 numbers published again (sec. 1) | Values, taxes and rates miss the 2023 reappraisal |
-| 2023 | Licking | Only half of the tax reduction credit recorded (sec. 1) | Real property tax is about $88 million (27%) too high |
-| 2018–2024 | Franklin | Credits include tax-exempt property, levies don't (sec. 2) | Real property tax is $82–$264 million too low |
+| 2023 | Licking | Only half of the tax reduction credit recorded (sec. 1) | Real property tax is about \$88 million (27%) too high |
+| 2018–2024 | Franklin | Credits include tax-exempt property, levies don't (sec. 2) | Real property tax is \$82–\$264 million too low |
 | 2025 | Franklin | Both now include it (sec. 2) | Taxes appear to rise 24% from 2024. On a consistent basis they rise about 1.5% |
-| 2018–2025 | Hamilton | Same as Franklin before 2025 (sec. 2) | Real property tax is $51–$141 million too low |
-| 2025 | Union | Same, new in 2025 (sec. 2) | Real property tax is about $19 million too low |
-| 2025 | Fulton | Special assessments of zero (sec. 1) | Probably missing: they were more than $1 million a year before |
+| 2018–2025 | Hamilton | Same as Franklin before 2025 (sec. 2) | Real property tax is \$51–\$141 million too low |
+| 2025 | Union | Same, new in 2025 (sec. 2) | Real property tax is about \$19 million too low |
+| 2025 | Fulton | Special assessments of zero (sec. 1) | Probably missing: they were more than \$1 million a year before |
 | All | Most counties, probably | CAUV totals include homesites at market price (sec. 4) | CAUV per acre is too high as a measure of farmland. Soils are 94% of the total in Clinton, but only 54% in Holmes |
 | 2014–2015 | Ashtabula | CAUV acres too low (sec. 1) | CAUV and taxes per acre are too high |
 | 2017–2019 | Pike | CAUV acres and parcels too low, mostly in 2017 (sec. 1) | CAUV and taxes per acre are far too high in 2017 |
@@ -50,22 +50,22 @@ Class 1 is residential and agricultural property. Class 2 is all other real prop
 
 | Tax year | County | Table | Impact | What it says | Why it matters |
 |---|---|---|---|---|---|
-| 2023 | Pickaway | `rpuabs`, `td1`, `pr6` | **Wrong number** | In `rpuabs`, every value, tax, credit and assessment in all 42 taxing districts is identical to 2022. Only the tax rates of two districts and the rollback factors were updated. The county's real property value is **$1,435.9 million** in both years and its special assessments are **$964,478.10** in both. In `td1`, total delinquent taxes are $7,723,938 in both years. In `pr6`, all five average rates are the same as 2022. | 2023 was a reappraisal year. `pd31` shows real property value rising from $1,416.4 million to **$1,974.1 million**, and `pd32` shows CAUV rising from $130.5 million to $247.2 million. Multiplying the new CAUV by the old tax rate (44.84 mills, against 40.32 in 2024) gives $42.12 of CAUV tax per acre in `county_taxes.csv`, which is probably too high. |
-| 2023 | Licking | `rpuabs`, `pr6` | **Wrong number** | The credit from the tax reduction factors is **half** of what the rates, factors and values in the same table give, in every taxing district with a credit and for both classes. | Real property tax is **$416.7 million** as published, against about **$329.1 million** with the full credit ($273.8 million in 2022 and $332.7 million in 2024). `pr6` has the same error: its net residential and agricultural rate is **57.50 mills**, against about 45.09 with the full credit (52.21 in 2022 and 44.61 in 2024). CAUV tax per acre in `county_taxes.csv` is $45.12, and would be about $35.40. |
-| 2018–2020 | Fayette | `rpuabs` | **Wrong number** | The reduction factors are zero or blank in every taxing district, but the table has credits from them of more than $6 million a year. | The credits can't come from factors of zero, so the factors are missing. The taxes are not affected, but the effective rates can't be used. |
-| 2020 | Guernsey | `rpuabs` | Unexplained | The class 2 credit is $0.85 million. The rates, factors and values give $1.47 million. | If the factors are right, class 2 tax is about $0.6 million too high. |
-| 2019, 2021, 2023, 2025 | Jackson | `rpuabs` | Unexplained | Special assessments are **zero** in these years, and between $2,863 and $20,843 in 2018, 2020, 2022 and 2024. | The amounts are small, so this matters only for the county itself. The tables don't show whether zero means none or not reported. |
-| 2017–2025 | Vinton | `pd30`, `rpuabs` | Unexplained | Special assessments are **zero** in every year. They were $2,787 in 2016, and also zero in many years before 2003. | Same. |
-| 2025 | Fulton | `rpuabs` | Unexplained | Special assessments are **zero**, after $1.1–$1.5 million a year in 2018–2024. | Probably not reported. Treat the number as missing. |
+| 2023 | Pickaway | `rpuabs`, `td1`, `pr6` | **Wrong number** | In `rpuabs`, every value, tax, credit and assessment in all 42 taxing districts is identical to 2022. Only the tax rates of two districts and the rollback factors were updated. The county's real property value is **\$1,435.9 million** in both years and its special assessments are **\$964,478.10** in both. In `td1`, total delinquent taxes are \$7,723,938 in both years. In `pr6`, all five average rates are the same as 2022. | 2023 was a reappraisal year. `pd31` shows real property value rising from \$1,416.4 million to **\$1,974.1 million**, and `pd32` shows CAUV rising from \$130.5 million to \$247.2 million. Multiplying the new CAUV by the old tax rate (44.84 mills, against 40.32 in 2024) gives \$42.12 of CAUV tax per acre in `county_taxes.csv`, which is probably too high. |
+| 2023 | Licking | `rpuabs`, `pr6` | **Wrong number** | The credit from the tax reduction factors is **half** of what the rates, factors and values in the same table give, in every taxing district with a credit and for both classes. | Real property tax is **\$416.7 million** as published, against about **\$329.1 million** with the full credit (\$273.8 million in 2022 and \$332.7 million in 2024). `pr6` has the same error: its net residential and agricultural rate is **57.50 mills**, against about 45.09 with the full credit (52.21 in 2022 and 44.61 in 2024). CAUV tax per acre in `county_taxes.csv` is \$45.12, and would be about \$35.40. |
+| 2018–2020 | Fayette | `rpuabs` | **Wrong number** | The reduction factors are zero or blank in every taxing district, but the table has credits from them of more than \$6 million a year. | The credits can't come from factors of zero, so the factors are missing. The taxes are not affected, but the effective rates can't be used. |
+| 2020 | Guernsey | `rpuabs` | Unexplained | The class 2 credit is \$0.85 million. The rates, factors and values give \$1.47 million. | If the factors are right, class 2 tax is about \$0.6 million too high. |
+| 2019, 2021, 2023, 2025 | Jackson | `rpuabs` | Unexplained | Special assessments are **zero** in these years, and between \$2,863 and \$20,843 in 2018, 2020, 2022 and 2024. | The amounts are small, so this matters only for the county itself. The tables don't show whether zero means none or not reported. |
+| 2017–2025 | Vinton | `pd30`, `rpuabs` | Unexplained | Special assessments are **zero** in every year. They were \$2,787 in 2016, and also zero in many years before 2003. | Same. |
+| 2025 | Fulton | `rpuabs` | Unexplained | Special assessments are **zero**, after \$1.1–\$1.5 million a year in 2018–2024. | Probably not reported. Treat the number as missing. |
 | 2018–2025 | 42 counties | `rpuabs` | Unexplained | Agricultural recoupment taxes, charged when land leaves CAUV, are **zero** for the whole county in 124 of 704 county-years. [The list is below](#recoupment-taxes-of-zero). | Some of these are probably not reported, but the tables don't show which. |
-| 2023 | Van Wert | `rpuabs` | Unexplained | Total recoupment taxes are $229,392, but the parts add up to $223,041. | A difference of $6,351. |
-| 2014–2015 | Ashtabula | `pd32` | **Wrong number** | CAUV acres fall from 185,468 in 2013 to **156,143** and then **116,632**, and are back at 186,900 in 2016. Parcels, CAUV and market value don't fall with them. | About 30,000 acres are missing in 2014 and 70,000 in 2015. CAUV comes to $1,788 an acre in 2015, against $1,124 in 2016, when the total was almost the same. CAUV tax per acre in `county_taxes.csv` is $34.02 in 2015, against $21.50 in 2016. |
-| 2017 | Pike | `pd32` | **Wrong number** | Enrolled land falls from 199,146 acres and 5,027 parcels in 2016 to **52,887 acres and 1,798 parcels**, but its market value *rises* 6%. Acres double in 2018, and reach 163,462 in 2020. | Most of the acres are missing. The table gives a market value of $3,147 an acre, against $788 in 2016 and $1,851 in 2018 (2017 was also a reappraisal year). CAUV comes to $1,603 an acre, against $906 in 2018. CAUV tax per acre in `county_taxes.csv` is $21.83, against $9.56 in 2016 and $12.55 in 2018. |
+| 2023 | Van Wert | `rpuabs` | Unexplained | Total recoupment taxes are \$229,392, but the parts add up to \$223,041. | A difference of \$6,351. |
+| 2014–2015 | Ashtabula | `pd32` | **Wrong number** | CAUV acres fall from 185,468 in 2013 to **156,143** and then **116,632**, and are back at 186,900 in 2016. Parcels, CAUV and market value don't fall with them. | About 30,000 acres are missing in 2014 and 70,000 in 2015. CAUV comes to \$1,788 an acre in 2015, against \$1,124 in 2016, when the total was almost the same. CAUV tax per acre in `county_taxes.csv` is \$34.02 in 2015, against \$21.50 in 2016. |
+| 2017 | Pike | `pd32` | **Wrong number** | Enrolled land falls from 199,146 acres and 5,027 parcels in 2016 to **52,887 acres and 1,798 parcels**, but its market value *rises* 6%. Acres double in 2018, and reach 163,462 in 2020. | Most of the acres are missing. The table gives a market value of \$3,147 an acre, against \$788 in 2016 and \$1,851 in 2018 (2017 was also a reappraisal year). CAUV comes to \$1,603 an acre, against \$906 in 2018. CAUV tax per acre in `county_taxes.csv` is \$21.83, against \$9.56 in 2016 and \$12.55 in 2018. |
 | 2018–2019 | Pike | `pd32` | Unexplained | Parcels (2,447 and 2,995) and acres (105,757 and 129,942) are still well below 2016 and 2020. CAUV rises 13% and 11% in years with no reappraisal or update. | It looks as if parcels were still being added back, so the county's totals are probably too low in both years. |
 | 2019 | Pike | `pd32` (districts) | **Wrong number** | District 160 has **8,783 acres** on 15 parcels. It had 772 acres on 14 parcels in 2018, and 715 on 17 in 2020. | About 8,000 acres too many, which are also in the county's total. |
-| 2014 | Cuyahoga | `pd32` | Unexplained | Parcels (177), CAUV ($2,008,680) and market value ($11,585,640) are identical to 2013. Acres are 2,184, against 2,183.962. | Possibly the 2013 numbers carried over. Cuyahoga has little farmland, so the effect on state totals is negligible. |
-| 2020–2024 | Six counties | `rpuabs` | Unexplained | The total value is not the sum of real and public utility property. The total is off by −$110 (Lucas 2020), +$22,880 (Lucas 2021), −$1,001,090 (Lucas 2022), +$9,760 (Washington 2020), +$117,350 (Ross 2021), +$9,740 and +$4,200 (Harrison 2023 and 2024), +$126,450 (Van Wert 2023) and +$9,310 (Monroe 2024). | Too small to affect most uses. Add up the parts if they need to match. |
-| 2024 | Adams | `pd32` | Unexplained | CAUV is $58,038,700 in the county table and $58,025,500 in the taxing-district file. | A difference of 0.02%. |
+| 2014 | Cuyahoga | `pd32` | Unexplained | Parcels (177), CAUV (\$2,008,680) and market value (\$11,585,640) are identical to 2013. Acres are 2,184, against 2,183.962. | Possibly the 2013 numbers carried over. Cuyahoga has little farmland, so the effect on state totals is negligible. |
+| 2020–2024 | Six counties | `rpuabs` | Unexplained | The total value is not the sum of real and public utility property. The total is off by −\$110 (Lucas 2020), +\$22,880 (Lucas 2021), −\$1,001,090 (Lucas 2022), +\$9,760 (Washington 2020), +\$117,350 (Ross 2021), +\$9,740 and +\$4,200 (Harrison 2023 and 2024), +\$126,450 (Van Wert 2023) and +\$9,310 (Monroe 2024). | Too small to affect most uses. Add up the parts if they need to match. |
+| 2024 | Adams | `pd32` | Unexplained | CAUV is \$58,038,700 in the county table and \$58,025,500 in the taxing-district file. | A difference of 0.02%. |
 
 ### Recoupment taxes of zero
 
@@ -75,19 +75,19 @@ When land leaves CAUV, the owner pays back the tax savings from the last three y
 |---|---|---|
 | Cuyahoga | All eight | None. It has only about 2,000 acres in CAUV. |
 | Williams | All eight | None. It has about 225,000 acres in CAUV. |
-| Morgan | All but 2019 | $252 |
-| Clark | All but 2019 and 2023 | $1 in 2019 and $109,718 in 2023 |
-| Gallia | 2020–2025 | $79,752 in 2018 and $56,632 in 2019 |
-| Richland | 2019–2024 | $4,772 in 2018 and $1,313 in 2025 |
-| Clinton | 2018, 2020–2023 | $72,180 to $491,373 |
-| Guernsey | 2019–2023 | $46,370 to $73,973 |
-| Jefferson | 2018–2022 | $1,403 to $35,317 |
-| Perry | 2019–2022, 2024 | $1,639 to $9,680 |
-| Auglaize | 2019–2022 | $1,315 to $16,730 |
-| Highland | 2018, 2020, 2023, 2025 | $31,518 to $204,329 |
-| Lucas | 2022–2025 | $359,347 to $904,993 |
+| Morgan | All but 2019 | \$252 |
+| Clark | All but 2019 and 2023 | \$1 in 2019 and \$109,718 in 2023 |
+| Gallia | 2020–2025 | \$79,752 in 2018 and \$56,632 in 2019 |
+| Richland | 2019–2024 | \$4,772 in 2018 and \$1,313 in 2025 |
+| Clinton | 2018, 2020–2023 | \$72,180 to \$491,373 |
+| Guernsey | 2019–2023 | \$46,370 to \$73,973 |
+| Jefferson | 2018–2022 | \$1,403 to \$35,317 |
+| Perry | 2019–2022, 2024 | \$1,639 to \$9,680 |
+| Auglaize | 2019–2022 | \$1,315 to \$16,730 |
+| Highland | 2018, 2020, 2023, 2025 | \$31,518 to \$204,329 |
+| Lucas | 2022–2025 | \$359,347 to \$904,993 |
 
-**Lucas is the clearest case.** It averaged about $611,000 a year in 2018–2021 and then has four zeros, while its land in CAUV fell by about 1,300 acres from 2022 to 2025. Wood is similar: $406,455 in 2022, zero in 2023 and 2024, and $64,968 in 2025.
+**Lucas is the clearest case.** It averaged about \$611,000 a year in 2018–2021 and then has four zeros, while its land in CAUV fell by about 1,300 acres from 2022 to 2025. Wood is similar: \$406,455 in 2022, zero in 2023 and 2024, and \$64,968 in 2025.
 
 The other 29 counties have one to three zeros: Adams, Allen, Ashtabula, Athens, Belmont, Butler, Champaign, Columbiana, Coshocton, Defiance, Erie, Fayette, Geauga, Hancock, Harrison, Holmes, Huron, Jackson, Lake, Madison, Morrow, Ottawa, Pickaway, Pike, Sandusky, Seneca, Stark, Summit and Wood. To compare counties, leave out the zeros or average over several years.
 
@@ -101,11 +101,11 @@ This was found by recomputing each amount from the rates, factors and values in 
 
 | Tax year | County | Impact | What the abstract does | Why it matters |
 |---|---|---|---|---|
-| 2018–2024 | Franklin | **Not comparable** | Credits include TIF value, levies don't. | Real property tax is too low by **$82 million** (2018) to **$264 million** (2024). |
-| 2025 | Franklin | **Not comparable** | Levies and credits **both** include TIF value. | Real property tax is **$3,482 million** as published, against **$3,121 million** on taxable value alone. The published 24% increase from 2024 ($2,812 million) comes almost entirely from the change: with TIF value left out of both years, the increase is about 1.5%. |
-| 2018–2025 | Hamilton | **Not comparable** | Credits include TIF value, levies don't. | Real property tax is too low by **$51 million** (2018) to **$141 million** (2025). |
-| 2025 | Union | **Not comparable** | Credits include TIF value, levies don't. New in 2025. | Real property tax is **$186.5 million** as published, against about **$205.9 million** on taxable value alone. Growth from 2024 ($157.4 million) looks smaller than it was. |
-| 2018–2025 | 25 others | **Not comparable** | Credits include TIF value, levies don't, in at least one year or class of property. | The largest are Warren (up to $14 million a year), Lorain (up to $13 million) and Summit (up to $9 million). In the rest it is $3 million or less: Belmont, Brown, Carroll, Clinton, Erie, Fayette, Geauga, Greene, Henry, Lake, Licking, Logan, Madison, Mercer, Morgan, Morrow, Muskingum, Putnam, Shelby, Tuscarawas, Van Wert and Wood. |
+| 2018–2024 | Franklin | **Not comparable** | Credits include TIF value, levies don't. | Real property tax is too low by **\$82 million** (2018) to **\$264 million** (2024). |
+| 2025 | Franklin | **Not comparable** | Levies and credits **both** include TIF value. | Real property tax is **\$3,482 million** as published, against **\$3,121 million** on taxable value alone. The published 24% increase from 2024 (\$2,812 million) comes almost entirely from the change: with TIF value left out of both years, the increase is about 1.5%. |
+| 2018–2025 | Hamilton | **Not comparable** | Credits include TIF value, levies don't. | Real property tax is too low by **\$51 million** (2018) to **\$141 million** (2025). |
+| 2025 | Union | **Not comparable** | Credits include TIF value, levies don't. New in 2025. | Real property tax is **\$186.5 million** as published, against about **\$205.9 million** on taxable value alone. Growth from 2024 (\$157.4 million) looks smaller than it was. |
+| 2018–2025 | 25 others | **Not comparable** | Credits include TIF value, levies don't, in at least one year or class of property. | The largest are Warren (up to \$14 million a year), Lorain (up to \$13 million) and Summit (up to \$9 million). In the rest it is \$3 million or less: Belmont, Brown, Carroll, Clinton, Erie, Fayette, Geauga, Greene, Henry, Lake, Licking, Logan, Madison, Mercer, Morgan, Morrow, Muskingum, Putnam, Shelby, Tuscarawas, Van Wert and Wood. |
 
 The same problem affects two other tables:
 
@@ -143,22 +143,22 @@ Eight counties publish parcel records that can be compared with ODT's 2025 total
 
 | County | ODT's total | Soils | Homesites on the same parcels |
 |---|---|---|---|
-| Clinton | $545M | $514M | $32M |
-| Erie | $239M | $211M | $28M |
-| Fairfield | $587M | $359M | $164M |
-| Holmes | $395M | $213M | $160M |
-| Logan | $522M | $471M | $42M |
-| Morgan | $95M | $71M | $25M |
-| Ottawa | $292M | $263M | $26M |
-| Tuscarawas | $245M | $155M | $89M |
+| Clinton | \$545M | \$514M | \$32M |
+| Erie | \$239M | \$211M | \$28M |
+| Fairfield | \$587M | \$359M | \$164M |
+| Holmes | \$395M | \$213M | \$160M |
+| Logan | \$522M | \$471M | \$42M |
+| Morgan | \$95M | \$71M | \$25M |
+| Ottawa | \$292M | \$263M | \$26M |
+| Tuscarawas | \$245M | \$155M | \$89M |
 
-In Fairfield, other land at market price makes up most of the rest ($60M).
+In Fairfield, other land at market price makes up most of the rest (\$60M).
 
 Two counties changed what they include:
 
 | Tax year | County | Impact | What the table says | Why it matters |
 |---|---|---|---|---|
-| 2019 | Stark | **Not comparable** | CAUV rises from **$915 to $1,542 an acre** in a year with no reappraisal or update. Market value rises by the same amount, $628 an acre. In the 27 districts with more than 500 acres, the median increase in market value is equal to the increase in CAUV. | About $90 million of land at market price, probably homesites, was added to both totals. Stark's CAUV before and after 2019 can't be compared. |
-| 2020 | Warren | **Not comparable** | The reverse: CAUV falls from **$1,676 to $1,283 an acre** in a year with no reappraisal or update. The median district's fall in market value equals its fall in CAUV. | About $55 million was taken out of the CAUV total. Warren may no longer include homesites. |
+| 2019 | Stark | **Not comparable** | CAUV rises from **\$915 to \$1,542 an acre** in a year with no reappraisal or update. Market value rises by the same amount, \$628 an acre. In the 27 districts with more than 500 acres, the median increase in market value is equal to the increase in CAUV. | About \$90 million of land at market price, probably homesites, was added to both totals. Stark's CAUV before and after 2019 can't be compared. |
+| 2020 | Warren | **Not comparable** | The reverse: CAUV falls from **\$1,676 to \$1,283 an acre** in a year with no reappraisal or update. The median district's fall in market value equals its fall in CAUV. | About \$55 million was taken out of the CAUV total. Warren may no longer include homesites. |
 
 **What this affects:** CAUV per acre, and the CAUV tax per acre in `county_taxes.csv`, are too high as measures of farmland, by the most where farms are small or land is expensive. The tax *savings* from CAUV are not affected, because a homesite adds the same amount to the market value.
