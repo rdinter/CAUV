@@ -71,7 +71,7 @@ avg_in <- function(y) dollars(average$value[average$year == y])
 ```{r}
 #| label: fig-average
 #| fig-cap: "Average cropland CAUV over ODT's soil types, with the main changes to the formula. Every soil type counts the same, however many acres it has."
-#| fig-alt: "Line chart of the average cropland CAUV per acre by tax year, with dotted lines at the years the formula changed. It rises from 2008 to a peak in 2014, falls until 2020, rises to a second peak in 2024 and then falls."
+#| fig-alt: "Line chart of the average cropland CAUV across soil types by tax year, with dotted lines at the years the formula changed. It rises from 2008 to a peak in 2014, falls until 2020, rises to a second peak in 2024 and then falls."
 changes <- tribble(
   ~year, ~label,
   2006,  "Yields\nupdated",
@@ -107,7 +107,8 @@ ggplot(average, aes(year, value)) +
   scale_y_continuous(labels = dollars, limits = c(0, top),
                      breaks = seq(0, 5000, 500),
                      expand = expansion(mult = c(0, 0.02))) +
-  labs(x = "Tax year", y = "Dollars per acre") +
+  labs(x = "Tax year",
+       y = "Average across soil types ($ per acre of each soil)") +
   theme_minimal(base_size = 11) +
   theme(panel.grid.minor = element_blank(),
         panel.grid.major.x = element_blank(),
@@ -116,6 +117,8 @@ ggplot(average, aes(year, value)) +
         axis.title = element_text(color = "#666666"),
         plot.background = element_rect(fill = "white", color = NA))
 ```
+
+The line is the average soil type on ODT's list, not the average acre of Ohio farmland. A rare soil counts as much as a common one.
 
 The chart shows when the formula changed, not how much each change mattered. Values also move with prices, yields, costs and interest rates. The largest rise, from `r avg_in(2012)` in 2012 to `r avg_in(2014)` in 2014, came with no change in the method for cropland.
 

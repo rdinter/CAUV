@@ -11,11 +11,13 @@ It covers tax years 2006 to 2026. The source is ODT’s yearly explanation of th
 
 <div id="fig-average">
 
-<img src="formula-history_files/figure-commonmark/fig-average-1.png" data-fig-alt="Line chart of the average cropland CAUV per acre by tax year, with dotted lines at the years the formula changed. It rises from 2008 to a peak in 2014, falls until 2020, rises to a second peak in 2024 and then falls." alt="Line chart of the average cropland CAUV per acre by tax year, with dotted lines at the years the formula changed. It rises from 2008 to a peak in 2014, falls until 2020, rises to a second peak in 2024 and then falls." />
+<img src="formula-history_files/figure-commonmark/fig-average-1.png" data-fig-alt="Line chart of the average cropland CAUV across soil types by tax year, with dotted lines at the years the formula changed. It rises from 2008 to a peak in 2014, falls until 2020, rises to a second peak in 2024 and then falls." alt="Line chart of the average cropland CAUV across soil types by tax year, with dotted lines at the years the formula changed. It rises from 2008 to a peak in 2014, falls until 2020, rises to a second peak in 2024 and then falls." />
 
 Figure 1: Average cropland CAUV over ODT’s soil types, with the main changes to the formula. Every soil type counts the same, however many acres it has.
 
 </div>
+
+The line is the average soil type on ODT’s list, not the average acre of Ohio farmland. A rare soil counts as much as a common one.
 
 The chart shows when the formula changed, not how much each change mattered. Values also move with prices, yields, costs and interest rates. The largest rise, from \$719 in 2012 to \$1,668 in 2014, came with no change in the method for cropland.
 
