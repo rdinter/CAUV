@@ -55,7 +55,8 @@
 #
 # ---- Inputs updated by hand (see AGENTS.md) ----
 #
-# - 0-data/odt/odt_values_used.csv: ODT's figures from each explainer PDF
+# - 0-data/odt/odt_values_by_hand.csv: only for the figures an explainer
+#   prints two ways. 0-data/0-odt-values.R reads the rest from the PDFs.
 # - 0-data/cap_rate/capitalization_rate.csv: the ODT columns
 # - budget_files in 0-data/0-osu-budgets.R: each new year's OSU budget file
 #   names; and 0-data/osu_budget/osu_budgets - odt adjustments.csv

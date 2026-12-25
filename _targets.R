@@ -113,8 +113,11 @@ downloads <- if (download) list(
 # ---- inputs -------------------------------------------------------------
 
 inputs <- list(
+  # ODT's explainer PDFs and their text (the folder is hashed as a whole)
+  input_file("odt_explainers", "0-data/odt/explainers",
+             "download_explainers"),
   # Manually maintained (see AGENTS.md)
-  input_file("odt_values", "0-data/odt/odt_values_used.csv"),
+  input_file("odt_by_hand", "0-data/odt/odt_values_by_hand.csv"),
   input_file("osu_adjustments",
              "0-data/osu_budget/osu_budgets - odt adjustments.csv"),
   input_file("nonland_overrides", "0-data/odt/odt_nonland_overrides.csv"),
@@ -138,6 +141,7 @@ inputs <- list(
   # Scripts and helpers
   tar_target(cauv_years_r, "R/cauv-years.R", format = "file"),
   tar_target(cauv_formula_r, "R/cauv-formula.R", format = "file"),
+  tar_target(odt_values_script, "0-data/0-odt-values.R", format = "file"),
   tar_target(budgets_script, "0-data/0-osu-budgets.R", format = "file"),
   tar_target(tidy_script, "1-tidy/1-tidy-cauv.R", format = "file"),
   tar_target(caprate_script, "2-calc/2-calc-caprate.R", format = "file"),
@@ -159,6 +163,21 @@ inputs <- list(
     Sys.setenv(CAUV_PROJ_YEARS = override)
     cauv_proj_years()
   }, list(override = Sys.getenv("CAUV_PROJ_YEARS"))))
+)
+
+# ---- odt ----------------------------------------------------------------
+
+# The figures ODT used each year, read from its explainers. The script stops
+#  if an explainer disagrees with itself and odt_values_by_hand.csv doesn't
+#  settle it.
+odt <- list(
+  tar_target(odt_read,
+             run_script(odt_values_script,
+                        c("0-data/odt/odt_values_used.csv",
+                          "0-data/odt/odt_values_readings.csv"),
+                        odt_explainers, odt_by_hand, cauv_formula_r),
+             format = "file"),
+  stage_output("odt_values", "odt_read", "0-data/odt/odt_values_used.csv")
 )
 
 # ---- budgets ------------------------------------------------------------
@@ -347,4 +366,4 @@ pages <- c(quarto_pages, if (rmarkdown::pandoc_available()) list(
   NULL
 })
 
-c(downloads, inputs, budgets, tidy_stage, calc, check, proj, pages)
+c(downloads, inputs, odt, budgets, tidy_stage, calc, check, proj, pages)
