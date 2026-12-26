@@ -6,6 +6,7 @@ The Ohio Department of Taxation (ODT) publishes a CAUV for each soil, and county
 
 - **We found four soils in three counties where the auditor's value isn't ODT's** and the county's totals agree: two in Wyandot, one in Clinton and one in Crawford.
 - **The largest is Wyandot's flat Blount soil.** It makes the county's 2025 CAUV about \$28 million too low. That's \$10 million in taxable value, or roughly \$350,000 a year in tax at 2024 rates.
+- **Most totals that are way off have a more ordinary explanation,** usually homesites. [Thirteen updates](#where-the-totals-are-way-off) stand out.
 - **Three more counties price a common soil differently from [our match](soil-map.md).** Those may be choices, not mistakes.
 
 ## The township check
@@ -104,9 +105,9 @@ Ten soils stood out, in 48 counties since 2018. (Five more counties mark their C
 | Wyandot | 2022 | Milford silty clay loam | \$2,910 | \$2,290 | −\$620 |
 | Crawford | 2021 | Condit-Bennington silt loams | \$470 | \$350 | −\$120 |
 
-**In the other three, the auditor's value was the same as ODT's, so the flag was a false alarm.** These were Glynwood silt loam in Hancock (2022), Pewamo silty clay loam in Crawford (2024) and Coshocton-Guernsey silt loam in Tuscarawas (2025). Something else caused those gaps, and we don't know what.
+**In the other three, the auditor's value was the same as ODT's, so the flag was a false alarm.** These were Glynwood silt loam in Hancock (2022), Pewamo silty clay loam in Crawford (2024) and Coshocton-Guernsey silt loam in Tuscarawas (2025). Something else caused those gaps. In Tuscarawas it was probably [homesites](#where-the-totals-are-way-off). In the other two, we don't know.
 
-**For the last three, we don't have the auditor's value,** so we can't say either way. One of them is [Hoytville clay in Defiance](#defiance-hoytville-clay-2023). The evidence for the other two is too weak to list them here.
+**For the last three, we don't have the auditor's value,** so we can't say either way. One of them is in [Defiance](#defiance-2023-a-gap-we-cant-explain). The evidence for the other two is too weak to list them here.
 
 **Is a flag worth anything?** Some. We know the auditor's value for 326 of the combinations:
 
@@ -118,6 +119,32 @@ Ten soils stood out, in 48 counties since 2018. (Five more counties mark their C
 So a flagged soil is much more likely to have a different value, but the check is wrong about as often as it's right. It also missed 11 of the 14 differences on the auditors' lists and records. Most of those were small, or on soils that cover little land.
 
 All 120 results are in [township_check.csv](3-proj/township_check.csv). There, `actual_off_by` is the auditor's value less ODT's. `off_by` is how wrong the soil's value would have to be if it were the only cause of the gaps, so it means little when something else is the cause. The auditors' values come from [Wyandot](https://wyandotcountyauditor.us)'s "2025 Historical CAUV Rates", [Hancock's list](https://www.co.hancock.oh.us/DocumentCenter/View/343/Soil-Values-From-2007-Through-2022-PDF), [a Crawford presentation](https://ccauditor.crawford-co.org/wp-content/uploads/2024/09/4Presentation-Crawford.pdf), [the parcel records](county-cauv.md#what-county-records-show), and four parcels on Wyandot's website. The `auditor` column has the list's \$2,710 for Wyandot's Blount soil, not the \$1,820 on the parcels.
+
+## Where the totals are way off
+
+Whatever the cause, it's worth knowing where the totals are far from what the soils and ODT's tables say to expect. This list doesn't assume that a soil value is wrong. It has every update where the county's rise was off by more than \$150 an acre, or one township's by more than \$300. That's 13 of 120. In a typical update, the county is off by about \$35.
+
+| County | Year | Expected rise per acre | Actual rise | Gap | Township furthest off | What the data points to |
+|---|---|---|---|---|---|---|
+| Fairfield | 2025 | \$467 | \$982 | +\$515 | Violet, +\$1,101 | Homesites |
+| Stark | 2024 | \$742 | \$1,055 | +\$313 | Lawrence, +\$867 | Homesites |
+| Hamilton | 2023 | \$653 | \$356 | −\$297 | Anderson, −\$1,781 | Enrollment. Anderson lost 8% of its CAUV acres that year, and the county 3.5% |
+| Medina | 2025 | \$354 | \$631 | +\$277 | Hinckley, +\$668 | Not clear. Every township but Montville rose more than expected |
+| Medina | 2022 | \$123 | \$396 | +\$273 | Montville, +\$896 | Homesites |
+| Coshocton | 2024 | \$288 | \$536 | +\$248 | Crawford, +\$401 | Homesites |
+| Holmes | 2025 | \$266 | \$436 | +\$169 | Walnut Creek, +\$565 | Homesites |
+| Lorain | 2024 | \$769 | \$921 | +\$152 | Columbia, +\$543 | Homesites |
+| Tuscarawas | 2025 | \$136 | \$259 | +\$122 | Sugar Creek, +\$366 | Homesites |
+| Stark | 2021 | −\$268 | −\$159 | +\$109 | Lawrence, +\$382 | Homesites |
+| Geauga | 2023 | \$559 | \$661 | +\$102 | Chester, +\$353 | Homesites |
+| Wyandot | 2025 | \$605 | \$512 | −\$93 | Ridge, −\$301 | Flat Blount soil (below) |
+| Marion | 2019 | −\$870 | −\$836 | +\$34 | Salt Rock, +\$322 | Not clear. Salt Rock's total was unusually low before the update, and then matched |
+
+**"Homesites" means the gap follows the homesites.** The rules have auditors value homesites at market price, and those are reappraised in the same years. So where homesites are the cause, the townships whose totals already had the most beyond the soils' value should have the biggest gaps. That's the case in these nine updates (correlations of 0.51 to 0.97). It's a clue, not proof: farmed land that our maps miss could look similar.
+
+**Recoupment isn't in these totals.** It's a tax charged when land leaves CAUV, not part of the land's value. The land leaving does change the totals, and that's counted here as enrollment.
+
+[township_gaps.csv](3-proj/township_gaps.csv) has all 120 updates, with the changes in acres and market value.
 
 ## Wyandot: flat Blount soil, 2025
 
@@ -163,9 +190,17 @@ The auditor's slide has \$350 in 2021 for map symbol Cr, where ODT has \$470. **
 
 The same slide gives flat Tiro soil (TrA) the values ODT has for Tiro on 2 to 6% slopes, in both years. The township totals don't show a shortfall, so that may only be a mistake on the slide.
 
-## Defiance: Hoytville clay, 2023
+## Defiance, 2023: a gap we can't explain
 
-Hoytville clay rose from \$1,930 to \$3,440 in ODT's 2023 table, but the totals look as if it barely changed. It covers about 5,800 acres, so the old value would make the county's total about \$9 million too low. We haven't seen the county's values, so this is only inferred. The [auditor's page](https://defiance-county.com/auditor/current-agriculuture-use-value.php) links to a "CAUV Soil Types History Chart" that would show its listed value, but the link was broken in December 2026.
+**We don't know that anything is wrong here.** Defiance isn't on the list of totals that are [way off](#where-the-totals-are-way-off). But its 2023 update has a pattern we can't account for.
+
+Three townships rose less than ODT's tables say to expect: Richland by \$239 an acre, Highland by \$159 and Adams by \$140. The other nine were \$13 to \$76 short. Those three have nearly all of the county's Hoytville clay, which is why the check picked that soil.
+
+- **Enrollment doesn't explain it.** No township's CAUV acres changed by more than 1% that year.
+- **Homesites probably don't either.** The totals had very little beyond the value of the soils, and market values rose about the same everywhere.
+- **It lasted.** The townships' values per acre were nearly the same in 2024 and 2025.
+
+A different value for Hoytville clay would fit, but so would anything else that's particular to those three townships. The auditor's own values would settle it. The [auditor's page](https://defiance-county.com/auditor/current-agriculuture-use-value.php) links to a "CAUV Soil Types History Chart", but the link was broken in December 2026.
 
 ## Other differences in the parcel records
 

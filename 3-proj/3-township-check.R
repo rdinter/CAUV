@@ -16,6 +16,8 @@
 #
 # It writes:
 #  - 3-proj/township_check.csv, the soil that fits best in each county and year
+#  - 3-proj/township_gaps.csv, how far each county's totals are from what the
+#    soils say to expect, whatever the reason
 #  - 3-proj/wyandot_townships.csv, the townships behind Wyandot's 2025 result
 
 # ---- start --------------------------------------------------------------
@@ -189,6 +191,60 @@ cat(nrow(tests), "tests in", n_distinct(tests$county), "counties and",
 results |>
   filter(flagged) |>
   select(-flagged, -townships) |>
+  as.data.frame() |>
+  print()
+
+# ---- gaps ---------------------------------------------------------------
+
+# Leave the soils aside: where are the totals furthest from what ODT's tables
+#  say to expect, whatever the reason? For each update, compare the actual rise
+#  with the expected one, and look for signs of the usual causes.
+measure_gap <- function(county, year, before) {
+  land <- soils[soils$county == county, ]
+  land$value_before <- odt_value(land, before)
+  land$value_after  <- odt_value(land, year)
+  compared <- compare_townships(land, county, year) |>
+    # What the total had before the update that the soils don't explain. Most of
+    #  it is homesites and other land at market price.
+    mutate(extra_before = per_acre_before - expected_before)
+  if (nrow(compared) < 9) return(NULL)
+  worst <- slice_max(compared, abs(difference), n = 1, with_ties = FALSE)
+  # Homesites are reappraised too. If they're the reason, the townships that had
+  #  the most of them before should have the biggest gaps.
+  homesites <- cov.wt(select(compared, extra_before, difference),
+                      compared$mapped, cor = TRUE)$cor[1, 2]
+  # All of the county's townships, with the ones that lost or gained land
+  all <- reported |>
+    filter(.data$county == .env$county,
+           .data$year %in% c(.env$year - 1, .env$year)) |>
+    summarise(across(c(acres, cauv, market_value), sum), .by = year) |>
+    arrange(year)
+  tibble(county, year, townships = nrow(compared),
+         expected_rise = weighted.mean(compared$expected_rise,
+                                       compared$mapped),
+         rise = weighted.mean(compared$rise, compared$mapped),
+         gap = rise - expected_rise,
+         furthest = worst$township, furthest_gap = worst$difference,
+         extra_before = weighted.mean(compared$extra_before,
+                                      compared$mapped),
+         follows_extra = homesites,
+         acres_change = all$acres[2] / all$acres[1] - 1,
+         market_change = all$market_value[2] / all$market_value[1] - 1)
+}
+
+gaps <- pmap(updates, measure_gap) |>
+  bind_rows() |>
+  mutate(way_off = abs(gap) > 150 | abs(furthest_gap) > 300) |>
+  arrange(desc(abs(gap))) |>
+  mutate(across(c(expected_rise, rise, gap, furthest_gap, extra_before), round),
+         across(c(follows_extra, acres_change, market_change),
+                function(x) round(x, 3)))
+write_csv(gaps, "3-proj/township_gaps.csv")
+cat("\nUpdates where the totals are way off:", sum(gaps$way_off), "of",
+    nrow(gaps), "\n")
+gaps |>
+  filter(way_off) |>
+  select(-way_off) |>
   as.data.frame() |>
   print()
 
