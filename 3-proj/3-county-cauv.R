@@ -9,7 +9,9 @@
 #  estimate on those 25.
 #
 # It writes 3-proj/county_cauv.csv, with one row for each county, and
-#  3-proj/county_cauv_history.csv, a second look at how much land is farmed.
+#  3-proj/county_cauv_history.csv, a second look at how much land is farmed. It
+#  also writes 3-proj/county_cauv_updates.csv, which compares each county's
+#  change in every reappraisal and update with the change in its soils.
 
 # ---- start --------------------------------------------------------------
 
@@ -237,6 +239,49 @@ write_csv(history, "3-proj/county_cauv_history.csv")
 cat("\nFarmed share from ODT's totals over time, against the records:\n")
 history |>
   filter(!is.na(recorded_share) | county %in% c("gallia", "meigs", "pike")) |>
+  as.data.frame() |>
+  print()
+
+# ---- updates ------------------------------------------------------------
+
+# Did every county's total move when it got a new ODT table? Compare the change
+#  in its CAUV per acre with the change in the estimated value of its soils.
+#  Homesites are reappraised in the same years and move the total too, so only
+#  large gaps mean something. The soils' values start in 2009, so the first
+#  change that can be checked is the second table after that.
+updates <- pd32 |>
+  arrange(county, year) |>
+  group_by(county) |>
+  mutate(reported = cauv / 0.35 / acres_cauv,
+         change = reported - lag(reported),
+         change_share = reported / lag(reported) - 1,
+         market = market_value / acres_cauv,
+         market_share = market / lag(market) - 1) |>
+  ungroup() |>
+  filter(!is.na(appraisal), year >= 2009) |>
+  inner_join(county_soils |>
+               estimate(scale, highest) |>
+               select(county, value_year, soils = soil_value),
+             by = c("county", "year" = "value_year")) |>
+  group_by(county) |>
+  mutate(expected_change = soils - lag(soils)) |>
+  ungroup() |>
+  filter(!is.na(expected_change)) |>
+  transmute(county, year, appraisal, acres = round(acres_cauv),
+            reported_value = round(reported), soil_value = round(soils),
+            other_value = round(reported - soils),
+            expected_change = round(expected_change), change = round(change),
+            gap = round(change - expected_change),
+            change_share = round(change_share, 3),
+            market_share = round(market_share, 3)) |>
+  arrange(county, year)
+write_csv(updates, "3-proj/county_cauv_updates.csv")
+
+cat("\nUpdates that should have moved the total by more than 25 percent, but",
+    "moved it by less than 5:\n")
+updates |>
+  filter(abs(expected_change) / (reported_value - change) > 0.25,
+         abs(change_share) < 0.05) |>
   as.data.frame() |>
   print()
 

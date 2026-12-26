@@ -4,10 +4,82 @@ The Ohio Department of Taxation (ODT) publishes a CAUV for each soil, and county
 
 **The dollar amounts here are values, not taxes.** They're the full CAUV. Property tax is charged on 35% of it, called the taxable or assessed value, and is then a few percent of that.
 
-- **We found four soils in three counties where the auditor's value isn't ODT's** and the county's totals agree: two in Wyandot, one in Clinton and one in Crawford.
-- **The largest is Wyandot's flat Blount soil.** It makes the county's 2025 CAUV about \$28 million too low. That's \$10 million in taxable value, or roughly \$350,000 a year in tax at 2024 rates.
+- **We found soils in several counties where the auditor's value isn't ODT's:** in Wyandot, Clinton, Crawford, Huron and Lorain.
+- **Morgan mostly didn't use ODT's 2021 table,** and [Trumbull probably didn't use the 2020 one](county-cauv.md#counties-whose-totals-should-have-changed-but-didnt).
+- **The largest for one soil is Wyandot's flat Blount.** It makes the county's 2025 CAUV about \$28 million too low. That's \$10 million in taxable value, or roughly \$350,000 a year in tax at 2024 rates.
 - **Most totals that are way off have a more ordinary explanation,** usually homesites. [Thirteen updates](#where-the-totals-are-way-off) stand out.
 - **Three more counties price a common soil differently from [our match](soil-map.md).** Those may be choices, not mistakes.
+
+**There are two checks.** The [parcel check](#the-parcel-check) is stronger, because it uses each parcel's own CAUV, but only 14 counties publish what it needs. The [township check](#the-township-check) covers 48 counties, but it only finds leads.
+
+## The parcel check
+
+Fourteen auditors publish the CAUV of every parcel for every past year, and the acres of each soil on it: Belmont, Brown, Carroll, Clinton, Erie, Fayette, Holmes, Huron, Knox, Logan, Lorain, Morgan, Seneca and Tuscarawas. So [3-proj/3-parcel-check.R](3-proj/3-parcel-check.R) can work out what a parcel's CAUV should have been, and compare.
+
+1. **Take parcels with no homesite** or other land at market price. Their CAUV should be the value of their soils and nothing else.
+2. **Multiply the acres of each soil by ODT's value** from the table the county should have used that year.
+3. **Compare that with the parcel's CAUV.** If they agree, the county used ODT's values.
+4. **If they don't, find the soil.** Take away the value of the other soils on the parcel, and divide what's left by the acres of the one in question. If many parcels give the same answer, that's the value the county used.
+
+For example, 146 parcels in Clinton have a lot of Fincastle silt loam on 2–4% slopes. In 2020, 88% of them come out at \$1,590 an acre for that soil, when ODT's table has \$1,390.
+
+**The acres are today's, not the ones from back then.** If a county has since corrected a parcel's soils, the earlier years won't fit, even if every value was right. So a bad fit isn't proof of a wrong value, and recent years are more reliable. Many parcels giving exactly the same wrong value is much better evidence.
+
+It finds the two largest differences that the parcel records had already shown, Clinton's Xenia soil and Brown's Jonesboro-Rossmoyne soil, without being told about them. The results are totals by county and soil:
+
+- [parcel_check.csv](3-proj/parcel_check.csv): how well each county fits ODT's table in each year
+- [parcel_soil_values.csv](3-proj/parcel_soil_values.csv): the soils that seem to have another value
+- [parcel_one_soil.csv](3-proj/parcel_one_soil.csv): the CAUV per acre of parcels that are nearly all one soil
+
+### Morgan, 2021: a table that was mostly not used
+
+ODT's 2021 table lowered the value of Morgan's better soils. For example, Westgate silt loam on 6–12% slopes went from \$870 to \$500. But the values on most parcels stayed where they were:
+
+- Of the 1,105 parcels without homesites whose value should have changed by more than 5%, **93% had exactly the same CAUV in 2021 as in 2020.** In Morgan's other updates since 2012, 0 to 6% did.
+- ODT's total agrees. It rose from \$70.2 to \$71.0 million, when the soils say it should have fallen.
+- The 2024 table was used: 86% of parcels are within 2% of it.
+
+The parcels that kept their old value had about **\$5 million** too much CAUV in each of 2021, 2022 and 2023 (\$1.75 million in taxable value, or roughly \$60,000 a year in tax at about 36 mills). Some of the other parcels may have been too high as well.
+
+Fayette's records look similar for 2015, but that's only the records. ODT's total for that year has the new values.
+
+### Clinton, 2020: soils with each other's values
+
+| Soil | ODT's 2020 value | Value used | Whose value that is | Parcels that agree |
+|---|---|---|---|---|
+| Fincastle silt loam, 0–2% (FgA) | \$1,590 | \$1,390 | Fincastle, 2–4% | 87% of 100 |
+| Fincastle silt loam, 2–4% (FgB) | \$1,390 | \$1,590 | Fincastle, 0–2% | 88% of 145 |
+| Miamian silt loam, 2–6%, eroded (MhB2) | \$910 | \$660 | Miamian, 6–12%, eroded | 94% of 48 |
+| Miamian silt loam, 6–12%, eroded (MhC2) | \$660 | \$350 | Miamian, 12–18%, eroded | 86% of 173 |
+| Miamian silt loam, 12–18%, eroded (MhD2) | \$350 | \$910 | Miamian, 2–6%, eroded | 92% of 12 |
+| Crouse-Miamian silt loams, 6–12%, eroded (CuC2) | \$890 | \$620 | A steeper Crouse-Miamian | 68% of 47 |
+
+The two Fincastle values are swapped, and the three Miamian values are each one row off. It looks like a mistake in copying the table. Some values were too high and others too low, so the county's CAUV was only about \$4 million too low from 2020 to 2022. Owners with a lot of one soil were affected more. The 2023 values for these soils match ODT's. It also makes an entry error more likely for [Clinton's eroded Xenia soil](#clinton-eroded-xenia-soil-2023) in 2023.
+
+### Huron, 2012 and 2021: another version of the table?
+
+In two updates, nearly every soil in Huron was off in the same direction. These are parcels that are nearly all one soil:
+
+| Soil | ODT, 2012 | Used, 2012 | ODT, 2021 | Used, 2021 |
+|---|---|---|---|---|
+| Bennington silt loam, 0–2% | \$980 | \$1,170 | \$1,020 | \$1,040 |
+| Bennington silt loam, 2–6% | \$770 | \$960 | \$760 | \$780 |
+| Cardington silt loam, 2–6% | \$990 | \$1,180 | \$1,020 | \$1,040 |
+| Kibbie loam, 0–2% | \$1,860 | \$2,020 | \$2,200 | \$2,230 |
+| Tuscola fine sandy loam, 2–6% | \$1,090 | \$1,280 | \$1,110 | \$1,130 |
+
+- **2012:** the parcels add up to 13% more than ODT's values, and they stayed that way until 2015. The year before the update they were 1% less. That's roughly \$35 million too much CAUV in each of 2012, 2013 and 2014.
+- **2021:** about 2% more, or roughly \$5 million a year until 2024.
+
+A few wrong rows can't do that, but a different table can. **Our guess is that Huron used preliminary values** that ODT changed later. We haven't found a preliminary table for either year. For 2021 there's a hint: ODT's own slides from 2022 on give \$1,540 as the highest woodland value for 2021, where its table has \$1,520 ([errata](errata.md#5-the-hearing-presentations)).
+
+### Lorain, 2023: Mahoning soil
+
+Lorain's parcels have Mahoning silt loam on 2–6% slopes (MgB) at \$350 in 2023, where ODT has \$470. \$350 is ODT's value for the eroded version of the same soil (MgB2), which is \$470 in Lorain's records. So the two were probably swapped. It covers about 11,700 acres, so the county's CAUV was about \$1.4 million too low. It was probably the same in 2021 and 2022, but [the records don't fit those years well](county-cauv.md#counties-whose-totals-changed-without-new-values). The 2024 values match ODT's.
+
+### Differences that look like choices
+
+Logan has had Algiers silt loam well above our match in every table since 2013, always close to ODT's value for the version that doesn't flood. That fits [what its records say](#other-differences-in-the-parcel-records): it's a choice of soil, not an error.
 
 ## The township check
 
