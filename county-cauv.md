@@ -114,12 +114,13 @@ These ten counties have the largest share that isn't soil value:
 
 Most of these counties have small farms, expensive land, or both.
 
-## Counties that changed how they report
+## Counties whose totals changed without new values
 
 - **Stark, 2019:** CAUV rose from \$915 to \$1,542 an acre in a year with no new values. The county's reappraisal was the year before, in 2018. (CAUV fell 31% that year, but that was expected: ODT's values for Stark's soils fell 32%.) The total went up by \$92 million on nearly the same acres, and the market value of the same land went up by \$89 million. Both are values, not taxes, so a new levy or a higher tax rate can't explain it. Land at market price was probably added to both. From 2010 to 2018, the total was only \$4–\$12 million above our estimate for the soils, so it seems to have left out homesites. Since 2019 it has been about \$100 million or more above. Stark's records now show \$161 million of it. The [phase-in of the 2017 reform](formula-history.md) doesn't explain the jump either: Stark's 2018 total fits ODT's phased-in values (about \$860 an acre for its soils), not the full drop (about \$716), and correcting that mistake would have added only about \$144 an acre, not \$627.
 - **Stark, 2010:** the reverse of 2019. CAUV fell from \$723 to \$409 an acre, again with no new values. The total went down by \$54 million and the market value by \$48 million. The 2009 total was about \$55 million above our estimate for the soils, and the 2010 total about \$4 million. So it looks as if Stark's totals had land at market price in 2009, left it out from 2010 to 2018, and have had it again since 2019. We can't check the years before 2009, because we don't have ODT's soil values for them.
 - **Warren, 2020:** the reverse. CAUV fell by \$55 million and market value by \$74 million, again with no new values. About 5,000 acres also left CAUV that year, but at the average values that explains only about \$8 million of the first and \$36 million of the second. Warren's total is now within about 5% of the estimate for its soils, so it may no longer include homesites.
 - **Geauga, 2024:** CAUV rose from \$1,465 to \$2,079 an acre, the year after its reappraisal. This one is different from the others. The parcels hardly changed (−0.8%) and neither did their market value (−1.3%), but the CAUV acres fell by 13%, about 3 acres a parcel, and the CAUV total rose by \$29 million. All 27 of its tax districts with CAUV land in both years lost acres. The likely reason is that some land on these parcels, such as homesites, yards or woods, stopped counting as CAUV acres and went into the total at market price. We haven't confirmed that, and the rise isn't bigger where more acres were lost. If the land that was dropped is mostly woods, our estimate for Geauga's soils (\$941 an acre) is a little low, because it uses the land that was marked as CAUV in 2023.
+- **Lorain, 2023:** CAUV fell from \$1,097 to \$948 an acre, the year before its reappraisal. The total went down by \$21 million (13%) on the same acres, while the market value rose 1%. It fell in 49 of the 64 tax districts with CAUV land, typically by about 14%. In 2024 it was back in line with earlier years: the total was \$61 million above our estimate for the soils in 2023, but \$81–\$85 million above in every other year from 2018 to 2025. We don't know why. The drop doesn't clearly follow any one soil, the woods, or the number of parcels, and it wasn't land leaving CAUV, because the acres didn't change.
 
 **Did the land's taxable value change, or only the report?** ODT has a separate table of taxable value by class of property ([pd31](0-data/README.md)). CAUV land is part of its agricultural class, so a real change in CAUV should show up there too. Here both are at 100% of value:
 
@@ -128,9 +129,10 @@ Most of these counties have small farms, expensive land, or both.
 | Stark | 2010 | −\$54M | +\$22M | Only the CAUV report |
 | Stark | 2019 | +\$92M | +\$2M | Only the CAUV report |
 | Warren | 2020 | −\$55M | +\$38M | Only the CAUV report |
+| Lorain | 2023 | −\$21M | −\$24M | The taxable value too |
 | Geauga | 2024 | +\$29M | +\$33M | The taxable value too |
 
-So in Stark and Warren, the land at market price was in the tax base all along, and only the CAUV totals added it or left it out. In Geauga, the value that owners are taxed on seems to have gone up.
+So in Stark and Warren, the land at market price was in the tax base all along, and only the CAUV totals added it or left it out. In Geauga, the value that owners are taxed on seems to have gone up, and in Lorain it seems to have gone down for a year.
 
 ## What this means for using the data
 
