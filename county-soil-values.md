@@ -203,7 +203,7 @@ Whatever the cause, it's worth knowing where the totals are far from what the so
 | Hamilton | 2023 | \$653 | \$356 | −\$297 | Anderson, −\$1,781 | Enrollment. Anderson lost 8% of its CAUV acres that year, and the county 3.5% |
 | Medina | 2025 | \$354 | \$631 | +\$277 | Hinckley, +\$668 | Not clear. Every township but Montville rose more than expected |
 | Medina | 2022 | \$123 | \$396 | +\$273 | Montville, +\$896 | Homesites |
-| Coshocton | 2024 | \$288 | \$536 | +\$248 | Crawford, +\$401 | Homesites |
+| Coshocton | 2024 | \$288 | \$536 | +\$248 | Crawford, +\$401 | Homesites, and [land that isn't in CAUV](county-cauv.md#counties-whose-totals-changed-without-new-values) (about \$83 of the gap) |
 | Holmes | 2025 | \$266 | \$436 | +\$169 | Walnut Creek, +\$565 | Homesites |
 | Lorain | 2024 | \$769 | \$921 | +\$152 | Columbia, +\$543 | Homesites |
 | Tuscarawas | 2025 | \$136 | \$259 | +\$122 | Sugar Creek, +\$366 | Homesites |

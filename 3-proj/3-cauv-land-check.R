@@ -14,7 +14,9 @@
 #  new soil values say to expect (3-proj/county_cauv_updates.csv, since 2012).
 #
 # DTE-93 can't replace pd32. It also has farmland that isn't in CAUV. So a gap
-#  between the two doesn't prove that a county leaves homesites out.
+#  between the two doesn't prove that a county leaves homesites out. And a
+#  change can have another cause: Coshocton's 2024 total counted forest that
+#  isn't in CAUV, and its 2025 total didn't.
 #
 # It writes 3-proj/cauv_land_check.csv, with a row for each county and year.
 #  Amounts are in millions of dollars, at 100% of value. The results are
