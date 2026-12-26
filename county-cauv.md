@@ -199,6 +199,9 @@ Both are at 100% of value. Parcels that have left CAUV since aren't in the first
 - **Owners' values stayed the same.** 95% of the parcels had exactly the same taxed land value in 2019 as in 2018. ODT's total rose 68%.
 - **Small tax districts show it exactly.** In eight districts, with one to three parcels each, we can match ODT's total to the same parcels in both years. In 2019 all eight equal the taxed value, to within rounding. In 2018, seven were too low. In each of the seven, ODT's CAUV and market value both went up in 2019 by exactly the amount that was missing.
 - **It was homesites and other land.** The eighth district has only soils, and nothing was missing there. One of the seven has a homesite and no other land at market price, and two have other land and no homesite. So both kinds were left out. (That's going by what the records list now.)
+- **The auditor's website agrees.** We looked up five parcels by hand. Their CAUV matched the county's file, and both CAUV and market value were the same in 2018 and 2019. Two of the five are the only CAUV parcel in their tax district. For both, ODT's CAUV and market value were too low in 2018 and matched the website in 2019.
+
+The website's value history starts in 2010 too, so it can't show whether this land was in the 2009 total.
 
 We don't know why the county or ODT left this land out, or what changed in 2019. New software or new instructions are possible, but that's a guess.
 
