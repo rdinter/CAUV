@@ -1,0 +1,6 @@
+# Soil and crop maps, downloaded by 0-data/0-soil-grid.R
+grid
+# County appraisal records, downloaded by 0-data/0-county-soils.R
+counties
+# Shapes of CAUV parcels, downloaded by 0-data/0-cauv-parcels.R
+parcels

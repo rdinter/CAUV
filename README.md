@@ -55,6 +55,8 @@ An oversimplified description of how to calculate the CAUV value for a particula
 4. [Non-Land Costs](nonland)
 5. [Capitalization Rate](caprate)
 
+The [soil map page](soil-map) matches ODT's values to the soils on NRCS's maps, and shows CAUV across the state. The [county page](county-cauv) shows why ODT's county totals are higher than the value of the soils, and what the soils alone are worth. Two more pages explain [how that is estimated](county-cauv-estimates) and [whether counties used ODT's soil values](county-soil-values).
+
 ODT's yearly explainers contain a number of typos, miscalculations and unannounced changes. They are documented on the [errata page](errata). Errors in ODT's county property tax tables have [their own page](errata-tax-data).
 
 The [formula history](formula-history) lists how ODT's method has changed since 2006, with the source of each change.

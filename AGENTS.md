@@ -59,16 +59,22 @@ targets::tar_outdated()   # what would rerun, without running it
 | Capitalization rate | `0-cap-rate.R` and `0-data/cap_rate/capitalization_rate.csv` | ERS farm income and wealth statistics (scraped), Fed loan rates, ODT explainers | Partly automatic |
 | Non-land costs | `0-data/osu_budget/osu_budgets - R.csv` | OSU Extension crop budgets (Excel) | `0-data/0-osu-budgets.R` (add each year's final file names). See `0-data/osu_budget/README.md` |
 | Soil database | `0-soil-db.R` | NRCS, through `soilDB` | Automatic |
+| Crops grown on each soil | `0-soil-grid.R` | NRCS soil map and USDA Cropland Data Layer | Automatic, but slow (about 10 minutes). Not part of `automated.R` |
+| Which land is in CAUV | `0-cauv-parcels.R` | Ohio's statewide parcel map | Automatic, but slow (about 15 minutes). Run `0-soil-grid.R` first. Not part of `automated.R` |
+| CAUV by township | `0-townships.R` | ODT's district files, already downloaded by `0-odt-pd32.R` and `0-odt-rpuabs.R`, and Ohio DNR's township map | Automatic (a few minutes). Run `0-cauv-parcels.R` first. Not part of `automated.R`. Update the years in the script when ODT adds one |
+| County auditors' soil records | `0-county-soils.R` | Twenty-five auditors' public download pages | Automatic for 19. The other six are downloaded by hand (see the top of the script). Not part of `automated.R`. Adams' zip is damaged on the county's server, so the script takes out the one table it needs. The files change nightly, and `value_year` in the script must be updated when a county moves to a new table |
 
 ## Setup
 
-`renv.lock` pins the package versions the pipeline was last run with (R 4.6.2, 155 packages, `usdarnass` 0.1.2 from GitHub). To install exactly those versions:
+`renv.lock` pins the package versions the pipeline was last run with (R 4.6.2, 165 packages, `usdarnass` 0.1.2 from GitHub). To install exactly those versions:
 
 ```r
 renv::restore()
 ```
 
-The project doesn't activate a separate renv library, so scripts use your normal R library. After updating packages and checking that the pipeline still runs, refresh the lockfile with `renv::snapshot(library = .libPaths(), type = "implicit")`.
+The project doesn't activate a separate renv library, so scripts use your normal R library. After updating packages and checking that the pipeline still runs, refresh the lockfile with `renv::snapshot(library = .libPaths(), type = "implicit")`. Read the diff before committing: if `usdarnass` was installed from a local folder, the snapshot replaces its GitHub source, and `renv::restore()` then fails on other computers. It also drops packages that no script loads by name.
+
+`terra` and `sf` (used for the soil maps) are in the lockfile too. On Linux they may need system libraries first (GDAL, GEOS, PROJ and udunits).
 
 Or install the packages directly:
 
@@ -78,7 +84,7 @@ install.packages(c("tidyverse", "httr", "readxl", "rvest", "zoo", "scales",
                    "ggrepel", "viridis", "lubridate", "broom", "knitr",
                    "kableExtra", "gganimate", "maps", "car", "soilDB",
                    "plyr", "gdata", "bookdown", "revealjs", "targets",
-                   "tarchetypes"))
+                   "tarchetypes", "terra", "sf"))
 ```
 
 `usdarnass` needs a NASS Quick Stats API key (free from https://quickstats.nass.usda.gov/api) in the `NASS_KEY` environment variable. Put it in `~/.Renviron` as `NASS_KEY='...'`, and never commit it. Avoid `usdarnass::nass_set_key(key, overwrite = TRUE)`: when `~/.Renviron` exists but has no `NASS_KEY` line, it overwrites the whole file.
@@ -103,6 +109,9 @@ Quick Stats sits behind a gateway that blocks bursts of requests with HTTP 403, 
 11. **The R code mixes old and new styles** (`%>%`/`spread`/`gather`/`mutate_at` alongside the native pipe `|>`). Expect deprecation warnings.
 12. **Low and high cases apply only to unknown data.** For prices and non-land costs, the low and high cases replace the newest year in the average. In the projected years, once that year is known (NASS has published the price, or OSU's final budget is in `budget_files`), low and high use the expected value. So after the February price release, expect the tax year 2027 price range to close, and after OSU's final budgets in May, the cost range. An OSU estimate doesn't count as final.
 13. **ODT's explainers contain errors.** These include typos, internal contradictions, undocumented rounding and silently restated history. Record every one found on [errata.md](errata.md), a public site page, with the PDF and page. When tables disagree, use the value ODT's sample calculation actually applies. Errors in ODT's property tax tables (the `0-odt-*.R` data) go on a separate page, [errata-tax-data.md](errata-tax-data.md), with the tax year, county and table. Keep those numbers as ODT published them.
+
+14. **The soil match is separate from the pipeline.** `1-tidy/1-tidy-soil-match.R` matches NRCS's map units to ODT's soils by name ([soil-map.md](soil-map.md)), and isn't part of `automated.R`. Rerun it when ODT publishes a new table, then run `tests/validate-soil-match.R` and `3-proj/3-county-cauv.R`. The crop maps come from a USDA server whose 2024 and 2025 layers were placeholders in December 2026. `0-soil-grid.R` stops if it gets one.
+15. **ODT's county CAUV totals include homesites at market price.** Don't treat `cauv / acres_cauv` from `pd32` as the value of farmland. `3-proj/county_cauv.csv` has the soils alone, from county records in 21 counties and estimated elsewhere. The estimates use the CAUV parcels marked on the state's parcel map (`0-data/0-cauv-parcels.R`), and are less certain in the counties that don't mark theirs (`source` is `estimate`). See [county-cauv.md](county-cauv.md), and [county-cauv-estimates.md](county-cauv-estimates.md) for the method. `3-proj/3-township-check.R` looks for soils that a county may have given a different value from ODT's, using ODT's totals by township (`0-data/0-townships.R`); the results are in [county-soil-values.md](county-soil-values.md). Its flags are reasons to ask, not proof: check them against the auditor's own list, and add any new list to `0-data/soils/offline/county_auditor_values.csv`. County records have owners' names: never commit them, only totals by soil or county.
 
 ## Status (December 2026)
 

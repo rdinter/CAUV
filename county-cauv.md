@@ -1,0 +1,141 @@
+# What's in a County's CAUV Total
+
+The Ohio Department of Taxation (ODT) reports the total CAUV and enrolled acres of every county. Dividing one by the other looks like the average value of the county's farmland, but it isn't. **The totals also include homesites, which are valued at market price.** This page shows how much that matters, and gives an average for the soils alone.
+
+- **Statewide, about 11% of the CAUV total isn't soil value.** That's roughly \$3.6 billion of \$32.5 billion in 2025. ODT's totals give \$2,032 an acre. The soils alone give about \$1,800.
+- **It varies a lot by county.** It's about 6% in Clinton County and 49% in Medina. In 30 counties it's more than a quarter.
+- **[3-proj/county_cauv.csv](3-proj/county_cauv.csv)** has the estimate for all 88 counties.
+
+**The dollar amounts here are values, not taxes.** They're the full CAUV. Property tax is charged on 35% of it, called the taxable or assessed value, and is then a few percent of that.
+
+Two other pages go with this one:
+
+- **[Estimating Each County's Soil Value](county-cauv-estimates.md):** how the soils are estimated in the other counties, how close the estimates are, and the counties that don't fit.
+- **[Did Counties Use ODT's Soil Values?](county-soil-values.md):** a check for soils that an auditor may have given a different value from ODT's.
+
+## Why homesites are included
+
+[ODT's rule](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-34) tells county auditors to value one acre for each home on a farm "in the same manner as similar homesites in the area on a market value basis" (paragraph I). A parcel's "agricultural use land value" is then the value of its soils plus "the value of the homesites" (paragraph K). ODT's county table doesn't mention this.
+
+One acre can outweigh the rest of a small farm. In Fairfield County a homesite averages \$78,000, about as much as 34 acres of the county's cropland under CAUV.
+
+## What county records show
+
+Twenty-five county auditors let anyone download the land in their appraisal records. All but one list every CAUV parcel by soil and use, with the acres and value of each. Stark's don't have the soils, but they have enough to separate their total value from everything else.
+
+| County | Soils | Homesites | Other land at market price | ODT's 2025 total |
+|---|---|---|---|---|
+| Adams | \$183M | \$23M | \$6M | \$214M |
+| Belmont | \$67M | \$17M | \$15M | \$98M |
+| Brown | \$360M | \$47M | \$22M | \$411M |
+| Carroll | \$106M | \$45M | \$4M | \$154M |
+| Champaign | \$492M | \$38M | \$15M | \$542M |
+| Clinton | \$514M | \$32M | \$0M | \$545M |
+| Erie | \$211M | \$28M | \$25M | \$239M |
+| Fairfield | \$359M | \$164M | \$60M | \$587M |
+| Fayette | \$676M | \$23M | \$26M | \$702M |
+| Holmes | \$213M | \$160M | \$57M | \$395M |
+| Huron | \$519M | \$34M | \$0M | \$554M |
+| Knox | \$339M | \$88M | \$27M | \$461M |
+| Logan | \$471M | \$42M | \$38M | \$522M |
+| Lorain | \$189M | \$75M | \$110M | \$265M |
+| Medina | \$149M | \$133M | | \$308M |
+| Morgan | \$71M | \$25M | \$3M | \$95M |
+| Ottawa | \$263M | \$26M | \$8M | \$292M |
+| Seneca | \$711M | \$35M | \$29M | \$772M |
+| Stark** | \$219M | \$101M | \$60M | \$370M |
+| Tuscarawas | \$155M | \$89M | \$5M | \$245M |
+| Washington | \$108M | \$45M | \$2M | \$151M |
+| Clermont* | \$154M | \$132M | | \$256M |
+| Pickaway* | \$591M | \$121M | \$1M | \$702M |
+| Richland* | \$284M | \$50M | | \$374M |
+| Van Wert* | \$663M | \$14M | \$3M | \$706M |
+
+\* These records already use the 2026 table, so they can't be compared directly with the 2025 total.
+
+\** Stark's records are for tax year 2026, which still uses the 2024 table. They have about 4% more parcels than ODT's 2025 total.
+
+- **The soils fall short of ODT's total in every county.** Adding the homesites comes within about 2% of it in 12 of the 21 that can be compared.
+- **Other land at market price,** such as extra yard around a house, seems to count in some counties and not in others. In **Adams, Belmont, Fairfield, Knox, Seneca** and **Stark**, the total only fits if it's counted. In **Lorain** it isn't: it would add \$110 million to a total that already fits. **Holmes** seems to count part of it.
+- **Medina** still falls \$26 million (9%) short with the homesites added, and we don't know why. Its file is from July 2026, so it may have changed since ODT's total was reported.
+
+### How the land is used
+
+ODT's table has one value for cropland and a lower one for woods. The records show how much of each is enrolled:
+
+| County | Cropland | Pasture | Woodland | Conservation | Other |
+|---|---|---|---|---|---|
+| Van Wert | 95% | 0% | 4% | 1% | |
+| Pickaway | 92% | | 5% | 3% | 0% |
+| Fayette | 90% | 1% | 4% | 3% | 2% |
+| Ottawa | 90% | 0% | 5% | 5% | 0% |
+| Clinton | 89% | 2% | 9% | 0% | 0% |
+| Seneca | 86% | | 10% | 2% | 2% |
+| Champaign | 84% | 3% | 12% | 1% | 0% |
+| Huron | 80% | | 17% | 2% | 1% |
+| Logan | 80% | 4% | 14% | 2% | 0% |
+| Erie | 78% | 1% | 12% | 0% | 8% |
+| Lorain | 73% | 2% | 21% | 1% | 3% |
+| Richland | 72% | 3% | 24% | 1% | |
+| Fairfield | 72% | 4% | 21% | 1% | 2% |
+| Brown | 70% | 0% | 29% | 1% | 0% |
+| Knox | 70% | 0% | 29% | | 1% |
+| Holmes | 65% | 0% | 33% | 0% | 2% |
+| Medina | 78% | 0% | 21% | 0% | 0% |
+| Stark | 65% | 9% | 27% | | |
+| Clermont | 55% | 0% | 44% | 0% | 1% |
+| Belmont | 53% | | 47% | | 0% |
+| Carroll | 49% | 0% | 51% | 0% | |
+| Tuscarawas | 45% | 1% | 52% | 0% | 1% |
+| Adams | 27% | 18% | 53% | 0% | 1% |
+| Washington | 23% | 17% | 59% | | 1% |
+| Morgan | 15% | 18% | 65% | 1% | 1% |
+
+Conservation land gets the lowest value (\$230) whatever its soil. "Other" is mostly roads, ponds and waste land.
+
+## The soils alone in every county
+
+For 21 of the counties above, the value of the soils comes from their own records. The other 67 counties are estimated. They include the four marked * above, whose records already use the 2026 table. The estimates come from the [soil map](soil-map.md), the state's parcel map and satellite crop maps. Tested on the counties with records, the estimates were off by 4% on average, and by 12% at most. [The estimates page](county-cauv-estimates.md) explains how they're made.
+
+These ten counties have the largest share that isn't soil value:
+
+| County | ODT's average | Soils alone | Not soils |
+|---|---|---|---|
+| Cuyahoga | \$3,799 | \$679 | 82% |
+| Summit | \$3,410 | \$1,037 | 70% |
+| Hamilton | \$3,331 | \$1,229 | 63% |
+| Lake | \$2,111 | \$866 | 59% |
+| Geauga | \$2,068 | \$941 | 54% |
+| Medina (records) | \$2,600 | \$1,334 | 49% |
+| Holmes (records) | \$1,919 | \$1,032 | 46% |
+| Hocking | \$966 | \$537 | 44% |
+| Franklin | \$4,070 | \$2,297 | 44% |
+| Stark (records) | \$2,466 | \$1,442 | 42% |
+
+Most of these counties have small farms, expensive land, or both.
+
+## Counties that changed how they report
+
+- **Stark, 2019:** CAUV rose from \$915 to \$1,542 an acre in a year with no new values. The total went up by \$92 million on nearly the same acres, and the market value of the same land went up by \$89 million. Both are values, not taxes, so a new levy or a higher tax rate can't explain it. Land at market price was probably added to both. Stark's records now show \$161 million of it.
+- **Warren, 2020:** the reverse. CAUV fell by \$55 million and market value by \$74 million, again with no new values. About 5,000 acres also left CAUV that year, but at the average values that explains only about \$8 million of the first and \$36 million of the second. Warren's total is now within about 5% of the estimate for its soils, so it may no longer include homesites.
+
+## What this means for using the data
+
+- **Don't use ODT's CAUV per acre as the value of farmland.** Use `soil_value` in `county_cauv.csv`. The same goes for the CAUV tax per acre in `county_taxes.csv`.
+- **The tax savings from CAUV aren't affected.** A homesite adds the same amount to the CAUV and to the market value.
+- **For a single soil, use the [soil map](soil-map.md).** It gives the auditor's own value on 96% of the cropland in the 23 counties whose records use NRCS's map symbols. [A few soils](county-soil-values.md) are different.
+
+## Sources
+
+[0-data/0-county-soils.R](0-data/0-county-soils.R) downloads 19 counties' records. The other six (Champaign, Medina, Richland, Stark, Van Wert and Washington) have to be downloaded in a browser. They include owners' names, so the script keeps only the soil and land tables, and the repository has only totals by soil ([county_soil_use.csv](0-data/soils/county_soil_use.csv)) and by county ([county_cauv_parts.csv](0-data/soils/county_cauv_parts.csv)).
+
+Other sources found in December 2026, for anyone who wants to add a county:
+
+| County | What it has | Why it isn't used |
+|---|---|---|
+| [Summit](https://fiscaloffice.summitoh.net/data-downloads) | Acres by soil and use (`SC713_AGLAND`) | No values |
+| [Franklin](https://auditor.franklincountyohio.gov/Auditor/FTP) | CAUV of every parcel, back to 1997 | Not split by soil. In 2024, each house added about \$66,000 |
+| [Mercer](https://auditor.mercercountyohio.gov/Posts) | The CAUV and acres of each parcel | No soils or land uses. Its CAUV total is 5% below ODT's |
+| [Greene](https://gis.greenecountyohio.gov/webgis2/rest/services/PAS/LandUse/MapServer/1) | A map of homesites, woods and cropland made for CAUV | No soils or values. It could be laid over the soil map |
+
+For Pike, Meigs and Gallia we found only pages for looking up one parcel at a time. The state's parcel map has no soils or values, but it would improve the estimates if more counties marked their CAUV parcels, Meigs among them.
