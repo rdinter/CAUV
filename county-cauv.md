@@ -1,6 +1,6 @@
 # What's in a County's CAUV Total
 
-The Ohio Department of Taxation (ODT) reports the total CAUV and enrolled acres of every county. Dividing one by the other looks like the average value of the county's farmland, but it isn't. **In most counties, the totals also include homesites, which are valued at market price.** (Hancock, Union and Warren are exceptions [now](#which-other-counties-leave-out-land-at-market-price).) This page shows how much that matters, and gives an average for the soils alone.
+The Ohio Department of Taxation (ODT) reports the total CAUV and enrolled acres of every county. Dividing one by the other looks like the average value of the county's farmland, but it isn't. **In most counties, the totals also include homesites, which are valued at market price.** (Hancock, Pike, Union and Warren are exceptions [now](#which-other-counties-leave-out-land-at-market-price).) This page shows how much that matters, and gives an average for the soils alone.
 
 - **Statewide, about 11% of the CAUV total isn't soil value.** That's roughly \$3.6 billion of \$32.5 billion in 2025. ODT's totals give \$2,032 an acre. The soils alone give about \$1,800.
 - **It varies a lot by county.** It's about 6% in Clinton County and 49% in Medina. In 30 counties it's more than a quarter.
@@ -255,6 +255,7 @@ What was left out, as far as we can tell:
 | Warren, since 2020 | Yes | Probably |
 | Hancock, recent years | Yes | Can't tell |
 | Union, recent years | Yes | Can't tell (one farm's \$70 of waste land was) |
+| Pike, since 2020 | Yes | No, at least not water |
 
 **Hancock and Union leave homesites out in recent years.** Their CAUV totals are a little below our estimate for the soils alone, with nothing left over for homesites. But the taxed land is well above CAUV: by \$89 million in Hancock and \$162 million in Union in 2025. Not all of that is homesites, because the taxed land also has farmland that isn't in CAUV. In both counties:
 
@@ -270,9 +271,21 @@ We looked up two farms in each county on the auditors' websites, and they agree:
 
 Four farms can't show that every homesite is left out. But the county totals have no room for homesites above the value of the soils, so it's probably countywide. We don't know when it started. In Union it may have been 2013, when CAUV rose about \$52 million less than its soils say to expect, and the taxed land didn't fall short.
 
+**Pike has left homesites out since 2020.** It wasn't flagged above, because 2020 was an update year and the county was still [adding back missing parcels](errata-tax-data.md). In one small district, we looked up two parcels outside CAUV and four of the farms in it. These are taxable values (35%):
+
+| | 2018 and 2019 | 2025 |
+|---|---|---|
+| Taxed land minus CAUV, from ODT | \$13,160 | \$36,010 |
+| The two parcels outside CAUV | \$13,160 | \$12,070 |
+| Left over | \$0 | \$23,940 |
+
+Two of the four farms have a one-acre homesite with a taxable value of \$11,970. Together that's \$23,940, exactly what's left over. So the homesites were counted in 2018 and 2019, and aren't now. The gap appeared in 2020. Ponds priced at market value are still counted. Another small district also went from no gap in 2019 to one in 2020, and a farm there has a homesite. Two districts can't show that it's countywide, but Pike's total has no room for homesites above the value of its soils either.
+
+**Other counties could be doing this too.** Ross, Meigs and Defiance also have totals close to or below our estimate for their soils, with taxed land well above CAUV. That could just be farmland outside CAUV. We haven't checked their parcels.
+
 **This check has limits:**
 
-- **A gap isn't proof.** The abstract also has farmland that isn't in CAUV. Hill counties such as Pike have a lot of it. In one small Pike district, two parcels outside CAUV explain the whole gap in 2018 and 2019. Since 2020, they leave \$68,000–\$86,000 unexplained, and we don't know why.
+- **A gap isn't proof.** The abstract also has farmland that isn't in CAUV. Hill counties such as Pike have a lot of it. It took parcels to tell the two apart in Pike.
 - **Changes in a reappraisal or update year are harder to see,** because soil values change at the same time. We take away the change that ODT's new values say to expect, but that's an estimate, and it only goes back to 2012.
 - **It doesn't make the abstract a better source for CAUV.** It mixes in homesites and farmland outside CAUV. For the value of the soils, use `soil_value` in [county_cauv.csv](3-proj/county_cauv.csv).
 
