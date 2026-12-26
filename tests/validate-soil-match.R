@@ -34,6 +34,7 @@ cauv       <- read_rds("0-data/soils/cauv_soils.rds")
 #   Wyandot   "2025 Historical CAUV Rates"
 #   Hancock   "Soil Values From 2007 Through 2022". It lists Blg1A1 twice. The
 #             second has the values of Blg1B1, so it's saved as that.
+#   Stark     "2024 Stark County Soils"
 #   Crawford  A slide in the auditor's 2024 CAUV presentation, with ten soils.
 #             That's too few to pass or fail, so it's only printed.
 # Hancock's 2016 values are all about 2 percent below ODT's table. We don't know
@@ -42,7 +43,7 @@ auditors <- read_csv("0-data/soils/offline/county_auditor_values.csv",
                      show_col_types = FALSE)
 
 auditor_check <- auditors |>
-  # Seneca writes its symbols in capitals
+  # Seneca and Stark write their symbols in capitals
   mutate(symbol = str_to_lower(musym)) |>
   inner_join(soil_match |>
                filter(farmable %in% c("cropland", "pasture or woodland")) |>

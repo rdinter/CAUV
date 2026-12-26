@@ -109,16 +109,16 @@ Ten soils stood out, in 48 counties since 2018. (Five more counties mark their C
 
 **For the last three, we don't have the auditor's value,** so we can't say either way. One of them is in [Defiance](#defiance-2023-a-gap-we-cant-explain). The evidence for the other two is too weak to list them here.
 
-**Is a flag worth anything?** Some. We know the auditor's value for 326 of the combinations:
+**Is a flag worth anything?** Some. We know the auditor's value for 348 of the combinations:
 
 | | Combinations | Auditor's value was different |
 |---|---|---|
 | Flagged | 7 | 3 (43%), or 4 with Wyandot's parcels |
-| Not flagged | 319 | 11 (3%) |
+| Not flagged | 341 | 12 (4%) |
 
-So a flagged soil is much more likely to have a different value, but the check is wrong about as often as it's right. It also missed 11 of the 14 differences on the auditors' lists and records. Most of those were small, or on soils that cover little land.
+So a flagged soil is much more likely to have a different value, but the check is wrong about as often as it's right. It also missed 12 of the 15 differences on the auditors' lists and records. Most of those were small, or on soils that cover little land.
 
-All 120 results are in [township_check.csv](3-proj/township_check.csv). There, `actual_off_by` is the auditor's value less ODT's. `off_by` is how wrong the soil's value would have to be if it were the only cause of the gaps, so it means little when something else is the cause. The auditors' values come from [Wyandot](https://wyandotcountyauditor.us)'s "2025 Historical CAUV Rates", [Hancock's list](https://www.co.hancock.oh.us/DocumentCenter/View/343/Soil-Values-From-2007-Through-2022-PDF), [a Crawford presentation](https://ccauditor.crawford-co.org/wp-content/uploads/2024/09/4Presentation-Crawford.pdf), [the parcel records](county-cauv.md#what-county-records-show), and four parcels on Wyandot's website. The `auditor` column has the list's \$2,710 for Wyandot's Blount soil, not the \$1,820 on the parcels.
+All 120 results are in [township_check.csv](3-proj/township_check.csv). There, `actual_off_by` is the auditor's value less ODT's. `off_by` is how wrong the soil's value would have to be if it were the only cause of the gaps, so it means little when something else is the cause. The auditors' values come from [Wyandot](https://wyandotcountyauditor.us)'s "2025 Historical CAUV Rates", [Hancock's list](https://www.co.hancock.oh.us/DocumentCenter/View/343/Soil-Values-From-2007-Through-2022-PDF), [Stark's 2024 list](https://www.starkcountyohio.gov/Auditor/Property%20and%20Assessment/CAUV/2024%20Stark%20County%20Soils.pdf), [a Crawford presentation](https://ccauditor.crawford-co.org/wp-content/uploads/2024/09/4Presentation-Crawford.pdf), [the parcel records](county-cauv.md#what-county-records-show), and four parcels on Wyandot's website. The `auditor` column has the list's \$2,710 for Wyandot's Blount soil, not the \$1,820 on the parcels.
 
 ## Where the totals are way off
 
@@ -141,6 +141,8 @@ Whatever the cause, it's worth knowing where the totals are far from what the so
 | Marion | 2019 | −\$870 | −\$836 | +\$34 | Salt Rock, +\$322 | Not clear. Salt Rock's total was unusually low before the update, and then matched |
 
 **"Homesites" means the gap follows the homesites.** The rules have auditors value homesites at market price, and those are reappraised in the same years. So where homesites are the cause, the townships whose totals already had the most beyond the soils' value should have the biggest gaps. That's the case in these nine updates (correlations of 0.51 to 0.97). It's a clue, not proof: farmed land that our maps miss could look similar.
+
+For Stark in 2024, we can also rule out the soil values. [The auditor's own list](https://www.starkcountyohio.gov/Auditor/Property%20and%20Assessment/CAUV/2024%20Stark%20County%20Soils.pdf) has the same value as ODT for all 218 soils we could match by name. With the auditor's values instead of ours, the average farmed acre changes by only \$6, and the gap is \$313.
 
 **Recoupment isn't in these totals.** It's a tax charged when land leaves CAUV, not part of the land's value. The land leaving does change the totals, and that's counted here as enrollment.
 
