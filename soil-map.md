@@ -58,7 +58,7 @@ ODT tells county auditors to look up each soil on their county's map by name, an
 - **The soil map is NRCS's edition for fiscal year 2027** (from the fall of 2026). Slope, erosion and flooding are as that map has them. NRCS changes them from time to time, and an auditor may use an older map.
 - **Values are per acre of the soil, not of a farm.** A field usually has several soils.
 - **Each county uses the table from its last reappraisal or update,** so the table has values for 2024, 2025 and 2026.
-- **This is not what an auditor must use.** Auditors make their own match, and it can differ, for example on soils that flood. Some also use the eroded soil for map symbols that end in 2, like WeC2, when NRCS's name doesn't mention erosion. ODT's [Bulletin 26](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/government/bulletins/Bulletin26.pdf) says to treat those as slightly eroded, so the match does.
+- **This is not what an auditor must use.** Auditors make their own match, and it can differ, for example on soils that flood. They can also adjust the value of a single field for hazards such as flooding, after seeing it ([rule 5703-25-34](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-34), paragraph L). Some also use the eroded soil for map symbols that end in 2, like WeC2, when NRCS's name doesn't mention erosion. ODT's [Bulletin 26](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/government/bulletins/Bulletin26.pdf) says to treat those as slightly eroded, so the match does.
 - **Conservation land** gets \$230 an acre whatever its soil, which the match can't see.
 - 771 soils in ODT's table don't match any map unit. Most are slope ranges or names that NRCS no longer uses.
 

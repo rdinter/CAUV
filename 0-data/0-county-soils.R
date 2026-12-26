@@ -440,3 +440,24 @@ county_parts |>
   mutate(value = round(value / 1e6, 1), acres = round(acres)) |>
   as.data.frame() |>
   print()
+
+# ---- single-fields ------------------------------------------------------
+
+# An auditor can adjust the value of a single field, for flooding and the like.
+#  How often is a field's value different from the county's usual value for its
+#  soil? Small fields are left out, because their values are rounded.
+fields <- lines |>
+  filter(use == "cropland", county != "stark", acres >= 2) |>
+  mutate(rate = value / acres) |>
+  mutate(usual = round(median(rate), -1), fields = n(),
+         .by = c(county, symbol)) |>
+  filter(fields >= 5) |>
+  mutate(different = abs(rate - usual) > pmax(20, 0.02 * usual))
+cat("\nCropland entries with a different value from the rest of their soil: ",
+    round(100 * mean(fields$different), 2), "%. By county:\n", sep = "")
+fields |>
+  summarise(entries = n(), different = round(mean(different), 4),
+            .by = county) |>
+  arrange(desc(different)) |>
+  as.data.frame() |>
+  print()

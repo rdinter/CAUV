@@ -65,16 +65,18 @@ These are totals, so they can't show it when some land leaves and other land joi
 
 **These affect the value, but we don't track how they change.** They're part of the soil's name on NRCS's map, such as "2 to 6 percent slopes, eroded" or "occasionally flooded", and we use them to pick the soil in ODT's table. About 10% of the farmed CAUV acres on the map are labeled eroded, and 4% flooded. In ODT's 2026 table, moderate erosion typically lowers a soil's value by \$200 an acre, and by as much as \$920.
 
-We use the same soil map for the years before and after an update. There are two different risks in that:
+We use the same soil map for the years before and after an update. Two things can go wrong with that:
 
-- **The land changed but the map didn't.** This shouldn't affect the check. CAUV depends on the soil on the auditor's map, not on the field's condition today.
-- **The auditor's map isn't the one we have.** This can. NRCS renames soils and changes their slope or erosion class, and auditors switch to the new version at different times. In 8 of the 23 counties whose records use NRCS's map symbols, more than 10% of the cropland has map symbols that aren't on NRCS's current map. If an auditor keeps the same old map, most of the error cancels out. If the auditor switches maps in the year of an update, it can look like a wrong value. That may be what happened in Hancock.
+- **The auditor judged a field differently from the map.** The soil map is where an auditor starts, not the last word. [ODT's rule](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-34) has the auditor view the land after an owner applies (paragraph A), and allows adjusting the value for "hazards, such as floods, weed infestation, etc., peculiar to a specific tract" (paragraph L). An auditor can also count badly eroded or stony cropland as permanent pasture ([definitions](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-30)). We can't see any of this from maps. If a lot of it happened in one update, on one soil, it could look like a wrong value.
+- **The auditor's map isn't the one we have.** NRCS renames soils and changes their slope or erosion class, and auditors switch to the new version at different times. In 8 of the 23 counties whose records use NRCS's map symbols, more than 10% of the cropland has map symbols that aren't on NRCS's current map. If an auditor keeps the same old map, most of the error cancels out. If the auditor switches maps in the year of an update, it can look like a wrong value. That may be what happened in Hancock.
 
-We don't have NRCS's older maps, so we can't correct for this.
+**How often do auditors adjust single fields?** Rarely, as far as the parcel records show. In the 24 counties whose records list soils, 99.8% of the cropland entries of 2 acres or more have the county's usual value for that soil. Knox has the most exceptions, at 1.7%. But the records don't show when an auditor changed a field's soil or land use, or made an adjustment somewhere else in the county's system.
+
+We don't have NRCS's older maps or the auditors' field notes, so we can't correct for either one.
 
 ### When it's wrong
 
-**The estimate blames one soil for the whole gap.** Anything else that changed more in the townships with that soil gets counted too, such as homesites, a new soil map, or a second soil with a wrong value. In Tuscarawas County's 2025 update, Sugar Creek Township has the flagged soil on 14.6% of its land, and rose \$366 an acre more than expected. But the parcel records show that the auditor used ODT's value for that soil. Townships where it covers less than 1% also rose more than expected, by \$14 to \$106, so something else was going on, probably homesites.
+**The estimate blames one soil for the whole gap.** Anything else that changed more in the townships with that soil gets counted too, such as homesites, a new soil map, an auditor's adjustments for single fields, or a second soil with a wrong value. In Tuscarawas County's 2025 update, Sugar Creek Township has the flagged soil on 14.6% of its land, and rose \$366 an acre more than expected. But the parcel records show that the auditor used ODT's value for that soil. Townships where it covers less than 1% also rose more than expected, by \$14 to \$106, so something else was going on, probably homesites.
 
 It also assumes that the county used ODT's value before the update. A value that was already wrong by the same amount doesn't show up at all. And it can only see soils that cover a lot of land.
 
@@ -134,7 +136,7 @@ Six other soils with more than 200 acres differ from ODT's table by \$210 to \$4
 
 ## Clinton: eroded Xenia soil, 2023
 
-Clinton's records value Xenia silt loam, eroded (map symbol XaB2) at **\$230 an acre** for every use, in 2023, 2024 and 2025. ODT's 2023 table has \$2,210 for that soil as cropland. \$230 is the value for woods and conservation land. It covers about 7,700 acres of cropland, so the county's CAUV would be about \$15 million (3%) higher with ODT's value. It looks like an entry error, but the auditor may have a reason that the records don't show.
+Clinton's records value Xenia silt loam, eroded (map symbol XaB2) at **\$230 an acre** for every use, in 2023, 2024 and 2025. ODT's 2023 table has \$2,210 for that soil as cropland. \$230 is the value for woods and conservation land. It covers about 7,700 acres of cropland, so the county's CAUV would be about \$15 million (3%) higher with ODT's value. It isn't a judgment about single fields, because every parcel has the same value. It looks like an entry error, but the auditor may have a reason that the records don't show.
 
 ## Crawford: Condit-Bennington soil, 2021
 
