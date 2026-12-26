@@ -117,7 +117,7 @@ Most of these counties have small farms, expensive land, or both.
 ## Counties whose totals changed without new values
 
 - **Stark, 2019:** CAUV rose from \$915 to \$1,542 an acre in a year with no new values. The county's reappraisal was the year before, in 2018. (CAUV fell 31% that year, but that was expected: ODT's values for Stark's soils fell 32%.) The total went up by \$92 million on nearly the same acres, and the market value of the same land went up by \$89 million. Both are values, not taxes, so a new levy or a higher tax rate can't explain it. **Land at market price, both homesites and other land, was missing from ODT's totals through 2018 and was added in 2019.** The value that owners were taxed on hardly changed ([how we know](#stark-the-owners-values-didnt-change)). From 2010 to 2018, the total was only \$4–\$12 million above our estimate for the soils alone. Since 2019 it has been about \$100 million or more above. The [phase-in of the 2017 reform](formula-history.md) doesn't explain the jump either: Stark's 2018 total fits ODT's phased-in values (about \$860 an acre for its soils), not the full drop (about \$716), and correcting that mistake would have added only about \$144 an acre, not \$627.
-- **Stark, 2010:** the reverse of 2019. CAUV fell from \$723 to \$409 an acre, again with no new values. The total went down by \$54 million and the market value by \$48 million. The 2009 total was about \$55 million above our estimate for the soils, and the 2010 total about \$4 million. So it looks as if Stark's totals had land at market price in 2009, left it out from 2010 to 2018, and have had it again since 2019. The county's parcel records show that it was left out from 2010 on, but they don't have 2009, so that part is a guess. We don't have ODT's soil values before 2009, but other counties give a clue. Next to the typical county on the same schedule, Stark's CAUV per acre was 24% to 44% higher from 2003 to 2008, and 41% lower in 2010. So the land at market price was probably in the total for years before 2010.
+- **Stark, 2010:** the reverse of 2019. CAUV fell from \$723 to \$409 an acre, again with no new values. The total went down by \$54 million and the market value by \$48 million. The 2009 total was about \$55 million above our estimate for the soils, and the 2010 total about \$4 million. So it looks as if Stark's totals had land at market price in 2009, left it out from 2010 to 2018, and have had it again since 2019. The county's parcel records show that it was left out from 2010 on. They don't have 2009, but another ODT table does: the taxed value of Stark's agricultural land *rose* from \$258 to \$271 million in 2010 ([below](#which-other-counties-leave-homesites-out)). So the drop was very likely only in the report. We don't have ODT's soil values before 2009, but other counties give a clue. Next to the typical county on the same schedule, Stark's CAUV per acre was 24% to 44% higher from 2003 to 2008, and 41% lower in 2010. So the land at market price was probably in the total for years before 2010.
 - **Warren, 2020:** the reverse. CAUV fell by \$55 million and market value by \$74 million, again with no new values. The CAUV acres also fell by about 5,000, but there were only 34 fewer parcels out of about 3,700. **Homesites were left out of ODT's totals starting in 2020, and probably other land at market price too.** What owners were taxed on didn't follow ([how we know](#warren-the-taxable-value-didnt-follow)). Warren's total is now within about 5% of the estimate for its soils alone, which fits.
 - **Geauga, 2024:** CAUV rose from \$1,465 to \$2,079 an acre, the year after its reappraisal. This one is different from the others. The parcels hardly changed (−0.8%) and neither did their market value (−1.3%), but the CAUV acres fell by 13%, about 3 acres a parcel, and the CAUV total rose by \$29 million. All 27 of its tax districts with CAUV land in both years lost acres. We looked up three parcels in the county's property records, all the CAUV land in two of the districts, and they match ODT's figures. Two things changed:
     - **How the acres are counted.** ODT's acres used to be the whole parcel, including homesites and other land that isn't on CAUV. Since 2024 they're only the land on CAUV.
@@ -201,7 +201,7 @@ Both are at 100% of value. Parcels that have left CAUV since aren't in the first
 - **It was homesites and other land.** The eighth district has only soils, and nothing was missing there. One of the seven has a homesite and no other land at market price, and two have other land and no homesite. So both kinds were left out. (That's going by what the records list now.)
 - **The auditor's website agrees.** We looked up five parcels by hand. Their CAUV matched the county's file, and both CAUV and market value were the same in 2018 and 2019. Two of the five are the only CAUV parcel in their tax district. For both, ODT's CAUV and market value were too low in 2018 and matched the website in 2019.
 
-The website's value history starts in 2010 too, so it can't show whether this land was in the 2009 total.
+The website's value history starts in 2010 too, so it can't show whether this land was in the 2009 total. ODT's own tables suggest that it was (below).
 
 We don't know why the county or ODT left this land out, or what changed in 2019. New software or new instructions are possible, but that's a guess.
 
@@ -218,6 +218,35 @@ Some districts lost more acres at a lower value an acre, so other land at market
 **The auditor's records agree.** We looked up two farms by hand. Each has one acre priced as a homesite, and each is in a district where ODT's CAUV fell by \$30,000 and one acre. The tax bills, divided by the tax rate, give the same taxable value for both farms in 2018, 2019 and 2020. One is the only CAUV parcel in its district. Since 2021, ODT's CAUV and market value for that district have matched its farmland without the homesite, though the owner is still taxed on it.
 
 We don't know whether the county or ODT left this land out, or why.
+
+### Which other counties leave homesites out?
+
+ODT's abstract of real property (DTE-93) has the taxable value of all agricultural land, without buildings. If a county leaves homesites out of its CAUV total, CAUV falls but the taxed land doesn't. We compared the two for all 88 counties, from 1994 to 2025 except 1999–2001 ([script](3-proj/3-cauv-land-check.R), [every year](3-proj/cauv_land_check.csv)).
+
+**In years with no new values, four changes stand out.** CAUV moved by at least 8%, market value moved by a similar amount, and the taxed land didn't follow:
+
+| County | Year | Change in CAUV | Change in market value | Change in taxed agricultural land |
+|---|---|---|---|---|
+| Stark | 2010 | −\$54M | −\$48M | +\$13M |
+| Stark | 2019 | +\$92M | +\$89M | −\$8M |
+| Warren | 2020 | −\$55M | −\$74M | +\$22M |
+| Coshocton | 2025 | −\$24M | −\$22M | −\$3M |
+
+Coshocton's drop is smaller, so if this is the cause, only some of its parcels were affected.
+
+**Hancock and Union may leave homesites out every year.** Their CAUV totals are a little below our estimate for the soils alone, with nothing left over for homesites. But the taxed land is well above CAUV: by \$89 million in Hancock and \$162 million in Union in 2025. In both counties:
+
+- **A few small tax districts have no gap at all,** as you'd expect where no farm has a house.
+- **Every district with 10 or more CAUV parcels has a gap,** of at least \$2,400 a parcel in Hancock and \$7,600 in Union.
+- **In two of Hancock's small districts, the gap is one round number:** \$20,000, then \$24,000 after the 2022 reappraisal, then \$26,400 after the 2025 update. That looks like one homesite.
+
+We haven't checked this against parcels yet. In Union it may have started in 2013, when CAUV rose about \$52 million less than its soils say to expect, and the taxed land didn't fall short.
+
+**This check has limits:**
+
+- **A gap isn't proof.** The abstract also has farmland that isn't in CAUV. Hill counties such as Pike have a lot of it, so we can't tell there.
+- **Changes in a reappraisal or update year are harder to see,** because soil values change at the same time. We take away the change that ODT's new values say to expect, but that's an estimate, and it only goes back to 2012.
+- **It doesn't make the abstract a better source for CAUV.** It mixes in homesites and farmland outside CAUV. For the value of the soils, use `soil_value` in [county_cauv.csv](3-proj/county_cauv.csv).
 
 ## Counties whose totals should have changed, but didn't
 

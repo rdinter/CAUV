@@ -3,7 +3,8 @@
 #  how they are found. They are for the tax year in the file name.
 # Together they take up about 310 MB, and the first download takes a few minutes.
 #
-# This only downloads the files. Nothing reads them in yet.
+# This only downloads the files. 3-proj/3-cauv-land-check.R reads the ones by
+#  taxing district.
 
 # ---- start --------------------------------------------------------------
 
