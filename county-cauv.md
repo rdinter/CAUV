@@ -121,6 +121,17 @@ Most of these counties have small farms, expensive land, or both.
 - **Warren, 2020:** the reverse. CAUV fell by \$55 million and market value by \$74 million, again with no new values. About 5,000 acres also left CAUV that year, but at the average values that explains only about \$8 million of the first and \$36 million of the second. Warren's total is now within about 5% of the estimate for its soils, so it may no longer include homesites.
 - **Geauga, 2024:** CAUV rose from \$1,465 to \$2,079 an acre, the year after its reappraisal. This one is different from the others. The parcels hardly changed (−0.8%) and neither did their market value (−1.3%), but the CAUV acres fell by 13%, about 3 acres a parcel, and the CAUV total rose by \$29 million. All 27 of its tax districts with CAUV land in both years lost acres. The likely reason is that some land on these parcels, such as homesites, yards or woods, stopped counting as CAUV acres and went into the total at market price. We haven't confirmed that, and the rise isn't bigger where more acres were lost. If the land that was dropped is mostly woods, our estimate for Geauga's soils (\$941 an acre) is a little low, because it uses the land that was marked as CAUV in 2023.
 
+**Did the land's taxable value change, or only the report?** ODT has a separate table of taxable value by class of property ([pd31](0-data/README.md)). CAUV land is part of its agricultural class, so a real change in CAUV should show up there too. Here both are at 100% of value:
+
+| County | Year | Change in CAUV (`pd32`) | Change in all agricultural property (`pd31`) | What changed |
+|---|---|---|---|---|
+| Stark | 2010 | −\$54M | +\$22M | Only the CAUV report |
+| Stark | 2019 | +\$92M | +\$2M | Only the CAUV report |
+| Warren | 2020 | −\$55M | +\$38M | Only the CAUV report |
+| Geauga | 2024 | +\$29M | +\$33M | The taxable value too |
+
+So in Stark and Warren, the land at market price was in the tax base all along, and only the CAUV totals added it or left it out. In Geauga, the value that owners are taxed on seems to have gone up.
+
 ## What this means for using the data
 
 - **Don't use ODT's CAUV per acre as the value of farmland.** Use `soil_value` in `county_cauv.csv`. The same goes for the CAUV tax per acre in `county_taxes.csv`.
