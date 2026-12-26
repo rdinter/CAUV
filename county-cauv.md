@@ -124,7 +124,7 @@ Most of these counties have small farms, expensive land, or both.
     - **Which land is on CAUV.** On the three parcels, about 12 of 72 acres moved from CAUV to market price, most of it cropland. That raised their total from \$361,000 to \$562,000 with no new soil values.
 
     Of the 22 acres these parcels lost in ODT's table, about 10 were the change in counting and 12 were land that moved. The records also went from two decimals to four and some of the land uses changed, so the county may have measured its CAUV land again. That's a guess, and three parcels can't show that the same thing happened everywhere. Our estimate for Geauga's soils (\$941 an acre) uses whole parcels, so it may be a little off.
-- **Lorain, 2023:** CAUV fell from \$1,097 to \$948 an acre, the year before its reappraisal. The total went down by \$21 million (13%) on the same acres, while the market value rose 1%. **2023 is the year that looks right, and 2021 and 2022 look too high.** We compared each parcel's CAUV with its soils at ODT's values ([how](county-soil-values.md#the-parcel-check)):
+- **Lorain, 2023:** CAUV fell from \$1,097 to \$948 an acre, the year before its reappraisal. The total went down by \$21 million (13%) on the same acres, while the market value rose 1%. **2023 is the first year that fits ODT's soil values. The years just before it are higher, most likely because of how the county classified some land.** We compared each parcel's CAUV with its soils at ODT's values ([how](county-soil-values.md#the-parcel-check)):
 
     | Year | Parcels within 2% of ODT's values | CAUV of the typical parcel, compared with ODT's values |
     |---|---|---|
@@ -134,16 +134,20 @@ Most of these counties have small farms, expensive land, or both.
     | 2023 | 68% | The same |
     | 2024 | 96% | The same |
 
-    The county's value for each soil was mostly right all along. For example, land that is all flat Mahoning silt loam was at ODT's \$530 in 2021, 2022 and 2023. But 91% of parcels got a new CAUV in 2023, when there was no new table. So the county most likely updated the acres and uses of the soils on each parcel that year. The change lasted: the same acres fit in 2024 and 2025. It's hard to see in the totals because everything went up in the 2024 reappraisal. We don't have the older acres, so we can't say what was changed.
+    The county's value for each soil was mostly right all along. For example, land that is all flat Mahoning silt loam was at ODT's \$530 in 2021, 2022 and 2023. But 91% of parcels got a new CAUV in 2023, when there was no new table.
+
+    There's a public explanation. In early 2023 the auditor [agreed to change how the county applies CAUV](https://ofbf.org/2023/02/08/lorain-county-cauv-designation-change/), starting that year. Waterways, fence lines and land with structures had been classed as "residual", which is valued higher. Now they get a CAUV crop value. So the total fell because more land got a CAUV rate, not because a soil value was corrected. The records don't include the older land classes, so we can't check this parcel by parcel, but the timing fits, and so does the size: the typical parcel fell by about \$50 an acre, and a few by much more. The change lasted: the same acres fit in 2024 and 2025. It's hard to see in the totals because everything went up in the 2024 reappraisal.
 
 Four more changes are smaller, and we can't explain them fully. In all four, the acres changed by about 1% or less:
 
 | County | Year | CAUV per acre | Change | Market value of the land | What the districts show |
 |---|---|---|---|---|---|
-| Coshocton | 2025 | \$1,149 to \$1,047 | −9% | −2% | It fell more where market value fell more, so part of it is probably homesites |
+| Coshocton | 2025 | \$1,149 to \$1,047 | −9% | −2% | Mostly in ODT's report, not in the auditor's parcels (below) |
 | Guernsey | 2023 | \$600 to \$660 | +10% | +5% | It follows market value closely, so it's probably homesites |
-| Gallia | 2024 | \$734 to \$674 | −8% | +1% | It fell in nearly every district, whatever happened to market value. Updated land records, as in Lorain, would fit |
+| Gallia | 2024 | \$734 to \$674 | −8% | +1% | It fell in nearly every district, whatever happened to market value. A change in how land is classed, as in Lorain, would fit |
 | Vinton | 2025 | \$574 to \$515 | −10% | 0% | The same as Gallia |
+
+**Coshocton's parcels don't show most of its drop.** The auditor publishes every parcel's value by year. In 2024 they add up to \$280.1 million, almost the same as ODT's \$279.8 million, and most tax districts match within a few hundred dollars. In 2025 they add up to \$275.2 million, and ODT has \$255.7 million. 86% of the parcels that were in CAUV in both years kept exactly the same CAUV. So the parcels fell by about 2%, not 9%. ODT's 2025 total also has 191 fewer parcels. Either it left some out, or the county changed its records after reporting (we downloaded them in December 2026).
 
 This isn't a full list. Hocking (+10%) and Pike (+17%) in 2015, and Vinton (+16%) in 2013, also changed with no new table and about the same acres.
 
@@ -173,12 +177,13 @@ The opposite can happen too: a county gets a new ODT table, and its total hardly
 | 2020 | \$987 | \$400 | \$587 |
 | 2023 | \$1,275 | \$1,016 | \$260 |
 
-- **It looks as if Trumbull kept its 2017 soil values until 2023.** The rise in 2023 was \$283 an acre. Going from the 2017 table to the 2023 table would be \$269, and from the 2020 table it would be \$615.
+- **The error is confirmed.** Ohio Farm Bureau [says](https://ofbf.org/2025/03/20/standing-up-for-farmers/) that incorrect soil values were applied to many farm and woodland properties in Trumbull from 2020 to 2022. The auditor who took office in 2023 worked with it to fix them, and more than \$2.3 million in overpaid tax was refunded.
+- **The totals look as if most of the land kept its 2017 values until 2023.** The rise in 2023 was \$283 an acre. Going from the 2017 table to the 2023 table would be \$269, and from the 2020 table it would be \$615.
 - **Homesites don't explain it.** They would have had to grow by \$360 an acre in 2020 and shrink by \$330 in 2023. The market value of the same land rose only 8% in 2020.
 - **It wasn't only the CAUV report.** When Trumbull's CAUV fell by \$77 million in 2017, its agricultural property in `pd31` fell by \$60 million. In 2020 it rose by \$86 million.
-- **How much:** about \$49 million too much CAUV in each of 2020, 2021 and 2022. That's \$17 million in taxable value, or very roughly \$1 million a year in tax at Trumbull's rate for homes and farms (about 62 mills). It could be less, because Ohio's tax rates adjust when values change.
+- **How much:** about \$49 million too much CAUV in each of 2020, 2021 and 2022. That's \$17 million in taxable value, or very roughly \$1 million a year in tax at Trumbull's rate for homes and farms (about 62 mills). The refunds come to about \$0.8 million a year, so our figure is about the right size but may be somewhat high. ODT's totals for 2020–2022 still have the wrong values.
 
-This comes from totals, not from parcels, so only the auditor can confirm it. [Morgan County](county-soil-values.md#morgan-2021-a-table-that-was-mostly-not-used) did something similar in 2021, and there the parcels show it.
+Our estimate comes from totals, not from parcels. [Morgan County](county-soil-values.md#morgan-2021-a-table-that-was-mostly-not-used) did something similar in 2021, and there the parcels show it.
 
 Athens in 2020 also fell less than expected (5% instead of about 25%). Its market value rose 21% that year, so homesites could explain that one.
 

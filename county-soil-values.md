@@ -5,7 +5,7 @@ The Ohio Department of Taxation (ODT) publishes a CAUV for each soil, and county
 **The dollar amounts here are values, not taxes.** They're the full CAUV. Property tax is charged on 35% of it, called the taxable or assessed value, and is then a few percent of that.
 
 - **We found soils in several counties where the auditor's value isn't ODT's:** in Wyandot, Clinton, Crawford, Huron and Lorain.
-- **Morgan mostly didn't use ODT's 2021 table,** and [Trumbull probably didn't use the 2020 one](county-cauv.md#counties-whose-totals-should-have-changed-but-didnt).
+- **Morgan mostly didn't use ODT's 2021 table,** and [Trumbull had wrong values for many soils from 2020 to 2022](county-cauv.md#counties-whose-totals-should-have-changed-but-didnt), which it has since refunded.
 - **The largest for one soil is Wyandot's flat Blount.** It makes the county's 2025 CAUV about \$28 million too low. That's \$10 million in taxable value, or roughly \$350,000 a year in tax at 2024 rates.
 - **Most totals that are way off have a more ordinary explanation,** usually homesites. [Thirteen updates](#where-the-totals-are-way-off) stand out.
 - **Three more counties price a common soil differently from [our match](soil-map.md).** Those may be choices, not mistakes.
