@@ -25,9 +25,9 @@ ODT's value for Milford silty clay loam rose from \$2,750 to \$2,910 in Wyandot 
 
 1. **The expected rise** is what the township's CAUV per acre should have gained if the auditor used ODT's new value for every soil.
 2. **The gap** is the actual rise less the expected rise. It's larger where there's more Milford soil, which makes Milford a suspect.
-3. **Our estimate of the difference** is how far off Milford's value would have to be to cause those gaps by itself. In Pitt, a gap of \$105 on 16.8% of the land is \$105 ÷ 0.168, or about \$625 for each acre of Milford. A line fitted through all 13 townships gives \$629 too low.
+3. **How far off?** If Milford's value were the only reason for the gaps, we can work out how wrong it would have to be. In Pitt, a gap of \$105 on 16.8% of the land is \$105 ÷ 0.168, or about \$625 for each acre of Milford. A line fitted through all 13 townships gives \$629 too low.
 
-The auditor's own list has \$2,290 for Milford, which is \$620 below ODT's \$2,910. So here the estimate was right.
+The auditor's own list has \$2,290 for Milford, which is \$620 below ODT's \$2,910. So here Milford's value was the reason. We picked this example because it worked. Often something else is the reason, as explained below.
 
 ### Where each township's soils come from
 
@@ -76,33 +76,48 @@ We use the same soil map for the years before and after an update. Two things ca
 
 We don't have NRCS's older maps or the auditors' field notes, so we can't correct for either one.
 
-### When it's wrong
+### What a flag can't tell us
 
-**The estimate blames one soil for the whole gap.** Anything else that changed more in the townships with that soil gets counted too, such as homesites, a new soil map, an auditor's adjustments for single fields, or a second soil with a wrong value. In Tuscarawas County's 2025 update, Sugar Creek Township has the flagged soil on 14.6% of its land, and rose \$366 an acre more than expected. But the parcel records show that the auditor used ODT's value for that soil. Townships where it covers less than 1% also rose more than expected, by \$14 to \$106, so something else was going on, probably homesites.
+**A gap between townships can have many causes, and a wrong soil value is only one of them.** Others include:
 
-It also assumes that the county used ODT's value before the update. A value that was already wrong by the same amount doesn't show up at all. And it can only see soils that cover a lot of land.
+- homesites that were reappraised, or added to the total
+- land that joined or left CAUV
+- an auditor's adjustments for single fields
+- a new version of the soil map
+- mistakes in our own maps, or in how we match soils
+- a wrong value for a different soil that's found in the same townships
+
+The check can't tell these apart. It also **picks the best fit out of many**: it tried 1,871 combinations of soil, county and year, and kept the one soil that fit best in each of 120 reappraisals and updates. Some soil will always fit best, whatever the real cause. So a flag only tells us where to look. The evidence is the auditor's own value.
+
+It also assumes that the county used ODT's value before the update. A value that was already wrong by the same amount doesn't show up at all.
 
 ### What it flagged
 
-The script tried every common soil in 120 reappraisals and updates since 2018, in 48 counties. Five more counties mark their CAUV parcels but have too few usable townships. It flagged ten soils. For seven, we found the auditor's own value.
+Ten soils stood out, in 48 counties since 2018. (Five more counties mark their CAUV parcels but have too few usable townships.) We found the auditor's own value for seven of them.
 
-The table has two differences. The **real difference** is the auditor's value less ODT's. **Our estimate** is what we would have guessed from the township totals alone, worked out as in the Milford example. If the two are close, the check worked:
+**In four, the auditor's value was different from ODT's:**
 
-| County | Year | Soil | ODT's value | Auditor's value | Real difference | Our estimate of it | Was the flag right? |
-|---|---|---|---|---|---|---|---|
-| Clinton | 2023 | Xenia silt loam, 2–6%, eroded | \$2,210 | \$230 | −\$1,980 | −\$2,243 | **Yes** |
-| Wyandot | 2025 | Blount silt loam, 0–2% | \$2,710 | \$1,820 on parcels (\$2,710 on its list) | −\$890 | −\$1,025 | **Yes** |
-| Wyandot | 2022 | Milford silty clay loam | \$2,910 | \$2,290 | −\$620 | −\$629 | **Yes** |
-| Crawford | 2021 | Condit-Bennington silt loams | \$470 | \$350 | −\$120 | −\$158 | **Yes** |
-| Hancock | 2022 | Glynwood silt loam, 2–6% | \$1,120 | \$1,120 | \$0 | −\$558 | No. Maybe a changed soil map |
-| Crawford | 2024 | Pewamo silty clay loam | \$3,870 | \$3,870 | \$0 | −\$215 | No |
-| Tuscarawas | 2025 | Coshocton-Guernsey, 8–15% | \$1,180 | \$1,180 | \$0 | +\$1,698 | No. Probably homesites |
+| County | Year | Soil | ODT's value | Auditor's value | Difference |
+|---|---|---|---|---|---|
+| Clinton | 2023 | Xenia silt loam, 2–6%, eroded | \$2,210 | \$230 | −\$1,980 |
+| Wyandot | 2025 | Blount silt loam, 0–2% | \$2,710 | \$1,820 on parcels (\$2,710 on its list) | −\$890 |
+| Wyandot | 2022 | Milford silty clay loam | \$2,910 | \$2,290 | −\$620 |
+| Crawford | 2021 | Condit-Bennington silt loams | \$470 | \$350 | −\$120 |
 
-**Three of the seven flags were wrong, so a flag is a reason to ask, not proof.** Where we have the auditor's value, use that and not our estimate. Hancock's list has no value before 2022 for its flagged soil's main map symbol, so that land may have been mapped as another soil until then.
+**In the other three, the auditor's value was the same as ODT's, so the flag was a false alarm.** These were Glynwood silt loam in Hancock (2022), Pewamo silty clay loam in Crawford (2024) and Coshocton-Guernsey silt loam in Tuscarawas (2025). Something else caused those gaps, and we don't know what.
 
-For the other three we don't have the auditor's value. **Defiance's Hoytville clay (2023) is worth asking about:** the estimate is \$1,318 below ODT's \$3,440, and no other soil fits nearly as well ([more below](#defiance-hoytville-clay-2023)). The evidence for the other two is too weak to list them here.
+**For the last three, we don't have the auditor's value,** so we can't say either way. One of them is [Hoytville clay in Defiance](#defiance-hoytville-clay-2023). The evidence for the other two is too weak to list them here.
 
-All 120 results are in [township_check.csv](3-proj/township_check.csv), where `off_by` is our estimate and `actual_off_by` is the real difference. The `low` and `high` columns only allow for chance. They assume that no other cause is at work, so don't read them as the range that the auditor's value must be in. The auditors' values come from [Wyandot](https://wyandotcountyauditor.us)'s "2025 Historical CAUV Rates", [Hancock's list](https://www.co.hancock.oh.us/DocumentCenter/View/343/Soil-Values-From-2007-Through-2022-PDF), [a Crawford presentation](https://ccauditor.crawford-co.org/wp-content/uploads/2024/09/4Presentation-Crawford.pdf), [the parcel records](county-cauv.md#what-county-records-show), and four parcels on Wyandot's website. The `auditor` column has the list's \$2,710 for Wyandot's Blount soil, not the \$1,820 on the parcels, so its `actual_off_by` is 0.
+**Is a flag worth anything?** Some. We know the auditor's value for 326 of the combinations:
+
+| | Combinations | Auditor's value was different |
+|---|---|---|
+| Flagged | 7 | 3 (43%), or 4 with Wyandot's parcels |
+| Not flagged | 319 | 11 (3%) |
+
+So a flagged soil is much more likely to have a different value, but the check is wrong about as often as it's right. It also missed 11 of the 14 differences on the auditors' lists and records. Most of those were small, or on soils that cover little land.
+
+All 120 results are in [township_check.csv](3-proj/township_check.csv). There, `actual_off_by` is the auditor's value less ODT's. `off_by` is how wrong the soil's value would have to be if it were the only cause of the gaps, so it means little when something else is the cause. The auditors' values come from [Wyandot](https://wyandotcountyauditor.us)'s "2025 Historical CAUV Rates", [Hancock's list](https://www.co.hancock.oh.us/DocumentCenter/View/343/Soil-Values-From-2007-Through-2022-PDF), [a Crawford presentation](https://ccauditor.crawford-co.org/wp-content/uploads/2024/09/4Presentation-Crawford.pdf), [the parcel records](county-cauv.md#what-county-records-show), and four parcels on Wyandot's website. The `auditor` column has the list's \$2,710 for Wyandot's Blount soil, not the \$1,820 on the parcels.
 
 ## Wyandot: flat Blount soil, 2025
 

@@ -192,6 +192,32 @@ results |>
   as.data.frame() |>
   print()
 
+# ---- worth --------------------------------------------------------------
+
+# Is a flag worth anything? The script tries many soils and keeps the one that
+#  fits best, so some will fit for other reasons. Compare the flagged soils with
+#  all the others where the auditor's value is known: how often is the auditor's
+#  value really different from ODT's? (Differences of $10 are rounding.)
+known <- tests |>
+  inner_join(auditor_values, by = c("county", "year", "id")) |>
+  left_join(select(best, county, year, id, flagged),
+            by = c("county", "year", "id")) |>
+  mutate(flagged = coalesce(flagged, FALSE),
+         different = abs(auditor - odt_after) > 10)
+cat("\nSoils where the auditor's value is known:\n")
+known |>
+  summarise(soils = n(), share_different = round(mean(different), 3),
+            different = sum(different), .by = flagged) |>
+  as.data.frame() |>
+  print()
+known |>
+  filter(different) |>
+  mutate(difference = auditor - odt_after) |>
+  select(county, year, id, acres, difference, flagged) |>
+  arrange(desc(abs(difference * acres))) |>
+  as.data.frame() |>
+  print()
+
 # ---- wyandot ------------------------------------------------------------
 
 # Wyandot's auditor publishes a value for every soil, so use those in place of
