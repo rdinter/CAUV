@@ -154,10 +154,11 @@ Eight counties publish parcel records that can be compared with ODT's 2025 total
 
 In Fairfield, other land at market price makes up most of the rest (\$60M).
 
-Two counties changed what they include:
+Two counties changed what they include, Stark twice:
 
 | Tax year | County | Impact | What the table says | Why it matters |
 |---|---|---|---|---|
+| 2010 | Stark | **Not comparable** | CAUV falls from **\$723 to \$409 an acre** in a year with no reappraisal or update. The CAUV total falls by \$54 million and the market value by \$48 million. | About \$50 million of land at market price seems to have been taken out of both totals. It was put back in 2019 (next row). |
 | 2019 | Stark | **Not comparable** | CAUV rises from **\$915 to \$1,542 an acre** in a year with no reappraisal or update. Market value rises by the same amount, \$628 an acre. In the 27 districts with more than 500 acres, the median increase in market value is equal to the increase in CAUV. | About \$90 million of land at market price, probably homesites, was added to both totals. Stark's CAUV before and after 2019 can't be compared. |
 | 2020 | Warren | **Not comparable** | The reverse: CAUV falls from **\$1,676 to \$1,283 an acre** in a year with no reappraisal or update. The median district's fall in market value equals its fall in CAUV. | About \$55 million was taken out of the CAUV total. Warren may no longer include homesites. |
 
