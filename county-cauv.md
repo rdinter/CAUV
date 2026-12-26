@@ -145,7 +145,7 @@ Four more changes are smaller, and we can't explain them fully. In all four, the
 | Coshocton | 2025 | \$1,149 to \$1,047 | −9% | −2% | Mostly in ODT's report, not in the auditor's parcels (below) |
 | Guernsey | 2023 | \$600 to \$660 | +10% | +5% | It follows market value closely, so it's probably homesites |
 | Gallia | 2024 | \$734 to \$674 | −8% | +1% | It fell in nearly every district, whatever happened to market value. Probably updated land records (below) |
-| Vinton | 2025 | \$574 to \$515 | −10% | 0% | It fell in nearly every district too. We haven't seen any parcels |
+| Vinton | 2025 | \$574 to \$515 | −10% | 0% | It fell in nearly every district too. The 2024 value was probably too high, and was corrected (below) |
 
 **Coshocton's parcels don't show most of its drop.** The auditor publishes every parcel's value by year. In 2024 they add up to \$280.1 million, almost the same as ODT's \$279.8 million, and most tax districts match within a few hundred dollars. In 2025 they add up to \$275.2 million, and ODT has \$255.7 million. 86% of the parcels that were in CAUV in both years kept exactly the same CAUV. So the parcels fell by about 2%, not 9%. ODT's 2025 total also has 191 fewer parcels. Either it left some out, or the county changed its records after reporting (we downloaded them in December 2026).
 
@@ -155,6 +155,14 @@ Four more changes are smaller, and we can't explain them fully. In all four, the
 - **The other was already all woods,** so it could hardly change. Its CAUV went down by less than 1% in 2024, because about 5 acres are now listed as waste.
 
 Both changed in 2024, the year the county's total fell. But two parcels can't show that the same thing happened everywhere.
+
+**In Vinton, 2024 looks too high, not 2025 too low.** We looked up two parcels in the auditor's records. On the same acres, one went from \$138,450 in 2024 to \$130,280 in 2025 (−6%), and the other from \$234,390 to \$182,720 (−22%, including a homesite).
+
+- **The tax for 2024 was cut too, after the first bills.** For the first parcel, it came down to 94.21% of the first bill, and its total value for 2025 is 94.21% of the one for 2024. The second got \$571 back in April 2025, which is also about what its 2025 value would give. So the county seems to have corrected the 2024 values during 2025.
+- **ODT's total for 2024 seems to have the values from before the correction.** Vinton's CAUV rose \$225 an acre that year, when its soils say to expect about \$118.
+- **The 2025 values use ODT's table.** We could check three of the soils on the second parcel, and all three have ODT's value. So does the woods on both, at \$230. The other soils have older map symbols.
+
+We don't know what was wrong in 2024, or how many parcels were corrected.
 
 This isn't a full list. Hocking (+10%) and Pike (+17%) in 2015, and Vinton (+16%) in 2013, also changed with no new table and about the same acres.
 
