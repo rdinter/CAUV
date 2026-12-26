@@ -164,6 +164,8 @@ Both changed in 2024, the year the county's total fell. But two parcels can't sh
 
 We don't know what was wrong in 2024, or how many parcels were corrected.
 
+**In Guernsey, the 2023 rise came from only some parcels.** We looked up two farms in the auditor's records, and the CAUV of both was the same in 2023 as in 2022. ODT's totals for their tax districts still went up. The county also had 232 more CAUV parcels in 2023, on slightly fewer acres. So the values of soils didn't change. Homesites and newly added parcels are the likely reasons, but these two farms can't show which.
+
 This isn't a full list. Hocking (+10%) and Pike (+17%) in 2015, and Vinton (+16%) in 2013, also changed with no new table and about the same acres.
 
 **Did the land's taxable value change, or only the report?** ODT has a separate table of taxable value by class of property ([pd31](0-data/README.md)). CAUV land is part of its agricultural class, so a real change in CAUV should show up there too. Here both are at 100% of value:
