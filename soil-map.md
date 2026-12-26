@@ -43,7 +43,7 @@ ODT tells county auditors to look up each soil on their county's map by name, an
 
 ## How good is the match?
 
-[tests/validate-soil-match.R](tests/validate-soil-match.R) makes four checks.
+[tests/validate-soil-match.R](tests/validate-soil-match.R) makes five checks.
 
 **Parcel records.** Twenty-four counties publish the soil, use, acres and value of every CAUV parcel: Adams, Belmont, Brown, Carroll, Champaign, Clermont, Clinton, Erie, Fairfield, Fayette, Holmes, Huron, Knox, Logan, Lorain, Medina, Morgan, Ottawa, Pickaway, Richland, Seneca, Tuscarawas, Van Wert and Washington. **The match gives the auditor's own value on 96% of the cropland we could compare, about 2.7 million acres.** It's more than 99% in 11 counties. The lowest are Belmont (81%), where most of the difference is steep land that the auditor values at \$230 instead of \$350, Ottawa (83%), where one common soil differs by \$80, and Brown (84%), where the auditor uses a lower value for [one common soil](county-soil-values.md#other-differences-in-the-parcel-records). This leaves out cropland where the auditor uses a map symbol that NRCS has since replaced (56% in Van Wert, 48% in Brown, 41% in Seneca and 27% in Pickaway). It also leaves out Washington, which has its own soil numbers. Matched by name instead, 91% of the acres we could compare there have ODT's value.
 
@@ -55,6 +55,7 @@ ODT tells county auditors to look up each soil on their county's map by name, an
 
 ## Things to know
 
+- **The soil map is NRCS's edition for fiscal year 2027** (from the fall of 2026). Slope, erosion and flooding are as that map has them. NRCS changes them from time to time, and an auditor may use an older map.
 - **Values are per acre of the soil, not of a farm.** A field usually has several soils.
 - **Each county uses the table from its last reappraisal or update,** so the table has values for 2024, 2025 and 2026.
 - **This is not what an auditor must use.** Auditors make their own match, and it can differ, for example on soils that flood. Some also use the eroded soil for map symbols that end in 2, like WeC2, when NRCS's name doesn't mention erosion. ODT's [Bulletin 26](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/government/bulletins/Bulletin26.pdf) says to treat those as slightly eroded, so the match does.

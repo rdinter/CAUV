@@ -6,7 +6,7 @@ The Ohio Department of Taxation's (ODT's) county CAUV totals [include homesites 
 
 [3-proj/3-county-cauv.R](3-proj/3-county-cauv.R) works out the value of the soils from the [soil map](soil-map.md):
 
-1. **Find the enrolled land.** Ohio's [statewide parcel map](https://ohioparcels-geohio.hub.arcgis.com) marks the parcels that qualify for CAUV. In 53 counties, the marked parcels add up to within 20% of the acres ODT reports.
+1. **Find the enrolled land.** Ohio's [statewide parcel map](https://ohioparcels-geohio.hub.arcgis.com) marks the parcels that [qualify for CAUV](county-soil-values.md#which-land-is-in-cauv), as of 2023. In 53 counties, the marked parcels add up to within 20% of the acres ODT reports.
 2. **See how much of it is farmed.** [0-data/0-cauv-parcels.R](0-data/0-cauv-parcels.R) lays those parcels over the soil map and satellite crop maps.
 3. **Fill in the other counties.** Satellites also see farmed land that isn't in CAUV, and there is more of it where fewer acres are enrolled. Where 80% of a county's land is in CAUV, about 88% of its farmed land is. Where 30% is, it's about 59%. The other counties use this pattern.
 4. **Value it.** Farmed land gets its soil's cropland value and the rest gets the woodland value, from the ODT table the county uses. The farmed share is scaled up by 6%, because auditors count slightly more land as farmed than satellites see.

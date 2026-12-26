@@ -31,12 +31,12 @@ The auditor's own list has \$2,290 for Milford, which is \$620 below ODT's \$2,9
 
 No one publishes a list of soils by township, so we work it out by laying four maps over each other:
 
-| Map | What it tells us |
-|---|---|
-| [Ohio's statewide parcel map](https://ohioparcels-geohio.hub.arcgis.com) | Which parcels are in CAUV. It has **no soils** |
-| NRCS's soil survey map (gSSURGO) | The soil in each 30-meter square of land |
-| USDA's Cropland Data Layer, 2020–2023 | Whether satellites saw crops, hay or pasture there, or something else, such as woods |
-| Ohio Department of Natural Resources' township map | Which township it's in |
+| Map | What it tells us | Date |
+|---|---|---|
+| [Ohio's statewide parcel map](https://ohioparcels-geohio.hub.arcgis.com) | Which parcels are in CAUV. It has **no soils** | 2023 |
+| NRCS's soil survey map (gSSURGO) | The soil in each 30-meter square of land | The yearly edition for fiscal year 2027, from the fall of 2026 |
+| USDA's Cropland Data Layer | Whether satellites saw crops, hay or pasture there, or something else, such as woods | 2020–2023 |
+| Ohio Department of Natural Resources' township map | Which township it's in | Downloaded in December 2026 |
 
 For every square inside a CAUV parcel, the scripts look up the soil, the land use and the township, then add up the acres. NRCS's soil names are then [matched to ODT's](soil-map.md), which gives each soil's CAUV.
 
@@ -45,7 +45,32 @@ For every square inside a CAUV parcel, the scripts look up the soil, the land us
 - **Total acres:** we only use townships where the CAUV parcels on the map add up to about the acres ODT reports (from 15% less to 18% more). That's 718 of 797 townships in the 53 counties that mark their CAUV parcels. In all 13 of Wyandot's, the two are within 3%.
 - **Acres of each soil:** 15 of those counties also publish parcel records that list the acres of each soil. For the 453 soils with more than 1,000 acres that both sources have under the same symbol, the map's acres are typically within 5% of the auditor's. For farmed acres, it's 7%. We can only check this for whole counties, not townships, and Wyandot isn't one of the 15. [tests/validate-soil-match.R](tests/validate-soil-match.R) makes the comparison.
 
-The maps can be off in a few ways. The parcels are the ones marked now, and we use them for every year back to 2017. The soil survey also draws each area as one soil, though it can have small patches of others. And satellites and auditors don't always agree on what's farmed.
+The soil survey draws each area as one soil, though it can have small patches of others. And satellites and auditors don't always agree on what's farmed.
+
+### Which land is "in CAUV"
+
+**Land is in CAUV if its owner applied and the county auditor approved it.** [State law](https://codes.ohio.gov/ohio-revised-code/section-5713.30) requires at least 10 acres used only for commercial farming, timber or conservation for the last three years. Smaller farms qualify if they average \$2,500 a year in gross income. Owners [renew every year](https://codes.ohio.gov/ohio-revised-code/section-5713.31).
+
+On the parcel map, we count a parcel as in CAUV if its land use code says so (codes 110 to 122, and 199). The map has parcels in all 88 counties, and 294 of 300 random points in Ohio fell inside one. But only 53 counties use the CAUV codes for enough of their land, so the check covers only those. A code covers the whole parcel, including any homesite on it.
+
+**The land in CAUV changes slowly.** We have the parcels for one date only: the counties' data on the map was exported between April and December 2023 (Clinton's has no date). We use them for every year from 2017 to 2025. ODT's totals show how much that matters:
+
+- The state had 16.01 million acres in CAUV in 2017 and 15.98 million in 2025.
+- A typical township's acres change by 0.4% from one year to the next, and by 2.7% from 2017 to 2025. In 30% of townships, it was more than 5% over those eight years.
+- The check leaves out a township if its acres changed by 10% or more in the year of the update.
+
+These are totals, so they can't show it when some land leaves and other land joins.
+
+### Slope, erosion and flooding
+
+**These affect the value, but we don't track how they change.** They're part of the soil's name on NRCS's map, such as "2 to 6 percent slopes, eroded" or "occasionally flooded", and we use them to pick the soil in ODT's table. About 10% of the farmed CAUV acres on the map are labeled eroded, and 4% flooded. In ODT's 2026 table, moderate erosion typically lowers a soil's value by \$200 an acre, and by as much as \$920.
+
+We use the same soil map for the years before and after an update. There are two different risks in that:
+
+- **The land changed but the map didn't.** This shouldn't affect the check. CAUV depends on the soil on the auditor's map, not on the field's condition today.
+- **The auditor's map isn't the one we have.** This can. NRCS renames soils and changes their slope or erosion class, and auditors switch to the new version at different times. In 8 of the 23 counties whose records use NRCS's map symbols, more than 10% of the cropland has map symbols that aren't on NRCS's current map. If an auditor keeps the same old map, most of the error cancels out. If the auditor switches maps in the year of an update, it can look like a wrong value. That may be what happened in Hancock.
+
+We don't have NRCS's older maps, so we can't correct for this.
 
 ### When it's wrong
 

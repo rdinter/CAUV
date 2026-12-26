@@ -10,6 +10,10 @@
 #  downloaded, never the owners' addresses. The shapes are kept in
 #  0-data/soils/raw/parcels, which isn't in the repository. The first run takes
 #  about 15 minutes.
+#
+# The map is a snapshot. Its CurrentTo field ("Export Date") was between April
+#  and December 2023 in 52 of the 53 counties we use, when checked in December
+#  2026. Clinton's was blank. So these are the parcels in CAUV in 2023.
 
 # ---- start --------------------------------------------------------------
 

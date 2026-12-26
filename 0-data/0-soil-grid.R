@@ -1,7 +1,9 @@
 # Where each soil is in Ohio, and how much of it is farmed
 #
 # This overlays two maps, both made of 30-meter squares:
-#   - NRCS's soil map (gSSURGO), where each square has a map unit number (mukey)
+#   - NRCS's soil map (gSSURGO), where each square has a map unit number (mukey).
+#     The server only has the newest yearly edition. In December 2026 that was
+#     fiscal year 2027 (see "vintage" in its mukey-grids.json file).
 #   - USDA NASS's Cropland Data Layer, which has the crop in each square, by year
 #
 # It writes the acres of each soil that are cropped, and saves the maps
