@@ -144,10 +144,17 @@ Four more changes are smaller, and we can't explain them fully. In all four, the
 |---|---|---|---|---|---|
 | Coshocton | 2025 | \$1,149 to \$1,047 | −9% | −2% | Mostly in ODT's report, not in the auditor's parcels (below) |
 | Guernsey | 2023 | \$600 to \$660 | +10% | +5% | It follows market value closely, so it's probably homesites |
-| Gallia | 2024 | \$734 to \$674 | −8% | +1% | It fell in nearly every district, whatever happened to market value. A change in how land is classed, as in Lorain, would fit |
-| Vinton | 2025 | \$574 to \$515 | −10% | 0% | The same as Gallia |
+| Gallia | 2024 | \$734 to \$674 | −8% | +1% | It fell in nearly every district, whatever happened to market value. Probably updated land records (below) |
+| Vinton | 2025 | \$574 to \$515 | −10% | 0% | It fell in nearly every district too. We haven't seen any parcels |
 
 **Coshocton's parcels don't show most of its drop.** The auditor publishes every parcel's value by year. In 2024 they add up to \$280.1 million, almost the same as ODT's \$279.8 million, and most tax districts match within a few hundred dollars. In 2025 they add up to \$275.2 million, and ODT has \$255.7 million. 86% of the parcels that were in CAUV in both years kept exactly the same CAUV. So the parcels fell by about 2%, not 9%. ODT's 2025 total also has 191 fewer parcels. Either it left some out, or the county changed its records after reporting (we downloaded them in December 2026).
+
+**Gallia seems to have updated its land records.** We looked up two parcels in the auditor's records, both mostly or all woods now:
+
+- **One was in CAUV as 105 acres of a single good soil and 61 acres of woods.** Allegheny loam at ODT's values (\$610, then \$1,860) gives exactly its CAUV in 2022 (\$78,080) and 2023 (\$209,330). In 2024, with no new ODT table, it fell to \$70,750, and in 2025 to \$38,180. Now it's listed as five poorer soils, all woods, at exactly ODT's \$230. So ODT's values were used in 2022, 2023 and 2025, and the land records are what changed.
+- **The other was already all woods,** so it could hardly change. Its CAUV went down by less than 1% in 2024, because about 5 acres are now listed as waste.
+
+Both changed in 2024, the year the county's total fell. But two parcels can't show that the same thing happened everywhere.
 
 This isn't a full list. Hocking (+10%) and Pike (+17%) in 2015, and Vinton (+16%) in 2013, also changed with no new table and about the same acres.
 
