@@ -1,6 +1,6 @@
 # What's in a County's CAUV Total
 
-The Ohio Department of Taxation (ODT) reports the total CAUV and enrolled acres of every county. Dividing one by the other looks like the average value of the county's farmland, but it isn't. **The totals also include homesites, which are valued at market price.** This page shows how much that matters, and gives an average for the soils alone.
+The Ohio Department of Taxation (ODT) reports the total CAUV and enrolled acres of every county. Dividing one by the other looks like the average value of the county's farmland, but it isn't. **In most counties, the totals also include homesites, which are valued at market price.** (Hancock, Union and Warren are exceptions [now](#which-other-counties-leave-homesites-out).) This page shows how much that matters, and gives an average for the soils alone.
 
 - **Statewide, about 11% of the CAUV total isn't soil value.** That's roughly \$3.6 billion of \$32.5 billion in 2025. ODT's totals give \$2,032 an acre. The soils alone give about \$1,800.
 - **It varies a lot by county.** It's about 6% in Clinton County and 49% in Medina. In 30 counties it's more than a quarter.
@@ -234,13 +234,18 @@ ODT's abstract of real property (DTE-93) has the taxable value of all agricultur
 
 Coshocton's drop is smaller, so if this is the cause, only some of its parcels were affected.
 
-**Hancock and Union may leave homesites out every year.** Their CAUV totals are a little below our estimate for the soils alone, with nothing left over for homesites. But the taxed land is well above CAUV: by \$89 million in Hancock and \$162 million in Union in 2025. In both counties:
+**Hancock and Union leave homesites out in recent years.** Their CAUV totals are a little below our estimate for the soils alone, with nothing left over for homesites. But the taxed land is well above CAUV: by \$89 million in Hancock and \$162 million in Union in 2025. In both counties:
 
 - **A few small tax districts have no gap at all,** as you'd expect where no farm has a house.
 - **Every district with 10 or more CAUV parcels has a gap,** of at least \$2,400 a parcel in Hancock and \$7,600 in Union.
-- **In two of Hancock's small districts, the gap is one round number:** \$20,000, then \$24,000 after the 2022 reappraisal, then \$26,400 after the 2025 update. That looks like one homesite.
+- **In two of Hancock's small districts, the gap is one round number:** \$20,000, then \$24,000 after the 2022 reappraisal, then \$26,400 after the 2025 update.
 
-We haven't checked this against parcels yet. In Union it may have started in 2013, when CAUV rose about \$52 million less than its soils say to expect, and the taxed land didn't fall short.
+We looked up two farms in each county on the auditors' websites, and they agree:
+
+- **Hancock:** the two farms are in those two districts. Each has a one-acre homesite worth \$26,400, exactly the gap. The district gaps go back to at least 2017, when our district figures start.
+- **Union:** both farms have a one-acre homesite taxed at market price. One farm's taxed land, with its homesite, is worth more than ODT's CAUV for its whole tax district, which has four CAUV parcels. That was true in 2022 through 2025. So ODT's total can't include the homesite. The homesites explain only part of the gaps in the two Union districts, so other land is probably left out too.
+
+Four farms can't show that every homesite is left out, but the gaps in all the larger districts suggest it's countywide. We don't know when it started. In Union it may have been 2013, when CAUV rose about \$52 million less than its soils say to expect, and the taxed land didn't fall short.
 
 **This check has limits:**
 
