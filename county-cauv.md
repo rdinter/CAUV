@@ -6,6 +6,8 @@ The Ohio Department of Taxation (ODT) reports the total CAUV and enrolled acres 
 - **It varies a lot by county.** It's about 6% in Clinton County and 49% in Medina. In 30 counties it's more than a quarter.
 - **[3-proj/county_cauv.csv](3-proj/county_cauv.csv)** has the estimate for all 88 counties.
 
+**The dollar amounts here are values, not taxes.** They're the full CAUV. Property tax is charged on 35% of it, called the taxable or assessed value, and is then a few percent of that.
+
 Two other pages go with this one:
 
 - **[Estimating Each County's Soil Value](county-cauv-estimates.md):** how the soils are estimated in the other counties, how close the estimates are, and the counties that don't fit.
@@ -114,8 +116,8 @@ Most of these counties have small farms, expensive land, or both.
 
 ## Counties that changed how they report
 
-- **Stark, 2019:** CAUV rose from \$915 to \$1,542 an acre in a year with no new values. Market value rose by the same amount, so about \$90 million of land at market price was probably added to both. Its records now show \$161 million of it.
-- **Warren, 2020:** the reverse. About \$55 million came out of both. Warren's total is now within about 5% of the estimate for its soils, so it may no longer include homesites.
+- **Stark, 2019:** CAUV rose from \$915 to \$1,542 an acre in a year with no new values. The total went up by \$92 million on nearly the same acres, and the market value of the same land went up by \$89 million. Both are values, not taxes, so a new levy or a higher tax rate can't explain it. Land at market price was probably added to both. Stark's records now show \$161 million of it.
+- **Warren, 2020:** the reverse. CAUV fell by \$55 million and market value by \$74 million, again with no new values. About 5,000 acres also left CAUV that year, but at the average values that explains only about \$8 million of the first and \$36 million of the second. Warren's total is now within about 5% of the estimate for its soils, so it may no longer include homesites.
 
 ## What this means for using the data
 

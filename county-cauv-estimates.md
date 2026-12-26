@@ -1,6 +1,6 @@
 # Estimating Each County's Soil Value
 
-The Ohio Department of Taxation's (ODT's) county CAUV totals [include homesites at market price](county-cauv.md), so they can't show what a county's soils are worth. Twenty-five counties publish records that do, and 21 of those match the 2025 totals. This page explains how the soils are estimated in the other 67 (four counties' records already use the 2026 table), and looks at the counties that don't fit. The results for all 88 are in [3-proj/county_cauv.csv](3-proj/county_cauv.csv).
+The Ohio Department of Taxation's (ODT's) county CAUV totals [include homesites at market price](county-cauv.md), so they can't show what a county's soils are worth. Twenty-five counties publish records that do, and 21 of those match the 2025 totals. This page explains how the soils are estimated in the other 67 (four counties' records already use the 2026 table), and looks at the counties that don't fit. The results for all 88 are in [3-proj/county_cauv.csv](3-proj/county_cauv.csv). The dollar amounts are the full CAUV, not taxes or the 35% taxable value.
 
 ## How the estimates are made
 
@@ -14,7 +14,29 @@ The Ohio Department of Taxation's (ODT's) county CAUV totals [include homesites 
 
 ## How close they are
 
-Each of the 25 counties with records was estimated without using its own records. The estimates were off by 4% on average, and by 12% at most. (Ten of the counties were added later. For the nine whose records use the same table, the estimates made before that were off by 4% on average, and by 6% at most.) The 12% was Medina, whose soils came out at \$1,168 an acre when the records give \$1,334. Satellites see only 63% of its CAUV land as farmed, but the auditor counts 78%. Other counties with many small farms could be too low as well, though Stark was less than 2% off. They are less certain where few acres are enrolled and the parcels aren't marked, such as Cuyahoga and Summit.
+Each of the 25 counties with records was estimated without using its own records. The estimates were off by 4% on average, and by 12% at most. (Ten of the counties were added later. For the nine whose records use the same table, the estimates made before that were off by 4% on average, and by 6% at most.) The 12% was Medina, whose soils came out at \$1,168 an acre when the records give \$1,334. The crop map is why (see below). Other counties with many small farms could be too low as well, though Stark was less than 2% off. They are less certain where few acres are enrolled and the parcels aren't marked, such as Cuyahoga and Summit.
+
+### How reliable is the crop map?
+
+**It's good for corn and soybeans, and weak for hay.** USDA checks its [Cropland Data Layer](https://www.nass.usda.gov/Research_and_Science/Cropland/metadata/metadata_oh23.htm) against farmers' own reports. This is the share of each crop in Ohio that the map got right:
+
+| Crop | 2020–2023 |
+|---|---|
+| Soybeans | 91–93% |
+| Corn | 88–91% |
+| Winter wheat | 83–88% |
+| Alfalfa | 47–53% |
+| Other hay | 27–33% |
+
+Mixing up two crops, or hay and pasture, doesn't matter here, because all of them count as farmed. What matters is farmed land that the map calls woods or lawn. USDA doesn't publish a figure for that, so we compared the map with 16 counties' parcel records. The map's farmed share was typically 5 points lower than the auditor's. That's why step 4 scales it up by 6%.
+
+**Medina is the worst, 15 points lower.** The map sees 63% of its CAUV land as farmed, and the auditor counts 78%. After scaling, we use 67%. That explains the whole miss: with the auditor's 78%, the estimate would be about \$1,320 an acre, within 1% of the \$1,334 in the records.
+
+- **Woods:** the 2023 map has 30% of the land as woods, and the auditor has 21%.
+- **Lawns, buildings and roads:** the map has about 6%, and we count that as not farmed. Some of it is homesites.
+- **It isn't one bad year.** Almost all of the land was seen as farmed in at least three of the four years or in none of them.
+
+We can't tell which is right for each field. The map can miss small fields with trees around them, and an auditor's record can be out of date.
 
 ## Counties below their estimate
 

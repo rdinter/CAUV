@@ -219,6 +219,19 @@ bind_rows(
   as.data.frame() |>
   print(digits = 2)
 
+# How much of the CAUV land is farmed, from satellites and from the auditors
+farmed_share <- read_rds("0-data/soils/county_cauv_parts.rds") |>
+  filter(!use %in% c("homesite", "other land")) |>
+  summarise(auditor = sum(acres[use %in% c("cropland", "pasture", "farmed")]) /
+              sum(acres), .by = county) |>
+  inner_join(summarise(marked, satellite = sum(mapped_farmed) / sum(mapped),
+                       .by = county), by = "county") |>
+  mutate(difference = auditor - satellite) |>
+  arrange(desc(difference))
+cat("\nShare of CAUV land that's farmed. Middle difference: ",
+    round(median(farmed_share$difference), 3), "\n", sep = "")
+print(as.data.frame(farmed_share), digits = 2)
+
 # ---- pass-or-fail -------------------------------------------------------
 
 newest <- auditor_summary |>

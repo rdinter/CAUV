@@ -2,8 +2,10 @@
 
 The Ohio Department of Taxation (ODT) publishes a CAUV for each soil, and county auditors enter those values into their own systems. This page looks for soils that ended up with a different value.
 
+**The dollar amounts here are values, not taxes.** They're the full CAUV. Property tax is charged on 35% of it, called the taxable or assessed value, and is then a few percent of that.
+
 - **We found four soils in three counties where the auditor's value isn't ODT's** and the county's totals agree: two in Wyandot, one in Clinton and one in Crawford.
-- **The largest is Wyandot's flat Blount soil.** It makes the county's 2025 CAUV about \$28 million too low.
+- **The largest is Wyandot's flat Blount soil.** It makes the county's 2025 CAUV about \$28 million too low. That's \$10 million in taxable value, or roughly \$350,000 a year in tax at 2024 rates.
 - **Three more counties price a common soil differently from [our match](soil-map.md).** Those may be choices, not mistakes.
 
 ## The township check
@@ -23,7 +25,7 @@ ODT's value for Milford silty clay loam rose from \$2,750 to \$2,910 in Wyandot 
 
 1. **The expected rise** is what the township's CAUV per acre should have gained if the auditor used ODT's new value for every soil.
 2. **The gap** is the actual rise less the expected rise. It's larger where there's more Milford soil, which makes Milford a suspect.
-3. **The township estimate** is how far off Milford's value would have to be to cause those gaps by itself. In Pitt, a gap of \$105 on 16.8% of the land is \$105 ÷ 0.168, or about \$625 for each acre of Milford. A line fitted through all 13 townships gives \$629 too low.
+3. **Our estimate of the difference** is how far off Milford's value would have to be to cause those gaps by itself. In Pitt, a gap of \$105 on 16.8% of the land is \$105 ÷ 0.168, or about \$625 for each acre of Milford. A line fitted through all 13 townships gives \$629 too low.
 
 The auditor's own list has \$2,290 for Milford, which is \$620 below ODT's \$2,910. So here the estimate was right.
 
@@ -51,7 +53,7 @@ The soil survey draws each area as one soil, though it can have small patches of
 
 **Land is in CAUV if its owner applied and the county auditor approved it.** [State law](https://codes.ohio.gov/ohio-revised-code/section-5713.30) requires at least 10 acres used only for commercial farming, timber or conservation for the last three years. Smaller farms qualify if they average \$2,500 a year in gross income. Owners [renew every year](https://codes.ohio.gov/ohio-revised-code/section-5713.31).
 
-On the parcel map, we count a parcel as in CAUV if its land use code says so (codes 110 to 122, and 199). The map has parcels in all 88 counties, and 294 of 300 random points in Ohio fell inside one. But only 53 counties use the CAUV codes for enough of their land, so the check covers only those. A code covers the whole parcel, including any homesite on it.
+On the parcel map, we count a parcel as in CAUV if its land use code says so (codes 110 to 122, and 199). The map has parcels in all 88 counties, and 294 of 300 random points in Ohio fell inside one. Of the other six, four were on roads and two were in the Maumee River. But only 53 counties use the CAUV codes for enough of their land, so the check covers only those. A code covers the whole parcel, including any homesite on it.
 
 **The land in CAUV changes slowly.** We have the parcels for one date only: the counties' data on the map was exported between April and December 2023 (Clinton's has no date). We use them for every year from 2017 to 2025. ODT's totals show how much that matters:
 
@@ -82,9 +84,11 @@ It also assumes that the county used ODT's value before the update. A value that
 
 ### What it flagged
 
-The script tried every common soil in 120 reappraisals and updates since 2018, in 48 counties. Five more counties mark their CAUV parcels but have too few usable townships. It flagged ten soils. For seven, we found the auditor's own value:
+The script tried every common soil in 120 reappraisals and updates since 2018, in 48 counties. Five more counties mark their CAUV parcels but have too few usable townships. It flagged ten soils. For seven, we found the auditor's own value.
 
-| County | Year | Soil | ODT's value | Auditor's value | Auditor's less ODT's | Township estimate | Was the flag right? |
+The table has two differences. The **real difference** is the auditor's value less ODT's. **Our estimate** is what we would have guessed from the township totals alone, worked out as in the Milford example. If the two are close, the check worked:
+
+| County | Year | Soil | ODT's value | Auditor's value | Real difference | Our estimate of it | Was the flag right? |
 |---|---|---|---|---|---|---|---|
 | Clinton | 2023 | Xenia silt loam, 2–6%, eroded | \$2,210 | \$230 | −\$1,980 | −\$2,243 | **Yes** |
 | Wyandot | 2025 | Blount silt loam, 0–2% | \$2,710 | \$1,820 on parcels (\$2,710 on its list) | −\$890 | −\$1,025 | **Yes** |
@@ -94,11 +98,11 @@ The script tried every common soil in 120 reappraisals and updates since 2018, i
 | Crawford | 2024 | Pewamo silty clay loam | \$3,870 | \$3,870 | \$0 | −\$215 | No |
 | Tuscarawas | 2025 | Coshocton-Guernsey, 8–15% | \$1,180 | \$1,180 | \$0 | +\$1,698 | No. Probably homesites |
 
-**Three of the seven flags were wrong, so a flag is a reason to ask, not proof.** Where we have the auditor's value, use that and not the township estimate. Hancock's list has no value before 2022 for its flagged soil's main map symbol, so that land may have been mapped as another soil until then.
+**Three of the seven flags were wrong, so a flag is a reason to ask, not proof.** Where we have the auditor's value, use that and not our estimate. Hancock's list has no value before 2022 for its flagged soil's main map symbol, so that land may have been mapped as another soil until then.
 
 For the other three we don't have the auditor's value. **Defiance's Hoytville clay (2023) is worth asking about:** the estimate is \$1,318 below ODT's \$3,440, and no other soil fits nearly as well ([more below](#defiance-hoytville-clay-2023)). The evidence for the other two is too weak to list them here.
 
-All 120 results are in [township_check.csv](3-proj/township_check.csv), where `off_by` is the township estimate and `actual_off_by` is the auditor's value less ODT's. The `low` and `high` columns only allow for chance. They assume that no other cause is at work, so don't read them as the range that the auditor's value must be in. The auditors' values come from [Wyandot](https://wyandotcountyauditor.us)'s "2025 Historical CAUV Rates", [Hancock's list](https://www.co.hancock.oh.us/DocumentCenter/View/343/Soil-Values-From-2007-Through-2022-PDF), [a Crawford presentation](https://ccauditor.crawford-co.org/wp-content/uploads/2024/09/4Presentation-Crawford.pdf), [the parcel records](county-cauv.md#what-county-records-show), and four parcels on Wyandot's website. The `auditor` column has the list's \$2,710 for Wyandot's Blount soil, not the \$1,820 on the parcels, so its `actual_off_by` is 0.
+All 120 results are in [township_check.csv](3-proj/township_check.csv), where `off_by` is our estimate and `actual_off_by` is the real difference. The `low` and `high` columns only allow for chance. They assume that no other cause is at work, so don't read them as the range that the auditor's value must be in. The auditors' values come from [Wyandot](https://wyandotcountyauditor.us)'s "2025 Historical CAUV Rates", [Hancock's list](https://www.co.hancock.oh.us/DocumentCenter/View/343/Soil-Values-From-2007-Through-2022-PDF), [a Crawford presentation](https://ccauditor.crawford-co.org/wp-content/uploads/2024/09/4Presentation-Crawford.pdf), [the parcel records](county-cauv.md#what-county-records-show), and four parcels on Wyandot's website. The `auditor` column has the list's \$2,710 for Wyandot's Blount soil, not the \$1,820 on the parcels, so its `actual_off_by` is 0.
 
 ## Wyandot: flat Blount soil, 2025
 
@@ -122,7 +126,7 @@ All seven of the other soils match the 2025 list, so the parcels are using that 
 - Townships with a lot fell far short: Ridge, with 31%, rose \$346 against an expected \$653.
 - Using the auditor's list for every soil, flat Blount explains 96% of the difference between townships. It falls short by about \$890 an acre (\$780 to \$1,010, allowing for chance), and \$2,710 less \$1,820 is \$890.
 
-It covers about 32,000 acres of farmed land in CAUV, so the county's 2025 total is about **\$28 million too low** (\$10 million in taxable value). With \$1,820 in the estimate, Wyandot is about 6% below it instead of 11%, similar to its neighbors. [wyandot_townships.csv](3-proj/wyandot_townships.csv) has each township.
+It covers about 32,000 acres of farmed land in CAUV, so the county's 2025 total is about **\$28 million too low** (\$10 million in taxable value). At Wyandot's 2024 rate for homes and farms, 35.6 mills after reductions, that's roughly \$350,000 a year in tax. Local governments may not have lost that much: Ohio lowers the rates of many levies when values rise, so part of it would have been a lower rate for everyone else. With \$1,820 in the estimate, Wyandot is about 6% below it instead of 11%, similar to its neighbors. [wyandot_townships.csv](3-proj/wyandot_townships.csv) has each township.
 
 **The sloped soil is less certain.** Only one parcel had it, on 3.5 acres. The townships suggest it's too high by about \$290 an acre, but allowing for chance it could be anywhere from \$30 too low to \$620 too high. If \$3,020 is used on all 16,000 farmed acres, it adds back about \$10 million.
 
@@ -130,17 +134,17 @@ The website shows 2026 values. Wyandot's last update was in 2025, so the same ta
 
 ## Wyandot: Milford soil, 2022
 
-The auditor's list has \$2,290 for Milford silty clay loam in 2022, where ODT has \$2,910. The totals agree with the list. It covers about 10,300 acres, so the county's CAUV was about \$6 million lower than with ODT's value in 2022–2024. The 2025 value matches ODT's.
+The auditor's list has \$2,290 for Milford silty clay loam in 2022, where ODT has \$2,910. The totals agree with the list. **It may be the value for a different Milford soil.** \$2,290 is what ODT's 2022 table has for Milford silty clay, the row next to Milford silty clay loam. The soil covers about 10,300 acres, so the county's CAUV was about \$6 million lower than with ODT's value in 2022–2024. The 2025 value matches ODT's.
 
 Six other soils with more than 200 acres differ from ODT's table by \$210 to \$430 in 2022 or 2025. Some are higher and some are lower.
 
 ## Clinton: eroded Xenia soil, 2023
 
-Clinton's records value Xenia silt loam, eroded (map symbol XaB2) at **\$230 an acre** for every use, in 2023, 2024 and 2025. ODT's 2023 table has \$2,210 for that soil as cropland. \$230 is the value for woods and conservation land. It covers about 7,700 acres of cropland, so the county's CAUV would be about \$15 million (3%) higher with ODT's value. It isn't a judgment about single fields, because every parcel has the same value. It looks like an entry error, but the auditor may have a reason that the records don't show.
+Clinton's records value Xenia silt loam, eroded (map symbol XaB2) at **\$230 an acre** for every use, in 2023, 2024 and 2025. ODT's 2023 table has \$2,210 for that soil as cropland. No cropland in ODT's table is worth \$230. That's the value for conservation land, and for woods on about half of the soils in 2023. It covers about 7,700 acres of cropland, so the county's CAUV would be about \$15 million (3%) higher with ODT's value. It isn't a judgment about single fields, because every parcel has the same value. It looks like an entry error, but the auditor may have a reason that the records don't show.
 
 ## Crawford: Condit-Bennington soil, 2021
 
-The auditor's slide has \$350 in 2021 for map symbol Cr, where ODT has \$470. \$350 is the lowest value for cropland. It covers about 19,600 acres, so the county's CAUV was about \$2 million lower than with ODT's value in 2021–2023. The 2024 value matches ODT's.
+The auditor's slide has \$350 in 2021 for map symbol Cr, where ODT has \$470. **It may be the value for Condit soil by itself.** ODT's 2021 table has \$350 for that. But \$350 is also the lowest value for any cropland, so we can't be sure. The soil covers about 19,600 acres, so the county's CAUV was about \$2 million lower than with ODT's value in 2021–2023. The 2024 value matches ODT's.
 
 The same slide gives flat Tiro soil (TrA) the values ODT has for Tiro on 2 to 6% slopes, in both years. The township totals don't show a shortfall, so that may only be a mistake on the slide.
 
@@ -152,10 +156,16 @@ Hoytville clay rose from \$1,930 to \$3,440 in ODT's 2023 table, but the totals 
 
 These come straight from the records, not from the township check. Apart from Clinton's Xenia soil above, these are the soils where the auditor's value differs from [our match](soil-map.md) by the most money:
 
-| County | Soil | Acres of cropland | Auditor's value | ODT's value for our match | Difference |
-|---|---|---|---|---|---|
-| Brown (2024 table) | Jonesboro-Rossmoyne silt loams, 2–6% (JoR1B1) | 7,300 | \$1,620 | \$2,510 | −\$6.5M |
-| Clermont (2026 table) | Jonesboro-Rossmoyne silt loams, 2–6%, eroded (JoR1B2) | 6,200 | \$1,250 | \$2,120 | −\$5.4M |
-| Logan (2025 table) | Algiers silt loam, frequently flooded (Ag) | 5,800 | \$2,920 | \$2,060 | +\$5.0M |
+| County | Soil | Acres of cropland | Auditor's value | ODT's value for our match | Difference in total CAUV | Soil in ODT's table that was probably used |
+|---|---|---|---|---|---|---|
+| Brown (2024 table) | Jonesboro-Rossmoyne silt loams, 2–6% (JoR1B1) | 7,300 | \$1,620 | \$2,510 | −\$6.5M | Jonesboro-Rossmoyne silt loam, 6–12%, moderately eroded |
+| Clermont (2026 table) | Jonesboro-Rossmoyne silt loams, 2–6%, eroded (JoR1B2) | 6,200 | \$1,250 | \$2,120 | −\$5.4M | Jonesboro-Rossmoyne silt loam, 6–12%, moderately eroded |
+| Logan (2025 table) | Algiers silt loam, frequently flooded (Ag) | 5,800 | \$2,920 | \$2,060 | +\$5.0M | Algiers silt loam, 0–2%, without the flooding |
 
-**These may be choices, not mistakes.** An auditor picks the closest soil in ODT's table, and more than one can be reasonable. Brown and Clermont both use ODT's value for Jonesboro-Rossmoyne soils on 6–12% slopes that are moderately eroded. ODT's table has no eroded version for 2–6% slopes, so that may be why Clermont uses it. Brown's soil isn't mapped as eroded. Logan uses ODT's value for the Algiers soil without the flooding.
+The last column is our suggestion: the soil with the same name that has the auditor's value. A few unrelated soils have those values too.
+
+- **Logan** is the clearest. Its own records call the soil "Algiers SIL 0-2", with nothing about flooding.
+- **Clermont's may be a choice.** ODT's table has no eroded version of this soil for 2–6% slopes, so the auditor may have picked the closest eroded one.
+- **Brown's may be a mix-up.** Its soil isn't mapped as eroded. The eroded version next to it (JoR1B2, only 38 acres of cropland) has \$2,510, which is the value we'd expect for the uneroded one. So the two values may have been swapped.
+
+Only the auditors can say. An auditor picks the closest soil in ODT's table, and more than one can be reasonable.
