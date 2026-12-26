@@ -116,7 +116,7 @@ Most of these counties have small farms, expensive land, or both.
 
 ## Counties that changed how they report
 
-- **Stark, 2019:** CAUV rose from \$915 to \$1,542 an acre in a year with no new values. The total went up by \$92 million on nearly the same acres, and the market value of the same land went up by \$89 million. Both are values, not taxes, so a new levy or a higher tax rate can't explain it. Land at market price was probably added to both. Stark's records now show \$161 million of it.
+- **Stark, 2019:** CAUV rose from \$915 to \$1,542 an acre in a year with no new values. The county's reappraisal was the year before, in 2018. The total went up by \$92 million on nearly the same acres, and the market value of the same land went up by \$89 million. Both are values, not taxes, so a new levy or a higher tax rate can't explain it. Land at market price was probably added to both. From 2010 to 2018, the total was only \$4–\$12 million above our estimate for the soils, so it seems to have left out homesites. Since 2019 it has been about \$100 million or more above. Stark's records now show \$161 million of it.
 - **Warren, 2020:** the reverse. CAUV fell by \$55 million and market value by \$74 million, again with no new values. About 5,000 acres also left CAUV that year, but at the average values that explains only about \$8 million of the first and \$36 million of the second. Warren's total is now within about 5% of the estimate for its soils, so it may no longer include homesites.
 
 ## What this means for using the data
