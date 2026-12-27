@@ -49,6 +49,12 @@ targets::tar_outdated()   # what would rerun, without running it
 - It installs the packages in `renv.lock`, except the ones for the soil maps. If a new package needs a system library, add it to the workflow's list. The R version is also set in the workflow, so change it there when `renv.lock` moves to a new one.
 - GitHub turns off scheduled jobs in public repositories after 60 days without any activity in the repository, and sends an email first. They can be turned back on in the Actions tab.
 
+### Checks on pull requests
+
+[.github/workflows/check-pull-request.yml](.github/workflows/check-pull-request.yml) runs the three validation scripts (see [Validation](#validation)) on every pull request and every push to one. A failed check shows as a red X on the pull request; it doesn't block merging. It uses only the files in the repository, so it needs no key.
+
+GitHub doesn't start checks by itself on the pull requests that the weekly update opens. That job already runs the cropland and woodland checks before it opens one.
+
 ### Data sources (stage 0)
 
 | Input | Script | Source | How it updates |
