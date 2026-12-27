@@ -7,7 +7,7 @@ This folder turns the projected prices, yields, costs, crop shares and capitaliz
 - [3-readme.R](3-readme.R) fills in the projections section of the [main README](../README.md).
 - [3-soil-map.R](3-soil-map.R) draws the [soil map](../soil-map.md).
 - [future/](future/) has the projected values, and [figures/](figures/) has the charts.
-- [archive/](archive/) has the scripts behind the 2018–2020 projections. They are kept for reference and won't run as they are.
+- [archive/](archive/) has the scripts behind the 2018–2020 projections. They are kept for reference and won't run as they are, but [rebuild-old-talks.R](archive/rebuild-old-talks.R) reruns them on the data from those dates.
 
 ## Current projections
 

@@ -14,3 +14,6 @@ _targets/
 
 # Data is saved as .csv only (see AGENTS.md)
 *.rds
+
+# Made by 3-proj/archive/rebuild-old-talks.R
+old-talks/

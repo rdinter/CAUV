@@ -166,8 +166,8 @@ Woodland is checked separately by `Rscript tests/validate-odt-woodland.R` (the `
 
 - Run every script from the repository root.
 - Raw downloads go in `*/raw/`. Data that can't be downloaded lives in `*/offline/`.
-- Save every output as `.csv` only. The scripts used to write an `.rds` copy too, but those can't be compared in a pull request, and each one held the same values as its `.csv`. When reading a large file, use `read_csv(..., guess_max = Inf)`, so that a column that starts with thousands of blanks still gets the right type. Some of the older talks in `4-presentations/` still read `.rds` files; to rerun one, check out a commit from before December 2026.
-- Scripts that nothing uses any more go in an `archive/` folder next to the others (`2-calc/archive/`, `3-proj/archive/`). They are kept for reference and won't run as they are.
+- Save every output as `.csv` only. The scripts used to write an `.rds` copy too, but those can't be compared in a pull request, and each one held the same values as its `.csv`. When reading a large file, use `read_csv(..., guess_max = Inf)`, so that a column that starts with thousands of blanks still gets the right type. The 2018–2020 talks in `4-presentations/` still read `.rds` files, so they don't run from the current files. `3-proj/archive/rebuild-old-talks.R` rebuilds them, and the projection files behind them, from the git history.
+- Scripts that nothing uses any more go in an `archive/` folder next to the others (`2-calc/archive/`, `3-proj/archive/`). They are kept for reference and, apart from `rebuild-old-talks.R`, won't run as they are.
 - In Markdown pages, write dollar amounts as `\$10`, not `$10`, so `$10 to $30` isn't read as an equation. (Not needed inside code.) GitHub Pages drops the backslash when it builds the site, so MathJax is set up in `_layouts/default.html` to ignore single dollar signs.
 - Write every equation with double dollar signs, also inside a sentence: `$$x_t$$`, not `$x_t$`. GitHub shows both, but on the website `$x_t$` would stay as plain text.
 - Code sections use RStudio `# ---- name ----` headers.
