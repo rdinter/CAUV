@@ -2,7 +2,9 @@
 
 The Ohio Department of Taxation (ODT) publishes a CAUV value for 3,517 soils, but its table has no map symbols or codes. This page describes how each soil on the maps of the Natural Resources Conservation Service (NRCS) is matched to a soil in ODT's table, so that CAUV can be mapped anywhere in Ohio.
 
-[![Map of the 2026 CAUV of Ohio's cropland](3-proj/figures/cauv_soil_map_2026.png)](3-proj/figures/cauv_soil_map_2026.png)
+[![Map of the 2026 CAUV of Ohio's cropland, with woods and pasture shown in other colors](3-proj/figures/cauv_soil_map_2026.png)](3-proj/figures/cauv_soil_map_2026.png)
+
+**Eastern Ohio is mostly woods.** ODT's table covers its soils too, but little of the land grows crops. In 24 counties of the east and southeast, about 65% of the land is woods, 20% is hay and pasture, and 6% is cropland. Woods have one color on the map because ODT gives the woodland on every soil the same value: \$230 an acre, in the 2024, 2025 and 2026 tables.
 
 **The result is one table, [1-tidy/soils/soil_match.csv](1-tidy/soils/soil_match.csv)**, with a row for each of NRCS's 10,813 map units in Ohio. It can be joined to any NRCS soil map by `mukey`.
 
@@ -73,4 +75,4 @@ From the repository root:
 3. `1-tidy/1-tidy-soil-match.R` makes the match.
 4. `0-data/0-county-soils.R` downloads the counties' records. Six have to be downloaded by hand first.
 5. `tests/validate-soil-match.R` checks the match.
-6. `3-proj/3-soil-map.R` draws the map, and `3-proj/3-county-cauv.R` makes the county estimates.
+6. `3-proj/3-soil-map.R` draws the map. It downloads the Census Bureau's county outlines. `3-proj/3-county-cauv.R` makes the county estimates.
