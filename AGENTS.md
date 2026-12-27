@@ -25,6 +25,7 @@ targets::tar_outdated()   # what would rerun, without running it
 - The download scripts (stage 0) call NASS, ODT and ERS, so they are left out unless you opt in with `Rscript automated.R --download` or `Sys.setenv(CAUV_DOWNLOAD = "true")`. With downloads on, they run on every `tar_make()`.
 - `tests/validate-odt.R` must pass before the projection runs.
 - The `page_*` targets re-render the component pages (`nonland.md`, `prices.md`, `rotation.md`, `yields.md`, `caprate.md`) when the page's `.qmd`, its `2-calc/` script or that script's outputs change. `page_history` does the same for `formula-history.md`. Edit the `.qmd`, never the `.md`. They need [Quarto](https://quarto.org) (on the PATH, or its location in `QUARTO_PATH`) and are left out without it. The `readme` target (`3-proj/3-readme.R`) fills in the projections section of `README.md` (heading, table, cap rates and file links). The dated notes below that section are typed by hand, so rewrite them when the projections change.
+- **The soil lookup page** ([soil-lookup.md](soil-lookup.md)) runs in the reader's browser: `assets/js/soil-lookup.js` reads `assets/data/soil-lookup.json`, which `3-proj/3-lookup.R` makes. The pipeline remakes that file when the soil values, projections, soil match or reappraisal schedule change. The page can't be tried from the Markdown preview on GitHub. It works on the website, or locally with `python3 -m http.server` after converting the page to HTML.
 - The `{targets}` store and the stage logs are in `_targets/` (ignored by git; logs in `_targets/user/logs/`).
 
 | Stage | Folder | What it does |
@@ -47,6 +48,12 @@ targets::tar_outdated()   # what would rerun, without running it
 - The job needs the NASS key as a repository secret named `NASS_KEY`.
 - It installs the packages in `renv.lock`, except the ones for the soil maps. If a new package needs a system library, add it to the workflow's list. The R version is also set in the workflow, so change it there when `renv.lock` moves to a new one.
 - GitHub turns off scheduled jobs in public repositories after 60 days without any activity in the repository, and sends an email first. They can be turned back on in the Actions tab.
+
+### Checks on pull requests
+
+[.github/workflows/check-pull-request.yml](.github/workflows/check-pull-request.yml) runs the three validation scripts (see [Validation](#validation)) on every pull request and every push to one. A failed check shows as a red X on the pull request; it doesn't block merging. It uses only the files in the repository, so it needs no key.
+
+GitHub doesn't start checks by itself on the pull requests that the weekly update opens. That job already runs the cropland and woodland checks before it opens one.
 
 ### Data sources (stage 0)
 
@@ -109,7 +116,8 @@ Quick Stats sits behind a gateway that blocks bursts of requests with HTTP 403, 
 13. **ODT's explainers contain errors.** These include typos, internal contradictions, undocumented rounding and silently restated history. Record every one found on [errata.md](errata.md), a public site page, with the PDF and page. When tables disagree, use the value ODT's sample calculation actually applies. Errors in ODT's property tax tables (the `0-odt-*.R` data) go on a separate page, [errata-tax-data.md](errata-tax-data.md), with the tax year, county and table. Keep those numbers as ODT published them.
 
 14. **The soil match is separate from the pipeline.** `1-tidy/1-tidy-soil-match.R` matches NRCS's map units to ODT's soils by name ([soil-map.md](soil-map.md)), and isn't part of `automated.R`. Rerun it when ODT publishes a new table, then run `tests/validate-soil-match.R`. The crop maps come from a USDA server whose 2024 and 2025 layers were placeholders in December 2026. `0-soil-grid.R` stops if it gets one. The county records used to check the match have owners' names: never commit them, only totals by soil or county (`0-data/0-county-soils.R`).
-15. **Past projections are checked by hand.** `3-proj/3-accuracy.R` reads every dated version of the projection files from git and compares them with ODT's published values, for [projection-accuracy.qmd](projection-accuracy.qmd). It needs the full git history, so it isn't part of `automated.R`. Rerun it when ODT publishes a new tax year, and update the page's text, which describes particular years. It finds the files by name (`3-proj/future/projections_*.csv`), so keep that pattern, with low, expected and high and the tax year in the column names.
+15. **Counties aren't all on a three-year rotation.** ODT changed the reappraisal schedule of 16 counties in January 2026, so some gaps are four years long from 2027 on. Never work out a county's reappraisal or update by adding three or six years: read it from `0-data/odt/tax_reappraisals.csv` (one row per county and year, 2012–2031; sources in [0-data/README.md](0-data/README.md)). Update that file when ODT publishes a new list.
+16. **Past projections are checked by hand.** `3-proj/3-accuracy.R` reads every dated version of the projection files from git and compares them with ODT's published values, for [projection-accuracy.qmd](projection-accuracy.qmd). It needs the full git history, so it isn't part of `automated.R`. Rerun it when ODT publishes a new tax year, and update the page's text, which describes particular years. It finds the files by name (`3-proj/future/projections_*.csv`), so keep that pattern, with low, expected and high and the tax year in the column names.
 
 ## Status (December 2026)
 
