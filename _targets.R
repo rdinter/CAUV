@@ -125,6 +125,7 @@ inputs <- list(
   # Scripts and helpers
   tar_target(cauv_years_r, "R/cauv-years.R", format = "file"),
   tar_target(cauv_formula_r, "R/cauv-formula.R", format = "file"),
+  tar_target(cauv_woodland_r, "R/cauv-woodland.R", format = "file"),
   tar_target(odt_values_script, "0-data/0-odt-values.R", format = "file"),
   tar_target(budgets_script, "0-data/0-osu-budgets.R", format = "file"),
   tar_target(tidy_script, "1-tidy/1-tidy-cauv.R", format = "file"),
@@ -258,7 +259,8 @@ check <- list(
   tar_target(validation_woodland,
              run_script(woodland_script,
                         "tests/validate-odt-woodland-summary.csv",
-                        validation, cauv_soils, woodland_costs),
+                        validation, cauv_soils, woodland_costs,
+                        cauv_woodland_r),
              format = "file")
 )
 
@@ -331,7 +333,8 @@ pages <- if (nzchar(find_quarto())) list(
   tar_target(page_history,
              render_quarto(history_qmd,
                            c("formula-history.md", "formula-history_files"),
-                           cauv_soils, cauv_index_history, woodland_costs),
+                           cauv_soils, cauv_index_history, woodland_costs,
+                           cauv_woodland_r),
              format = "file"),
   tar_target(page_nonland,
              render_quarto(nonland_qmd, "nonland.md",
