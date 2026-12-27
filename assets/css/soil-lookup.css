@@ -25,3 +25,12 @@
 #soil-lookup .sl-table { overflow-x: auto; }
 #soil-lookup th, #soil-lookup td { text-align: right; font-variant-numeric: tabular-nums; }
 #soil-lookup th:first-child, #soil-lookup td:first-child { text-align: left; }
+#soil-lookup .sl-new td { font-weight: bold; color: #222; }
+#soil-lookup .sl-new td, #soil-lookup thead th { border-bottom-color: #bbb; }
+#soil-lookup details { margin: 0 0 20px; }
+#soil-lookup summary { cursor: pointer; margin: 0 0 8px; }
+#soil-lookup .sl-key { font-size: 13px; color: #555; margin: 6px 0 0; }
+#soil-lookup .sl-key i { display: inline-block; width: 18px; margin: 0 6px 3px 0; border-top: 3px solid #2a78d6; }
+#soil-lookup .sl-key i:not(:first-child) { margin-left: 12px; }
+#soil-lookup .sl-key .sl-gray { border-top: 1px solid #8a8a86; }
+#soil-lookup .sl-key .sl-dash { border-top: 2px dashed #2a78d6; }

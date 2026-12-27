@@ -1,8 +1,9 @@
 # Make the data file behind the soil lookup page (soil-lookup.md)
 #
 # The page runs in the reader's browser, so everything it shows has to be in
-#  one small file: ODT's values, our projections, and which soil each county's
-#  map symbol stands for (from 1-tidy/1-tidy-soil-match.R).
+#  one small file: ODT's values, our projections, which soil each county's map
+#  symbol stands for (from 1-tidy/1-tidy-soil-match.R), and the years each
+#  county gets new values. A county's CAUV only changes in those years.
 #
 # Output: assets/data/soil-lookup.json. Each soil and map symbol is on its own
 #  line, to keep changes readable in a pull request.
@@ -64,6 +65,22 @@ symbols <- match |>
   arrange(county, musym)
 stopifnot(!anyNA(symbols$soil))
 
+# ---- schedule -----------------------------------------------------------
+
+# "vanwert" and "Van Wert" are the same county
+county_key <- function(x) str_remove_all(str_to_lower(x), "[^a-z]")
+
+schedule <- read_csv("0-data/odt/tax_reappraisals.csv") |>
+  mutate(key = county_key(county)) |>
+  select(key, year, appraisal) |>
+  inner_join(symbols |> distinct(county) |> mutate(key = county_key(county)),
+             by = "key") |>
+  arrange(county, year)
+# Every county needs a year in use now and a next one
+stopifnot(n_distinct(schedule$county) == 88,
+          all(summarise(schedule, ok = min(year) <= max(years) &
+                          max(year) > max(years), .by = county)$ok))
+
 # ---- write --------------------------------------------------------------
 
 to_line <- function(...) {
@@ -86,11 +103,18 @@ county_lines <- symbols |>
   summarise(lines = paste(line, collapse = ",\n"), .by = county) |>
   mutate(lines = paste0('"', county, '": [\n', lines, "\n]"))
 
+schedule_lines <- schedule |>
+  mutate(line = map2_chr(year, appraisal, to_line)) |>
+  summarise(lines = paste(line, collapse = ","), .by = county) |>
+  mutate(lines = paste0('"', county, '": [', lines, "]"))
+
 dir.create(dirname(out), showWarnings = FALSE, recursive = TRUE)
 writeLines(c("{",
              paste0('"years": ', toJSON(years), ","),
              paste0('"projected_years": ', toJSON(proj_years), ","),
              '"soils": [', paste(soil_lines, collapse = ",\n"), "],",
+             '"schedule": {', paste(schedule_lines$lines, collapse = ",\n"),
+             "},",
              '"counties": {', paste(county_lines$lines, collapse = ",\n"),
              "}", "}"), out)
 

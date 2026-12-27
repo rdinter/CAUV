@@ -40,7 +40,7 @@
         "The soils couldn't be loaded. Please reload the page.";
     });
 
-  var county, search, soil, count, result;
+  var county, search, soil, count, when, result;
 
   function start() {
     county = el("select", {id: "sl-county"},
@@ -53,10 +53,12 @@
                           placeholder: "Map symbol or name, such as Blount"});
     soil = el("select", {size: 8, "aria-label": "Matching soils"});
     count = el("p", {class: "sl-hint", role: "status"});
+    when = el("p", {class: "sl-note", hidden: ""});
     result = el("div", {"aria-live": "polite"});
     root.replaceChildren(
       el("div", {class: "sl-field"},
          el("label", {for: "sl-county"}, "County"), county),
+      when,
       el("div", {class: "sl-field", hidden: ""},
          el("label", {for: "sl-search"}, "Soil"), search, soil, count),
       result);
@@ -80,7 +82,52 @@
     list = name === ALL
       ? data.soils.map(function (s, i) { return ["", s[0], i]; })
       : data.counties[name] || [];
+    explainSchedule();
     filter();
+  }
+
+  // ---- when the county's values change ----
+
+  // The county's last and next years with new values, as of ODT's newest table
+  function schedule() {
+    var years = data.schedule[county.value];
+    if (!years) return null;
+    var now = data.years[data.years.length - 1];
+    return {
+      now: now, all: years,
+      last: years.filter(function (r) { return r[0] <= now; }).pop(),
+      next: years.find(function (r) { return r[0] > now; })
+    };
+  }
+
+  function explainSchedule() {
+    var plan = schedule();
+    when.hidden = !county.value;
+    if (!county.value) return;
+    if (!plan) {
+      when.textContent = "ODT makes a new table every year, but a county only takes up " +
+        "new values when its property is reappraised or updated, usually every three years. " +
+        "Pick a county to see the values it uses.";
+      return;
+    }
+    when.replaceChildren(
+      el("b", {}, county.value + " County's CAUV doesn't change every year. "),
+      "It gets new values only when its property is reappraised or updated. The last time " +
+      "was tax year " + plan.last[0] + " (" + plan.last[1] + "), and the next is ",
+      el("b", {}, "tax year " + plan.next[0]), " (" + plan.next[1] + ").");
+  }
+
+  // What the county uses each year: the table from its last reappraisal or
+  // update. Starts with the first one on ODT's schedule (2012 to 2014).
+  function inUse(s) {
+    var yearly = series(s), plan = schedule();
+    return yearly.map(function (d) {
+      var from = plan.all.filter(function (r) { return r[0] <= d.year; }).pop();
+      if (!from) return null;
+      var t = yearly.find(function (e) { return e.year === from[0]; });
+      return {year: d.year, table: t.year, isNew: t.year === d.year, type: from[1],
+              value: t.value, low: t.low, high: t.high, wood: t.wood, projected: t.projected};
+    }).filter(Boolean);
   }
 
   function filter() {
@@ -150,15 +197,36 @@
         "\u201d). The cropland value only applies where it's farmed."));
     }
 
-    var tiles = el("div", {class: "sl-tiles"},
-      el("div", {}, "Cropland, " + data.years[last], el("b", {}, dollars(s[2][last])), "an acre"),
-      el("div", {}, "Woodland, " + data.years[last], el("b", {}, dollars(s[3][last])), "an acre"));
-    if (s[4][1] != null) {
-      tiles.append(el("div", {}, "Cropland, " + data.projected_years[0] + " (projected)",
-        el("b", {}, dollars(s[4][1])),
-        range(s[4][0], s[4][2])));
+    var tiles, plan = schedule();
+    if (plan) {
+      var used = inUse(s);
+      var now = used.find(function (d) { return d.year === plan.now; });
+      var next = used.find(function (d) { return d.year === plan.next[0]; });
+      tiles = el("div", {class: "sl-tiles"},
+        el("div", {}, "Cropland, tax year " + plan.now, el("b", {}, dollars(now.value)),
+          "from ODT's " + now.table + " table"),
+        el("div", {}, "Woodland, tax year " + plan.now, el("b", {}, dollars(now.wood)),
+          "from ODT's " + now.table + " table"),
+        next && next.value != null
+          ? el("div", {}, "Cropland from " + next.year + " (projected)",
+              el("b", {}, dollars(next.value)), range(next.low, next.high))
+          : el("div", {}, "Next change", el("b", {}, String(plan.next[0])),
+              next ? "no projection for this soil" : "later than our projections go"));
+      parts.push(tiles, chart(s, used), usedTable(used),
+        el("details", {}, el("summary", {}, "ODT's table for every year"),
+          el("p", {}, county.value + " County only uses the tables from its reappraisal and " +
+            "update years. The others are for counties on a different schedule."),
+          table(s)));
+    } else {
+      tiles = el("div", {class: "sl-tiles"},
+        el("div", {}, "Cropland, " + data.years[last] + " table", el("b", {}, dollars(s[2][last])), "an acre"),
+        el("div", {}, "Woodland, " + data.years[last] + " table", el("b", {}, dollars(s[3][last])), "an acre"));
+      if (s[4][1] != null) {
+        tiles.append(el("div", {}, "Cropland, " + data.projected_years[0] + " table (projected)",
+          el("b", {}, dollars(s[4][1])), range(s[4][0], s[4][2])));
+      }
+      parts.push(tiles, chart(s), table(s));
     }
-    parts.push(tiles, chart(s), table(s));
     result.replaceChildren.apply(result, parts);
   }
 
@@ -185,27 +253,69 @@
         el("th", {}, "Low to high"), el("th", {}, "Woodland"))), body));
   }
 
-  function chart(s) {
+  // The values the county uses, newest first, with the years they changed marked
+  function usedTable(used) {
+    var body = el("tbody", {});
+    used.slice().reverse().forEach(function (d) {
+      var value = dollars(d.value);
+      body.append(el("tr", d.isNew ? {class: "sl-new"} : {},
+        el("td", {}, String(d.year)),
+        el("td", {}, d.isNew ? "New values (" + d.type + ")" : "No change"),
+        el("td", {}, value + (d.projected && d.value != null ? "*" : "")),
+        el("td", {}, dollars(d.wood))));
+    });
+    var out = el("div", {class: "sl-table"}, el("table", {},
+      el("thead", {}, el("tr", {}, el("th", {}, "Tax year"), el("th", {}, county.value + " County"),
+        el("th", {}, "Cropland"), el("th", {}, "Woodland"))), body));
+    var p = used.find(function (d) { return d.projected && d.value != null; });
+    if (p) {
+      out.append(el("p", {class: "sl-hint"}, "* Projected, with a range of " +
+        (p.low === p.high ? dollars(p.low) + " in every case" : range(p.low, p.high)) +
+        ". We don't project the woodland value."));
+    }
+    return out;
+  }
+
+  // Without `used`, one line for ODT's yearly tables. With it, steps for what
+  // the county uses, and the yearly tables as a thin gray line behind them.
+  function chart(s, used) {
     // As wide as the page, so the text keeps its size on a phone
-    var W = Math.min(500, root.clientWidth || 500), H = 240, left = 48, right = 12, top = 24, bottom = 24;
-    var all = series(s), points = all.filter(function (d) { return d.value != null; });
+    var W = Math.min(500, root.clientWidth || 500), H = 240;
+    var left = 48, right = 12, top = 24, bottom = 24, BLUE = "#2a78d6", GRAY = "#8a8a86";
+    var yearly = series(s), points = yearly.filter(function (d) { return d.value != null; });
+    var steps = (used || []).filter(function (d) { return d.value != null; });
     var max = Math.max.apply(null, points.map(function (d) { return d.high || d.value; }));
-    var step = [100, 200, 500, 1000, 2000].find(function (k) { return max / k <= 5; }) || 5000;
-    max = Math.ceil(max / step) * step;
-    var first = all[0].year, span = all[all.length - 1].year - first;
-    function x(year) { return left + (year - first) / span * (W - left - right); }
+    var tick = [100, 200, 500, 1000, 2000].find(function (k) { return max / k <= 5; }) || 5000;
+    max = Math.ceil(max / tick) * tick;
+    // A step is a whole year wide, so leave half a year at each end
+    var pad = used ? 0.5 : 0;
+    var first = yearly[0].year, last = yearly[yearly.length - 1].year;
+    function x(year) {
+      return left + (year - first + pad) / (last - first + 2 * pad) * (W - left - right);
+    }
     function y(v) { return H - bottom - v / max * (H - top - bottom); }
     function path(ds) {
       return "M" + ds.map(function (d) { return x(d.year) + "," + y(d.value); }).join("L");
     }
+    function stepPath(ds) {
+      return "M" + ds.map(function (d) {
+        return x(d.year - 0.5) + "," + y(d.value) + "L" + x(d.year + 0.5) + "," + y(d.value);
+      }).join("L");
+    }
+    function line(d, color, width, dashed) {
+      var node = el("path", {d: d, fill: "none", stroke: color, "stroke-width": width,
+                             "stroke-linejoin": "round"});
+      if (dashed) node.setAttribute("stroke-dasharray", "5 4");
+      svg.append(node);
+    }
 
     var svg = el("svg", {viewBox: "0 0 " + W + " " + H, role: "img",
-      "aria-label": "Line chart of the cropland value by tax year. The table below has the same numbers."});
-    for (var v = 0; v <= max; v += step) {
+      "aria-label": "Chart of the cropland value by tax year. The table below has the same numbers."});
+    for (var v = 0; v <= max; v += tick) {
       svg.append(el("line", {x1: left, x2: W - right, y1: y(v), y2: y(v), stroke: "#e4e4e0"}),
                  el("text", {x: left - 6, y: y(v) + 4, "text-anchor": "end"}, dollars(v)));
     }
-    all.forEach(function (d) {
+    yearly.forEach(function (d) {
       if ((d.year - first) % 3 === 0) {
         svg.append(el("text", {x: x(d.year), y: H - 6, "text-anchor": "middle"}, String(d.year)));
       }
@@ -213,47 +323,65 @@
     svg.append(el("text", {x: left, y: 12}, "Cropland value, dollars per acre"));
 
     var past = points.filter(function (d) { return !d.projected; });
-    var ahead = points.filter(function (d) { return d.projected; });
-    if (ahead.length) {
-      var from = past.slice(-1);
-      var upper = from.concat(ahead).map(function (d) { return x(d.year) + "," + y(d.high || d.value); });
-      var lower = from.concat(ahead).map(function (d) { return x(d.year) + "," + y(d.low || d.value); });
-      svg.append(
-        el("path", {d: "M" + upper.concat(lower.reverse()).join("L") + "Z", fill: "#2a78d6", opacity: 0.15}),
-        el("path", {d: path(from.concat(ahead)), fill: "none", stroke: "#2a78d6",
-                    "stroke-width": 2, "stroke-dasharray": "5 4"}),
-        el("text", {x: W - right, y: 12, "text-anchor": "end"}, "Projected"));
-    }
-    if (past.length) {
-      svg.append(el("path", {d: path(past), fill: "none", stroke: "#2a78d6",
-                             "stroke-width": 2, "stroke-linejoin": "round"}));
+    var ahead = past.slice(-1).concat(points.filter(function (d) { return d.projected; }));
+    if (used) {
+      if (past.length) line(path(past), GRAY, 1);
+      if (ahead.length > 1) line(path(ahead), GRAY, 1, true);
+      var known = steps.filter(function (d) { return !d.projected; });
+      var guess = steps.filter(function (d) { return d.projected; });
+      if (guess.length) {
+        var a = x(guess[0].year - 0.5), b = x(guess[guess.length - 1].year + 0.5);
+        svg.append(el("rect", {x: a, width: b - a, y: y(guess[0].high),
+          height: y(guess[0].low) - y(guess[0].high), fill: BLUE, opacity: 0.15}));
+        line(stepPath(guess), BLUE, 2.5, true);
+      }
+      if (known.length) line(stepPath(known), BLUE, 2.5);
+    } else {
+      if (ahead.length > 1) {
+        var upper = ahead.map(function (d) { return x(d.year) + "," + y(d.high || d.value); });
+        var lower = ahead.map(function (d) { return x(d.year) + "," + y(d.low || d.value); });
+        svg.append(el("path", {d: "M" + upper.concat(lower.reverse()).join("L") + "Z",
+                               fill: BLUE, opacity: 0.15}));
+        line(path(ahead), BLUE, 2, true);
+      }
+      if (past.length) line(path(past), BLUE, 2);
     }
 
     // Show the year nearest to the pointer
-    var line = el("line", {y1: top, y2: H - bottom, stroke: "#999", visibility: "hidden"});
-    var dot = el("circle", {r: 4.5, fill: "#2a78d6", stroke: "#fff", "stroke-width": 2, visibility: "hidden"});
-    svg.append(line, dot);
+    var rule = el("line", {y1: top, y2: H - bottom, stroke: "#999", visibility: "hidden"});
+    var dot = el("circle", {r: 4.5, fill: BLUE, stroke: "#fff", "stroke-width": 2, visibility: "hidden"});
+    svg.append(rule, dot);
     var tip = el("div", {class: "sl-tip", hidden: ""});
-    var box = el("div", {class: "sl-chart"}, svg, tip);
+    var targets = steps.length ? steps : points;
     svg.addEventListener("pointermove", function (e) {
+      if (!targets.length) return;
       var r = svg.getBoundingClientRect(), at = (e.clientX - r.left) / r.width * W;
-      var d = points.reduce(function (a, b) {
+      var d = targets.reduce(function (a, b) {
         return Math.abs(x(b.year) - at) < Math.abs(x(a.year) - at) ? b : a;
       });
-      line.setAttribute("x1", x(d.year)); line.setAttribute("x2", x(d.year));
+      rule.setAttribute("x1", x(d.year)); rule.setAttribute("x2", x(d.year));
       dot.setAttribute("cx", x(d.year)); dot.setAttribute("cy", y(d.value));
-      [line, dot].forEach(function (n) { n.setAttribute("visibility", "visible"); });
+      [rule, dot].forEach(function (n) { n.setAttribute("visibility", "visible"); });
       tip.replaceChildren(el("b", {}, d.year + (d.projected ? " (projected)" : "")),
         el("br", {}), dollars(d.value));
       if (d.projected) tip.append(el("br", {}), range(d.low, d.high));
+      if (steps.length) tip.append(el("br", {}), d.isNew ? "new values" : "no change since " + d.table);
       tip.hidden = false;
       var px = x(d.year) / W * r.width;
       tip.style.left = (px > r.width / 2 ? px - tip.offsetWidth - 10 : px + 10) + "px";
     });
     svg.addEventListener("pointerleave", function () {
       tip.hidden = true;
-      [line, dot].forEach(function (n) { n.setAttribute("visibility", "hidden"); });
+      [rule, dot].forEach(function (n) { n.setAttribute("visibility", "hidden"); });
     });
+    var box = el("div", {class: "sl-chart"}, svg, tip);
+    var key = el("p", {class: "sl-key"});
+    if (used) {
+      key.append(el("i", {class: "sl-blue"}), "Used in " + county.value + " County ",
+                 el("i", {class: "sl-gray"}), "ODT's table each year ");
+    }
+    if (points.length > past.length) key.append(el("i", {class: "sl-dash"}), "Projected");
+    box.append(key);
     return box;
   }
 })();

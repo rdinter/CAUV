@@ -55,7 +55,7 @@ An oversimplified description of how to calculate the CAUV value for a particula
 4. [Non-Land Costs](nonland)
 5. [Capitalization Rate](caprate)
 
-**[Look up a soil](soil-lookup)** to see its CAUV by tax year and its projections, by county and map symbol.
+**[Look up a soil](soil-lookup)** to see the CAUV your county uses, when it changes next, and the projected value.
 
 The [soil map page](soil-map) matches ODT's values to the soils on NRCS's maps, and shows CAUV across the state.
 

@@ -1,6 +1,6 @@
 # Look Up a Soil's CAUV
 
-Pick a county and a soil to see its CAUV for every tax year since 2009, and our projections for the next three.
+Pick a county and a soil to see the CAUV that county uses, when it changes next, and what we project it will be.
 
 <div id="soil-lookup">
 <p class="sl-status">The lookup only works on the website: <a href="https://robertdinterman.com/CAUV/soil-lookup">robertdinterman.com/CAUV/soil-lookup</a>. It needs JavaScript.</p>
@@ -12,7 +12,7 @@ Pick a county and a soil to see its CAUV for every tax year since 2009, and our 
 ## Reading the results
 
 - **These are CAUV values, not taxes.** Property tax is charged on 35% of the value, at your local rate.
-- **Your county may be using an older table.** A county takes up new CAUV values only when its property is reappraised or updated, every three years. Look at the tax year of the last one.
+- **CAUV changes only when the county is reappraised or updated.** ODT publishes new values every year, but each county uses only the ones from its own reappraisal and update years. Those are usually three years apart. In January 2026 ODT [changed the schedule for 16 counties](https://content.govdelivery.com/accounts/OHTAX/bulletins/4048d9f), and each of those waits four years once. The years here are from [ODT's list](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/real_estate/yearofsexennialreappraisalandupdate-2026-2031.pdf) of February 2026.
 - **The cropland value is for land that is farmed.** Woods get the woodland value. Since tax year 2026, ODT gives permanent pasture the woodland value too.
 - **The projections are our estimates, not ODT's.** The [main page](.) explains the low, expected and high cases. We don't project the woodland value.
 - **Where to find a soil's map symbol:** on the county auditor's page for a parcel, or on USDA's [Web Soil Survey](https://websoilsurvey.nrcs.usda.gov/app/). If your auditor uses a symbol that isn't in the list, USDA may have replaced it since. Search by the soil's name instead.
