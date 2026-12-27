@@ -18,6 +18,7 @@ execute:
 #| label: setup
 library("knitr")
 library("tidyverse")
+source("R/cauv-woodland.R")
 
 # ODT's value for every soil, tax year 2009 on
 soils <- read_rds("0-data/soils/cauv_soils.rds")
@@ -135,12 +136,13 @@ The chart shows when the formula changed, not how much each change mattered. Val
 | 2012 | **Crop insurance** is added to the non-land costs. | TY2012 p.2 |
 | 2015 | **Newer data.** Yields, prices, acres and property tax rates are one year old instead of two. OSU's crop budgets are the current year's instead of the year before's. | TY2014 and TY2015 pp.1–3 |
 | 2015 | **Loan terms.** The capitalization rate assumes an 80% loan over 25 years, instead of 60% over 15 years. | TY2014 p.3, TY2015 p.3 |
+| 2015 | **Woodland clearing cost** goes from \$500 to \$1,000 an acre ([below](#woodland)). | TY2014 p.4, TY2015 p.4 |
 | 2017 | **H.B. 49.** The equity rate becomes USDA's 25-year average return on farm equity, instead of the prime rate plus 2%. Equity builds up over 25 years instead of 5. The deduction for land rising in value (5% over 5 years) ends. The capitalization rate goes from 6.3% to 8.0%. | TY2016 p.3, TY2017 pp.1, 4 |
 | 2017–2019 | **Phase-in of H.B. 49.** Where a soil's value fell, only half of the drop from the year before was taken. From 2020 the full formula applies. | TY2017–TY2020 p.1 |
 | 2017 | **Conservation land** gets the lowest value of any soil. This covers land in federal conservation programs and land used for conservation practices. | TY2017 p.1 |
 | 2022 | **Tax rate no longer rounded.** The property tax part of the capitalization rate was rounded to a tenth of a percent (1.6%). It is now used with more digits (1.5516% in 2022). | TY2021 p.4, TY2022 p.4 |
 | 2022 | **Rotation averaged differently.** It is the average of the five yearly shares, instead of the shares of the five-year average acres. ODT doesn't mention this. It moves a share by a tenth of a point at most. | Exhibit B; [errata](errata) |
-| 2024 | **Woodland clearing cost** goes from \$1,000 to \$4,476 an acre (below). | TY2024 pp.5–6 |
+| 2024 | **Woodland clearing cost** goes from \$1,000 to \$4,476 an acre. Every soil's woodland value falls to the \$230 minimum ([below](#woodland)). | TY2024 pp.5–6 |
 | 2026 | **Permanent pasture** is valued like woodland, with a \$230 minimum. Before, it was valued as cropland. | TY2026 p.6 |
 
 ## By component
@@ -215,6 +217,27 @@ These are for slopes of 25% or less. ODT's 2009 text gives \$170 for cropland, b
 
 ### Woodland
 
+```{r}
+#| label: woodland-values
+# ODT's average woodland value, and what it would be with $1,000 for clearing.
+#  In 2017-2019 values were phased in, so the second one is only for 2020 on.
+woods <- soils |>
+  filter(!is.na(cropland), !is.na(woodland)) |>
+  inner_join(read_csv("tests/woodland_costs.csv"),
+             by = c("year" = "tax_year")) |>
+  mutate(drain    = cauv_drainage_cost(soil_series, drainage, year,
+                                       tile_drainage, surface_drainage),
+         old_cost = pmax(woodland_min, cropland - 1000 - drain)) |>
+  summarise(average    = mean(woodland), highest = max(woodland),
+            above      = mean(woodland > woodland_min),
+            above_old  = mean(old_cost > woodland_min),
+            old_cost   = if_else(first(year) >= 2020, mean(old_cost), NA),
+            # The clearing cost that would leave the best soil at the minimum
+            break_even = max(cropland - drain) - first(woodland_min),
+            clearing   = first(clearing), .by = year) |>
+  rename(tax_year = year)
+```
+
 Woodland is worth the cropland value less the cost of clearing it, and of draining it where the soil is wet.
 
 ```{r}
@@ -228,6 +251,80 @@ read_csv("tests/woodland_costs.csv") |>
 ```
 
 The surface drainage cost applies to a list of soil series, cut from 37 to 28 in 2017. Each year's source is in [tests/woodland_costs.csv](tests/woodland_costs.csv).
+
+**The higher clearing cost since 2024 has put the woodland on every soil at the \$230 minimum.** Before that, woods on better soils were worth more: `r woods |> filter(tax_year == 2023) |> pull(above) |> scales::percent(accuracy = 1)` of soil types were above the minimum in 2023, and the highest was `r woods |> filter(tax_year == 2023) |> pull(highest) |> dollars() |> str_replace("[$]", "\\\\$")`.
+
+```{r}
+#| label: fig-woodland
+#| fig-cap: "Average woodland CAUV over ODT's soil types, and what it would have been since 2024 if clearing had stayed at $1,000 an acre."
+#| fig-alt: "Line chart of the average woodland CAUV across soil types by tax year. It rises to a peak in 2014, falls until 2020, rises until 2023 and is flat at $230 from 2024. A dashed line shows that with a $1,000 clearing cost it would have risen in 2024 and then fallen, staying above $500."
+last_woods <- slice_max(woods, tax_year)
+kept <- filter(woods, tax_year >= 2023)
+
+ggplot(woods, aes(tax_year, average)) +
+  geom_line(data = kept, aes(y = old_cost), color = "#666666",
+            linetype = "dashed", linewidth = 0.7) +
+  geom_line(color = "#257de0", linewidth = 0.9) +
+  geom_point(data = filter(woods, tax_year %in% c(2014, 2020, 2023) |
+                             tax_year == max(tax_year)),
+             color = "#257de0", size = 2.6) +
+  geom_text(data = filter(woods, tax_year %in% c(2014, 2020, 2023)),
+            aes(label = dollars(average),
+                # Keep 2023's label clear of the dashed line
+                hjust = if_else(tax_year == 2023, 1.25, 0.5),
+                vjust = case_when(tax_year == 2020 ~ 1.9,
+                                  tax_year == 2023 ~ 0.2, TRUE ~ -1)),
+            size = 3.3, color = "#191919") +
+  geom_text(data = last_woods, aes(label = paste("Actual:", dollars(average))),
+            hjust = 0, nudge_x = 0.25, size = 3.3, color = "#191919") +
+  geom_text(data = last_woods,
+            aes(y = old_cost, label = paste0("With $1,000\nclearing: ",
+                                             dollars(old_cost))),
+            hjust = 0, nudge_x = 0.25, size = 3.3, lineheight = 0.95,
+            color = "#666666") +
+  scale_x_continuous(breaks = seq(2010, last_woods$tax_year, 2),
+                     expand = expansion(add = c(0.4, 3.4))) +
+  scale_y_continuous(labels = dollars, limits = c(0, 1300),
+                     breaks = seq(0, 1250, 250), expand = c(0, 0)) +
+  labs(x = "Tax year",
+       y = "Average across soil types ($ per acre of each soil)") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major.x = element_blank(),
+        panel.grid.major.y = element_line(color = "#e6e6e6"),
+        axis.text = element_text(color = "#666666"),
+        axis.title = element_text(color = "#666666"),
+        plot.background = element_rect(fill = "white", color = NA))
+```
+
+```{r}
+#| label: woodland-effect
+woods |>
+  filter(tax_year >= 2023) |>
+  transmute(`Tax year` = tax_year, `Clearing cost` = dollars(clearing),
+            `Average woodland value` = dollars(average),
+            `With $1,000 clearing` = dollars(old_cost),
+            `Soils above $230 with $1,000 clearing` =
+              scales::percent(above_old, accuracy = 1)) |>
+  rename_with(function(x) str_replace_all(x, "[$]", "\\\\$")) |>
+  kable(align = "lrrrr")
+```
+
+The comparison keeps each year's cropland values and drainage costs, and changes only the clearing cost. As in the chart at the top, every soil type counts the same, however many acres it has.
+
+**Where the clearing cost comes from:**
+
+| Tax years | ODT's explanation | Source |
+|---|---|---|
+| 2009–2023 | None. The \$500 and \$1,000 have no source. | |
+| 2024 | The average cost of clearing ten jobs, \$3,659.65, from Ohio Forestry Association members. ODT reviewed it in 2017. It's raised 22.3% for inflation since then (the GDP deflator). | TY2024 p.6 |
+| 2025 | The same ten jobs, raised 25.23% for inflation. | TY2025 p.5 |
+| 2026 | A new average of thirteen jobs, \$3,738.46, from Ohio Forestry Association and Ohio Farm Bureau members. It isn't adjusted for inflation. | TY2026 p.5 |
+
+- **The jump in 2024 is mostly a delayed update.** The cost had been \$1,000 since 2015, though ODT had the higher figure in 2017. It doesn't say why it waited.
+- **The drop in 2026 comes from the new survey.** It doesn't show that clearing got cheaper. The averages are for ten and thirteen jobs, and ODT doesn't publish the jobs, so a few unusual ones could account for the difference.
+- **The 2026 drop didn't change any value.** For any soil to be above the minimum in 2026, clearing would have to cost less than about `r filter(woods, tax_year == 2026) |> pull(break_even) |> dollars() |> str_replace("[$]", "\\\\$")` an acre.
+- **Permanent pasture** has used the woodland value since 2026, so it's \$230 on every soil too.
 
 ### Pasture
 
