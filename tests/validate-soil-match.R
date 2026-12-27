@@ -22,8 +22,8 @@
 
 library("tidyverse")
 
-soil_match <- read_rds("1-tidy/soils/soil_match.rds")
-cauv       <- read_rds("0-data/soils/cauv_soils.rds")
+soil_match <- read_csv("1-tidy/soils/soil_match.csv", guess_max = Inf)
+cauv       <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf)
 
 # ---- auditors -----------------------------------------------------------
 
@@ -83,7 +83,7 @@ print(index_check)
 
 # ---- parcel-records -----------------------------------------------------
 
-county_soils <- read_rds("0-data/soils/county_soil_use.rds")
+county_soils <- read_csv("0-data/soils/county_soil_use.csv", guess_max = Inf)
 
 record_check <- county_soils |>
   filter(use %in% c("cropland", "pasture", "woodland"), !is.na(rate)) |>
@@ -186,7 +186,7 @@ write_csv(county_check |> mutate(across(where(is.numeric),
 # ---- parcel-map ---------------------------------------------------------
 
 # Only counties that mark nearly all of their CAUV parcels on the state's map
-marked <- read_rds("0-data/soils/cauv_parcel_soils.rds") |>
+marked <- read_csv("0-data/soils/cauv_parcel_soils.csv", guess_max = Inf) |>
   mutate(mapped = acres_cropped + acres_hay_pasture + acres_other,
          mapped_farmed = acres_cropped + acres_hay_pasture) |>
   left_join(soil_match |>
@@ -221,7 +221,7 @@ bind_rows(
   print(digits = 2)
 
 # How much of the CAUV land is farmed, from satellites and from the auditors
-farmed_share <- read_rds("0-data/soils/county_cauv_parts.rds") |>
+farmed_share <- read_csv("0-data/soils/county_cauv_parts.csv") |>
   filter(!use %in% c("homesite", "other land")) |>
   summarise(auditor = sum(acres[use %in% c("cropland", "pasture", "farmed")]) /
               sum(acres), .by = county) |>

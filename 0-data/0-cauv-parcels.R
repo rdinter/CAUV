@@ -58,8 +58,8 @@ marked <- marked$features$attributes |>
 
 # The server sends a limited number of shapes at a time
 get_parcels <- function(name) {
-  file <- paste0(parcel_dir, "/", str_to_lower(name), ".rds")
-  if (file.exists(file)) return(read_rds(file))
+  file <- paste0(parcel_dir, "/", str_to_lower(name), ".gpkg")
+  if (file.exists(file)) return(read_sf(file))
   message("Downloading ", name)
 
   ids <- jsonlite::fromJSON(
@@ -76,7 +76,7 @@ get_parcels <- function(name) {
     select(shapes, StateLUC)
   }) |>
     bind_rows()
-  write_rds(parcels, file, compress = "gz")
+  write_sf(parcels, file)
   parcels
 }
 
@@ -123,7 +123,6 @@ parcel_soils <- squares |>
   arrange(county, mukey)
 
 write_csv(parcel_soils, paste0(local_dir, "/cauv_parcel_soils.csv"))
-write_rds(parcel_soils, paste0(local_dir, "/cauv_parcel_soils.rds"))
 
 cat("CAUV parcels, compared with the acres ODT reports:\n")
 read_csv("0-data/odt/pd32.csv", show_col_types = FALSE) |>

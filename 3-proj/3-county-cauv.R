@@ -17,10 +17,10 @@
 
 library("tidyverse")
 
-soil_match   <- read_rds("1-tidy/soils/soil_match.rds")
-cauv         <- read_rds("0-data/soils/cauv_soils.rds")
-county_parts <- read_rds("0-data/soils/county_cauv_parts.rds")
-parcel_soils <- read_rds("0-data/soils/cauv_parcel_soils.rds")
+soil_match   <- read_csv("1-tidy/soils/soil_match.csv", guess_max = Inf)
+cauv         <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf)
+county_parts <- read_csv("0-data/soils/county_cauv_parts.csv")
+parcel_soils <- read_csv("0-data/soils/cauv_parcel_soils.csv", guess_max = Inf)
 pd32         <- read_csv("0-data/odt/pd32.csv", show_col_types = FALSE)
 
 latest <- max(pd32$year)

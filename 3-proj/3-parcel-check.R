@@ -24,9 +24,9 @@
 library("tidyverse")
 
 county_dir <- "0-data/soils/raw/counties"
-cauv <- read_rds("0-data/soils/cauv_soils.rds") |>
+cauv <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf) |>
   select(id, table = year, cropland, woodland)
-soil_match <- read_rds("1-tidy/soils/soil_match.rds") |>
+soil_match <- read_csv("1-tidy/soils/soil_match.csv", guess_max = Inf) |>
   transmute(county = str_to_lower(county), symbol = str_to_upper(musym),
             soil = muname, id, farmable) |>
   distinct(county, symbol, .keep_all = TRUE)

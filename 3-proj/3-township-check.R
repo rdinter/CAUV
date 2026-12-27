@@ -24,12 +24,12 @@
 
 library("tidyverse")
 
-cauv <- read_rds("0-data/soils/cauv_soils.rds") |>
+cauv <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf) |>
   select(id, year, cropland, woodland)
-soil_match <- read_rds("1-tidy/soils/soil_match.rds")
-reported <- read_rds("0-data/soils/township_cauv.rds") |>
+soil_match <- read_csv("1-tidy/soils/soil_match.csv", guess_max = Inf)
+reported <- read_csv("0-data/soils/township_cauv.csv", guess_max = Inf) |>
   mutate(per_acre = cauv / acres)
-soils <- read_rds("0-data/soils/raw/parcels/township_soils.rds") |>
+soils <- read_csv("0-data/soils/raw/parcels/township_soils.csv", guess_max = Inf) |>
   left_join(soil_match |>
               distinct(mukey, .keep_all = TRUE) |>
               select(mukey, musym, id),
@@ -58,7 +58,7 @@ auditors <- bind_rows(
            show_col_types = FALSE) |>
     transmute(county = str_to_lower(county), symbol = str_to_lower(musym),
               year, rate = cropland),
-  read_rds("0-data/soils/county_soil_use.rds") |>
+  read_csv("0-data/soils/county_soil_use.csv", guess_max = Inf) |>
     filter(use == "cropland") |>
     transmute(county, symbol = str_to_lower(symbol), year = value_year, rate)
 ) |>

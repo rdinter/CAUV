@@ -8,7 +8,7 @@
 #
 # This script makes two files:
 #  - 0-data/soils/township_cauv.csv, ODT's totals by township since 2017
-#  - 0-data/soils/raw/parcels/township_soils.rds, the acres of each soil in each
+#  - 0-data/soils/raw/parcels/township_soils.csv, the acres of each soil in each
 #    township's CAUV parcels. It isn't committed because it's easy to remake.
 #
 # It covers the counties that mark their CAUV parcels on the state's parcel map.
@@ -27,7 +27,7 @@ grid_dir   <- "0-data/soils/raw/grid"
 pd32 <- read_csv("0-data/odt/pd32.csv", show_col_types = FALSE)
 
 # Counties whose marked parcels come within 20% of the acres ODT reports
-counties <- read_rds("0-data/soils/cauv_parcel_soils.rds") |>
+counties <- read_csv("0-data/soils/cauv_parcel_soils.csv", guess_max = Inf) |>
   group_by(county) |>
   summarise(marked = sum(acres_cropped + acres_hay_pasture + acres_other)) |>
   inner_join(filter(pd32, year == 2025), by = "county") |>
@@ -38,7 +38,7 @@ counties <- read_rds("0-data/soils/cauv_parcel_soils.rds") |>
 
 # Township boundaries, from the Ohio Department of Natural Resources. The server
 #  sends a limited number at a time, so keep asking until there are none left.
-township_file <- paste0(parcel_dir, "/ohio_townships.rds")
+township_file <- paste0(parcel_dir, "/ohio_townships.gpkg")
 if (!file.exists(township_file)) {
   pages <- list()
   repeat {
@@ -54,9 +54,9 @@ if (!file.exists(township_file)) {
     if (nrow(page) == 0) break
     pages <- c(pages, list(page))
   }
-  write_rds(bind_rows(pages), township_file)
+  write_sf(bind_rows(pages), township_file)
 }
-townships <- read_rds(township_file)
+townships <- read_sf(township_file)
 townships <- townships[!st_is_empty(townships), ] |>
   st_make_valid() |>
   st_collection_extract("POLYGON")
@@ -73,7 +73,7 @@ township_shapes <- project(vect(townships), "EPSG:5070")
 # The acres of each soil and land use in one county's CAUV parcels, by township.
 #  The land use is 1 for crops, 2 for hay and pasture, and 3 for anything else.
 read_county <- function(county) {
-  parcels <- read_rds(paste0(parcel_dir, "/", county, ".rds"))
+  parcels <- read_sf(paste0(parcel_dir, "/", county, ".gpkg"))
   parcels <- parcels[!st_is_empty(parcels), ] |>
     st_make_valid() |>
     st_collection_extract("POLYGON") |>
@@ -106,7 +106,7 @@ own <- township_soils |>
 township_soils <- township_soils |>
   semi_join(own, by = c("county", "county_code")) |>
   count(county, township, mukey, use, wt = acres, name = "acres")
-write_rds(township_soils, paste0(parcel_dir, "/township_soils.rds"))
+write_csv(township_soils, paste0(parcel_dir, "/township_soils.csv"))
 
 # ---- district-names -----------------------------------------------------
 
@@ -227,4 +227,3 @@ township_cauv <- values |>
   group_by(year, county, township) |>
   summarise(across(c(acres, cauv, market_value), sum), .groups = "drop")
 write_csv(township_cauv, "0-data/soils/township_cauv.csv")
-write_rds(township_cauv, "0-data/soils/township_cauv.rds")
