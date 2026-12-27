@@ -287,11 +287,11 @@
     var max = Math.max.apply(null, points.map(function (d) { return d.high || d.value; }));
     var tick = [100, 200, 500, 1000, 2000].find(function (k) { return max / k <= 5; }) || 5000;
     max = Math.ceil(max / tick) * tick;
-    // A step is a whole year wide, so leave half a year at each end
-    var pad = used ? 0.5 : 0;
+    // A step runs from its year to the next, so leave room for the last one
+    var pad = used ? 1 : 0;
     var first = yearly[0].year, last = yearly[yearly.length - 1].year;
     function x(year) {
-      return left + (year - first + pad) / (last - first + 2 * pad) * (W - left - right);
+      return left + (year - first) / (last - first + pad) * (W - left - right);
     }
     function y(v) { return H - bottom - v / max * (H - top - bottom); }
     function path(ds) {
@@ -299,7 +299,7 @@
     }
     function stepPath(ds) {
       return "M" + ds.map(function (d) {
-        return x(d.year - 0.5) + "," + y(d.value) + "L" + x(d.year + 0.5) + "," + y(d.value);
+        return x(d.year) + "," + y(d.value) + "L" + x(d.year + 1) + "," + y(d.value);
       }).join("L");
     }
     function line(d, color, width, dashed) {
@@ -330,18 +330,16 @@
       var known = steps.filter(function (d) { return !d.projected; });
       var guess = steps.filter(function (d) { return d.projected; });
       if (guess.length) {
-        var a = x(guess[0].year - 0.5), b = x(guess[guess.length - 1].year + 0.5);
+        var a = x(guess[0].year), b = x(guess[guess.length - 1].year + 1);
         svg.append(el("rect", {x: a, width: b - a, y: y(guess[0].high),
           height: y(guess[0].low) - y(guess[0].high), fill: BLUE, opacity: 0.15}));
-        line(stepPath(guess), BLUE, 2.5, true);
+        // Start from the value it replaces, so the step has a side
+        var from = known.length
+          ? "M" + a + "," + y(known[known.length - 1].value) + "L" + stepPath(guess).slice(1)
+          : stepPath(guess);
+        line(from, BLUE, 2.5, true);
       }
       if (known.length) line(stepPath(known), BLUE, 2.5);
-      // A dot where the county takes ODT's value, which is where the lines meet
-      steps.forEach(function (d) {
-        if (!d.isNew) return;
-        svg.append(el("circle", {cx: x(d.year), cy: y(d.value), r: 4.5, "stroke-width": 2,
-          fill: d.projected ? "#fff" : BLUE, stroke: d.projected ? BLUE : "#fff"}));
-      });
     } else {
       if (ahead.length > 1) {
         var upper = ahead.map(function (d) { return x(d.year) + "," + y(d.high || d.value); });
@@ -355,7 +353,7 @@
 
     // Show the year nearest to the pointer
     var rule = el("line", {y1: top, y2: H - bottom, stroke: "#999", visibility: "hidden"});
-    var dot = el("circle", {r: 4.5, fill: used ? "#666" : BLUE, stroke: "#fff", "stroke-width": 2, visibility: "hidden"});
+    var dot = el("circle", {r: 4.5, fill: BLUE, stroke: "#fff", "stroke-width": 2, visibility: "hidden"});
     svg.append(rule, dot);
     var tip = el("div", {class: "sl-tip", hidden: ""});
     var targets = steps.length ? steps : points;
@@ -367,7 +365,9 @@
       });
       rule.setAttribute("x1", x(d.year)); rule.setAttribute("x2", x(d.year));
       dot.setAttribute("cx", x(d.year)); dot.setAttribute("cy", y(d.value));
-      [rule, dot].forEach(function (n) { n.setAttribute("visibility", "visible"); });
+      rule.setAttribute("visibility", "visible");
+      // No dot on the steps, where it would look like a change in value
+      if (!used) dot.setAttribute("visibility", "visible");
       tip.replaceChildren(el("b", {}, d.year + (d.projected ? " (projected)" : "")),
         el("br", {}), dollars(d.value));
       if (d.projected) tip.append(el("br", {}), range(d.low, d.high));
@@ -390,14 +390,14 @@
     var key = el("p", {class: "sl-key"});
     if (used) {
       key.append(el("i", {class: "sl-blue"}), "Used in " + county.value + " County ",
-                 el("i", {class: "sl-dot"}), "Takes ODT's new values ",
                  el("i", {class: "sl-gray"}), "ODT's table each year ");
     }
     if (points.length > past.length) key.append(el("i", {class: "sl-dash"}), "Projected");
     box.append(key);
     if (used) {
       box.append(el("p", {class: "sl-hint"}, "ODT's table changes every year, but the county " +
-        "only takes its values in the years with a dot, and keeps them until the next dot. " +
+        "only takes its values when it's reappraised or updated. The two lines meet in those " +
+        "years, and the county keeps the value until the next one. " +
         "We worked this out from ODT's tables and schedule, not from the auditor's records."));
     }
     return box;
