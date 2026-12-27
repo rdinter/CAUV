@@ -45,15 +45,13 @@ The `farmable` column sorts every map unit into one of five groups. **It describ
 
 ## How good is the match?
 
-[tests/validate-soil-match.R](tests/validate-soil-match.R) makes five checks.
+[tests/validate-soil-match.R](tests/validate-soil-match.R) makes three checks.
 
-**Parcel records.** Twenty-four counties publish the soil, use, acres and value of every CAUV parcel: Adams, Belmont, Brown, Carroll, Champaign, Clermont, Clinton, Erie, Fairfield, Fayette, Holmes, Huron, Knox, Logan, Lorain, Medina, Morgan, Ottawa, Pickaway, Richland, Seneca, Tuscarawas, Van Wert and Washington. **The match gives the auditor's own value on 96% of the cropland we could compare, about 2.7 million acres.** It's more than 99% in 11 counties. The lowest are Belmont (81%), where most of the difference is steep land that the auditor values at \$230 instead of \$350, Ottawa (83%), where one common soil differs by \$80, and Brown (84%), where the auditor uses a lower value for [one common soil](county-soil-values.md#other-differences-in-the-parcel-records). This leaves out cropland where the auditor uses a map symbol that NRCS has since replaced (56% in Van Wert, 48% in Brown, 41% in Seneca and 27% in Pickaway). It also leaves out Washington, which has its own soil numbers. Matched by name instead, 91% of the acres we could compare there have ODT's value.
+**Parcel records.** Twenty-four counties publish the soil, use, acres and value of every CAUV parcel: Adams, Belmont, Brown, Carroll, Champaign, Clermont, Clinton, Erie, Fairfield, Fayette, Holmes, Huron, Knox, Logan, Lorain, Medina, Morgan, Ottawa, Pickaway, Richland, Seneca, Tuscarawas, Van Wert and Washington. **The match gives the auditor's own value on 96% of the cropland we could compare, about 2.7 million acres.** It's more than 99% in 11 counties. The lowest are Belmont (81%), where most of the difference is steep land that the auditor values at \$230 instead of \$350, Ottawa (83%), where one common soil differs by \$80, and Brown (84%), where the auditor uses a lower value for one common soil. This leaves out cropland where the auditor uses a map symbol that NRCS has since replaced (56% in Van Wert, 48% in Brown, 41% in Seneca and 27% in Pickaway). It also leaves out Washington, which has its own soil numbers. Matched by name instead, 91% of the acres we could compare there have ODT's value.
 
 **County auditors.** Six counties publish the values they use for each symbol on their soil maps. The matched soil has the same value for 95% of the farm soils in Ashtabula County (2026), 97% in Seneca (2017), 97% in Williams (2015), 97% in Wyandot (2025), 93% in Hancock (2022) and 93% in Stark (2024). Stark's other soils cover little land, so 96% of its farmed acres get the auditor's value. In the first three, five of the eight differences are soils that flood or have two names, where there's more than one reasonable choice. For its older lists (2011–2017), Ashtabula agrees for only 76–83% of soils. Hancock's 2016 values are all about 2% below ODT's table, and we don't know why. All six counties are in northern Ohio. Of the 24 above, Adams, Belmont, Carroll, Morgan, Tuscarawas and Washington are in the hills of the south and east, and Brown and Clermont are in the southwest.
 
 **Productivity index.** NRCS has a productivity index for most Ohio map units, on the same scale as ODT's. For exact matches the two are equal 98% of the time. The index was used only to settle ties, and for unlisted series.
-
-**County averages.** ODT reports the total CAUV and acres enrolled in each county ([pd32](0-data/README.md)). These can't be compared directly with the soils, because most totals also include homesites at market price. [What's in a County's CAUV Total](county-cauv.md) explains this, and [Estimating Each County's Soil Value](county-cauv-estimates.md) shows how the soils alone are estimated in every county.
 
 ## Things to know
 
@@ -61,6 +59,7 @@ The `farmable` column sorts every map unit into one of five groups. **It describ
 - **Values are per acre of the soil, not of a farm.** A field usually has several soils.
 - **Each county uses the table from its last reappraisal or update,** so the table has values for 2024, 2025 and 2026.
 - **This is not what an auditor must use.** Auditors make their own match, and it can differ, for example on soils that flood. They can also adjust the value of a single field for hazards such as flooding, after seeing it ([rule 5703-25-34](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-34), paragraph L). Some also use the eroded soil for map symbols that end in 2, like WeC2, when NRCS's name doesn't mention erosion. ODT's [Bulletin 26](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/government/bulletins/Bulletin26.pdf) says to treat those as slightly eroded, so the match does.
+- **Don't compare these values with ODT's county totals.** Total CAUV divided by enrolled acres comes out higher than the value of the soils, because most totals [include homesites at market price](errata-tax-data.md#4-homesites-in-the-cauv-totals).
 - **Conservation land** gets \$230 an acre whatever its soil, which the match can't see.
 - 771 soils in ODT's table don't match any map unit. Most are slope ranges or names that NRCS no longer uses.
 
@@ -73,4 +72,4 @@ From the repository root:
 3. `1-tidy/1-tidy-soil-match.R` makes the match.
 4. `0-data/0-county-soils.R` downloads the counties' records. Six have to be downloaded by hand first.
 5. `tests/validate-soil-match.R` checks the match.
-6. `3-proj/3-soil-map.R` draws the map, and `3-proj/3-county-cauv.R` makes the county estimates.
+6. `3-proj/3-soil-map.R` draws the map.
