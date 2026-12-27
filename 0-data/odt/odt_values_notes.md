@@ -57,7 +57,7 @@ The core cropland formula has not changed. It still uses 10-year average yields 
 2. **The FCS interest-rate averaging is described explicitly as Olympic** (TY2021 on): seven years, dropping the highest and lowest. The TY2020 rate (5.69%) already equals that calculation, so only the description changed.
 3. **The 2026 sample calculation differs from the tables.** The sample uses unrounded prices and a \$1.59 wheat add-on cost, but the published soil values use the rounded prices and \$1.62. The budgets now also show a per-bushel repairs cost.
 4. **Woodland conversion costs** (affects the woodland column only):
-   - Clearing was \$1,000 through TY2023. It became \$4,476 in TY2024 (the 2017 Ohio Forestry Association survey, \$3,659.65, inflated by the GDP deflator) and \$4,583 in TY2025. In TY2026 a new ODT survey of thirteen jobs set it at \$3,738.
+   - Clearing was \$1,000 through TY2023. It became \$4,476 in TY2024 (the 2017 Ohio Forestry Association survey, \$3,659.65, inflated by the GDP deflator) and \$4,583 in TY2025. In TY2026 a new average of thirteen jobs, from Ohio Forestry Association and Ohio Farm Bureau members, set it at \$3,738, with no inflation added.
    - Tile drainage went from \$890 (TY2021–2023) to \$1,030 (TY2024, the 2020 OSU custom rate inflated) and then \$1,060 (TY2025–2026).
    - Surface drainage went from \$440–445 to \$520 (TY2024) and then \$530.
 5. **Permanent pasture** (TY2026, "Revised Final Values", July 29, 2026, Sec. H): permanent pasture is now valued from the **woodland** column, with a \$230 minimum. Before TY2026 the explainers said pasture "should be valued as cropland".

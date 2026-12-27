@@ -41,6 +41,8 @@ The chart shows when the formula changed, not how much each change mattered. Val
 | 2022 | **Tax rate no longer rounded.** The property tax part of the capitalization rate was rounded to a tenth of a percent (1.6%). It is now used with more digits (1.5516% in 2022). | TY2021 p.4, TY2022 p.4 |
 | 2022 | **Rotation averaged differently.** It is the average of the five yearly shares, instead of the shares of the five-year average acres. ODT doesn’t mention this. It moves a share by a tenth of a point at most. | Exhibit B; [errata](errata) |
 | 2024 | **Woodland clearing cost** goes from \$1,000 to \$4,476 an acre. Every soil’s woodland value falls to the \$230 minimum ([below](#woodland)). | TY2024 pp.5–6 |
+| 2025 | **Woodland clearing cost** goes to \$4,583 an acre. It’s the 2024 figure with one more year of inflation. Values stay at the minimum ([below](#woodland)). | TY2025 p.5 |
+| 2026 | **Woodland clearing cost** goes down to \$3,738 an acre, from a new survey with no inflation added. Values still stay at the minimum ([below](#woodland)). | TY2026 p.5 |
 | 2026 | **Permanent pasture** is valued like woodland, with a \$230 minimum. Before, it was valued as cropland. | TY2026 p.6 |
 
 ## By component
