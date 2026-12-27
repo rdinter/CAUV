@@ -147,7 +147,7 @@ Four more changes are smaller, and we can't explain them fully. In all four, the
 | Gallia | 2024 | \$734 to \$674 | −8% | +1% | It fell in nearly every district, whatever happened to market value. Probably updated land records (below) |
 | Vinton | 2025 | \$574 to \$515 | −10% | 0% | It fell in nearly every district too. The 2024 value was probably too high, and was corrected (below) |
 
-**In Coshocton, 2024 was too high, not 2025 too low.** ODT's 2024 total includes about 180 parcels that aren't in CAUV. The auditor publishes every parcel's value and soils by year, so we can sort the parcels by whether they have any soils valued under CAUV:
+**In Coshocton, 2024 was too high, not 2025 too low.** ODT's 2024 total includes about 180 parcels that aren't in CAUV. The auditor publishes every parcel's value and soils by year, so we can sort the parcels by whether they have any soils valued under CAUV ([script](3-proj/3-coshocton-check.R)):
 
 | Parcels in the auditor's records | 2024 | 2025 |
 |---|---|---|
@@ -157,7 +157,7 @@ Four more changes are smaller, and we can't explain them fully. In all four, the
 | **ODT's total** | **\$279.8M (5,684)** | **\$255.7M (5,618)** |
 
 - **Most of the 178 are in a different program.** 133 have the [land use codes](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-10) for Ohio's Forest Tax Law (123 and 124). It [taxes certified forest at half the local rate](https://codes.ohio.gov/ohio-revised-code/section-5713.23), and [the same land can't be in CAUV too](https://www.lakecountyohio.gov/auditor/forestry/). In the auditor's file, the "CAUV" of most of the 178 is their market value with the woods at exactly half.
-- **ODT's total counted them in 2024 and not in 2025.** That's \$20 million of the \$24 million drop. Without them, CAUV fell by less than 2%.
+- **ODT's total counted them in 2024 and not in 2025.** That's \$20 million of the \$24 million drop. Without them, CAUV fell by less than 2%. The tax districts show the same thing. In the 28 that have both kinds of parcels, ODT's total matches all of the parcels in 23 districts in 2024, and only the ones with soils in 22 districts in 2025.
 - **Homesites weren't left out.** In 2025, ODT's total matches the auditor's values with the homesites in them. The soils alone come to only \$185 million.
 
 So use 2025 instead of 2024. We don't know whether the county or ODT caught the mistake. (We downloaded the records in December 2026.)
