@@ -271,6 +271,18 @@ simulated_values <- function(kinds, inputs) {
     list_rbind()
 }
 
-# The range that holds 8 of 10 simulations
-low_of  <- function(x) quantile(x, 0.1, names = FALSE)
-high_of <- function(x) quantile(x, 0.9, names = FALSE)
+# Run a function on each item, several at once where the computer allows it
+#  (Windows doesn't). Every simulation sets its own seed, so the results are the
+#  same either way.
+side_by_side <- function(items, f) {
+  cores <- if (.Platform$OS.type == "windows") 1 else
+    max(1, min(4, parallel::detectCores() - 1, na.rm = TRUE))
+  out <- parallel::mclapply(items, f, mc.cores = cores)
+  failed <- map_lgl(out, inherits, "try-error")
+  if (any(failed)) stop(out[[which(failed)[1]]])
+  out
+}
+
+# The range that holds 95 percent of the simulations
+low_of  <- function(x) quantile(x, 0.025, names = FALSE)
+high_of <- function(x) quantile(x, 0.975, names = FALSE)

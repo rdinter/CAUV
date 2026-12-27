@@ -13,9 +13,9 @@ Based on data through tax year 2026. Simple average of cropland values across Oh
 | Tax year | Low | Expected | High |
 |---------:|----:|---------:|-----:|
 | 2026 (published) | | \$1,354 | |
-| 2027 | \$1,146 | \$1,171 | \$1,412 |
-| 2028 | \$802 | \$973 | \$1,472 |
-| 2029 | \$469 | \$686 | \$1,432 |
+| 2027 | \$1,135 | \$1,171 | \$1,502 |
+| 2028 | \$722 | \$973 | \$1,690 |
+| 2029 | \$401 | \$686 | \$1,859 |
 
 These averages include soils at the minimum value of \$350 an acre: 30% of soil types in 2026, and in the expected scenario 33% in 2027, 39% in 2028, 56% in 2029. The more soils reach the minimum, the less the average says about the better soils.
 
@@ -30,7 +30,7 @@ The capitalization rate goes from 8.6% in 2026 to 9.2% in 2029 in the expected s
 Notes on the 2027–2029 projections, made in December 2026:
 
 - **Expected scenario:** values keep falling from their 2024 peak. Non-land costs rise as the high-cost 2022-2026 OSU budgets replace earlier years in the seven-year averages, prices fall as strong years such as 2022 drop out, and the capitalization rate rises.
-- **Low to high:** the range holds 8 of 10 simulations in which the inputs nobody knows yet change the way they did in past years. That covers prices, costs, yields, rotation and the capitalization rate. In a test on tax years 2018 to 2026, 21 of 24 projected averages landed inside such a range. It can still be wrong, and it leaves out changes to the formula. [How we project](projections) has the details.
+- **Low to high:** the range holds 95% of 2,000 simulations in which the inputs nobody knows yet change the way they did in past years. That covers prices, costs, yields, rotation and the capitalization rate. In a test on tax years 2018 to 2026, all 24 projected averages landed inside such a range. It can still be wrong, and it leaves out changes to the formula. [How we project](projections) has the details.
 - **Why the range is lopsided:** the formula drops the highest and lowest of seven years of prices. The expected case repeats 2025 prices for 2026, and those are already near the bottom of the seven years. A lower 2026 price would barely change the average, while a high one would raise it. The \$350 minimum also stops values from falling further.
 - **Further ahead is much less certain:** prices matter most, and by 2029 three of the seven prices in the average are guesses.
 - **OSU budgets:** budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by \$9, \$41 and \$50 for 2027–2029.

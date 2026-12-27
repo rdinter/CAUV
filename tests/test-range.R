@@ -2,10 +2,10 @@
 #
 # For each tax year since the current formula began (2017), pretend it's the
 #  newest one ODT has published, throw away everything that wasn't known yet,
-#  and project the next three. About 80 percent of ODT's averages should be
-#  inside the range that is meant to hold 80 percent.
+#  and project the next three. About 95 percent of ODT's averages should be
+#  inside the range that is meant to hold 95 percent.
 #
-# This isn't part of automated.R. It takes a few minutes. Rerun it when ODT
+# This isn't part of automated.R. It takes about a minute. Rerun it when ODT
 #  publishes a new tax year, or after changing R/cauv-simulate.R.
 #
 # Not quite the same as projecting for real:
@@ -69,7 +69,7 @@ project_from <- function(newest) {
   }) |>
     list_rbind()
 
-  values <- simulate_inputs(known, expected, n = 500) |>
+  values <- simulate_inputs(known, expected, n = 2000) |>
     simulated_values(kinds = kinds) |>
     left_join(count_of, by = "kind")
   average <- values |>
@@ -91,7 +91,7 @@ project_from <- function(newest) {
 }
 
 results <- 2017:(max(odt$year) - 1) |>
-  map(project_from) |>
+  side_by_side(project_from) |>
   list_rbind() |>
   mutate(inside = published >= low & published <= high,
          across(c(expected, low, high, published), round),

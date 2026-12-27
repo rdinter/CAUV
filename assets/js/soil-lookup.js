@@ -396,7 +396,7 @@
     box.append(key);
     if (points.length > past.length) {
       box.append(el("p", {class: "sl-hint"}, "Projections are our estimates. The shaded range is " +
-        "where the value landed in 8 of 10 simulations. ",
+        "where the value landed in 95% of our simulations. ",
         el("a", {href: "projections"}, "How we project"), "."));
     }
     if (used) {

@@ -45,7 +45,7 @@ This page explains where the [projected values](.) come from, how sure we are of
 1. ODT's value for a soil comes from [a formula](formula), and we use the same one. Given ODT's own inputs, it gives ODT's published values.
 2. The formula's inputs are averages over 5 to 25 years. For the next tax year, most of those years have already happened.
 3. For the years that haven't, we fill in our best guess. That gives the **expected** value.
-4. Then we change those guesses 1,000 times, the way the real numbers have changed in the past. The **low to high** range holds 8 of 10 of the results.
+4. Then we change those guesses 2,000 times, the way the real numbers have changed in the past. The **low to high** range holds 95% of the results.
 
 ## What we expect
 
@@ -119,13 +119,10 @@ For `r last`, prices alone give a range of `r range_in("prices", last)`, and cos
 #| label: test-numbers
 #| include: false
 inside <- sum(test$inside)
-missed <- filter(test, !inside)
-miss <- test |>
-  group_by(ahead) |>
-  summarise(off = mean(abs(expected / published - 1)))
+worst <- slice_max(test, abs(expected / published - 1), n = 1)
 ```
 
-We pretended it was December of an earlier year, threw away everything that wasn't known yet, and projected the next three tables. Then we checked them against what ODT published. Of `r nrow(test)` projected averages, **`r inside` landed inside the range** (`r percent(inside / nrow(test))`, and it's meant to be about 80%).
+We pretended it was December of an earlier year, threw away everything that wasn't known yet, and projected the next three tables. Then we checked them against what ODT published. Of `r nrow(test)` projected averages, **`r inside` landed inside the range** (`r percent(inside / nrow(test))`, and it's meant to be about 95%).
 
 ```{r}
 #| label: test-table
@@ -139,8 +136,8 @@ test |>
 ```
 
 - **The expected value is good for the next table, and poor after that.** Two or three tables ahead, look at the range instead.
-- **The misses were around big price swings.** Prices peaked in 2022 and then dropped. We would have expected them to stay high, so the projections for `r paste(sort(unique(missed$tax_year[missed$ahead > 1])), collapse = " and ")` made after the peak were far too high.
-- **This is a small test.** The current formula only began in 2017, and the projections overlap, so one surprise shows up in several of them.
+- **The expected value missed most around big price swings.** Prices peaked in 2022 and then dropped. We would have expected them to stay high, so the one for `r worst$tax_year` made `r worst$ahead` years ahead was `r dollars(worst$expected)`, and ODT published `r dollars(worst$published)`.
+- **This is a small test.** The current formula only began in 2017, and the projections overlap, so one surprise shows up in several of them. The simulations also copy only about 20 past years, so the far ends of the range are rough.
 - **It used today's data**, including USDA's later corrections, and no early OSU budgets.
 
 ## What the range leaves out

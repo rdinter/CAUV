@@ -15,8 +15,8 @@
 #  2-calc/ (prices and costs stay at their latest level, for example).
 #
 # Low and high: those unknown inputs are also changed the way they changed in
-#  past years, 1,000 times (R/cauv-simulate.R), and each soil is valued each
-#  time. Low to high holds 8 of 10 of the results. tests/test-range.R checks
+#  past years, 2,000 times (R/cauv-simulate.R), and each soil is valued each
+#  time. Low to high holds 95 percent of the results. tests/test-range.R checks
 #  how often past values landed inside such a range. These aren't the "low" and
 #  "high" cases in the 2-calc/ scripts and on the component pages, which show
 #  how far a single unknown year can move one average.
@@ -140,7 +140,7 @@ simulate <- function(n, vary = names(components)) {
   simulate_inputs(input_history(), expected_inputs, n = n, vary = vary,
                   estimate = estimate, errors = estimate_errors())
 }
-simulated <- simulate(1000)
+simulated <- simulate(2000)
 
 simulated |>
   filter(sim > 0) |>
@@ -273,8 +273,9 @@ summary |>
 # ---- by-input -----------------------------------------------------------
 
 # How much of the range comes from each input? Let only that one vary.
-map(set_names(names(components)),
-    ~ average_range(simulated_values(kinds, simulate(500, .x)))) |>
+side_by_side(set_names(names(components)), function(input) {
+  average_range(simulated_values(kinds, simulate(1000, input)))
+}) |>
   list_rbind(names_to = "input") |>
   bind_rows(mutate(average_all, input = "all")) |>
   filter(indx == "avg_cauv") |>
