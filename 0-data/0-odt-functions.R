@@ -94,7 +94,8 @@ odt_download <- function(years, names, folder) {
 
 # The 88 Ohio counties, in lower case
 ohio_counties <- read_csv("0-data/odt/tax_reappraisals.csv",
-                          show_col_types = F)$county
+                          show_col_types = F)$county |> 
+  unique()
 
 # Read a table with one row per county. The title, notes and blank rows change
 #  from year to year, so this looks for the cell that says "Adams" (the first
