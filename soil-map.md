@@ -51,7 +51,7 @@ ODT tells county auditors to look up each soil on their county's map by name, an
 
 **Productivity index.** NRCS has a productivity index for most Ohio map units, on the same scale as ODT's. For exact matches the two are equal 98% of the time. The index was used only to settle ties, and for unlisted series.
 
-**County averages.** ODT reports the total CAUV and acres enrolled in each county ([pd32](0-data/README.md)). These can't be compared directly with the soils, because the totals also include homesites at market price. [What's in a County's CAUV Total](county-cauv.md) explains this, and [Estimating Each County's Soil Value](county-cauv-estimates.md) shows how the soils alone are estimated in every county.
+**County averages.** ODT reports the total CAUV and acres enrolled in each county ([pd32](0-data/README.md)). These can't be compared directly with the soils, because most totals also include homesites at market price. [What's in a County's CAUV Total](county-cauv.md) explains this, and [Estimating Each County's Soil Value](county-cauv-estimates.md) shows how the soils alone are estimated in every county.
 
 ## Things to know
 

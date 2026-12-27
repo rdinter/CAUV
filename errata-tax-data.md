@@ -42,6 +42,8 @@ Class 1 is residential and agricultural property. Class 2 is all other real prop
 | 2025 | Union | Same, new in 2025 (sec. 2) | Real property tax is about \$19 million too low |
 | 2025 | Fulton | Special assessments of zero (sec. 1) | Probably missing: they were more than \$1 million a year before |
 | All | Most counties, probably | CAUV totals include homesites at market price (sec. 4) | CAUV per acre is too high as a measure of farmland. Soils are 94% of the total in Clinton, but only 54% in Holmes |
+| 2010 on | Stark, Warren, Pike, Hancock, Union | CAUV totals leave out homesites in some or all years (sec. 4) | They can't be compared with other counties, and Stark's, Warren's and Pike's can't be compared before and after the change |
+| 2024 | Coshocton | CAUV total counts land that isn't in CAUV (sec. 4) | CAUV is about \$20 million too high |
 | 2020–2022 | Trumbull | CAUV total based on wrong soil values, since refunded (sec. 4) | CAUV is about \$49 million a year too high (our estimate) |
 | 2014–2015 | Ashtabula | CAUV acres too low (sec. 1) | CAUV and taxes per acre are too high |
 | 2017–2019 | Pike | CAUV acres and parcels too low, mostly in 2017 (sec. 1) | CAUV and taxes per acre are far too high in 2017 |
@@ -138,7 +140,7 @@ In `rpuabs.csv`, `real_property_tax` is what ODT published and `real_property_ta
 
 ## 4. Homesites in the CAUV totals
 
-**The CAUV totals in `pd32` include homesites, and ODT's table doesn't say so.** A homesite is one acre for each home on the parcel, valued at market price instead of from the soil table. [ODT's rule](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-34) (5703-25-34, paragraphs I and K) says the "agricultural use land value" is the soil values plus the value of the homesites, so including them isn't an error. But it means that CAUV per acre isn't the value of the farmland.
+**The CAUV totals in `pd32` don't mean the same thing in every county and year, and ODT's table doesn't say so.** Most include homesites, but some don't. A homesite is one acre for each home on the parcel, valued at market price instead of from the soil table. [ODT's rule](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-34) (5703-25-34, paragraphs I and K) says the "agricultural use land value" is the soil values plus the value of the homesites, so including them isn't an error. But it means that CAUV per acre isn't the value of the farmland.
 
 Eight counties publish parcel records that can be compared with ODT's 2025 totals. The soils alone fall short of the total in all eight:
 
@@ -154,6 +156,19 @@ Eight counties publish parcel records that can be compared with ODT's 2025 total
 | Tuscarawas | \$245M | \$155M | \$89M |
 
 In Fairfield, other land at market price makes up most of the rest (\$60M).
+
+**These counties are the exceptions we've found.** There may be others: we checked all 88 counties' totals, but parcels in only some of them ([how we know](county-cauv.md#which-other-counties-leave-out-land-at-market-price)).
+
+| County | Tax years | What's different about its CAUV total |
+|---|---|---|
+| Stark | 2010–2018 | Leaves out homesites and other land at market price |
+| Warren | 2020 on | Leaves out homesites, and probably other land at market price |
+| Pike | 2020 on | Leaves out homesites |
+| Hancock | 2017 or earlier, on | Leaves out homesites |
+| Union | Recent years, possibly since 2013 | Leaves out homesites |
+| Coshocton | 2024 | Counts about \$20 million of land that isn't in CAUV, mostly in the Forest Tax Law program |
+
+Owners are taxed on their homesites either way. We don't know whether the counties or ODT leave them out, or why.
 
 In several counties, the total changed in a year with no new values. Stark's did twice. Stark's and Warren's changed what they include, and Lorain changed how it classes some land. Trumbull and Morgan are the opposite: their totals should have changed with a new ODT table, and didn't. The dollar amounts are full CAUV unless the row says taxable:
 
