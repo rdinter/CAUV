@@ -130,7 +130,10 @@ cat("Farmed land enrolled, where 30, 50 and 80 percent of all land is:",
 county_soils <- county_soils |>
   mutate(line_share = exp(predict(enrollment_line, county_soils)) *
            farmed_acres / acres,
-         basis = if_else(is.na(parcel_share), "estimate", "parcel map"),
+         # Both are estimates. The first is from the county's own CAUV parcels,
+         #  and the second from the pattern in the counties that mark theirs.
+         basis = if_else(is.na(parcel_share), "estimate from other counties",
+                         "estimate from parcel map"),
          seen_share   = coalesce(parcel_share, line_share),
          farmed_value = coalesce(parcel_farmed_value, farmed_value),
          wooded_value = coalesce(parcel_wooded_value, wooded_value))

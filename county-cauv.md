@@ -2,7 +2,7 @@
 
 The Ohio Department of Taxation (ODT) reports the total CAUV and enrolled acres of every county. Dividing one by the other looks like the average value of the county's farmland, but it isn't. **In most counties, the totals also include homesites, which are valued at market price.** (Hancock, Pike, Union and Warren are exceptions [now](#which-other-counties-leave-out-land-at-market-price).) This page shows how much that matters, and gives an average for the soils alone.
 
-- **Statewide, about 11% of the CAUV total isn't soil value.** That's roughly \$3.6 billion of \$32.5 billion in 2025. ODT's totals give \$2,032 an acre. The soils alone give about \$1,800.
+- **Statewide, about 11% of the CAUV total isn't soil value.** That's roughly \$3.6 billion of \$32.5 billion in 2025. ODT's totals give \$2,032 an acre. The soils alone give about \$1,800, by our estimate.
 - **It varies a lot by county.** It's about 6% in Clinton County and 49% in Medina. In 30 counties it's more than a quarter.
 - **[3-proj/county_cauv.csv](3-proj/county_cauv.csv)** has the estimate for all 88 counties.
 
@@ -12,6 +12,16 @@ Two other pages go with this one:
 
 - **[Estimating Each County's Soil Value](county-cauv-estimates.md):** how the soils are estimated in the other counties, how close the estimates are, and the counties that don't fit.
 - **[Did Counties Use ODT's Soil Values?](county-soil-values.md):** a check for soils that an auditor may have given a different value from ODT's.
+
+## What each number is
+
+| Number | Where it comes from |
+|---|---|
+| **ODT's total** | What ODT reports for the county. It's the value of the soils, plus homesites in most counties, plus other land at market price in some |
+| **Soils, from records** | The CAUV of the soils alone, added up from the auditor's own records. 21 counties |
+| **Soils, estimated** | Our estimate of the same thing, for the 67 counties without usable records |
+
+**The estimates aren't an attempt to reproduce ODT's total.** They're only the soil part of it. The difference between the two is homesites and other land at market price, plus any error in the estimate. [county_cauv.csv](3-proj/county_cauv.csv) says in its `source` column which counties are estimated.
 
 ## Why homesites are included
 
@@ -23,7 +33,7 @@ One acre can outweigh the rest of a small farm. In Fairfield County a homesite a
 
 Twenty-five county auditors let anyone download the land in their appraisal records. All but one list every CAUV parcel by soil and use, with the acres and value of each. Stark's don't have the soils, but they have enough to separate their total value from everything else.
 
-| County | Soils | Homesites | Other land at market price | ODT's 2025 total |
+| County | Soils (records) | Homesites (records) | Other land at market price (records) | ODT's 2025 total |
 |---|---|---|---|---|
 | Adams | \$183M | \$23M | \$6M | \$214M |
 | Belmont | \$67M | \$17M | \$15M | \$98M |
@@ -99,7 +109,7 @@ For 21 of the counties above, the value of the soils comes from their own record
 
 These ten counties have the largest share that isn't soil value:
 
-| County | ODT's average | Soils alone | Not soils |
+| County | ODT's average | Soils alone (estimated, unless marked "records") | Not soils |
 |---|---|---|---|
 | Cuyahoga | \$3,799 | \$679 | 82% |
 | Summit | \$3,410 | \$1,037 | 70% |

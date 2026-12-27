@@ -2,6 +2,24 @@
 
 The Ohio Department of Taxation's (ODT's) county CAUV totals [include homesites at market price](county-cauv.md), so they can't show what a county's soils are worth. Twenty-five counties publish records that do, and 21 of those match the 2025 totals. This page explains how the soils are estimated in the other 67 (four counties' records already use the 2026 table), and looks at the counties that don't fit. The results for all 88 are in [3-proj/county_cauv.csv](3-proj/county_cauv.csv). The dollar amounts are the full CAUV, not taxes or the 35% taxable value.
 
+## What is being estimated
+
+| Number | Where it comes from |
+|---|---|
+| **ODT's total** | What ODT reports for the county. It's the value of the soils, plus homesites in most counties, plus other land at market price in some |
+| **Soils, from records** | The CAUV of the soils alone, added up from the auditor's own records. 21 counties |
+| **Soils, estimated** | Our estimate of the same thing, for the 67 counties without usable records |
+
+**The estimates aren't an attempt to reproduce ODT's total.** They're only the soil part of it. Taking the estimate away from ODT's average shows about how much isn't soil value.
+
+**An example: Carroll County, 2025.** Its records let us check the answer.
+
+1. The state's parcel map and satellite maps suggest that 45% of its CAUV land is farmed. (The records say 49%.)
+2. At ODT's values, its farmed soils average about \$1,150 an acre. The rest gets the woodland value, \$230.
+3. So the estimate is 45% × \$1,150 + 55% × \$230, or about **\$645 an acre**.
+4. The auditor's records give **\$674**, so the estimate is 4% too low.
+5. ODT reports **\$990 an acre**. The other \$316 is homesites and other land at market price.
+
 ## How the estimates are made
 
 [3-proj/3-county-cauv.R](3-proj/3-county-cauv.R) works out the value of the soils from the [soil map](soil-map.md):
