@@ -138,6 +138,15 @@ The latest published tax year is 2026, so the next projections cover 2027–2029
 
 Work on new data happened on the `data-update-2026` branch and the branches stacked on it; `projections-2027` contains all of it.
 
+## To do later
+
+- **Turn the site into a Quarto website.** The site is now built by Jekyll from the Markdown files on `main`, and GitHub Pages publishes everything in the repository. A Quarto website would add a menu and search. Wait until the open pull requests and the `cleanup` branch are merged. Things to settle:
+  - Deploy with a GitHub Actions workflow that publishes only the files the site needs. The owner has to change the source under Settings > Pages.
+  - Many pages link to data files and scripts in the repository. Publish those too, or link to them on GitHub.
+  - Keep the web addresses that people already use, such as `/CAUV/prices`.
+  - Decide whether generated pages and data stay in git. Committing them shows in each pull request which numbers changed.
+  - The soil lookup stays in JavaScript.
+
 ## Validation
 
 Run `Rscript tests/validate-odt.R` from the repository root. It uses the shared formula in `R/cauv-formula.R`, the same code the projections use, and writes `tests/validate-odt-summary.csv` (match rates by year) and `tests/validate-odt-soils.csv` (every soil and year; ignored by git). Getting the rules to match ODT required these details:
