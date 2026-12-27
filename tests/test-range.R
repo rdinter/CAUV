@@ -1,9 +1,10 @@
-# Test the projections' range on past years
+# Test the projections' ranges on past years
 #
 # For each tax year since the current formula began (2017), pretend it's the
 #  newest one ODT has published, throw away everything that wasn't known yet,
-#  and project the next three. About 95 percent of ODT's averages should be
-#  inside the range that is meant to hold 95 percent.
+#  and project the next three. About half of ODT's averages should be inside
+#  the 50 percent range (mid_low to mid_high), and about 95 percent inside the
+#  95 percent range (low to high).
 #
 # This isn't part of automated.R. It takes about a minute. Rerun it when ODT
 #  publishes a new tax year, or after changing R/cauv-simulate.R.
@@ -75,17 +76,14 @@ project_from <- function(newest) {
   average <- values |>
     group_by(year, sim) |>
     summarise(value = weighted.mean(value, n), .groups = "drop") |>
-    group_by(year) |>
-    summarise(expected = value[sim == 0], low = low_of(value[sim > 0]),
-              high = high_of(value[sim > 0]))
+    value_ranges(by = "year")
   by_soil <- values |>
-    group_by(year, kind, n) |>
-    summarise(low = low_of(value[sim > 0]), high = high_of(value[sim > 0]),
-              .groups = "drop") |>
+    value_ranges(by = c("year", "kind", "n")) |>
     left_join(actual, by = c("kind", "year")) |>
     group_by(year) |>
     summarise(published = weighted.mean(actual, n),
-              soils_inside = weighted.mean(actual >= low & actual <= high, n))
+              soils_50 = weighted.mean(actual >= mid_low & actual <= mid_high, n),
+              soils_95 = weighted.mean(actual >= low & actual <= high, n))
   left_join(average, by_soil, by = "year") |>
     mutate(newest = newest, ahead = year - newest, .before = 1)
 }
@@ -93,18 +91,20 @@ project_from <- function(newest) {
 results <- 2017:(max(odt$year) - 1) |>
   side_by_side(project_from) |>
   list_rbind() |>
-  mutate(inside = published >= low & published <= high,
-         across(c(expected, low, high, published), round),
-         soils_inside = round(soils_inside, 2)) |>
-  select(ahead, newest, tax_year = year, low, expected, high, published,
-         inside, soils_inside) |>
+  mutate(inside_50 = published >= mid_low & published <= mid_high,
+         inside_95 = published >= low & published <= high,
+         across(c(all_of(scenarios), published), round),
+         across(c(soils_50, soils_95), ~ round(.x, 2))) |>
+  select(ahead, newest, tax_year = year, all_of(scenarios), published,
+         inside_50, inside_95, soils_50, soils_95) |>
   arrange(ahead, tax_year)
 
 write_csv(results, "tests/test-range.csv")
 print(results, n = Inf)
 results |>
   group_by(ahead) |>
-  summarise(projections = n(), inside = sum(inside),
+  summarise(projections = n(), inside_50 = sum(inside_50),
+            inside_95 = sum(inside_95),
             typical_miss = mean(abs(expected / published - 1)),
-            soils_inside = mean(soils_inside)) |>
+            soils_50 = mean(soils_50), soils_95 = mean(soils_95)) |>
   print()

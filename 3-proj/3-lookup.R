@@ -49,9 +49,10 @@ soils <- cauv |>
 projected <- soils |>
   select(id) |>
   left_join(proj, by = "id") |>
-  select(id, all_of(paste0(rep(c("low_", "expected_", "high_"),
+  select(id, all_of(paste0(rep(c("low_", "mid_low_", "expected_",
+                                 "mid_high_", "high_"),
                                times = length(proj_years)),
-                           rep(proj_years, each = 3))))
+                           rep(proj_years, each = 5))))
 
 stopifnot(identical(soils$id, cropland$id), identical(soils$id, woodland$id),
           identical(soils$id, projected$id))

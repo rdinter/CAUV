@@ -31,7 +31,7 @@ by_input <- read_csv("3-proj/future/projections_range_by_input.csv")
 everything <- filter(by_input, input == "all")
 range_in <- function(which, y) {
   row <- filter(by_input, input == which, year == y)
-  paste(dollars(row$low), "to", dollars(row$high))
+  paste(dollars(row$mid_low), "to", dollars(row$mid_high))
 }
 
 test <- read_csv("tests/test-range.csv")
@@ -45,7 +45,7 @@ This page explains where the [projected values](.) come from, how sure we are of
 1. ODT's value for a soil comes from [a formula](formula), and we use the same one. Given ODT's own inputs, it gives ODT's published values.
 2. The formula's inputs are averages over 5 to 25 years. For the next tax year, most of those years have already happened.
 3. For the years that haven't, we fill in our best guess. That gives the **expected** value.
-4. Then we change those guesses 2,000 times, the way the real numbers have changed in the past. The **low to high** range holds 95% of the results.
+4. Then we change those guesses 2,000 times, the way the real numbers have changed in the past. The middle half of the results is the **50% range**, and nearly all of them are in the **95% range**.
 
 ## What we expect
 
@@ -72,21 +72,27 @@ This is the average over ODT's soil types, in dollars per acre:
 ```{r}
 #| label: range
 everything |>
-  transmute(`Tax year` = year, Low = dollars(low), Expected = dollars(expected),
-            High = dollars(high)) |>
+  transmute(`Tax year` = year, Expected = dollars(expected),
+            `50% range` = paste(dollars(mid_low), "to", dollars(mid_high)),
+            `95% range` = paste(dollars(low), "to", dollars(high))) |>
   kable(align = "rrrr")
 ```
 
-**Why isn't the expected value in the middle?** The formula drops the highest and lowest of seven years of prices. Today's prices are near the bottom of the years being averaged, so if they fell further, that year would mostly be dropped. If they rose, the average would go up. The minimum of \$350 an acre works the same way: a soil that is already there can't fall further. So the value has more room to end up above our expected value than below it.
+- **The 50% range is our best idea of where the value will land.** It's as likely to be inside as outside.
+- **The 95% range shows how far a big swing could take it**, such as the jump in prices in 2021 and 2022 or the drop in 2023.
+
+Both start narrow and get wider each year, because more of the inputs are guesses.
+
+**Why does the expected value sit low in the ranges?** The formula drops the highest and lowest of seven years of prices. Today's prices are near the bottom of the years being averaged, so if they fell further, that year would mostly be dropped. If they rose, the average would go up. The minimum of \$350 an acre works the same way: a soil that is already there can't fall further. So the value has more room to end up above our expected value than below it.
 
 ### Prices matter most
 
-This is how wide the range would be if only one of the inputs were uncertain:
+This is how wide the ranges would be if only one of the inputs were uncertain:
 
 ```{r}
 #| label: fig-inputs
-#| fig-cap: "Range of the average cropland value with one input uncertain at a time. The line is the expected value."
-#| fig-alt: "For each projected tax year, a bar for each input from its low to its high value. Prices have by far the widest bar, then non-land costs. Yields, the capitalization rate and rotation are narrow."
+#| fig-cap: "Ranges of the average cropland value with one input uncertain at a time. The dark bar is the 50% range, the light bar the 95% range, and the line the expected value."
+#| fig-alt: "For each projected tax year, a dark bar for each input's 50% range inside a light bar for its 95% range. Prices have by far the widest bar, then non-land costs. Yields, the capitalization rate and rotation are narrow."
 #| fig-width: 8
 #| fig-height: 4.5
 #| dpi: 200
@@ -94,53 +100,58 @@ labels <- c(all = "Everything", prices = "Prices", costs = "Non-land costs",
             yields = "Yields", cap_rate = "Capitalization rate",
             rotation = "Rotation")
 by_input |>
-  mutate(input = factor(labels[input], rev(labels)),
-         total = input == "Everything") |>
+  mutate(input = factor(labels[input], rev(labels))) |>
   ggplot(aes(y = input)) +
-  geom_segment(aes(x = low, xend = high, yend = input, color = total),
-               linewidth = 5, show.legend = FALSE) +
+  geom_segment(aes(x = low, xend = high, yend = input, color = "95% range"),
+               linewidth = 5) +
+  geom_segment(aes(x = mid_low, xend = mid_high, yend = input,
+                   color = "50% range"), linewidth = 5) +
   geom_vline(aes(xintercept = expected), color = "grey30") +
   facet_wrap(~year) +
-  scale_color_manual(values = c(`TRUE` = "#1c5cab", `FALSE` = "#86b6ef")) +
+  scale_color_manual(values = c(`50% range` = "#1c5cab",
+                                `95% range` = "#a9caf0"), name = NULL) +
   scale_x_continuous(labels = scales::dollar,
                      breaks = seq(0, 10000, 500)) +
   labs(x = "Average cropland value per acre", y = NULL) +
   theme_minimal(base_size = 12) +
-  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+  theme(legend.position = "top",
+        panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
         panel.spacing.x = unit(1.5, "lines"),
         plot.margin = margin(5, 20, 5, 5))
 ```
 
-For `r last`, prices alone give a range of `r range_in("prices", last)`, and costs `r range_in("costs", last)`. The other three barely matter, because they are averaged over more years or change slowly. An input with no bar is already known for that year. The parts don't add up to the whole: when prices jump, costs tend to rise too, and that cancels some of it.
+For `r last`, prices alone give a 50% range of `r range_in("prices", last)`, and costs `r range_in("costs", last)`. The other three barely matter, because they are averaged over more years or change slowly. An input with no bar is already known for that year. The parts don't add up to the whole: when prices jump, costs tend to rise too, and that cancels some of it.
 
 ## How it did on past years
 
 ```{r}
 #| label: test-numbers
 #| include: false
-inside <- sum(test$inside)
+inside_50 <- sum(test$inside_50)
+inside_95 <- sum(test$inside_95)
 worst <- slice_max(test, abs(expected / published - 1), n = 1)
 ```
 
-We pretended it was December of an earlier year, threw away everything that wasn't known yet, and projected the next three tables. Then we checked them against what ODT published. Of `r nrow(test)` projected averages, **`r inside` landed inside the range** (`r percent(inside / nrow(test))`, and it's meant to be about 95%).
+We pretended it was December of an earlier year, threw away everything that wasn't known yet, and projected the next three tables. Then we checked them against what ODT published. Of `r nrow(test)` projected averages, **`r inside_50` landed inside the 50% range** (`r percent(inside_50 / nrow(test))`) and **`r inside_95` inside the 95% range** (`r percent(inside_95 / nrow(test))`). That's close to what each range is meant to do.
 
 ```{r}
 #| label: test-table
 test |>
   group_by(ahead) |>
-  summarise(n = n(), inside = sum(inside),
+  summarise(n = n(), across(c(inside_50, inside_95), sum),
             off = percent(mean(abs(expected / published - 1)))) |>
-  transmute(` ` = ahead_words[ahead], `Inside the range` = paste(inside, "of", n),
+  transmute(` ` = ahead_words[ahead], `Inside the 50% range` = paste(inside_50, "of", n),
+            `Inside the 95% range` = paste(inside_95, "of", n),
             `Expected value was off by, on average` = off) |>
-  kable(align = "lrr")
+  kable(align = "lrrr")
 ```
 
-- **The expected value is good for the next table, and poor after that.** Two or three tables ahead, look at the range instead.
+- **The expected value is good for the next table, and poor after that.** Two or three tables ahead, look at the ranges instead.
 - **The expected value missed most around big price swings.** Prices peaked in 2022 and then dropped. We would have expected them to stay high, so the one for `r worst$tax_year` made `r worst$ahead` years ahead was `r dollars(worst$expected)`, and ODT published `r dollars(worst$published)`.
-- **This is a small test.** The current formula only began in 2017, and the projections overlap, so one surprise shows up in several of them. The simulations also copy only about 20 past years, so the far ends of the range are rough.
+- **This is a small test.** The current formula only began in 2017, and the projections overlap, so one surprise shows up in several of them. The simulations also copy only about 20 past years, so the ends of the 95% range are rough.
 - **It used today's data**, including USDA's later corrections, and no early OSU budgets.
 
-## What the range leaves out
+## What the ranges leave out
 
 - **Changes to the formula or the law.** ODT has [changed its method](formula-history) before.
 - **Mistakes in ODT's inputs.** We [keep a list](errata) of those.

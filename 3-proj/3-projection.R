@@ -1,5 +1,5 @@
 # Project CAUV cropland values for each soil for the next three tax years
-#  (R/cauv-years.R; set CAUV_PROJ_YEARS to override), with a low-to-high range.
+#  (R/cauv-years.R; set CAUV_PROJ_YEARS to override), with two ranges.
 #
 # Inputs: the component projections from 2-calc/ (prices, yields,
 #  rotation, non-land costs, capitalization rate), the soils and ODT's
@@ -14,20 +14,21 @@
 # Expected: the inputs nobody knows yet follow the expected projections in
 #  2-calc/ (prices and costs stay at their latest level, for example).
 #
-# Low and high: those unknown inputs are also changed the way they changed in
-#  past years, 2,000 times (R/cauv-simulate.R), and each soil is valued each
-#  time. Low to high holds 95 percent of the results. tests/test-range.R checks
-#  how often past values landed inside such a range. These aren't the "low" and
+# Ranges: those unknown inputs are also changed the way they changed in past
+#  years, 2,000 times (R/cauv-simulate.R), and each soil is valued each time.
+#  mid_low to mid_high holds the middle half of the results (50 percent), and
+#  low to high holds 95 percent. tests/test-range.R checks how often past
+#  values landed inside such ranges. These aren't the "low" and
 #  "high" cases in the 2-calc/ scripts and on the component pages, which show
 #  how far a single unknown year can move one average.
 #
 # Outputs, in 3-proj/future/ (YYYY-ZZZZ = the projected tax years):
 #  - projections_YYYY-ZZZZ.csv: each soil's latest published value and
-#    its low, expected and high projections
+#    its expected projection and both ranges
 #  - projections_inputs_YYYY-ZZZZ.csv: the expected formula inputs, and the
-#    low and high end of each one's own range. The low rows aren't a scenario:
+#    ends of each one's own ranges. The low rows aren't a scenario:
 #    a low price and a high cost both lower the value.
-#  - projections_range_by_input.csv: the average value's range if only one of
+#  - projections_range_by_input.csv: the average value's ranges if only one of
 #    the inputs were uncertain
 #  - projections_summary.csv: average value by productivity index,
 #    published (1991 on) and projected
@@ -145,15 +146,14 @@ simulated <- simulate(2000)
 simulated |>
   filter(sim > 0) |>
   group_by(year) |>
-  summarise(across(-sim, list(low = low_of, high = high_of),
-                   .names = "{.col}:{.fn}")) |>
+  summarise(across(-sim, ranges, .names = "{.col}:{.fn}")) |>
   pivot_longer(-year, names_to = c(".value", "scenario"), names_sep = ":") |>
   # To the same number of decimals as the expected inputs
   mutate(across(ends_with(c("_price", "_cost", "_add")), ~ round_half_up(.x, 2)),
          across(ends_with("_yield"), ~ round_half_up(.x, 1)),
          across(c(ends_with("_rotate"), cap_rate), ~ round_half_up(.x, 3))) |>
   bind_rows(mutate(expected_inputs, scenario = "expected")) |>
-  mutate(scenario = factor(scenario, c("low", "expected", "high"))) |>
+  mutate(scenario = factor(scenario, scenarios)) |>
   arrange(scenario, year) |>
   select(year, scenario, all_of(names(expected_inputs))) |>
   write_csv(file.path(future, paste0("projections_inputs_", span, ".csv")))
@@ -191,18 +191,17 @@ check <- left_join(select(expected, kind, year, expected = value),
                    relationship = "many-to-many")
 stopifnot(all(check$value == check$expected))
 
-ranges <- values |>
-  filter(sim > 0) |>
-  group_by(kind, year) |>
+soil_ranges <- values |>
+  value_ranges(by = c("kind", "year")) |>
+  select(-expected) |>
+  pivot_longer(all_of(names(ranges)), names_to = "scenario") |>
   # To $10, like ODT's values
-  summarise(low = round_half_up(low_of(value), -1),
-            high = round_half_up(high_of(value), -1), .groups = "drop") |>
-  pivot_longer(c(low, high), names_to = "scenario")
+  mutate(value = round_half_up(value, -1))
 
 proj <- soils |>
-  left_join(ranges, by = "kind", relationship = "many-to-many") |>
+  left_join(soil_ranges, by = "kind", relationship = "many-to-many") |>
   bind_rows(expected) |>
-  mutate(scenario = factor(scenario, c("low", "expected", "high"))) |>
+  mutate(scenario = factor(scenario, scenarios)) |>
   arrange(year, scenario)
 
 # ---- soil-projections ---------------------------------------------------
@@ -247,15 +246,13 @@ average_range <- function(values) {
                     relationship = "many-to-many")
   bind_rows(filter(each, !is.na(indx)), mutate(each, indx = "avg_cauv")) |>
     group_by(year, indx, sim) |>
-    summarise(val = weighted.mean(value, n), .groups = "drop") |>
-    group_by(year, indx) |>
-    summarise(expected = val[sim == 0], low = low_of(val[sim > 0]),
-              high = high_of(val[sim > 0]), .groups = "drop")
+    summarise(value = weighted.mean(value, n), .groups = "drop") |>
+    value_ranges(by = c("year", "indx"))
 }
 
 average_all <- average_range(values)
 projected <- average_all |>
-  pivot_longer(c(low, expected, high), names_to = "scenario",
+  pivot_longer(all_of(scenarios), names_to = "scenario",
                values_to = "val")
 
 summary <- bind_rows(history, projected) |>
@@ -279,8 +276,8 @@ side_by_side(set_names(names(components)), function(input) {
   list_rbind(names_to = "input") |>
   bind_rows(mutate(average_all, input = "all")) |>
   filter(indx == "avg_cauv") |>
-  mutate(across(c(low, expected, high), round)) |>
-  select(input, year, low, expected, high) |>
+  mutate(across(all_of(scenarios), round)) |>
+  select(input, year, all_of(scenarios)) |>
   write_csv(file.path(future, "projections_range_by_input.csv"))
 
 # ---- figure -------------------------------------------------------------

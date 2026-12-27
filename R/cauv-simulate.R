@@ -1,5 +1,5 @@
 # Simulate the inputs of the CAUV formula, to see how far a projection could be
-#  off. Shared by 3-proj/3-range.R and tests/test-range.R.
+#  off. Shared by 3-proj/3-projection.R and tests/test-range.R.
 #
 # The idea: take the years nobody knows yet, and let them change the way past
 #  years did. For each unknown year, pick a year from the past at random and
@@ -67,7 +67,7 @@ estimate_errors <- function() {
 # The change in each input from the year before, one row per year: percent
 #  changes (logs) for prices, costs and acres, points for the loan rate and tax
 #  additur. Equity returns jump around instead of drifting, so those are the
-#  return itself.
+#  return itself. Years with no price or budget yet are left out.
 past_changes <- function(history, first = 2004) {
   relative <- c(of_crops("price"), of_crops("cost"), of_crops("acres"))
   history |>
@@ -75,7 +75,7 @@ past_changes <- function(history, first = 2004) {
            # The 25-year loan rate starts in 2009
            loan = coalesce(loan - lag(loan), loan_15 - lag(loan_15)),
            additur = additur - lag(additur)) |>
-    filter(year >= first, !is.na(corn_cost) | !is.na(corn_price)) |>
+    filter(year >= first, !is.na(corn_cost), !is.na(corn_price)) |>
     select(year, all_of(relative), loan, additur, equity) |>
     mutate(across(c(all_of(relative), loan, additur),
                   ~ coalesce(.x - mean(.x, na.rm = TRUE), 0)),
@@ -283,6 +283,25 @@ side_by_side <- function(items, f) {
   out
 }
 
-# The range that holds 95 percent of the simulations
-low_of  <- function(x) quantile(x, 0.025, names = FALSE)
-high_of <- function(x) quantile(x, 0.975, names = FALSE)
+# Two ranges: "mid" holds the middle half of the simulations (50 percent), and
+#  low to high holds 95 percent. Use it as across(value, ranges).
+ranges <- list(
+  low      = function(x) quantile(x, 0.025, names = FALSE),
+  mid_low  = function(x) quantile(x, 0.25, names = FALSE),
+  mid_high = function(x) quantile(x, 0.75, names = FALSE),
+  high     = function(x) quantile(x, 0.975, names = FALSE)
+)
+scenarios <- c("low", "mid_low", "expected", "mid_high", "high")
+
+# The expected value (simulation 0) and both ranges, for each group in `by`.
+#  Needs the columns sim and value.
+value_ranges <- function(simulated, by) {
+  expected <- simulated |>
+    filter(sim == 0) |>
+    select(all_of(by), expected = value)
+  simulated |>
+    filter(sim > 0) |>
+    summarise(across(value, ranges, .names = "{.fn}"), .by = all_of(by)) |>
+    left_join(expected, by = by) |>
+    select(all_of(by), all_of(scenarios))
+}

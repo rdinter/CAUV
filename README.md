@@ -10,28 +10,30 @@ The calculations and projections for each soil type in Ohio are based on the [20
 
 Based on data through tax year 2026. Simple average of cropland values across Ohio's soil types (not weighted by acres), in dollars per acre:
 
-| Tax year | Low | Expected | High |
-|---------:|----:|---------:|-----:|
-| 2026 (published) | | \$1,354 | |
-| 2027 | \$1,135 | \$1,171 | \$1,502 |
-| 2028 | \$722 | \$973 | \$1,690 |
-| 2029 | \$401 | \$686 | \$1,859 |
+| Tax year | Expected | 50% range | 95% range |
+|---------:|---------:|----------:|----------:|
+| 2026 (published) | \$1,354 | | |
+| 2027 | \$1,171 | \$1,160 to \$1,311 | \$1,135 to \$1,505 |
+| 2028 | \$973 | \$909 to \$1,266 | \$722 to \$1,705 |
+| 2029 | \$686 | \$572 to \$1,115 | \$404 to \$1,854 |
+
+The value has even odds of landing in the 50% range. The 95% range also covers big swings in prices and costs.
 
 These averages include soils at the minimum value of \$350 an acre: 30% of soil types in 2026, and in the expected scenario 33% in 2027, 39% in 2028, 56% in 2029. The more soils reach the minimum, the less the average says about the better soils.
 
-The capitalization rate goes from 8.6% in 2026 to 9.2% in 2029 in the expected scenario. [How we project](projections) explains the method and the range.
+The capitalization rate goes from 8.6% in 2026 to 9.2% in 2029 in the expected scenario. [How we project](projections) explains the method and the ranges.
 
 - Projections for each soil: [3-proj/future/projections_2027-2029.csv](3-proj/future/projections_2027-2029.csv)
 - Averages by soil productivity index, published and projected: [3-proj/future/projections_summary.csv](3-proj/future/projections_summary.csv)
-- Inputs, with the range of each: [3-proj/future/projections_inputs_2027-2029.csv](3-proj/future/projections_inputs_2027-2029.csv)
+- Inputs, with the ranges of each: [3-proj/future/projections_inputs_2027-2029.csv](3-proj/future/projections_inputs_2027-2029.csv)
 
 <!-- projections: end -->
 
 Notes on the 2027–2029 projections, made in December 2026:
 
 - **Expected scenario:** values keep falling from their 2024 peak. Non-land costs rise as the high-cost 2022-2026 OSU budgets replace earlier years in the seven-year averages, prices fall as strong years such as 2022 drop out, and the capitalization rate rises.
-- **Low to high:** the range holds 95% of 2,000 simulations in which the inputs nobody knows yet change the way they did in past years. That covers prices, costs, yields, rotation and the capitalization rate. In a test on tax years 2018 to 2026, all 24 projected averages landed inside such a range. It can still be wrong, and it leaves out changes to the formula. [How we project](projections) has the details.
-- **Why the range is lopsided:** the formula drops the highest and lowest of seven years of prices. The expected case repeats 2025 prices for 2026, and those are already near the bottom of the seven years. A lower 2026 price would barely change the average, while a high one would raise it. The \$350 minimum also stops values from falling further.
+- **Two ranges:** the 50% range holds the middle half of 2,000 simulations in which the inputs nobody knows yet change the way they did in past years. That covers prices, costs, yields, rotation and the capitalization rate. The 95% range holds nearly all of them. In a test on tax years 2018 to 2026, 13 of 24 projected averages landed inside the 50% range and all 24 inside the 95% range. Both leave out changes to the formula. [How we project](projections) has the details.
+- **Why the expected value sits low in the ranges:** the formula drops the highest and lowest of seven years of prices. The expected case repeats 2025 prices for 2026, and those are already near the bottom of the seven years. A lower 2026 price would barely change the average, while a high one would raise it. The \$350 minimum also stops values from falling further.
 - **Further ahead is much less certain:** prices matter most, and by 2029 three of the seven prices in the average are guesses.
 - **OSU budgets:** budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by \$9, \$41 and \$50 for 2027–2029.
 - **Other inputs:** the expected scenario holds crop prices at their 2025 level, the latest full year. Later budgets, interest rates, equity returns and property tax rates also stay at their latest values. Yields and harvested acres for years with no data yet follow their 30-year trends. The projections will move as new data come out, and prices matter most.
