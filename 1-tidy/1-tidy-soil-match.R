@@ -31,9 +31,14 @@ cauv <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf)
 soil_use <- read_csv("0-data/soils/nrcs_soil_use.csv", guess_max = Inf) |>
   select(mukey, acres_cropped, acres_hay_pasture)
 
-# The newest CAUV tables. Counties are reappraised or updated every three years,
-#  so in any year each county uses one of the last three tables.
-value_years <- max(cauv$year) - 2:0
+# The CAUV tables in use. Each county uses the one from its last reappraisal or
+#  update, which is up to three years old (four in some counties after 2026).
+value_years <- read_csv("0-data/odt/tax_reappraisals.csv") |>
+  filter(year <= max(cauv$year)) |>
+  summarise(year = max(year), .by = county) |>
+  distinct(year) |>
+  arrange(year) |>
+  pull(year)
 
 # ---- names --------------------------------------------------------------
 
