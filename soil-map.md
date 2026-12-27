@@ -29,13 +29,15 @@ ODT tells county auditors to look up each soil on their county's map by name, an
 
 `same series` also appears, for steep land and other land not suited to crops.
 
-## Which soils can be farmed
+## Which soils are suited to crops
+
+The `farmable` column sorts every map unit into one of five groups. **It describes the soil, not whether the land can be in CAUV.** Farms also enroll woods, pasture and steep ground next to their fields, and those acres get a value too, usually the woodland one. Every group except "not soil" has a cropland and a woodland value in the table.
 
 | `farmable` | Rule | Million acres | Million acres cropped |
 |---|---|---|---|
 | cropland | NRCS land capability class 1 to 4, which NRCS considers suited to crops | 20.5 | 9.30 |
 | pasture or woodland | Class 5 to 8, or no class | 1.1 | 0.03 |
-| too steep | Slopes that start at 25% or go past 35%. ODT's table generally stops at 25%, and its instructions say to use \$230 for steeper land. Most auditors use \$350 where it's farmed, so the match does too. Belmont and Clinton use \$230 | 3.2 | 0.01 |
+| too steep | Slopes that start at 25% or go past 35%. ODT's table generally stops at 25%, and its instructions say to use \$230 for steeper land. Most auditors use \$350 where it's farmed, so the match does too. Belmont and Clinton use \$230, and so does Logan for steep pasture | 3.2 | 0.01 |
 | developed or disturbed | A soil mixed with urban land, fill, pits or quarries | 1.0 | 0.01 |
 | not soil | Water, and map units with no named soil, such as urban land or pits | 0.7 | 0.01 |
 
