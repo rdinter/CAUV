@@ -1,0 +1,193 @@
+county,year,symbol,soil,odt,parcels,typical,most_common
+belmont,2012,MWC3B,"Morristown silty clay loam, 0 to 8 percent slopes, reclaimed",350,5,409,410
+belmont,2015,MWC3B,"Morristown silty clay loam, 0 to 8 percent slopes, reclaimed",350,5,757,610
+brown,2012,CLE1A,"Clermont silt loam, 0 to 1 percent slopes",1060,28,1098,1060
+brown,2015,CLE1A,"Clermont silt loam, 0 to 1 percent slopes",2150,31,2189,2150
+brown,2018,CLE1A,"Clermont silt loam, 0 to 1 percent slopes",1570,36,1574,1570
+brown,2020,CLE1A,"Clermont silt loam, 0 to 1 percent slopes",1570,37,1570,1570
+brown,2021,CLE1A,"Clermont silt loam, 0 to 1 percent slopes",1080,37,1080,1080
+brown,2024,CLE1A,"Clermont silt loam, 0 to 1 percent slopes",2450,38,2450,2450
+brown,2018,FEC2,"Faywood-Lowell silt loams, 8 to 15 percent slopes, eroded",350,6,350,350
+brown,2020,FEC2,"Faywood-Lowell silt loams, 8 to 15 percent slopes, eroded",350,6,350,350
+brown,2021,FEC2,"Faywood-Lowell silt loams, 8 to 15 percent slopes, eroded",350,6,350,350
+brown,2024,FEC2,"Faywood-Lowell silt loams, 8 to 15 percent slopes, eroded",850,6,850,850
+brown,2024,JOR1A1,"Jonesboro-Rossmoyne silt loams, 0 to 2 percent slopes",2800,5,2790,2630
+brown,2012,JOR1B1,"Jonesboro-Rossmoyne silt loams, 2 to 6 percent slopes",1110,9,1174,1170
+brown,2015,JOR1B1,"Jonesboro-Rossmoyne silt loams, 2 to 6 percent slopes",2210,9,2334,2330
+brown,2018,JOR1B1,"Jonesboro-Rossmoyne silt loams, 2 to 6 percent slopes",1620,12,1754,1730
+brown,2020,JOR1B1,"Jonesboro-Rossmoyne silt loams, 2 to 6 percent slopes",1620,12,1808,1930
+brown,2021,JOR1B1,"Jonesboro-Rossmoyne silt loams, 2 to 6 percent slopes",1130,12,1323,1410
+brown,2024,JOR1B1,"Jonesboro-Rossmoyne silt loams, 2 to 6 percent slopes",2510,12,2079,1620
+brown,2024,WSS1A1,"Westboro-Schaffer silt loams, 0 to 2 percent slopes",2450,5,2449,2450
+carroll,2010,BRA,"Boyer loam, 0 to 4 percent slopes",390,5,393,390
+carroll,2013,BRA,"Boyer loam, 0 to 4 percent slopes",1100,5,1107,1110
+carroll,2016,BRA,"Boyer loam, 0 to 4 percent slopes",1100,5,1109,1110
+carroll,2019,BRA,"Boyer loam, 0 to 4 percent slopes",650,5,652,650
+carroll,2020,BRA,"Boyer loam, 0 to 4 percent slopes",650,5,650,650
+carroll,2022,BRA,"Boyer loam, 0 to 4 percent slopes",920,5,920,920
+carroll,2025,BRA,"Boyer loam, 0 to 4 percent slopes",1420,5,1421,1420
+clinton,2011,DUA,"Dunham silty clay loam, 0 to 2 percent slopes",2110,5,2102,2100
+clinton,2014,DUA,"Dunham silty clay loam, 0 to 2 percent slopes",4570,5,4551,4550
+clinton,2017,DUA,"Dunham silty clay loam, 0 to 2 percent slopes",3760,5,3745,3740
+clinton,2020,DUA,"Dunham silty clay loam, 0 to 2 percent slopes",2440,5,2428,2420
+clinton,2023,DUA,"Dunham silty clay loam, 0 to 2 percent slopes",4060,5,4047,4060
+clinton,2024,DUA,"Dunham silty clay loam, 0 to 2 percent slopes",4060,5,4049,4040
+clinton,2011,TRA,"Treaty silty clay loam, 0 to 1 percent slopes",1860,10,1855,1820
+clinton,2014,TRA,"Treaty silty clay loam, 0 to 1 percent slopes",4110,10,4102,4020
+clinton,2017,TRA,"Treaty silty clay loam, 0 to 1 percent slopes",3260,10,3238,3220
+clinton,2020,TRA,"Treaty silty clay loam, 0 to 1 percent slopes",2070,10,2046,2070
+clinton,2023,TRA,"Treaty silty clay loam, 0 to 1 percent slopes",3620,11,3593,3580
+clinton,2024,TRA,"Treaty silty clay loam, 0 to 1 percent slopes",3620,11,3593,3590
+erie,2012,PCA,"Pewamo silty clay loam, 0 to 1 percent slopes",1870,15,1758,1770
+erie,2015,PCA,"Pewamo silty clay loam, 0 to 1 percent slopes",3680,15,3584,3560
+erie,2018,PCA,"Pewamo silty clay loam, 0 to 1 percent slopes",2870,15,2794,2800
+erie,2021,PCA,"Pewamo silty clay loam, 0 to 1 percent slopes",2240,15,2180,2180
+erie,2024,PCA,"Pewamo silty clay loam, 0 to 1 percent slopes",3870,15,3772,3780
+erie,2012,TOA,"Toledo silty clay, 0 to 1 percent slopes",1300,7,1353,1530
+erie,2015,TOA,"Toledo silty clay, 0 to 1 percent slopes",2630,7,2553,2630
+erie,2018,TOA,"Toledo silty clay, 0 to 1 percent slopes",2000,7,1932,1930
+erie,2021,TOA,"Toledo silty clay, 0 to 1 percent slopes",1510,7,1660,1650
+erie,2024,TOA,"Toledo silty clay, 0 to 1 percent slopes",2930,7,2856,2800
+fayette,2015,BS,"Brookston silty clay loam, fine texture, 0 to 2 percent slopes",3770,11,3770,3770
+fayette,2016,BS,"Brookston silty clay loam, fine texture, 0 to 2 percent slopes",3770,11,3770,3770
+fayette,2018,BS,"Brookston silty clay loam, fine texture, 0 to 2 percent slopes",2940,11,2940,2940
+fayette,2021,BS,"Brookston silty clay loam, fine texture, 0 to 2 percent slopes",2290,11,2290,2290
+fayette,2024,BS,"Brookston silty clay loam, fine texture, 0 to 2 percent slopes",3940,11,3940,3940
+holmes,2010,EUA,"Euclid silt loam, occasionally flooded",1150,7,1150,1150
+holmes,2013,EUA,"Euclid silt loam, occasionally flooded",2460,7,2420,2460
+holmes,2016,EUA,"Euclid silt loam, occasionally flooded",2990,7,2912,2990
+holmes,2019,EUA,"Euclid silt loam, occasionally flooded",2080,7,2018,2080
+holmes,2022,EUA,"Euclid silt loam, occasionally flooded",2290,7,2228,2290
+holmes,2025,EUA,"Euclid silt loam, occasionally flooded",3060,8,2995,3060
+huron,2012,BGA,"Bennington silt loam, 0 to 2 percent slopes",980,177,1163,1170
+huron,2015,BGA,"Bennington silt loam, 0 to 2 percent slopes",2000,182,1985,2000
+huron,2018,BGA,"Bennington silt loam, 0 to 2 percent slopes",1460,184,1448,1460
+huron,2021,BGA,"Bennington silt loam, 0 to 2 percent slopes",1020,185,1035,1040
+huron,2024,BGA,"Bennington silt loam, 0 to 2 percent slopes",2340,186,2336,2340
+huron,2012,BGB,"Bennington silt loam, 2 to 6 percent slopes",770,10,959,960
+huron,2015,BGB,"Bennington silt loam, 2 to 6 percent slopes",1740,11,1740,1740
+huron,2018,BGB,"Bennington silt loam, 2 to 6 percent slopes",1170,11,1170,1170
+huron,2021,BGB,"Bennington silt loam, 2 to 6 percent slopes",760,11,780,780
+huron,2024,BGB,"Bennington silt loam, 2 to 6 percent slopes",2040,11,2040,2040
+huron,2012,CE,"Carlisle muck, Central Ohio clayey till plain, drained, 0 to 2 percent slopes",1750,15,1925,1930
+huron,2015,CE,"Carlisle muck, Central Ohio clayey till plain, drained, 0 to 2 percent slopes",3320,15,3312,3320
+huron,2018,CE,"Carlisle muck, Central Ohio clayey till plain, drained, 0 to 2 percent slopes",2480,15,2466,2480
+huron,2021,CE,"Carlisle muck, Central Ohio clayey till plain, drained, 0 to 2 percent slopes",1770,15,1789,1800
+huron,2024,CE,"Carlisle muck, Central Ohio clayey till plain, drained, 0 to 2 percent slopes",3440,15,3439,3440
+huron,2012,CM,Colwood silt loam,2470,25,2617,2630
+huron,2015,CM,Colwood silt loam,4760,25,4735,4760
+huron,2018,CM,Colwood silt loam,3790,25,3733,3870
+huron,2021,CM,Colwood silt loam,2980,25,2938,3080
+huron,2024,CM,Colwood silt loam,4850,25,4801,4850
+huron,2012,CRD1B1,"Cardington silt loam, 2 to 6 percent slopes",990,55,1157,1180
+huron,2015,CRD1B1,"Cardington silt loam, 2 to 6 percent slopes",2020,55,1985,2020
+huron,2018,CRD1B1,"Cardington silt loam, 2 to 6 percent slopes",1470,57,1439,1470
+huron,2021,CRD1B1,"Cardington silt loam, 2 to 6 percent slopes",1020,60,1024,1040
+huron,2024,CRD1B1,"Cardington silt loam, 2 to 6 percent slopes",2340,61,2320,2340
+huron,2012,FPA,"Fries silty clay loam, 0 to 1 percent slopes",710,6,899,10
+huron,2015,FPA,"Fries silty clay loam, 0 to 1 percent slopes",1640,6,1634,10
+huron,2018,FPA,"Fries silty clay loam, 0 to 1 percent slopes",1110,6,1109,10
+huron,2021,FPA,"Fries silty clay loam, 0 to 1 percent slopes",790,6,816,800
+huron,2024,FPA,"Fries silty clay loam, 0 to 1 percent slopes",1950,6,1943,1840
+huron,2012,HKA,"Haskins loam, 0 to 3 percent slopes",1480,12,1619,1660
+huron,2015,HKA,"Haskins loam, 0 to 3 percent slopes",2930,12,2854,2930
+huron,2018,HKA,"Haskins loam, 0 to 3 percent slopes",2280,12,2237,2280
+huron,2021,HKA,"Haskins loam, 0 to 3 percent slopes",1750,12,1730,1770
+huron,2024,HKA,"Haskins loam, 0 to 3 percent slopes",3250,12,3224,3250
+huron,2012,KBA,"Kibbie loam, 0 to 2 percent slopes",1860,42,2019,2020
+huron,2015,KBA,"Kibbie loam, 0 to 2 percent slopes",3650,42,3633,3650
+huron,2018,KBA,"Kibbie loam, 0 to 2 percent slopes",2800,42,2787,2800
+huron,2021,KBA,"Kibbie loam, 0 to 2 percent slopes",2200,42,2220,2230
+huron,2024,KBA,"Kibbie loam, 0 to 2 percent slopes",3770,42,3760,3770
+huron,2012,LM,Linwood muck,1480,6,1690,1660
+huron,2015,LM,Linwood muck,2900,6,2953,2900
+huron,2018,LM,Linwood muck,2120,6,2159,2120
+huron,2021,LM,Linwood muck,1460,6,1517,1490
+huron,2024,LM,Linwood muck,3030,6,3030,3030
+huron,2012,PM,Pewamo silty clay loam,1870,46,2000,2040
+huron,2015,PM,Pewamo silty clay loam,3680,46,3654,3680
+huron,2018,PM,Pewamo silty clay loam,2870,47,2845,2870
+huron,2021,PM,Pewamo silty clay loam,2240,48,2371,2390
+huron,2024,PM,Pewamo silty clay loam,3870,48,3865,3870
+huron,2012,TUB,"Tuscola fine sandy loam, 2 to 6 percent slopes",1090,6,1280,1280
+huron,2015,TUB,"Tuscola fine sandy loam, 2 to 6 percent slopes",2190,6,2190,2190
+huron,2018,TUB,"Tuscola fine sandy loam, 2 to 6 percent slopes",1600,6,1600,1600
+huron,2021,TUB,"Tuscola fine sandy loam, 2 to 6 percent slopes",1110,6,1130,1130
+huron,2024,TUB,"Tuscola fine sandy loam, 2 to 6 percent slopes",2470,6,2470,2470
+logan,2010,LA,Latty silty clay,980,11,980,980
+logan,2013,LA,Latty silty clay,2110,11,2110,2110
+logan,2016,LA,Latty silty clay,2610,11,2610,2610
+logan,2019,LA,Latty silty clay,1770,11,1770,1770
+logan,2022,LA,Latty silty clay,1980,11,1980,1980
+logan,2025,LA,Latty silty clay,2690,11,2690,2690
+lorain,2012,MGA,"Mahoning silt loam, 0 to 2 percent slopes",550,31,546,550
+lorain,2015,MGA,"Mahoning silt loam, 0 to 2 percent slopes",1270,35,1244,1270
+lorain,2018,MGA,"Mahoning silt loam, 0 to 2 percent slopes",840,36,838,800
+lorain,2021,MGA,"Mahoning silt loam, 0 to 2 percent slopes",530,37,564,530
+lorain,2023,MGA,"Mahoning silt loam, 0 to 2 percent slopes",530,38,524,520
+lorain,2024,MGA,"Mahoning silt loam, 0 to 2 percent slopes",1720,39,1691,1720
+lorain,2012,MKA,"Mahoning-Tiro silt loams, 0 to 2 percent slopes",610,9,606,590
+lorain,2015,MKA,"Mahoning-Tiro silt loams, 0 to 2 percent slopes",1440,10,1382,1230
+lorain,2018,MKA,"Mahoning-Tiro silt loams, 0 to 2 percent slopes",940,11,909,880
+lorain,2021,MKA,"Mahoning-Tiro silt loams, 0 to 2 percent slopes",600,11,593,580
+lorain,2023,MKA,"Mahoning-Tiro silt loams, 0 to 2 percent slopes",600,11,586,590
+lorain,2024,MKA,"Mahoning-Tiro silt loams, 0 to 2 percent slopes",1800,11,1760,1780
+seneca,2011,HCA,"Hoytville silty clay loam, 0 to 1 percent slopes",1770,151,1744,1770
+seneca,2014,HCA,"Hoytville silty clay loam, 0 to 1 percent slopes",3930,153,3874,3930
+seneca,2017,HCA,"Hoytville silty clay loam, 0 to 1 percent slopes",3110,153,3049,3110
+seneca,2020,HCA,"Hoytville silty clay loam, 0 to 1 percent slopes",1970,153,1933,1970
+seneca,2023,HCA,"Hoytville silty clay loam, 0 to 1 percent slopes",3490,154,3428,3490
+seneca,2011,KBA,"Kibbie fine sandy loam, 0 to 2 percent slopes",1760,22,1759,1760
+seneca,2014,KBA,"Kibbie fine sandy loam, 0 to 2 percent slopes",3930,22,3927,3930
+seneca,2017,KBA,"Kibbie fine sandy loam, 0 to 2 percent slopes",3155,22,3147,3150
+seneca,2020,KBA,"Kibbie fine sandy loam, 0 to 2 percent slopes",1990,22,1984,1990
+seneca,2023,KBA,"Kibbie fine sandy loam, 0 to 2 percent slopes",3460,24,3452,3460
+seneca,2011,NPA,"Nappanee silt loam, 0 to 2 percent slopes",1000,5,991,1000
+seneca,2014,NPA,"Nappanee silt loam, 0 to 2 percent slopes",2480,5,2465,2460
+seneca,2017,NPA,"Nappanee silt loam, 0 to 2 percent slopes",1705,5,1705,1710
+seneca,2020,NPA,"Nappanee silt loam, 0 to 2 percent slopes",840,5,840,840
+seneca,2023,NPA,"Nappanee silt loam, 0 to 2 percent slopes",2110,5,2110,2110
+seneca,2011,TRA,"Tiro silt loam, 0 to 2 percent slopes",1370,7,1365,1370
+seneca,2014,TRA,"Tiro silt loam, 0 to 2 percent slopes",3130,7,3121,3120
+seneca,2017,TRA,"Tiro silt loam, 0 to 2 percent slopes",2370,7,2351,2360
+seneca,2020,TRA,"Tiro silt loam, 0 to 2 percent slopes",1370,7,1364,1360
+seneca,2023,TRA,"Tiro silt loam, 0 to 2 percent slopes",2740,7,2730,2730
+tuscarawas,2010,CMA,"Chili silt loam, 0 to 3 percent slopes",550,7,541,540
+tuscarawas,2013,CMA,"Chili silt loam, 0 to 3 percent slopes",1510,7,1485,1510
+tuscarawas,2016,CMA,"Chili silt loam, 0 to 3 percent slopes",1600,8,1587,1600
+tuscarawas,2019,CMA,"Chili silt loam, 0 to 3 percent slopes",960,8,952,940
+tuscarawas,2022,CMA,"Chili silt loam, 0 to 3 percent slopes",1150,8,1133,1120
+tuscarawas,2025,CMA,"Chili silt loam, 0 to 3 percent slopes",1760,9,1725,1720
+tuscarawas,2010,CSC,"Coshocton-Guernsey silt loams, 8 to 15 percent slopes",280,5,280,280
+tuscarawas,2013,CSC,"Coshocton-Guernsey silt loams, 8 to 15 percent slopes",960,5,960,960
+tuscarawas,2016,CSC,"Coshocton-Guernsey silt loams, 8 to 15 percent slopes",870,5,870,870
+tuscarawas,2019,CSC,"Coshocton-Guernsey silt loams, 8 to 15 percent slopes",470,5,469,470
+tuscarawas,2022,CSC,"Coshocton-Guernsey silt loams, 8 to 15 percent slopes",650,5,650,650
+tuscarawas,2025,CSC,"Coshocton-Guernsey silt loams, 8 to 15 percent slopes",1180,5,1180,1180
+tuscarawas,2010,CSD,"Coshocton-Guernsey silt loams, 15 to 25 percent slopes",200,10,200,200
+tuscarawas,2013,CSD,"Coshocton-Guernsey silt loams, 15 to 25 percent slopes",350,10,350,350
+tuscarawas,2016,CSD,"Coshocton-Guernsey silt loams, 15 to 25 percent slopes",350,10,350,350
+tuscarawas,2019,CSD,"Coshocton-Guernsey silt loams, 15 to 25 percent slopes",350,10,350,350
+tuscarawas,2022,CSD,"Coshocton-Guernsey silt loams, 15 to 25 percent slopes",350,10,350,350
+tuscarawas,2025,CSD,"Coshocton-Guernsey silt loams, 15 to 25 percent slopes",350,10,350,350
+tuscarawas,2010,FCA,"Fitchville silt loam, 0 to 3 percent slopes",640,12,627,640
+tuscarawas,2013,FCA,"Fitchville silt loam, 0 to 3 percent slopes",1640,14,1607,1640
+tuscarawas,2016,FCA,"Fitchville silt loam, 0 to 3 percent slopes",1800,13,1741,1800
+tuscarawas,2019,FCA,"Fitchville silt loam, 0 to 3 percent slopes",1100,14,1078,1100
+tuscarawas,2022,FCA,"Fitchville silt loam, 0 to 3 percent slopes",1280,14,1276,1280
+tuscarawas,2025,FCA,"Fitchville silt loam, 0 to 3 percent slopes",1990,15,1977,1990
+tuscarawas,2025,NO,"Nolin silt loam, 0 to 3 percent slopes, occasionally flooded",2730,5,2689,2590
+tuscarawas,2022,OR,"Orrville silt loam, 0 to 3 percent slopes, occasionally flooded",1220,5,1219,1220
+tuscarawas,2025,OR,"Orrville silt loam, 0 to 3 percent slopes, occasionally flooded",1910,5,1888,1910
+tuscarawas,2010,RUA,"Rush silt loam, 0 to 3 percent slopes",1310,7,1310,1310
+tuscarawas,2013,RUA,"Rush silt loam, 0 to 3 percent slopes",2760,7,2760,2760
+tuscarawas,2016,RUA,"Rush silt loam, 0 to 3 percent slopes",3360,7,3360,3360
+tuscarawas,2019,RUA,"Rush silt loam, 0 to 3 percent slopes",2400,8,2400,2400
+tuscarawas,2022,RUA,"Rush silt loam, 0 to 3 percent slopes",2540,12,2540,2540
+tuscarawas,2025,RUA,"Rush silt loam, 0 to 3 percent slopes",3360,15,3360,3360
+tuscarawas,2010,WHE,"Westmoreland silt loam, 25 to 35 percent slopes",200,5,100,100
+tuscarawas,2013,WHE,"Westmoreland silt loam, 25 to 35 percent slopes",350,5,230,230
+tuscarawas,2016,WHE,"Westmoreland silt loam, 25 to 35 percent slopes",350,5,227,230
+tuscarawas,2019,WHE,"Westmoreland silt loam, 25 to 35 percent slopes",350,5,227,230
+tuscarawas,2022,WHE,"Westmoreland silt loam, 25 to 35 percent slopes",350,5,227,230
+tuscarawas,2025,WHE,"Westmoreland silt loam, 25 to 35 percent slopes",350,5,346,350
