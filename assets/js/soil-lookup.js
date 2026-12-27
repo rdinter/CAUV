@@ -394,6 +394,11 @@
     }
     if (points.length > past.length) key.append(el("i", {class: "sl-dash"}), "Projected");
     box.append(key);
+    if (points.length > past.length) {
+      box.append(el("p", {class: "sl-hint"}, "Projections are our estimates. The shaded range is " +
+        "where the value landed in 8 of 10 simulations. ",
+        el("a", {href: "projections"}, "How we project"), "."));
+    }
     if (used) {
       box.append(el("p", {class: "sl-hint"}, "ODT's table changes every year, but the county " +
         "only takes its values when it's reappraised or updated. The two lines meet in those " +

@@ -89,12 +89,13 @@ section <- c(
   "",
   paste0("The capitalization rate goes from ", percent(cap_published),
          " in ", published$year, " to ", percent(cap_last), " in ", last,
-         " in the expected scenario."),
+         " in the expected scenario. ",
+         "[How we project](projections) explains the method and the range."),
   "",
   paste0("- Projections for each soil: ", link(soils_file)),
   paste0("- Averages by soil productivity index, published and projected: ",
          link("3-proj/future/projections_summary.csv")),
-  paste0("- Inputs used for each scenario: ", link(inputs_file)))
+  paste0("- Inputs, with the range of each: ", link(inputs_file)))
 
 # ---- write --------------------------------------------------------------
 

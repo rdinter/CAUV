@@ -1,0 +1,153 @@
+---
+title: "How We Project CAUV"
+format:
+  gfm:
+    wrap: none
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+<!-- projections.md is generated from projections.qmd. Please edit projections.qmd for corrections -->
+
+```{r}
+#| label: setup
+#| include: false
+library("knitr")
+library("tidyverse")
+source("R/cauv-years.R")
+
+years <- cauv_proj_years()
+first <- min(years)
+last  <- max(years)
+newest <- first - 1
+
+# "$" is escaped, so that Markdown doesn't read "$10 to $30" as an equation
+dollars <- function(x) paste0("\\", scales::dollar(x, accuracy = 1))
+percent <- function(x) scales::percent(x, accuracy = 1)
+
+by_input <- read_csv("3-proj/future/projections_range_by_input.csv")
+everything <- filter(by_input, input == "all")
+range_in <- function(which, y) {
+  row <- filter(by_input, input == which, year == y)
+  paste(dollars(row$low), "to", dollars(row$high))
+}
+
+test <- read_csv("tests/test-range.csv")
+ahead_words <- c("The next table", "Two tables ahead", "Three tables ahead")
+```
+
+This page explains where the [projected values](.) come from, how sure we are of them, and how the method did on past years. The projections are ours, not ODT's.
+
+## The short version
+
+1. ODT's value for a soil comes from [a formula](formula), and we use the same one. Given ODT's own inputs, it gives ODT's published values.
+2. The formula's inputs are averages over 5 to 25 years. For the next tax year, most of those years have already happened.
+3. For the years that haven't, we fill in our best guess. That gives the **expected** value.
+4. Then we change those guesses 1,000 times, the way the real numbers have changed in the past. The **low to high** range holds 8 of 10 of the results.
+
+## What we expect
+
+The expected value is what you get if nothing surprising happens:
+
+| Input | What we use for years nobody knows yet |
+|:---|:---|
+| [Prices](prices) | The latest full year's price, unchanged |
+| [Non-land costs](nonland) | OSU's estimate of next year's budget if there is one, then no change |
+| [Yields](yields) | The 30-year trend |
+| [Rotation](rotation) | The 30-year trend in acres of each crop |
+| [Capitalization rate](caprate) | The latest interest rate, return on farm equity and tax rate, unchanged |
+
+It isn't a forecast of crop prices or of the economy.
+
+## How sure we are
+
+For each unknown year, we pick a past year at random and copy how much everything changed in it. Prices, costs, acres, interest rates and tax rates all come from the same past year, because they often move together: prices and costs both rose in 2022. Yields are drawn separately, from how far past harvests were from their trend. The past years go back to 2004, or 30 years for yields.
+
+We take the average change out of the past years first, so the simulations don't add a trend. OSU's early estimate of a budget is changed by as much as past early estimates turned out to be off.
+
+This is the average over ODT's soil types, in dollars per acre:
+
+```{r}
+#| label: range
+everything |>
+  transmute(`Tax year` = year, Low = dollars(low), Expected = dollars(expected),
+            High = dollars(high)) |>
+  kable(align = "rrrr")
+```
+
+**Why isn't the expected value in the middle?** The formula drops the highest and lowest of seven years of prices. Today's prices are near the bottom of the years being averaged, so if they fell further, that year would mostly be dropped. If they rose, the average would go up. The minimum of \$350 an acre works the same way: a soil that is already there can't fall further. So the value has more room to end up above our expected value than below it.
+
+### Prices matter most
+
+This is how wide the range would be if only one of the inputs were uncertain:
+
+```{r}
+#| label: fig-inputs
+#| fig-cap: "Range of the average cropland value with one input uncertain at a time. The line is the expected value."
+#| fig-alt: "For each projected tax year, a bar for each input from its low to its high value. Prices have by far the widest bar, then non-land costs. Yields, the capitalization rate and rotation are narrow."
+#| fig-width: 8
+#| fig-height: 4.5
+#| dpi: 200
+labels <- c(all = "Everything", prices = "Prices", costs = "Non-land costs",
+            yields = "Yields", cap_rate = "Capitalization rate",
+            rotation = "Rotation")
+by_input |>
+  mutate(input = factor(labels[input], rev(labels)),
+         total = input == "Everything") |>
+  ggplot(aes(y = input)) +
+  geom_segment(aes(x = low, xend = high, yend = input, color = total),
+               linewidth = 5, show.legend = FALSE) +
+  geom_vline(aes(xintercept = expected), color = "grey30") +
+  facet_wrap(~year) +
+  scale_color_manual(values = c(`TRUE` = "#1c5cab", `FALSE` = "#86b6ef")) +
+  scale_x_continuous(labels = scales::dollar,
+                     breaks = seq(0, 10000, 500)) +
+  labs(x = "Average cropland value per acre", y = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+        panel.spacing.x = unit(1.5, "lines"),
+        plot.margin = margin(5, 20, 5, 5))
+```
+
+For `r last`, prices alone give a range of `r range_in("prices", last)`, and costs `r range_in("costs", last)`. The other three barely matter, because they are averaged over more years or change slowly. An input with no bar is already known for that year. The parts don't add up to the whole: when prices jump, costs tend to rise too, and that cancels some of it.
+
+## How it did on past years
+
+```{r}
+#| label: test-numbers
+#| include: false
+inside <- sum(test$inside)
+missed <- filter(test, !inside)
+miss <- test |>
+  group_by(ahead) |>
+  summarise(off = mean(abs(expected / published - 1)))
+```
+
+We pretended it was December of an earlier year, threw away everything that wasn't known yet, and projected the next three tables. Then we checked them against what ODT published. Of `r nrow(test)` projected averages, **`r inside` landed inside the range** (`r percent(inside / nrow(test))`, and it's meant to be about 80%).
+
+```{r}
+#| label: test-table
+test |>
+  group_by(ahead) |>
+  summarise(n = n(), inside = sum(inside),
+            off = percent(mean(abs(expected / published - 1)))) |>
+  transmute(` ` = ahead_words[ahead], `Inside the range` = paste(inside, "of", n),
+            `Expected value was off by, on average` = off) |>
+  kable(align = "lrr")
+```
+
+- **The expected value is good for the next table, and poor after that.** Two or three tables ahead, look at the range instead.
+- **The misses were around big price swings.** Prices peaked in 2022 and then dropped. We would have expected them to stay high, so the projections for `r paste(sort(unique(missed$tax_year[missed$ahead > 1])), collapse = " and ")` made after the peak were far too high.
+- **This is a small test.** The current formula only began in 2017, and the projections overlap, so one surprise shows up in several of them.
+- **It used today's data**, including USDA's later corrections, and no early OSU budgets.
+
+## What the range leaves out
+
+- **Changes to the formula or the law.** ODT has [changed its method](formula-history) before.
+- **Mistakes in ODT's inputs.** We [keep a list](errata) of those.
+- **Anything that hasn't happened since 2004**, such as a bigger price crash than those years had.
+- **Your county's timing.** A county only takes new values when it is reappraised or updated. The [soil lookup](soil-lookup) shows when.
+
+The calculation is in [3-proj/3-projection.R](3-proj/3-projection.R) and [R/cauv-simulate.R](R/cauv-simulate.R), and the test in [tests/test-range.R](tests/test-range.R).
