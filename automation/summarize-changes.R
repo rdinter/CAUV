@@ -73,7 +73,7 @@ new_files <- git("ls-files", "--others", "--exclude-standard")
 rds  <- str_replace(real, "\\.csv$", ".rds")
 keep <- c(real, rds)
 if (length(real) > 0) {
-  keep <- c(keep, str_subset(touched, "\\.(md|png)$"))
+  keep <- c(keep, str_subset(touched, "\\.(md|png|json)$"))
 }
 # The chart on the history page only uses the soil values
 if (!"0-data/soils/cauv_soils.csv" %in% real) {
