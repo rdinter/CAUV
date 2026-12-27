@@ -82,12 +82,18 @@ cauv_vals <- pd32_vals |>
 
 # ---- reappraisals -------------------------------------------------------
 
-# Each county is reappraised every six years, with an update three years later.
-#  This repeats the 2012 to 2017 schedule forward and backward.
-reap <- read_csv("0-data/odt/tax_reappraisals.csv") |> 
-  pivot_longer(-county, names_to = "appraisal", values_to = "year")
-reap <- map(-3:5, function(x) mutate(reap, year = year - 6*x)) |> 
-  bind_rows()
+# The years each county gets new values: a reappraisal, then an update about
+#  three years later. The gap isn't always three years, because ODT changed the
+#  schedule for 16 counties in January 2026 (see 0-data/README.md). So the file
+#  lists every year from 2012, and the years before that repeat its first cycle.
+schedule <- read_csv("0-data/odt/tax_reappraisals.csv")
+first_cycle <- filter(schedule, year <= 2017)
+reap <- map(1:5, function(x) mutate(first_cycle, year = year - 6*x)) |> 
+  bind_rows(schedule)
+
+if (max(cauv_vals$year) > max(schedule$year)) {
+  stop("Add ODT's newer schedule to 0-data/odt/tax_reappraisals.csv")
+}
 
 cauv_vals <- cauv_vals |> 
   left_join(reap, by = c("county", "year"))
