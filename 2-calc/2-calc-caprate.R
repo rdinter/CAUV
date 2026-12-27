@@ -1,7 +1,7 @@
 # Calculation and projection of ODT's capitalization rate.
 #
-# Input:  1-tidy/cap/ohio_caprate.rds (from 0-data/cap_rate/capitalization_rate.csv)
-# Output: 2-calc/cap/ohio_forecast_caprate.{csv,rds}: one row per year, with
+# Input:  1-tidy/cap/ohio_caprate.csv (from 0-data/cap_rate/capitalization_rate.csv)
+# Output: 2-calc/cap/ohio_forecast_caprate.csv: one row per year, with
 #           ODT's values (*_odt), the reconstruction (*_cauv), and expected,
 #           low-value and high-value projections for the projected tax years
 #           (R/cauv-years.R)
@@ -49,7 +49,7 @@ fcs_shift      <- 0.01  # +/- 1 percentage point on future FCS rates
 equity_shift   <- 0.05  # +/- 5 points on future USDA equity returns
 additur_shift  <- 0.001 # +/- 0.1 point on the tax additur
 
-caprate <- read_rds("1-tidy/cap/ohio_caprate.rds")
+caprate <- read_csv("1-tidy/cap/ohio_caprate.csv")
 
 last_odt   <- max(caprate$year[!is.na(caprate$cap_rate_odt)])
 proj_years <- cauv_future_years(last_odt)
@@ -139,7 +139,6 @@ ohio <- base |>
          cap_rate_cauv_round = round(cap_rate_cauv, 3))
 
 write_csv(ohio, paste0(cap, "/ohio_forecast_caprate.csv"))
-write_rds(ohio, paste0(cap, "/ohio_forecast_caprate.rds"))
 
 # ---- check --------------------------------------------------------------
 
@@ -182,7 +181,7 @@ ohio |>
 # Table for the caprate page: ODT's published rate and the expected, low
 #  and high projections ("Low" is the low-value scenario, a higher rate).
 #  Reads the saved output, since the page runs this chunk on its own.
-read_rds("2-calc/cap/ohio_forecast_caprate.rds") |>
+read_csv("2-calc/cap/ohio_forecast_caprate.csv") |>
   filter(year >= 2010) |>
   transmute(Year = year,
             `ODT Value` = cap_rate_odt,

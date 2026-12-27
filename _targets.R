@@ -64,16 +64,14 @@ source("R/cauv-years.R")
 years <- cauv_proj_years()
 span  <- paste0(min(years), "-", max(years))
 
-both <- function(stem) paste0(stem, c(".csv", ".rds"))
-
 # ---- downloads (opt in) ------------------------------------------------
 
 downloads <- if (download) list(
   tar_target(download_cauv,
              run_script("0-data/0-ohio-cauv.R",
-                        c(both("0-data/soils/cauv_soils"),
+                        c("0-data/soils/cauv_soils.csv",
                           "0-data/soils/ohio_cauv_soils_wide.csv",
-                          both("0-data/soils/cauv_unadj"))),
+                          "0-data/soils/cauv_unadj.csv")),
              format = "file", cue = tar_cue("always")),
   tar_target(download_explainers,
              run_script("0-data/0-odt-explanations.R",
@@ -81,12 +79,12 @@ downloads <- if (download) list(
              format = "file", cue = tar_cue("always")),
   tar_target(download_nass,
              run_script("0-data/0-ohio-nass.R",
-                        c(both("0-data/ohio/ohio_prices_annual"),
-                          both("0-data/ohio/ohio_prices_monthly"),
-                          both("0-data/ohio/ohio_state_crops"),
-                          both("0-data/ohio/ohio_forecast_crops"),
-                          both("0-data/ohio/ohio_county_crops"),
-                          both("0-data/ohio/ohio_econ_county"))),
+                        c("0-data/ohio/ohio_prices_annual.csv",
+                          "0-data/ohio/ohio_prices_monthly.csv",
+                          "0-data/ohio/ohio_state_crops.csv",
+                          "0-data/ohio/ohio_forecast_crops.csv",
+                          "0-data/ohio/ohio_county_crops.csv",
+                          "0-data/ohio/ohio_econ_county.csv")),
              format = "file", cue = tar_cue("always")),
   tar_target(download_caprate,
              run_script("0-data/0-cap-rate.R",
@@ -113,15 +111,15 @@ inputs <- list(
   input_file("cauv_index_history", "0-data/soils/offline/cauv_index_avg.csv"),
   input_file("woodland_costs", "tests/woodland_costs.csv"),
   # Written by the download stages
-  input_file("nass_prices_annual", "0-data/ohio/ohio_prices_annual.rds",
+  input_file("nass_prices_annual", "0-data/ohio/ohio_prices_annual.csv",
              "download_nass"),
-  input_file("nass_prices_monthly", "0-data/ohio/ohio_prices_monthly.rds",
+  input_file("nass_prices_monthly", "0-data/ohio/ohio_prices_monthly.csv",
              "download_nass"),
-  input_file("nass_state_crops", "0-data/ohio/ohio_state_crops.rds",
+  input_file("nass_state_crops", "0-data/ohio/ohio_state_crops.csv",
              "download_nass"),
-  input_file("nass_forecast_crops", "0-data/ohio/ohio_forecast_crops.rds",
+  input_file("nass_forecast_crops", "0-data/ohio/ohio_forecast_crops.csv",
              "download_nass"),
-  input_file("cauv_soils", "0-data/soils/cauv_soils.rds", "download_cauv"),
+  input_file("cauv_soils", "0-data/soils/cauv_soils.csv", "download_cauv"),
   # Scripts and helpers
   tar_target(cauv_years_r, "R/cauv-years.R", format = "file"),
   tar_target(cauv_formula_r, "R/cauv-formula.R", format = "file"),
@@ -188,22 +186,22 @@ budgets <- list(
 tidy_stage <- list(
   tar_target(tidy,
              run_script(tidy_script,
-                        c(both("1-tidy/prices/ohio_prices"),
-                          both("1-tidy/yields/ohio_yields"),
-                          both("1-tidy/rot/ohio_rot"),
-                          both("1-tidy/nonland/ohio_nonland"),
-                          both("1-tidy/cap/ohio_caprate"),
-                          both("1-tidy/ohio_cauv_all")),
+                        c("1-tidy/prices/ohio_prices.csv",
+                          "1-tidy/yields/ohio_yields.csv",
+                          "1-tidy/rot/ohio_rot.csv",
+                          "1-tidy/nonland/ohio_nonland.csv",
+                          "1-tidy/cap/ohio_caprate.csv",
+                          "1-tidy/ohio_cauv_all.csv"),
                         odt_values, cap_rate, osu_finals, nass_prices_annual,
                         nass_state_crops, nass_forecast_crops),
              format = "file"),
   # One target per output, so each calc stage reruns only if its own
   #  input changed
-  stage_output("tidy_prices", "tidy", "1-tidy/prices/ohio_prices.rds"),
-  stage_output("tidy_yields", "tidy", "1-tidy/yields/ohio_yields.rds"),
-  stage_output("tidy_rot", "tidy", "1-tidy/rot/ohio_rot.rds"),
-  stage_output("tidy_nonland", "tidy", "1-tidy/nonland/ohio_nonland.rds"),
-  stage_output("tidy_caprate", "tidy", "1-tidy/cap/ohio_caprate.rds")
+  stage_output("tidy_prices", "tidy", "1-tidy/prices/ohio_prices.csv"),
+  stage_output("tidy_yields", "tidy", "1-tidy/yields/ohio_yields.csv"),
+  stage_output("tidy_rot", "tidy", "1-tidy/rot/ohio_rot.csv"),
+  stage_output("tidy_nonland", "tidy", "1-tidy/nonland/ohio_nonland.csv"),
+  stage_output("tidy_caprate", "tidy", "1-tidy/cap/ohio_caprate.csv")
 )
 
 # ---- calc ---------------------------------------------------------------
@@ -211,30 +209,30 @@ tidy_stage <- list(
 calc <- list(
   tar_target(calc_caprate,
              run_script(caprate_script,
-                        c(both("2-calc/cap/ohio_forecast_caprate"),
+                        c("2-calc/cap/ohio_forecast_caprate.csv",
                           "2-calc/cap/caprate_check.csv"),
                         tidy_caprate, cauv_years_r, proj_years),
              format = "file"),
   tar_target(calc_nonland,
              run_script(nonland_script,
-                        both("2-calc/nonland/ohio_forecast_nonland"),
+                        "2-calc/nonland/ohio_forecast_nonland.csv",
                         tidy_nonland, osu_estimates, nonland_overrides,
                         cauv_years_r, cauv_formula_r, proj_years),
              format = "file"),
   tar_target(calc_prices,
              run_script(prices_script,
-                        both("2-calc/prices/ohio_forecast_prices"),
+                        "2-calc/prices/ohio_forecast_prices.csv",
                         tidy_prices, nass_prices_monthly, cauv_years_r,
                         proj_years),
              format = "file"),
   tar_target(calc_rot,
              run_script(rot_script,
-                        both("2-calc/rot/ohio_forecast_rotate"),
+                        "2-calc/rot/ohio_forecast_rotate.csv",
                         tidy_rot, cauv_years_r, cauv_formula_r, proj_years),
              format = "file"),
   tar_target(calc_yields,
              run_script(yields_script,
-                        both("2-calc/yields/ohio_forecast_crops"),
+                        "2-calc/yields/ohio_forecast_crops.csv",
                         tidy_yields, cauv_years_r, proj_years),
              format = "file")
 )

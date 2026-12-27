@@ -93,4 +93,3 @@ cauv_vals <- cauv_vals |>
   left_join(reap, by = c("county", "year"))
 
 write_csv(cauv_vals, paste0(local_dir, "/pd32.csv"))
-write_rds(cauv_vals, paste0(local_dir, "/pd32.rds"))

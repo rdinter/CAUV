@@ -43,4 +43,3 @@ pr6_vals <- bind_rows(pr6_vals) |>
   arrange(year, county)
 
 write_csv(pr6_vals, paste0(local_dir, "/pr6.csv"))
-write_rds(pr6_vals, paste0(local_dir, "/pr6.rds"))

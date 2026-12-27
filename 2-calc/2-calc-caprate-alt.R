@@ -13,7 +13,7 @@ cap       <- paste0(local_dir, "/cap")
 if (!file.exists(local_dir)) dir.create(local_dir, recursive = T)
 if (!file.exists(cap)) dir.create(cap, recursive = T)
 
-j5 <- read_rds("1-tidy/cap/ohio_caprate.rds")
+j5 <- read_csv("1-tidy/cap/ohio_caprate.csv")
 
 # Add on an additional year for Capitalization Rate:
 cap_proj <- tibble(year = max(j5$year) + 1, mortgage_pct_odt = 0.8,
@@ -196,7 +196,6 @@ ohio$cap_rate_cauv_exp <- ohio$cap_rate_cauv
 
 write.csv(ohio, paste0(cap, "/ohio_alternate_caprate.csv"),
           row.names = F)
-write_rds(ohio, paste0(cap, "/ohio_alternate_caprate.rds"))
 
 # ---- values -------------------------------------------------------------
 

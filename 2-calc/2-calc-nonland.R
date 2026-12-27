@@ -30,7 +30,7 @@ mean_low <- function(x, ...) {
 # ---- data ---------------------------------------------------------------
 
 
-j5 <- read_rds("1-tidy/nonland/ohio_nonland.rds")
+j5 <- read_csv("1-tidy/nonland/ohio_nonland.csv")
 
 # Add on an additional year for Nonland Costs:
 nonland_proj <- j5 |>
@@ -387,7 +387,6 @@ for (crop in names(last_final)) {
 
 write.csv(non_land_costs, paste0(nonland, "/ohio_forecast_nonland.csv"),
           row.names = F)
-write_rds(non_land_costs, paste0(nonland, "/ohio_forecast_nonland.rds"))
 
 
 # ---- components ---------------------------------------------------------

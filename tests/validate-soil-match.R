@@ -15,8 +15,8 @@
 
 library("tidyverse")
 
-soil_match <- read_rds("1-tidy/soils/soil_match.rds")
-cauv       <- read_rds("0-data/soils/cauv_soils.rds")
+soil_match <- read_csv("1-tidy/soils/soil_match.csv", guess_max = Inf)
+cauv       <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf)
 
 # ---- auditors -----------------------------------------------------------
 
@@ -76,7 +76,7 @@ print(index_check)
 
 # ---- parcel-records -----------------------------------------------------
 
-county_soils <- read_rds("0-data/soils/county_soil_use.rds")
+county_soils <- read_csv("0-data/soils/county_soil_use.csv", guess_max = Inf)
 
 record_check <- county_soils |>
   filter(use %in% c("cropland", "pasture", "woodland"), !is.na(rate)) |>

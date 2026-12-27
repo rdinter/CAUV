@@ -11,3 +11,6 @@ Rplots.pdf
 
 # {targets} data store and logs
 _targets/
+
+# Data is saved as .csv only (see AGENTS.md)
+*.rds

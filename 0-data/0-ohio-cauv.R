@@ -262,7 +262,6 @@ cauv_full <- cauv_index |>
                                        "indx_69", "indx_59", "indx_49", NA)))
 
 write_csv(cauv_full, paste0(local_dir, "/cauv_soils.csv"))
-write_rds(cauv_full, paste0(local_dir, "/cauv_soils.rds"))
 
 # Wide values for cropland CAUV
 
@@ -309,4 +308,3 @@ unadj2019 <- cauv_full |>
 unadj <- bind_rows(unadj2017, unadj2018, unadj2019)
 
 write_csv(unadj, paste0(local_dir, "/cauv_unadj.csv"))
-write_rds(unadj, paste0(local_dir, "/cauv_unadj.rds"))

@@ -14,7 +14,7 @@ rot    <- paste0(local_dir, "/rot")
 if (!file.exists(local_dir)) dir.create(local_dir, recursive = T)
 if (!file.exists(rot)) dir.create(rot, recursive = T)
 
-j5 <- read_rds("1-tidy/rot/ohio_rot.rds")
+j5 <- read_csv("1-tidy/rot/ohio_rot.csv")
 
 # Add future years through the last projected tax year (R/cauv-years.R)
 rot_proj <- tibble(year = cauv_future_years(j5$year)) |> 
@@ -131,7 +131,6 @@ ohio <- left_join(rot_proj, ohio_rot)
 
 write.csv(ohio, paste0(rot, "/ohio_forecast_rotate.csv"),
           row.names = F)
-write_rds(ohio, paste0(rot, "/ohio_forecast_rotate.rds"))
 
 # ---- corn ---------------------------------------------------------------
 
