@@ -10,8 +10,6 @@ name: Check pull request
 
 on:
   pull_request:
-  push:
-    branches: [pr-checks]
 
 permissions:
   contents: read
