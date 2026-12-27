@@ -336,6 +336,12 @@
         line(stepPath(guess), BLUE, 2.5, true);
       }
       if (known.length) line(stepPath(known), BLUE, 2.5);
+      // A dot where the county takes ODT's value, which is where the lines meet
+      steps.forEach(function (d) {
+        if (!d.isNew) return;
+        svg.append(el("circle", {cx: x(d.year), cy: y(d.value), r: 4.5, "stroke-width": 2,
+          fill: d.projected ? "#fff" : BLUE, stroke: d.projected ? BLUE : "#fff"}));
+      });
     } else {
       if (ahead.length > 1) {
         var upper = ahead.map(function (d) { return x(d.year) + "," + y(d.high || d.value); });
@@ -349,7 +355,7 @@
 
     // Show the year nearest to the pointer
     var rule = el("line", {y1: top, y2: H - bottom, stroke: "#999", visibility: "hidden"});
-    var dot = el("circle", {r: 4.5, fill: BLUE, stroke: "#fff", "stroke-width": 2, visibility: "hidden"});
+    var dot = el("circle", {r: 4.5, fill: used ? "#666" : BLUE, stroke: "#fff", "stroke-width": 2, visibility: "hidden"});
     svg.append(rule, dot);
     var tip = el("div", {class: "sl-tip", hidden: ""});
     var targets = steps.length ? steps : points;
@@ -365,7 +371,13 @@
       tip.replaceChildren(el("b", {}, d.year + (d.projected ? " (projected)" : "")),
         el("br", {}), dollars(d.value));
       if (d.projected) tip.append(el("br", {}), range(d.low, d.high));
-      if (steps.length) tip.append(el("br", {}), d.isNew ? "new values" : "no change since " + d.table);
+      if (steps.length) {
+        var odt = yearly.find(function (e) { return e.year === d.year; });
+        tip.append(el("br", {}), d.isNew ? "new values" : "no change since " + d.table);
+        if (!d.isNew && odt.value != null) {
+          tip.append(el("br", {}), "ODT's " + d.year + " table: " + dollars(odt.value));
+        }
+      }
       tip.hidden = false;
       var px = x(d.year) / W * r.width;
       tip.style.left = (px > r.width / 2 ? px - tip.offsetWidth - 10 : px + 10) + "px";
@@ -378,10 +390,16 @@
     var key = el("p", {class: "sl-key"});
     if (used) {
       key.append(el("i", {class: "sl-blue"}), "Used in " + county.value + " County ",
+                 el("i", {class: "sl-dot"}), "Takes ODT's new values ",
                  el("i", {class: "sl-gray"}), "ODT's table each year ");
     }
     if (points.length > past.length) key.append(el("i", {class: "sl-dash"}), "Projected");
     box.append(key);
+    if (used) {
+      box.append(el("p", {class: "sl-hint"}, "ODT's table changes every year, but the county " +
+        "only takes its values in the years with a dot, and keeps them until the next dot. " +
+        "We worked this out from ODT's tables and schedule, not from the auditor's records."));
+    }
     return box;
   }
 })();
