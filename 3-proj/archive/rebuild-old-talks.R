@@ -11,7 +11,8 @@
 #  safe to delete) and needs the full git history and pandoc.
 #
 # How close is it? The May 2019 projections for 2019 and the May 2020 ones for
-#  2009-2022 (projections_tidy_*.csv) come out the same as the .csv files saved then, for every soil.
+#  2009-2022 (projections_tidy_*.csv) come out the same as the .csv files saved
+#  then, for every soil.
 #  Two files aren't exactly what the talks used:
 #   - May 2019: the script behind the expected values for 2020 wasn't saved
 #     until August. The August version gives an average of $628, not $581.
