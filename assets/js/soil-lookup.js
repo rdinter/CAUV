@@ -44,11 +44,11 @@
 
   function start() {
     county = el("select", {id: "sl-county"},
-                el("option", {value: ""}, "Choose a county"));
+                el("option", {value: ""}, "Choose a county"),
+                el("option", {}, ALL));
     Object.keys(data.counties).forEach(function (name) {
       county.append(el("option", {}, name));
     });
-    county.append(el("option", {}, ALL));
     search = el("input", {id: "sl-search", type: "search", autocomplete: "off",
                           placeholder: "Map symbol or name, such as Blount"});
     soil = el("select", {size: 8, "aria-label": "Matching soils"});
