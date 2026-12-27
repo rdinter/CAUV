@@ -310,11 +310,20 @@ render_quarto <- function(qmd, outputs, ...) {
 
 pages <- if (nzchar(find_quarto())) list(
   tar_target(caprate_qmd, "caprate.qmd", format = "file"),
+  tar_target(accuracy_qmd, "projection-accuracy.qmd", format = "file"),
+  # From 3-proj/3-accuracy.R, which reads the git history and is run by hand
+  input_file("past_projections", "3-proj/past_projections.csv"),
   tar_target(history_qmd, "formula-history.qmd", format = "file"),
   tar_target(nonland_qmd, "nonland.qmd", format = "file"),
   tar_target(prices_qmd, "prices.qmd", format = "file"),
   tar_target(rotation_qmd, "rotation.qmd", format = "file"),
   tar_target(yields_qmd, "yields.qmd", format = "file"),
+  tar_target(page_accuracy,
+             render_quarto(accuracy_qmd,
+                           c("projection-accuracy.md",
+                             "projection-accuracy_files"),
+                           past_projections),
+             format = "file"),
   tar_target(page_caprate,
              render_quarto(caprate_qmd, "caprate.md",
                            caprate_script, calc_caprate),

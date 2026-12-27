@@ -1,0 +1,116 @@
+---
+title: "How Accurate Were Past Projections?"
+format:
+  gfm:
+    wrap: none
+    fig-width: 8
+    fig-height: 4
+    fig-dpi: 200
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+<!-- projection-accuracy.md is generated from projection-accuracy.qmd. Please edit projection-accuracy.qmd for corrections -->
+
+```{r}
+#| label: setup
+library("knitr")
+library("tidyverse")
+
+# One row per projection date and tax year, from 3-proj/3-accuracy.R
+past <- read_csv("3-proj/past_projections.csv")
+
+# Some text describes certain projections, so stop if they aren't there
+one <- function(y, when) {
+  row <- filter(past, tax_year == y, made == as.Date(when))
+  stopifnot(nrow(row) == 1)
+  row
+}
+p2019 <- one(2019, "2018-09-17")
+p2020 <- one(2020, "2019-04-30")
+p2021 <- one(2021, "2020-05-12")
+p2022 <- one(2022, "2020-05-12")
+
+dollars <- scales::label_dollar(accuracy = 1)
+percent <- scales::label_percent(accuracy = 1)
+```
+
+This page compares the [projections](.) made from 2018 to 2020 with the values the Ohio Department of Taxation (ODT) later published. Each version was saved with its date, so these are the numbers as they stood at the time.
+
+In short:
+
+- **Less than a year ahead**, the average was close: `r dollars(p2019$mean_expected)` for 2019, projected in September 2018, against a published `r dollars(p2019$mean_actual)`.
+- **A little over a year ahead**, results were mixed. The 2021 average, projected in May 2020, was right to the dollar (`r dollars(p2021$mean_actual)`). The 2020 average, projected in April 2019, was `r dollars(p2020$mean_actual - p2020$mean_expected)` too low.
+- **Two years ahead**, there is only one case: 2022, projected in May 2020. It was `r dollars(p2022$mean_actual - p2022$mean_expected)` too low, and `r percent(p2022$share_above_high)` of soils came in above the high case. For every other tax year, nearly all soils landed in the low-to-high range.
+
+The [current projections](.) reach up to three years ahead, and nothing here tests that far. Going by 2022, their range for the later years is probably too narrow.
+
+## Projected and published averages
+
+```{r}
+#| label: fig-past
+#| fig-cap: "Average cropland CAUV over ODT's soil types. Each point is the expected value on the date shown, with its low-to-high range. The dashed line is what ODT published."
+#| fig-alt: "Four panels, one for each tax year from 2019 to 2022. Points show the expected average by the date it was projected, with bars from low to high, and a dashed line shows the published average. For 2019 the points sit on the line. For 2020 they start below it and reach it by April 2020. For 2021 the point is on the line. For 2022 the point is below the line, which is just under the top of the bar."
+past |>
+  mutate(panel = paste("Tax year", tax_year)) |>
+  ggplot(aes(factor(format(made, "%b %-d, %Y"),
+                    levels = unique(format(sort(made), "%b %-d, %Y"))),
+             mean_expected)) +
+  geom_hline(aes(yintercept = mean_actual), linetype = "dashed",
+             color = "grey35") +
+  geom_linerange(aes(ymin = mean_low, ymax = mean_high), color = "#9ec5f4",
+                 linewidth = 2) +
+  geom_point(color = "#1c5cab", size = 2.2) +
+  facet_grid(~panel, scales = "free_x", space = "free_x",
+             labeller = label_wrap_gen(8)) +
+  scale_y_continuous(labels = dollars, limits = c(0, NA),
+                     expand = expansion(c(0, 0.05))) +
+  labs(x = "Date of the projection", y = "Dollars per acre") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.major.x = element_blank(),
+        panel.grid.minor = element_blank(),
+        panel.spacing = unit(1, "lines"),
+        axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+```
+
+The first and last projection of each tax year, in dollars per acre:
+
+```{r}
+#| label: first-and-last
+past |>
+  slice(unique(c(1, n())), .by = tax_year) |>
+  transmute(`Tax year` = tax_year,
+            `Projected in` = format(made, "%B %Y"),
+            Low = dollars(mean_low), Expected = dollars(mean_expected),
+            High = dollars(mean_high), Published = dollars(mean_actual),
+            `Typical miss` = dollars(mean_miss),
+            `Miss if nothing changed` = dollars(mean_miss_no_change),
+            `Soils in range` = percent(share_in_range)) |>
+  mutate(across(where(is.character), function(x) str_replace(x, "\\$", "\\\\$"))) |>
+  kable(format = "pipe", align = "rlrrrrrrr")
+```
+
+- **Low, Expected, High and Published** are simple averages over ODT's soil types, so they don't count how many acres each soil has.
+- **Typical miss** is how far off the expected value was for a single soil, on average, whether too high or too low. It can be larger than the gap between the averages.
+- **Miss if nothing changed** is the same, for someone who had simply used ODT's newest value at the time. A projection is only useful if it does better than that.
+- **Soils in range** is the share of soils whose published value was between the low and high case.
+
+## What made the difference
+
+**2022.** The projection was made in May 2020, before crop prices jumped. It had soybeans at \$8.80 a bushel, and ODT used \$9.32. Corn was \$3.70 against \$3.77. Costs came in higher than projected too, which hid part of the miss. The capitalization rate was right (7.8%). Typical soils were `r dollars(p2022$mean_miss)` off, hardly better than assuming no change (`r dollars(p2022$mean_miss_no_change)`).
+
+**2020.** The April and May 2019 versions had soybeans at \$9.00 and corn at \$3.53, and ODT used \$9.12 and \$3.63.
+
+**2019.** This was the easiest year to project. From 2017 to 2019 the new formula was phased in, so only half of any drop counted. The other half came from the 2018 value, which was already known. In three versions from April 2019 the low-to-high range was much narrower, and about 5% of soils fell outside it.
+
+**Prices matter most, and they were too low both times.** The expected case repeats the newest price for the years that aren't known yet. That works when prices are steady, and misses when they jump. The current projections do the same.
+
+## What this can't tell us
+
+- It covers only four tax years, with no sharp fall in prices. ODT's average then went up to its 2024 peak, and no projections were made for 2023 to 2026.
+- The scripts have been largely rewritten since 2020. The approach is the same, but the current ones follow ODT's method more closely and use OSU's early budget estimates.
+- Projections made in July or later of their own tax year are left out, because ODT publishes its values around then.
+
+The numbers behind this page are in [3-proj/past_projections.csv](3-proj/past_projections.csv), made by [3-proj/3-accuracy.R](3-proj/3-accuracy.R).
