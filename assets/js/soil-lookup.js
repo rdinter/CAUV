@@ -252,19 +252,33 @@
       .concat(data.projected_years.map(function (y, i) { return projection(s, i); }));
   }
 
-  function table(s) {
-    var body = el("tbody", {});
-    series(s).reverse().forEach(function (d) {
-      body.append(el("tr", {},
-        el("td", {}, d.projected ? d.year + " (projected)" : String(d.year)),
-        el("td", {}, dollars(d.value)),
-        el("td", {}, d.projected && d.low != null ? range(d.midLow, d.midHigh) : ""),
-        el("td", {}, d.projected && d.low != null ? range(d.low, d.high) : ""),
-        el("td", {}, d.projected ? "" : dollars(d.wood))));
+  // A table from its column names and rows
+  function grid(names, rows) {
+    var head = el("tr", {}), body = el("tbody", {});
+    names.forEach(function (name) { head.append(el("th", {}, name)); });
+    rows.forEach(function (cells) {
+      var tr = el("tr", {});
+      cells.forEach(function (cell) { tr.append(el("td", {}, String(cell))); });
+      body.append(tr);
     });
-    return el("div", {class: "sl-table"}, el("table", {},
-      el("thead", {}, el("tr", {}, el("th", {}, "Tax year"), el("th", {}, "Cropland"),
-        el("th", {}, "50% range"), el("th", {}, "95% range"), el("th", {}, "Woodland"))), body));
+    return el("div", {class: "sl-table"}, el("table", {}, el("thead", {}, head), body));
+  }
+
+  // Our projections, then ODT's values, newest first
+  function table(s) {
+    var yearly = series(s).reverse(), out = el("div", {});
+    var ahead = yearly.filter(function (d) { return d.projected && d.value != null; });
+    if (ahead.length) {
+      out.append(grid(["Projected", "Cropland", "50% range", "95% range"],
+        ahead.map(function (d) {
+          return [d.year, dollars(d.value), range(d.midLow, d.midHigh), range(d.low, d.high)];
+        })));
+    }
+    out.append(grid(["Tax year", "Cropland", "Woodland"],
+      yearly.filter(function (d) { return !d.projected; }).map(function (d) {
+        return [d.year, dollars(d.value), dollars(d.wood)];
+      })));
+    return out;
   }
 
   // The values the county uses, newest first, with the years they changed marked
