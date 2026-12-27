@@ -281,7 +281,12 @@ Four farms can't show that every homesite is left out. But the county totals hav
 
 Two of the four farms have a one-acre homesite with a taxable value of \$11,970. Together that's \$23,940, exactly what's left over. So the homesites were counted in 2018 and 2019, and aren't now. The gap appeared in 2020. Ponds priced at market value are still counted. Another small district also went from no gap in 2019 to one in 2020, and a farm there has a homesite. Two districts can't show that it's countywide, but Pike's total has no room for homesites above the value of its soils either.
 
-**Other counties could be doing this too.** Ross, Meigs and Defiance also have totals close to or below our estimate for their soils, with taxed land well above CAUV. That could just be farmland outside CAUV. We haven't checked their parcels.
+**Ross and Defiance look similar, but they seem to count homesites.** Their totals are also close to or below our estimate for their soils, with taxed land well above CAUV. We looked up eight parcels on the auditors' websites:
+
+- **Ross:** three farms have homesites worth \$7,620 to \$14,450. In their districts, ODT's CAUV equals all the taxed agricultural land: every year since 2017 in one, through 2024 in the second, and in 2017–2020 and 2025 in the third. So nothing was left out in those years. (The second district had a gap of \$172,000 in 2025, which we can't explain.)
+- **Defiance:** in one district, a single parcel outside CAUV has the same value as the gap in every year from 2021 to 2025. In another, one parcel outside CAUV matches the gap in 2021 and 2022, though a CAUV farm there has a homesite. Since 2023, \$44,000 is left over, and we don't know why. It doesn't look countywide. The county's whole gap is only \$27 million. The state's parcel map shows about 9,800 acres of farmland outside CAUV. At the price of those two parcels (about \$3,900 an acre), that would be worth about \$38 million, more than the gap.
+
+**Meigs could be leaving homesites out,** but the state's map doesn't mark its CAUV parcels, so we can't check.
 
 **This check has limits:**
 
