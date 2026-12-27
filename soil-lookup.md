@@ -3,7 +3,7 @@
 Pick a county and a soil to see the CAUV that county uses, when it changes next, and what we project it will be.
 
 <div id="soil-lookup">
-<p class="sl-status">The lookup only works on the website: <a href="https://robertdinterman.com/CAUV/soil-lookup">robertdinterman.com/CAUV/soil-lookup</a>. It needs JavaScript.</p>
+<p class="sl-status">The lookup only works on the website: <a href="https://www.robertdinterman.com/CAUV/soil-lookup">robertdinterman.com/CAUV/soil-lookup</a>. It needs JavaScript.</p>
 </div>
 
 <link rel="stylesheet" href="assets/css/soil-lookup.css">
