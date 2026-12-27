@@ -278,6 +278,14 @@ proj <- list(
       file.path("3-proj/figures",
                 paste0("cauv_expected_projections_", span, ".png"))))),
     format = "file"),
+  # The data file for the soil lookup page (soil-lookup.md)
+  tar_target(lookup_script, "3-proj/3-lookup.R", format = "file"),
+  input_file("soil_match", "1-tidy/soils/soil_match.csv"),
+  tar_target(lookup,
+             run_script(lookup_script, "assets/data/soil-lookup.json",
+                        projection, cauv_soils, soil_match, cauv_years_r,
+                        proj_years),
+             format = "file"),
   # Fills in the projections section of README.md
   tar_target(readme,
              run_script(readme_script, "README.md", projection,

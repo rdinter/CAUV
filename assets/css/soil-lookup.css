@@ -1,0 +1,27 @@
+/* The soil lookup page (soil-lookup.md) */
+#soil-lookup { margin: 0 0 20px; color: #333; }
+#soil-lookup label { display: block; font-weight: bold; margin: 0 0 4px; }
+#soil-lookup .sl-field { margin: 0 0 12px; }
+#soil-lookup select, #soil-lookup input {
+  box-sizing: border-box; width: 100%; font: inherit; font-size: 16px;
+  padding: 6px 8px; color: #222; background: #fff;
+  border: 1px solid #767676; border-radius: 4px;
+}
+#soil-lookup select[size] { padding: 0; height: 190px; border-top: 0; }
+#soil-lookup select[size] option { padding: 4px 8px; }
+#soil-lookup .sl-hint { font-size: 13px; color: #555; margin: 4px 0 0; }
+#soil-lookup h2 { margin: 24px 0 4px; overflow-wrap: anywhere; }
+#soil-lookup .sl-note { background: #f4f4f2; padding: 8px 12px; border-radius: 4px; }
+#soil-lookup .sl-tiles { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 12px 0; }
+#soil-lookup .sl-tiles b { display: block; font-size: 26px; line-height: 1.2; color: #222; }
+#soil-lookup svg { display: block; width: 100%; height: auto; overflow: visible; }
+#soil-lookup svg text { font-size: 12px; fill: #555; }
+#soil-lookup .sl-chart { position: relative; margin: 8px 0 16px; }
+#soil-lookup .sl-tip {
+  position: absolute; top: 0; pointer-events: none; background: #fff;
+  border: 1px solid #bbb; border-radius: 4px; padding: 4px 8px;
+  font-size: 13px; line-height: 1.35; white-space: nowrap;
+}
+#soil-lookup .sl-table { overflow-x: auto; }
+#soil-lookup th, #soil-lookup td { text-align: right; font-variant-numeric: tabular-nums; }
+#soil-lookup th:first-child, #soil-lookup td:first-child { text-align: left; }
