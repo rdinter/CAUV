@@ -195,8 +195,8 @@ text <- c(
   "",
   "- Check that the changes above look reasonable.",
   if (projections_changed) paste(
-    "- The dated notes below the projections in `README.md` are typed by",
-    "hand. Update them if they no longer fit."),
+    "- The dated notes in `projection-notes.md` are typed by hand. Update",
+    "them if they no longer fit."),
   "- Update the status table in `AGENTS.md` if there is a new year of data.",
   "",
   paste("If this stays open, next week's check adds any newer data to it. It",

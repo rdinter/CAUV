@@ -1,7 +1,7 @@
-# Keep the projections section of README.md current. This script writes the
-#  heading, the table, the cap rates and the file links from the results that
-#  3-projection.R saves, so nobody has to type them. The rest of README.md is
-#  left alone.
+# Keep the projections current in README.md (the heading and the table) and in
+#  projection-notes.md (the cap rates, soils at the minimum and file links).
+#  They come from the results that 3-projection.R saves, so nobody has to type
+#  them. The rest of both pages is left alone.
 
 # ---- start --------------------------------------------------------------
 
@@ -9,7 +9,6 @@ library("tidyverse")
 source("R/cauv-years.R")
 source("R/cauv-formula.R") # cauv_minimum()
 
-readme <- "README.md"
 years  <- cauv_proj_years()
 first  <- min(years)
 last   <- max(years)
@@ -67,12 +66,12 @@ cap_last <- inputs |>
 
 link <- function(path) paste0("[", path, "](", path, ")")
 
-section <- c(
+# For README.md
+table <- c(
   paste0("## Current projections: tax years ", first, " to ", last),
   "",
-  paste0("Based on data through tax year ", published$year, ". Simple ",
-         "average of cropland values across Ohio's soil types (not weighted ",
-         "by acres), in dollars per acre:"),
+  paste0("Average cropland value across Ohio's soil types, in dollars per ",
+         "acre:"),
   "",
   "| Tax year | Expected | 50% range | 95% range |",
   "|---------:|---------:|----------:|----------:|",
@@ -80,7 +79,17 @@ section <- c(
   projected$row,
   "",
   paste0("The value has even odds of landing in the 50% range. The 95% range ",
-         "also covers big swings in prices and costs."),
+         "also covers big swings in prices and costs. [How we project]",
+         "(projections) explains both, and there are more [notes on these ",
+         "projections](projection-notes). Values for every soil are in ",
+         link(soils_file), "."))
+
+# For projection-notes.md
+details <- c(
+  paste0("The projections are for tax years ", first, " to ", last,
+         ", based on data through tax year ", published$year, ". The table ",
+         "on the main page is a simple average of cropland values across ",
+         "Ohio's soil types (not weighted by acres), in dollars per acre."),
   "",
   paste0("These averages include soils at the minimum value of ",
          dollars(cauv_minimum(last)), " an acre: ", min_published,
@@ -91,8 +100,7 @@ section <- c(
   "",
   paste0("The capitalization rate goes from ", percent(cap_published),
          " in ", published$year, " to ", percent(cap_last), " in ", last,
-         " in the expected scenario. ",
-         "[How we project](projections) explains the method and the ranges."),
+         " in the expected scenario."),
   "",
   paste0("- Projections for each soil: ", link(soils_file)),
   paste0("- Averages by soil productivity index, published and projected: ",
@@ -101,15 +109,18 @@ section <- c(
 
 # ---- write --------------------------------------------------------------
 
-# The section sits between two comments in README.md, which don't show up on
+# Each section sits between two comments in its page, which don't show up on
 #  the website. Replace whatever is between them.
-text  <- read_lines(readme)
-start <- which(text == "<!-- projections: start -->")
-end   <- which(text == "<!-- projections: end -->")
-if (length(start) != 1 || length(end) != 1 || start > end) {
-  stop("README.md needs one start and one end comment around its ",
-       "projections section")
+replace_section <- function(page, section) {
+  text  <- read_lines(page)
+  start <- which(text == "<!-- projections: start -->")
+  end   <- which(text == "<!-- projections: end -->")
+  if (length(start) != 1 || length(end) != 1 || start > end) {
+    stop(page, " needs one start and one end comment around its ",
+         "projections section")
+  }
+  write_lines(c(text[1:start], "", section, "", text[end:length(text)]), page)
 }
 
-write_lines(c(text[1:start], "", section, "", text[end:length(text)]),
-            readme)
+replace_section("README.md", table)
+replace_section("projection-notes.md", details)
