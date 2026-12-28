@@ -6,7 +6,7 @@ The Ohio Department of Taxation (ODT) publishes a CAUV value for 3,517 soils, bu
 
 **Eastern Ohio is mostly woods.** ODT's table covers its soils too, but little of the land grows crops. In 24 counties of the east and southeast, about 65% of the land is woods, 20% is hay and pasture, and 6% is cropland. Woods have one color on the map because ODT gives the woodland on every soil the same value: \$230 an acre, in the 2024, 2025 and 2026 tables.
 
-**The result is one table, [1-tidy/soils/soil_match.csv](1-tidy/soils/soil_match.csv)**, with a row for each of NRCS's 10,813 map units in Ohio. It can be joined to any NRCS soil map by `mukey`. To see the values for one soil, use the [soil lookup](soil-lookup).
+**The result is one table, [1-tidy/soils/soil_match.csv](1-tidy/soils/soil_match.csv)**, with a row for each of NRCS's 10,813 map units in Ohio. It can be joined to any NRCS soil map by `mukey`. To see the values for one soil, use the [soil lookup](soil-lookup.md).
 
 - 7,450 map units are suited to crops, covering 20.5 million acres. They include 99% of the land where crops are grown.
 - 94% of those acres match a soil in ODT's table exactly, and 99.6% match exactly or closely.

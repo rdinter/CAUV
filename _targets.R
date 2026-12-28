@@ -332,8 +332,9 @@ proj <- list(
 
 # ---- pages --------------------------------------------------------------
 
-# The website's pages with tables and charts are Quarto pages. GitHub Pages
-#  builds the site from the .md files that Quarto writes. The component pages
+# The website's pages with tables and charts are Quarto pages. The website is
+#  built from the .md files that Quarto writes here (website/build.sh, which
+#  isn't part of the pipeline). The component pages
 #  borrow code from their 2-calc/ scripts to make their tables, so a page is
 #  re-rendered when its text, that script or the script's results change.
 #

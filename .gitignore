@@ -17,3 +17,7 @@ _targets/
 
 # Made by 3-proj/archive/rebuild-old-talks.R
 old-talks/
+
+# Built by website/build.sh
+website/_build/
+website/_site/

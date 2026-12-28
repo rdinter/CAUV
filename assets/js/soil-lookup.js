@@ -261,7 +261,7 @@
       cells.forEach(function (cell) { tr.append(el("td", {}, String(cell))); });
       body.append(tr);
     });
-    return el("div", {class: "sl-table"}, el("table", {}, el("thead", {}, head), body));
+    return el("div", {class: "sl-table"}, el("table", {class: "table table-sm"}, el("thead", {}, head), body));
   }
 
   // Our projections, then ODT's values, newest first
@@ -292,7 +292,7 @@
         el("td", {}, value + (d.projected && d.value != null ? "*" : "")),
         el("td", {}, dollars(d.wood))));
     });
-    var out = el("div", {class: "sl-table"}, el("table", {},
+    var out = el("div", {class: "sl-table"}, el("table", {class: "table table-sm"},
       el("thead", {}, el("tr", {}, el("th", {}, "Tax year"), el("th", {}, county.value + " County"),
         el("th", {}, "Cropland"), el("th", {}, "Woodland"))), body));
     var p = used.find(function (d) { return d.projected && d.value != null; });
@@ -311,10 +311,11 @@
   // the county uses, and the yearly tables as a thin gray line behind them.
   function chart(s, used) {
     // As wide as the page, so the text keeps its size on a phone
-    var W = Math.min(500, root.clientWidth || 500), H = 240;
-    var left = 48, right = 12, top = 24, bottom = 24, BLUE = "#2a78d6", GRAY = "#8a8a86";
-    // The 95% range, and the 50% range on top of it
-    var WIDE = "#dfeaf8", MIDDLE = "#a9caf0";
+    var W = Math.min(800, root.clientWidth || 800), H = 240;
+    var left = 48, right = 12, top = 24, bottom = 24, BLUE = "var(--sl-blue)", GRAY = "var(--sl-gray)";
+    // The colors are in soil-lookup.css, for light and dark. The 95% range, and
+    // the 50% range on top of it:
+    var WIDE = "var(--sl-wide)", MIDDLE = "var(--sl-middle)";
     var yearly = series(s), points = yearly.filter(function (d) { return d.value != null; });
     var steps = (used || []).filter(function (d) { return d.value != null; });
     var max = Math.max.apply(null, points.map(function (d) { return d.high || d.value; }));
@@ -345,7 +346,7 @@
     var svg = el("svg", {viewBox: "0 0 " + W + " " + H, role: "img",
       "aria-label": "Chart of the cropland value by tax year. The table below has the same numbers."});
     for (var v = 0; v <= max; v += tick) {
-      svg.append(el("line", {x1: left, x2: W - right, y1: y(v), y2: y(v), stroke: "#e4e4e0"}),
+      svg.append(el("line", {x1: left, x2: W - right, y1: y(v), y2: y(v), stroke: "var(--sl-grid)"}),
                  el("text", {x: left - 6, y: y(v) + 4, "text-anchor": "end"}, dollars(v)));
     }
     yearly.forEach(function (d) {
@@ -394,8 +395,8 @@
     }
 
     // Show the year nearest to the pointer
-    var rule = el("line", {y1: top, y2: H - bottom, stroke: "#999", visibility: "hidden"});
-    var dot = el("circle", {r: 4.5, fill: BLUE, stroke: "#fff", "stroke-width": 2, visibility: "hidden"});
+    var rule = el("line", {y1: top, y2: H - bottom, stroke: "var(--sl-gray)", visibility: "hidden"});
+    var dot = el("circle", {r: 4.5, fill: BLUE, stroke: "var(--sl-back)", "stroke-width": 2, visibility: "hidden"});
     svg.append(rule, dot);
     var tip = el("div", {class: "sl-tip", hidden: ""});
     var targets = steps.length ? steps : points;
@@ -442,10 +443,10 @@
     box.append(key);
     if (points.length > past.length) {
       box.append(el("p", {class: "sl-hint"}, "Projections are our estimates. The value has even " +
-        "odds of landing in the dark band. The light band also covers big swings in prices " +
-        "and costs. The line can sit low in the band, because the formula leaves more room to " +
+        "odds of landing in the 50% range. The 95% range also covers big swings in prices " +
+        "and costs. The line can sit low in the range, because the formula leaves more room to " +
         "go up than down. ",
-        el("a", {href: "projections"}, "How we project"), "."));
+        el("a", {href: "projections.html"}, "How we project"), "."));
     }
     if (used) {
       box.append(el("p", {class: "sl-hint"}, "ODT's table changes every year, but the county " +
