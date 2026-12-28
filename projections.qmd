@@ -42,10 +42,10 @@ This page explains where the [projected values](.) come from, how sure we are of
 
 ## The short version
 
-1. ODT's value for a soil comes from [a formula](formula), and we use the same one. Given ODT's own inputs, it gives ODT's published values.
-2. The formula's inputs are averages over 5 to 25 years. For the next tax year, most of those years have already happened.
-3. For the years that haven't, we fill in our best guess. That gives the **expected** value.
-4. Then we change those guesses 2,000 times, the way the real numbers have changed in the past. The middle half of the results is the **50% range**, and nearly all of them are in the **95% range**.
+1. ODT's CAUV value for a soil comes from [a formula](formula), and we use the same one. Given ODT's own inputs, it gives ODT's published values.
+2. The formula's inputs are some sort of averages over 5 to 25 years. For future tax years, a lot of these input values are already known.
+3. For the input-years that haven't happened yet, we fill in our best guess. That gives the **expected** value.
+4. Then we change those guesses 2,000 times by the way the real numbers have changed in the past. The middle half of these results make up the **50% range**, and nearly all of them are in the **95% range**. Think of these as confidence intervals.
 
 ## What we expect
 
@@ -59,13 +59,15 @@ The expected value is what you get if nothing surprising happens:
 | [Rotation](rotation) | The 30-year trend in acres of each crop |
 | [Capitalization rate](caprate) | The latest interest rate, return on farm equity and tax rate, unchanged |
 
-It isn't a forecast of crop prices or of the economy.
+It isn't a forecast of crop prices or of the economy. It's just a continuation of the status quo for the inputs we use.
 
 ## How sure we are
 
-For each unknown year, we pick a past year at random and copy how much everything changed in it. Prices, costs, acres, interest rates and tax rates all come from the same past year, because they often move together: prices and costs both rose in 2022. Yields are drawn separately, from how far past harvests were from their trend. The past years go back to 2004, or 30 years for yields.
+For each projected year, we pick a past year at random and copy how much everything changed in it. Prices, costs, acres, interest rates and tax rates all come from this same past year, because they often move together: for instance, prices and costs both rose in 2022. Yields are drawn separately, from how far past harvests deviated from their trend. The past years go back to 2004, or 30 years for yields.
 
-We take the average change out of the past years first, so the simulations don't add a trend. OSU's early estimate of a budget is changed by as much as past early estimates turned out to be off.
+**For 2027, the formula itself limits how far off we can be on prices.** Six of the seven prices in the average are already known, and the highest and lowest of the seven are dropped. However high or low the 2026 price turns out to be, it can only move the average 2027 value to between \$1,131 and \$1,523.
+
+**For 2028 and 2029, there's no such limit.** Two or three prices are missing, and only one can be dropped at each end. For those years, we look at how much prices and costs have swung in the past.
 
 This is the average over ODT's soil types, in dollars per acre:
 
