@@ -23,7 +23,21 @@
   }
 
   function range(low, high) {
-    return low === high ? "the same in every case" : dollars(low) + " to " + dollars(high);
+    return low === high ? dollars(low) : dollars(low) + " to " + dollars(high);
+  }
+
+  // The two ranges of a projection, on a line each
+  function ranges(d) {
+    return d.low === d.high ? ["The same in every simulation"]
+      : ["Even odds: " + range(d.midLow, d.midHigh), el("br", {}),
+         "95% range: " + range(d.low, d.high)];
+  }
+
+  // One year's projection from the data file, which has five numbers for each
+  function projection(s, i) {
+    var p = s[4].slice(5 * i, 5 * i + 5);
+    return {year: data.projected_years[i], projected: true, low: p[0], midLow: p[1],
+            value: p[2], midHigh: p[3], high: p[4]};
   }
 
   // ---- the form ----
@@ -126,7 +140,8 @@
       if (!from) return null;
       var t = yearly.find(function (e) { return e.year === from[0]; });
       return {year: d.year, table: t.year, isNew: t.year === d.year, type: from[1],
-              value: t.value, low: t.low, high: t.high, wood: t.wood, projected: t.projected};
+              value: t.value, low: t.low, midLow: t.midLow, midHigh: t.midHigh, high: t.high,
+              wood: t.wood, projected: t.projected};
     }).filter(Boolean);
   }
 
@@ -208,8 +223,8 @@
         el("div", {}, "Woodland, tax year " + plan.now, el("b", {}, dollars(now.wood)),
           "from ODT's " + now.table + " table"),
         next && next.value != null
-          ? el("div", {}, "Cropland from " + next.year + " (projected)",
-              el("b", {}, dollars(next.value)), range(next.low, next.high))
+          ? el.apply(null, ["div", {}, "Cropland from " + next.year + " (projected)",
+              el("b", {}, dollars(next.value))].concat(ranges(next)))
           : el("div", {}, "Next change", el("b", {}, String(plan.next[0])),
               next ? "no projection for this soil" : "later than our projections go"));
       parts.push(tiles, chart(s, used), usedTable(used),
@@ -221,36 +236,49 @@
       tiles = el("div", {class: "sl-tiles"},
         el("div", {}, "Cropland, " + data.years[last] + " table", el("b", {}, dollars(s[2][last])), "an acre"),
         el("div", {}, "Woodland, " + data.years[last] + " table", el("b", {}, dollars(s[3][last])), "an acre"));
-      if (s[4][1] != null) {
-        tiles.append(el("div", {}, "Cropland, " + data.projected_years[0] + " table (projected)",
-          el("b", {}, dollars(s[4][1])), range(s[4][0], s[4][2])));
+      var soon = projection(s, 0);
+      if (soon.value != null) {
+        tiles.append(el.apply(null, ["div", {}, "Cropland, " + soon.year + " table (projected)",
+          el("b", {}, dollars(soon.value))].concat(ranges(soon))));
       }
       parts.push(tiles, chart(s), table(s));
     }
     result.replaceChildren.apply(result, parts);
   }
 
-  // One entry per year: the published value, or low, expected and high
+  // One entry per year: the published value, or a projection
   function series(s) {
     return data.years.map(function (y, i) { return {year: y, value: s[2][i], wood: s[3][i]}; })
-      .concat(data.projected_years.map(function (y, i) {
-        return {year: y, projected: true, low: s[4][3 * i], value: s[4][3 * i + 1],
-                high: s[4][3 * i + 2]};
-      }));
+      .concat(data.projected_years.map(function (y, i) { return projection(s, i); }));
   }
 
-  function table(s) {
-    var body = el("tbody", {});
-    series(s).reverse().forEach(function (d) {
-      body.append(el("tr", {},
-        el("td", {}, d.projected ? d.year + " (projected)" : String(d.year)),
-        el("td", {}, dollars(d.value)),
-        el("td", {}, d.projected && d.low != null ? range(d.low, d.high) : ""),
-        el("td", {}, d.projected ? "" : dollars(d.wood))));
+  // A table from its column names and rows
+  function grid(names, rows) {
+    var head = el("tr", {}), body = el("tbody", {});
+    names.forEach(function (name) { head.append(el("th", {}, name)); });
+    rows.forEach(function (cells) {
+      var tr = el("tr", {});
+      cells.forEach(function (cell) { tr.append(el("td", {}, String(cell))); });
+      body.append(tr);
     });
-    return el("div", {class: "sl-table"}, el("table", {},
-      el("thead", {}, el("tr", {}, el("th", {}, "Tax year"), el("th", {}, "Cropland"),
-        el("th", {}, "Low to high"), el("th", {}, "Woodland"))), body));
+    return el("div", {class: "sl-table"}, el("table", {}, el("thead", {}, head), body));
+  }
+
+  // Our projections, then ODT's values, newest first
+  function table(s) {
+    var yearly = series(s).reverse(), out = el("div", {});
+    var ahead = yearly.filter(function (d) { return d.projected && d.value != null; });
+    if (ahead.length) {
+      out.append(grid(["Projected", "Cropland", "50% range", "95% range"],
+        ahead.map(function (d) {
+          return [d.year, dollars(d.value), range(d.midLow, d.midHigh), range(d.low, d.high)];
+        })));
+    }
+    out.append(grid(["Tax year", "Cropland", "Woodland"],
+      yearly.filter(function (d) { return !d.projected; }).map(function (d) {
+        return [d.year, dollars(d.value), dollars(d.wood)];
+      })));
+    return out;
   }
 
   // The values the county uses, newest first, with the years they changed marked
@@ -269,8 +297,11 @@
         el("th", {}, "Cropland"), el("th", {}, "Woodland"))), body));
     var p = used.find(function (d) { return d.projected && d.value != null; });
     if (p) {
-      out.append(el("p", {class: "sl-hint"}, "* Projected, with a range of " +
-        (p.low === p.high ? dollars(p.low) + " in every case" : range(p.low, p.high)) +
+      out.append(el("p", {class: "sl-hint"}, "* Projected. " +
+        (p.low === p.high ? "It's the same in every simulation"
+          : "Even odds it lands between " + dollars(p.midLow) + " and " + dollars(p.midHigh) +
+            ". A big swing in prices could push it as far as " + dollars(p.low) + " or " +
+            dollars(p.high)) +
         ". We don't project the woodland value."));
     }
     return out;
@@ -282,6 +313,8 @@
     // As wide as the page, so the text keeps its size on a phone
     var W = Math.min(500, root.clientWidth || 500), H = 240;
     var left = 48, right = 12, top = 24, bottom = 24, BLUE = "#2a78d6", GRAY = "#8a8a86";
+    // The 95% range, and the 50% range on top of it
+    var WIDE = "#dfeaf8", MIDDLE = "#a9caf0";
     var yearly = series(s), points = yearly.filter(function (d) { return d.value != null; });
     var steps = (used || []).filter(function (d) { return d.value != null; });
     var max = Math.max.apply(null, points.map(function (d) { return d.high || d.value; }));
@@ -331,8 +364,11 @@
       var guess = steps.filter(function (d) { return d.projected; });
       if (guess.length) {
         var a = x(guess[0].year), b = x(guess[guess.length - 1].year + 1);
-        svg.append(el("rect", {x: a, width: b - a, y: y(guess[0].high),
-          height: y(guess[0].low) - y(guess[0].high), fill: BLUE, opacity: 0.15}));
+        [["low", "high", WIDE], ["midLow", "midHigh", MIDDLE]].forEach(function (r) {
+          var topEdge = y(guess[0][r[1]]);
+          svg.append(el("rect", {x: a, width: b - a, y: topEdge,
+            height: y(guess[0][r[0]]) - topEdge, fill: r[2]}));
+        });
         // Start from the value it replaces, so the step has a side
         var from = known.length
           ? "M" + a + "," + y(known[known.length - 1].value) + "L" + stepPath(guess).slice(1)
@@ -342,10 +378,16 @@
       if (known.length) line(stepPath(known), BLUE, 2.5);
     } else {
       if (ahead.length > 1) {
-        var upper = ahead.map(function (d) { return x(d.year) + "," + y(d.high || d.value); });
-        var lower = ahead.map(function (d) { return x(d.year) + "," + y(d.low || d.value); });
-        svg.append(el("path", {d: "M" + upper.concat(lower.reverse()).join("L") + "Z",
-                               fill: BLUE, opacity: 0.15}));
+        [["low", "high", WIDE], ["midLow", "midHigh", MIDDLE]].forEach(function (r) {
+          // The published value the band starts from has no range
+          function edge(end) {
+            return ahead.map(function (d) {
+              return x(d.year) + "," + y(d.projected ? d[end] : d.value);
+            });
+          }
+          svg.append(el("path", {d: "M" + edge(r[1]).concat(edge(r[0]).reverse()).join("L") + "Z",
+                                 fill: r[2]}));
+        });
         line(path(ahead), BLUE, 2, true);
       }
       if (past.length) line(path(past), BLUE, 2);
@@ -370,7 +412,7 @@
       if (!used) dot.setAttribute("visibility", "visible");
       tip.replaceChildren(el("b", {}, d.year + (d.projected ? " (projected)" : "")),
         el("br", {}), dollars(d.value));
-      if (d.projected) tip.append(el("br", {}), range(d.low, d.high));
+      if (d.projected) tip.append.apply(tip, [el("br", {})].concat(ranges(d)));
       if (steps.length) {
         var odt = yearly.find(function (e) { return e.year === d.year; });
         tip.append(el("br", {}), d.isNew ? "new values" : "no change since " + d.table);
@@ -392,8 +434,19 @@
       key.append(el("i", {class: "sl-blue"}), "Used in " + county.value + " County ",
                  el("i", {class: "sl-gray"}), "ODT's table each year ");
     }
-    if (points.length > past.length) key.append(el("i", {class: "sl-dash"}), "Projected");
+    if (points.length > past.length) {
+      key.append(el("i", {class: "sl-dash"}), "Projected ",
+                 el("i", {class: "sl-middle"}), "50% range ",
+                 el("i", {class: "sl-wide"}), "95% range");
+    }
     box.append(key);
+    if (points.length > past.length) {
+      box.append(el("p", {class: "sl-hint"}, "Projections are our estimates. The value has even " +
+        "odds of landing in the dark band. The light band also covers big swings in prices " +
+        "and costs. The line can sit low in the band, because the formula leaves more room to " +
+        "go up than down. ",
+        el("a", {href: "projections"}, "How we project"), "."));
+    }
     if (used) {
       box.append(el("p", {class: "sl-hint"}, "ODT's table changes every year, but the county " +
         "only takes its values when it's reappraised or updated. The two lines meet in those " +
