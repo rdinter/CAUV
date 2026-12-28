@@ -12,6 +12,8 @@
 #
 # Not quite the same as projecting for real:
 #  - The data are today's, with USDA's later revisions.
+#  - The harvest of that year counts as final, though USDA finalizes it in
+#    January.
 #  - The expected values use the latest budget, not OSU's early estimate.
 #  - It's today's method, which was written after most of these years.
 #

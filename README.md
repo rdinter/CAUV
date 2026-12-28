@@ -33,7 +33,7 @@ Notes on the 2027–2029 projections, made in December 2026:
 
 - **Expected scenario:** values keep falling from their 2024 peak. Non-land costs rise as the high-cost 2022-2026 OSU budgets replace earlier years in the seven-year averages, prices fall as strong years such as 2022 drop out, and the capitalization rate rises.
 - **Two ranges:** the 50% range holds the middle half of 2,000 simulations in which the inputs nobody knows yet change the way they did in past years. That covers prices, costs, yields, rotation and the capitalization rate. The 95% range holds nearly all of them. In a test on tax years 2020 to 2026, 9 of 21 projected averages landed inside the 50% range and all 21 inside the 95% range. Both leave out changes to the formula. [How we project](projections) has the details.
-- **2027 has limits:** the 2026 price is the only one of the seven missing, and the formula drops the highest and lowest. Whatever that price turns out to be, it can only put the average 2027 value between \$1,128 and \$1,525, with everything else as expected. ODT publishes its values in early summer, and USDA's prices come out in February.
+- **2027 has limits:** the 2026 price is the only one of the seven missing, and the formula drops the highest and lowest. Whatever that price turns out to be, it can only put the average 2027 value between \$1,128 and \$1,525, with everything else as expected. USDA's 2026 prices come out in February 2027, and ODT holds its hearing on the 2027 values in June. [How we project](projections) lists when each input is settled.
 - **Why the expected value sits low in the ranges:** the formula drops the highest and lowest of seven years of prices. The expected case repeats 2025 prices for 2026, and those are already near the bottom of the seven years. A lower 2026 price would barely change the average, while a high one would raise it. The \$350 minimum also stops values from falling further.
 - **Further ahead is much less certain:** prices matter most, and by 2029 three of the seven prices in the average are guesses.
 - **OSU budgets:** budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by \$9, \$41 and \$50 for 2027–2029.
@@ -201,5 +201,5 @@ Typical timeline, using Tax Year 2019 as example:
 | February 2019  | ERS | ERS finalizes the value for return to equity |
 | March 2019     | Prices | First published marketing year price data on corn, soybeans, and wheat for 2018 |
 | May 2019       | Budgets | unofficial, there is no hard date for this but usually the  |
-| August 2019    | ODT Official Values; FCS Interest Rate for Cap Rate | Rough estimate |
+| June 2019      | ODT Values; FCS Interest Rate for Cap Rate | Public hearing on June 27, 2019. It has been in June every year since 2018 except 2024 (July 12) |
 | November 2019  | Prices | Official marketing year price data on corn, soybeans, and wheat for 2018 |

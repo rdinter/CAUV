@@ -42,17 +42,26 @@ With everything else as expected, the 2026 prices can only put the average cropl
 
 Non-land costs are averaged in the same way, so one missing budget has limits too. Interest and tax rates can still move the value a little further.
 
-### What we learn before ODT publishes
+## When each input is settled
 
-ODT publishes its values in early summer, and much of what’s missing comes out before then:
+Every input has its own release date, and ODT waits for all of them. This is the schedule for tax year 2027:
 
-| When         | What comes out                                    |
-|:-------------|:--------------------------------------------------|
-| February     | USDA’s prices for the year before, which ODT uses |
-| May          | OSU’s final budgets, in most years                |
-| June or July | ODT’s values for the tax year                     |
+| When | What comes out | What it settles |
+|:---|:---|:---|
+| August to November 2026 | USDA’s forecasts of the 2026 harvest | Yields and rotation, roughly |
+| October to December 2026 | OSU’s first estimate of its 2027 budgets | Non-land costs, roughly |
+| January 2027 | USDA’s final 2026 yields, acres and production | [Yields](yields), [rotation](rotation) and the weights on prices |
+| February 2027 | USDA’s 2026 prices | [Prices](prices) |
+| February 2027 | USDA’s update of the return on farm equity, used through 2025 | Part of the [capitalization rate](caprate) |
+| January to May 2027 | Farm Credit’s loan rates, which ODT averages | Part of the capitalization rate |
+| May 2027 | OSU’s final 2027 budgets, in most years | [Non-land costs](nonland) |
+| June 2027 | ODT’s public hearing, with its proposed values, loan rate and tax rate | Everything |
 
-A projection of the next table made in December still has to guess at a price and a budget. By late May it usually doesn’t, and only the interest and tax rates are left.
+ODT held that hearing in June in eight of the nine years from 2018 to 2026, and on July 12 in 2024. The final tables come out the same day or in July. The hearing slides and ODT’s explainers name the USDA, OSU and Farm Credit releases behind each number.
+
+So by the end of May, all that’s left to guess is the loan rate and the tax rate. Before January, even last year’s harvest isn’t final. USDA’s January figure for Ohio’s corn yield has differed from its November forecast by 2.5% on average since 2004. Until then we use the November forecast as if it were final, and our ranges don’t include that difference. It’s small, because yields are averaged over ten years.
+
+The [years used for each input](.#years-used-in-cauv-calculation) are listed on the main page.
 
 ## Further ahead: how much things have changed before
 
@@ -90,7 +99,7 @@ Figure 1: Ranges of the average cropland value with one input uncertain at a ti
 
 </div>
 
-For 2029, prices alone give a 50% range of \$559 to \$1,048, and costs \$627 to \$843. The other three barely matter, because they are averaged over more years or change slowly. An input with no bar is already known for that year. The parts don’t add up to the whole: when prices jump, costs tend to rise too, and that cancels some of it.
+For 2029, prices alone give a 50% range of \$559 to \$1,048, and costs \$627 to \$843. The other three barely matter, because they are averaged over more years or change slowly. An input with no bar has nothing left to guess for that year, apart from USDA’s January update of the harvest. The parts don’t add up to the whole: when prices jump, costs tend to rise too, and that cancels some of it.
 
 ## How it did on past years
 
@@ -106,7 +115,7 @@ We make these projections in December, about 6, 18 and 30 months before ODT publ
 - **Six months ahead is an easy test.** Only one price is missing, so the formula itself keeps the average close. The 18- and 30-month rows say more about our method, and the 50% range caught 6 of 14 there.
 - **The biggest misses came from big price swings.** Prices peaked in 2022 and then dropped. We would have expected them to stay high: for 2026, the expected value from December 2023 is \$2,306, and ODT published \$1,353.
 - **It’s a small test.** The projections overlap, so one surprise shows up in several of them. With only about 20 past years to copy, the ends of the 95% range are rough.
-- **It isn’t a record of real projections.** This is today’s method, run on old years with today’s data, including USDA’s later corrections. It doesn’t use OSU’s early estimates.
+- **It isn’t a record of real projections.** This is today’s method, run on old years with today’s data. That includes USDA’s later corrections, and each December’s harvest as if it were already final. It doesn’t use OSU’s early estimates.
 
 Tax years 2018 and 2019 are left out, because ODT was still [phasing in](formula-history) the 2017 changes to the formula.
 
