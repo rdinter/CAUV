@@ -43,6 +43,8 @@ test      <- read_csv("2-calc/cap/additur_test.csv")
 fits      <- read_csv("2-calc/cap/additur_fit.csv")
 
 latest   <- slice_max(mills, year, n = 1)
+matched  <- max(filter(mills, !is.na(mills_odt))$year)
+or_dash  <- function(x, format) if_else(is.na(x), "-", sprintf(format, x))
 value    <- sprintf("%.2f", filter(fits, step == "value")$estimate)
 rate     <- round(filter(fits, step == "rate")$estimate, 2)
 r2_value <- scales::percent(filter(fits, step == "value")$r_squared[1], 1)
@@ -149,16 +151,16 @@ mills |>
   mutate(tax_year = year + 1) |>
   left_join(odt_additur, by = "tax_year") |>
   transmute("Tax Year" = tax_year,
-            "ODT Millage" = sprintf("%.2f", mills_odt),
+            "ODT Millage" = or_dash(mills_odt, "%.2f"),
             "Calculated Millage" = sprintf("%.2f", mills),
-            "ODT Tax Additur" = sprintf("%.4f", odt),
+            "ODT Tax Additur" = or_dash(odt, "%.4f"),
             "Calculated Tax Additur" = sprintf("%.4f", additur)) |>
   kable(align = "r")
 ```
 
 The millage is before the rollback, for the tax year before. Through 2021 the ODT rounded the tax additur to 1.6%, and in 2026 to 1.4%.
 
-This calculation comes from matching the ODT's values, not from anything the ODT has published. It matches the statewide millage for tax years 2014 to `r latest$year` to within 0.04 mills, but it does not match the years before. The [administrative rule](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-33) for CAUV calls for a five year average of the state tax rate, while the ODT's explanations use a single year.
+This calculation comes from matching the ODT's values, not from anything the ODT has published. It matches the statewide millage for tax years 2014 to `r matched` to within 0.04 mills, but it does not match the years before. The [administrative rule](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-33) for CAUV calls for a five year average of the state tax rate, while the ODT's explanations use a single year.
 
 The ODT releases these tables between March and May, so the tax additur can be calculated before the June hearing.
 

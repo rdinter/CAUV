@@ -48,19 +48,24 @@ state_growth <- function(y) {
 
 # Each county's index as known at the end of "known", extended to later years.
 #  County indexes come out the March after, so the state's growth fills in the
-#  year "known". Later years repeat that growth.
+#  year "known". Later years repeat that growth. Early in a year the newest
+#  indexes may not be out yet, so this starts from the last ones that are.
 index_known <- function(known, last) {
-  growth <- state_growth(known)
+  last_county <- min(known - 1, max(prices_county$year))
+  last_state  <- min(known, max(prices_state$year))
+  growth <- tibble(year = (last_county + 1):last) |>
+    mutate(growth = map_dbl(pmin(year, last_state), state_growth),
+           growth = cumprod(growth))
   prices_county |>
-    filter(year < known) |>
+    filter(year <= last_county) |>
     bind_rows(expand_grid(county = unique(prices_county$county),
-                          year = known:last)) |>
+                          year = growth$year)) |>
+    left_join(growth, by = "year") |>
     arrange(county, year) |>
-    mutate(ahead = pmax(year - known + 1, 0)) |>
     group_by(county) |>
     fill(index) |>
     ungroup() |>
-    mutate(index = index * growth^ahead) |>
+    mutate(index = index * coalesce(growth, 1)) |>
     select(county, year, index)
 }
 

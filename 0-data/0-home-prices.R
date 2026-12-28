@@ -7,7 +7,7 @@
 #
 # The state index comes out every quarter, and the county ones once a year
 #  (around March). FHFA revises the past a little each time.
-# Not part of automated.R.
+# automated.R --download runs this every week.
 
 # ---- start --------------------------------------------------------------
 
@@ -28,7 +28,8 @@ county_file <- paste0(data_source, "/hpi_at_county.xlsx")
 
 get_file <- function(url, save_as) {
   temp <- tempfile()
-  resp <- GET(url, write_disk(temp), timeout(120))
+  resp <- RETRY("GET", url, write_disk(temp, overwrite = TRUE), timeout(120),
+                times = 4, quiet = TRUE)
   stop_for_status(resp)
   if (grepl("html", http_type(resp))) stop("Not a data file: ", url)
   file.copy(temp, save_as, overwrite = TRUE)

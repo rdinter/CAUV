@@ -14,8 +14,12 @@
 #
 # The files come from the State of Ohio's file server. See 0-odt-functions.R for
 #  how they are found. ODT posts them between March and May, before its June
-#  hearing. Not part of automated.R. Takes under a minute once the files are
-#  downloaded.
+#  hearing.
+#
+# Years that are already in the output files are kept, so this only downloads
+#  new ones (about 12 MB a year). automated.R --download runs it every week. To
+#  redo every year, which takes a few hundred MB:
+#   Rscript 0-data/0-odt-additur.R --all
 
 # ---- start --------------------------------------------------------------
 
@@ -34,6 +38,30 @@ dte93  <- folder_create("/dte93", data_source)
 #  ohio_counties (from 0-odt-functions.R) has them
 stopifnot(length(ohio_counties) == 88, !is.unsorted(ohio_counties))
 
+# ---- years --------------------------------------------------------------
+
+mills_file    <- "0-data/odt/additur_mills.csv"
+counties_file <- "0-data/odt/additur_counties.csv"
+
+done <- c()
+if (!"--all" %in% commandArgs(trailingOnly = TRUE) &&
+    file.exists(mills_file) && file.exists(counties_file)) {
+  mills_done    <- read_csv(mills_file, show_col_types = FALSE)
+  counties_done <- read_csv(counties_file, show_col_types = FALSE)
+  done <- intersect(mills_done$year, counties_done$year)
+}
+years <- setdiff(2011:year(Sys.Date()), done)
+
+# The year before is needed too, to see how rates changed
+rate_files <- odt_download(sort(union(years, setdiff(years - 1, 2010))),
+                           paste0(abstracts, c("tdratesYY.xlsx",
+                                               "tdrateYY.xlsx")), dte27) |>
+  filter(!is.na(file))
+# The rates come out before the abstract
+years <- intersect(years, rate_files$year)
+
+# ---- reading ------------------------------------------------------------
+
 # The headings are spread over the first few rows, and change between years.
 #  These find a column by its heading.
 read_sheet <- function(file, heading_rows) {
@@ -51,7 +79,7 @@ number <- function(x) suppressWarnings(as.numeric(x))
 
 # ---- abstract, tax year 2018 on -----------------------------------------
 
-new_files <- odt_download(2018:year(Sys.Date()),
+new_files <- odt_download(years[years >= 2018],
                           paste0(abstracts, "rpuabsYY.xlsx"), rpuabs) |>
   filter(!is.na(file))
 
@@ -79,8 +107,9 @@ read_new <- function(file, year) {
 
 # These put residential and agricultural property together. DTE-93 has the
 #  agricultural value of each district.
-old_files  <- odt_download(2011:2017, paste0(abstracts, "rpuabsYY.xls"), rpuabs)
-old_values <- odt_download(2011:2017,
+old_years  <- years[years < 2018]
+old_files  <- odt_download(old_years, paste0(abstracts, "rpuabsYY.xls"), rpuabs)
+old_values <- odt_download(old_years,
                            paste0(abstracts, c("absYYtd.xlsx", "absYYtd.xls")),
                            dte93)
 stopifnot(!anyNA(old_files$file), !anyNA(old_values$file))
@@ -114,11 +143,6 @@ read_old <- function(file, value_file, year) {
 
 # ---- tax rates ----------------------------------------------------------
 
-rate_files <- odt_download(2011:year(Sys.Date()),
-                           paste0(abstracts, c("tdratesYY.xlsx",
-                                               "tdrateYY.xlsx")), dte27) |>
-  filter(!is.na(file))
-
 read_rates <- function(file, year) {
   top <- suppressMessages(read_excel(file, col_names = FALSE, n_max = 10,
                                      col_types = "text"))
@@ -135,11 +159,16 @@ read_rates <- function(file, year) {
 
 # ---- combine ------------------------------------------------------------
 
+rates <- bind_rows(map2(rate_files$file, rate_files$year, read_rates))
+
+# The empty table gives the column names, in case there are no new years
 districts <- bind_rows(
+  tibble(year = numeric(), county = numeric(), district = numeric(),
+         ag_value = numeric(), class_1_value = numeric(),
+         rollback = numeric()),
   pmap(list(old_files$file, old_values$file, old_files$year), read_old),
   map2(new_files$file, new_files$year, read_new)) |>
-  left_join(bind_rows(map2(rate_files$file, rate_files$year, read_rates)),
-            by = c("year", "county", "district"))
+  left_join(rates, by = c("year", "county", "district"))
 
 farm <- filter(districts, ag_value > 0, mills > 0)
 
@@ -154,14 +183,23 @@ printed <- read_csv("0-data/cap_rate/capitalization_rate.csv",
   select(year = tax_year, mills_odt = mills_post_reduction_odt,
          mills_after_rollback_odt = mills_post_rollback_odt)
 
-mills <- farm |>
+new_mills <- farm |>
   summarise(districts = n(),
             mills = mean(mills),
             # A few districts have no rollback factor in 2024 and 2025
             rollback = mean(rollback[rollback > 0]),
             .by = year) |>
   mutate(mills_after_rollback = mills * (1 - rollback),
-         additur = 0.35 * mills_after_rollback / 1000) |>
+         additur = 0.35 * mills_after_rollback / 1000)
+
+if (length(done) > 0) {
+  new_mills <- mills_done |>
+    filter(year %in% done) |>
+    select(-ends_with("_odt")) |>
+    bind_rows(new_mills)
+}
+mills <- new_mills |>
+  arrange(year) |>
   left_join(printed, by = "year")
 
 cat("Calculated and printed mills:\n")
@@ -172,14 +210,14 @@ stopifnot(all(abs(mills$mills - mills$mills_odt)[mills$year >= 2014] < 0.05,
               na.rm = TRUE))
 
 write_csv(mutate(mills, across(where(is.double), \(x) round(x, 6))),
-          "0-data/odt/additur_mills.csv")
+          mills_file)
 
 # ---- by county ----------------------------------------------------------
 
 # What 2-calc/2-calc-additur.R needs. mills_before is the rate the year before,
 #  in the districts that have a rate in both years.
-rates <- farm |>
-  left_join(filter(districts, mills > 0) |>
+county_rates <- farm |>
+  left_join(filter(rates, mills > 0) |>
               transmute(year = year + 1, county, district, before = mills),
             by = c("year", "county", "district")) |>
   summarise(districts = n(),
@@ -191,9 +229,15 @@ rates <- farm |>
 counties <- districts |>
   summarise(class_1_value = sum(class_1_value), ag_value = sum(ag_value),
             .by = c(year, county)) |>
-  left_join(rates, by = c("year", "county")) |>
+  left_join(county_rates, by = c("year", "county")) |>
   arrange(year, county) |>
   mutate(county = ohio_counties[county],
          across(starts_with("mills"), \(x) round(x, 5)))
 
-write_csv(counties, "0-data/odt/additur_counties.csv", na = "")
+if (length(done) > 0) {
+  counties <- counties_done |>
+    filter(year %in% done) |>
+    bind_rows(counties) |>
+    arrange(year, county)
+}
+write_csv(counties, counties_file, na = "")

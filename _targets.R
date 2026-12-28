@@ -10,13 +10,13 @@
 #  helper in R/ or one of its input files changes, and its dependents rerun
 #  only if its output files changed. Logs go to _targets/user/logs/.
 #
-# Downloads (stage 0) hit NASS, ODT and ERS and are left out by default; the
+# Downloads (stage 0) hit NASS, ODT, ERS and FHFA and are left out by default; the
 #  files they write are then plain inputs. To include them, set
 #  CAUV_DOWNLOAD=true:
 #
 #   Sys.setenv(CAUV_DOWNLOAD = "true"); targets::tar_make()
 #
-#  With downloads on, the four download stages run on every tar_make(), and
+#  With downloads on, the six download stages run on every tar_make(), and
 #  later stages rerun only if the downloaded files changed. The NASS stage
 #  needs a Quick Stats key in NASS_KEY and takes 5-10 minutes.
 #
@@ -91,6 +91,17 @@ downloads <- if (download) list(
   tar_target(download_caprate,
              run_script("0-data/0-cap-rate.R",
                         "0-data/cap_rate/capitalization_rate.csv"),
+             format = "file", cue = tar_cue("always")),
+  tar_target(download_additur,
+             run_script("0-data/0-odt-additur.R",
+                        c("0-data/odt/additur_mills.csv",
+                          "0-data/odt/additur_counties.csv"),
+                        cap_rate),
+             format = "file", cue = tar_cue("always")),
+  tar_target(download_home_prices,
+             run_script("0-data/0-home-prices.R",
+                        c("0-data/home_prices/ohio_home_prices.csv",
+                          "0-data/home_prices/ohio_home_prices_county.csv")),
              format = "file", cue = tar_cue("always"))
 )
 
@@ -102,12 +113,16 @@ inputs <- list(
              "download_explainers"),
   # Manually maintained (see AGENTS.md)
   input_file("odt_by_hand", "0-data/odt/odt_values_by_hand.csv"),
-  # The tax additur, from 0-odt-additur.R and 0-home-prices.R (run by hand)
-  input_file("additur_mills", "0-data/odt/additur_mills.csv"),
-  input_file("additur_counties", "0-data/odt/additur_counties.csv"),
-  input_file("home_prices", "0-data/home_prices/ohio_home_prices.csv"),
+  # The tax additur, from 0-odt-additur.R and 0-home-prices.R
+  input_file("additur_mills", "0-data/odt/additur_mills.csv",
+             "download_additur"),
+  input_file("additur_counties", "0-data/odt/additur_counties.csv",
+             "download_additur"),
+  input_file("home_prices", "0-data/home_prices/ohio_home_prices.csv",
+             "download_home_prices"),
   input_file("home_prices_county",
-             "0-data/home_prices/ohio_home_prices_county.csv"),
+             "0-data/home_prices/ohio_home_prices_county.csv",
+             "download_home_prices"),
   input_file("reappraisal_schedule", "0-data/odt/tax_reappraisals.csv"),
   input_file("osu_adjustments",
              "0-data/osu_budget/osu_budgets - odt adjustments.csv"),
