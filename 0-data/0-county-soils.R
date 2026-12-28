@@ -430,11 +430,7 @@ stopifnot(setequal(county_parts$county, sources$county),
           all(county_parts$acres >= 0))
 
 write_csv(county_soils, paste0(local_dir, "/county_soil_use.csv"))
-write_rds(county_soils, paste0(local_dir, "/county_soil_use.rds"),
-          compress = "gz")
 write_csv(county_parts, paste0(local_dir, "/county_cauv_parts.csv"))
-write_rds(county_parts, paste0(local_dir, "/county_cauv_parts.rds"),
-          compress = "gz")
 
 county_parts |>
   mutate(value = round(value / 1e6, 1), acres = round(acres)) |>

@@ -13,7 +13,7 @@ prices    <- paste0(local_dir, "/prices")
 if (!file.exists(local_dir)) dir.create(local_dir, recursive = T)
 if (!file.exists(prices)) dir.create(prices, recursive = T)
 
-j5 <- read_rds("1-tidy/prices/ohio_prices.rds")
+j5 <- read_csv("1-tidy/prices/ohio_prices.csv")
 
 # Add future years through the last projected tax year (R/cauv-years.R)
 price_proj <- tibble(year = cauv_future_years(j5$year)) |> 
@@ -131,7 +131,6 @@ price_proj <- left_join(price_proj, price_projection)
 
 write.csv(price_proj, paste0(prices, "/ohio_forecast_prices.csv"),
           row.names = F)
-write_rds(price_proj, paste0(prices, "/ohio_forecast_prices.rds"))
 
 # ---- corn ---------------------------------------------------------------
 
@@ -192,7 +191,7 @@ price_proj |>
 # Corn and Soybeans: September through August
 # Wheat: June through May
 
-price_month <- read_rds("0-data/ohio/ohio_prices_monthly.rds") |> 
+price_month <- read_csv("0-data/ohio/ohio_prices_monthly.csv") |> 
   mutate(month = month(date, label = T))
 
 price_month |> 

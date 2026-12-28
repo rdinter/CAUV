@@ -68,12 +68,11 @@ real <- csv[!map_lgl(csv, ~ same_numbers(read_old(.x, "HEAD"),
                                         read_text(.x)))]
 new_files <- git("ls-files", "--others", "--exclude-standard")
 
-# Keep the real changes, and the .rds copy of each. The figures and pages are
-#  made from those numbers, so keep them if there is any real change at all.
-rds  <- str_replace(real, "\\.csv$", ".rds")
-keep <- c(real, rds)
+# Keep the real changes. The figures and pages are made from those numbers, so
+#  keep them if there is any real change at all.
+keep <- real
 if (length(real) > 0) {
-  keep <- c(keep, str_subset(touched, "\\.(md|png)$"))
+  keep <- c(keep, str_subset(touched, "\\.(md|png|json)$"))
 }
 # The chart on the history page only uses the soil values
 if (!"0-data/soils/cauv_soils.csv" %in% real) {
@@ -108,7 +107,8 @@ old_summary <- read_old(summary_file, base)
 projections <- averages(old_summary, "old") |>
   full_join(averages(read_text(summary_file), "new"),
             by = c("year", "scenario")) |>
-  mutate(scenario = factor(scenario, c("low", "expected", "high")),
+  mutate(scenario = factor(scenario, c("low", "mid_low", "expected",
+                                       "mid_high", "high")),
          cell = case_when(is.na(old) ~ paste(dollars(new), "(new)"),
                           is.na(new) ~ "no longer projected",
                           old == new ~ dollars(new),
@@ -120,14 +120,15 @@ projections_changed <- !isTRUE(all.equal(projections$old, projections$new))
 table <- projections |>
   select(year, scenario, cell) |>
   pivot_wider(names_from = scenario, values_from = cell) |>
-  mutate(row = paste0("| ", year, " | ", low, " | ", expected, " | ", high,
-                      " |")) |>
+  mutate(row = paste0("| ", year, " | ", expected, " | ", mid_low, " to ",
+                      mid_high, " | ", low, " to ", high, " |")) |>
   pull(row)
 
 # Every changed number in the statewide inputs, which have one row per year
 inputs <- c("Prices"              = "0-data/ohio/ohio_prices_annual.csv",
             "Yields and acres"    = "0-data/ohio/ohio_state_crops.csv",
-            "Capitalization rate" = "0-data/cap_rate/capitalization_rate.csv")
+            "Capitalization rate" = "0-data/cap_rate/capitalization_rate.csv",
+            "Tax additur"         = "0-data/odt/additur_mills.csv")
 changed_cells <- function(file, label) {
   long <- function(x, name) {
     if (is.null(x)) return(tibble(year = character(), column = character(),
@@ -172,7 +173,7 @@ text <- c(
     "The average projections don't change:"
   },
   "",
-  "| Tax year | Low | Expected | High |",
+  "| Tax year | Expected | 50% range | 95% range |",
   "|---:|---:|---:|---:|",
   table,
   "",
@@ -193,8 +194,8 @@ text <- c(
   "",
   "- Check that the changes above look reasonable.",
   if (projections_changed) paste(
-    "- The dated notes below the projections in `README.md` are typed by",
-    "hand. Update them if they no longer fit."),
+    "- The dated notes in `projection-notes.md` are typed by hand. Update",
+    "them if they no longer fit."),
   "- Update the status table in `AGENTS.md` if there is a new year of data.",
   "",
   paste("If this stays open, next week's check adds any newer data to it. It",

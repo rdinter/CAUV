@@ -119,6 +119,5 @@ sd_vals <- map2(sd_files$file, sd_files$year, function(x, y){
   arrange(year, county, school_district)
 
 write_csv(sd_vals, paste0(local_dir, "/dte27_sd.csv"))
-write_rds(sd_vals, paste0(local_dir, "/dte27_sd.rds"))
 
 # The other three sets of files are downloaded but not read in yet

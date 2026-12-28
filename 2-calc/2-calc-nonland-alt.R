@@ -30,7 +30,7 @@ mean_low <- function(x, ...) {
 # ---- data ---------------------------------------------------------------
 
 
-j5_odt <- read_rds("1-tidy/nonland/ohio_nonland.rds") %>% 
+j5_odt <- read_csv("1-tidy/nonland/ohio_nonland.csv") %>% 
   select(year, contains("odt")) %>% 
   distinct()
 
@@ -83,7 +83,6 @@ non_land_costs <- non_land %>%
 
 write.csv(non_land_costs, paste0(nonland, "/ohio_alternate_nonland.csv"),
           row.names = F)
-write_rds(non_land_costs, paste0(nonland, "/ohio_alternate_nonland.rds"))
 
 # 
 # # ---- corn-base ----------------------------------------------------------
