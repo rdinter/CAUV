@@ -12,8 +12,8 @@
 # Both steps are fitted to past reappraisals and updates. caprate.qmd explains
 #  the method.
 #
-# Not part of automated.R yet, and the projected capitalization rates don't use
-#  it yet: 2-calc-caprate.R still repeats the latest additur.
+# 2-calc-caprate.R uses the projected additur, and R/cauv-simulate.R uses the
+#  test on past years to see how far off it could be.
 
 # ---- start --------------------------------------------------------------
 

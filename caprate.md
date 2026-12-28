@@ -125,7 +125,7 @@ As a test, the same steps were run from the end of each year since 2015 with onl
 
 There are few tests and they overlap. The projection does not account for the property tax laws passed in 2025, which should lower effective rates further by [counting more school levies toward the 20 mill floor](https://codes.ohio.gov/ohio-revised-code/section-319.301) and [limiting unvoted levies to inflation](https://codes.ohio.gov/ohio-revised-code/section-5705.316). The rollback is held at its latest value because [farm property keeps it](https://codes.ohio.gov/ohio-revised-code/section-319.302) while it is phased out for homes.
 
-The capitalization rates projected below do not use these values yet. They repeat the latest one.
+The projections were too high more often than too low, by 0.0003 on average three years ahead. The capitalization rates projected below use these values.
 
 ## Current Projections
 
@@ -148,6 +148,6 @@ The capitalization rates projected below do not use these values yet. They repea
 | 2024 | 8.2%      | 8.2%     | 8.2% | 8.2% |
 | 2025 | 8.4%      | 8.4%     | 8.4% | 8.4% |
 | 2026 | 8.6%      | 8.6%     | 8.6% | 8.6% |
-| 2027 | \-        | 8.9%     | 9.1% | 8.6% |
-| 2028 | \-        | 9.0%     | 9.5% | 8.7% |
-| 2029 | \-        | 9.2%     | 9.8% | 8.7% |
+| 2027 | \-        | 8.8%     | 9.0% | 8.6% |
+| 2028 | \-        | 9.0%     | 9.5% | 8.6% |
+| 2029 | \-        | 9.1%     | 9.7% | 8.6% |

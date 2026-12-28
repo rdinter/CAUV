@@ -48,6 +48,10 @@ rate     <- round(filter(fits, step == "rate")$estimate, 2)
 r2_value <- scales::percent(filter(fits, step == "value")$r_squared[1], 1)
 r2_rate  <- scales::percent(filter(fits, step == "rate")$r_squared[1], 1)
 
+# How much too high the projections were three years ahead
+bias <- sprintf("%.4f", with(filter(test, ahead == 3),
+  0.35 * mean(projected - actual) * (1 - latest$rollback) / 1000))
+
 # An average miss in mills, as a miss in the tax additur
 miss <- function(x) {
   sprintf("%.4f", 0.35 * mean(abs(x)) * (1 - latest$rollback) / 1000)
@@ -193,7 +197,7 @@ test |>
 
 There are few tests and they overlap. The projection does not account for the property tax laws passed in 2025, which should lower effective rates further by [counting more school levies toward the 20 mill floor](https://codes.ohio.gov/ohio-revised-code/section-319.301) and [limiting unvoted levies to inflation](https://codes.ohio.gov/ohio-revised-code/section-5705.316). The rollback is held at its latest value because [farm property keeps it](https://codes.ohio.gov/ohio-revised-code/section-319.302) while it is phased out for homes.
 
-The capitalization rates projected below do not use these values yet. They repeat the latest one.
+The projections were too high more often than too low, by `r bias` on average three years ahead. The capitalization rates projected below use these values.
 
 ## Current Projections
 

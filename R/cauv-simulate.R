@@ -3,10 +3,12 @@
 #
 # The idea: take the years nobody knows yet, and let them change the way past
 #  years did. For each unknown year, pick a year from the past at random and
-#  copy how much prices, costs, acres, interest rates and tax rates changed in
-#  it. Everything comes from the same past year, because these move together: in
-#  2022, for example, prices and costs both jumped. Do that many times, run
-#  each one through the formula, and the spread of the results is the range.
+#  copy how much prices, costs, acres and interest rates changed in it.
+#  Everything comes from the same past year, because these move together: in
+#  2022, for example, prices and costs both jumped. The tax additur has its own
+#  projection (2-calc/2-calc-additur.R), so it is off by as much as that method
+#  was in past years. Do that many times, run each one through the formula, and
+#  the spread of the results is the range.
 #
 # Two choices keep the middle of the range near the expected projection:
 #  - The average past change is taken out first, so the simulation adds
@@ -21,6 +23,15 @@ crops <- c("corn", "soy", "wheat")
 of_crops <- function(item) paste0(crops, "_", item)
 
 # ---- history ------------------------------------------------------------
+
+# The tax rate behind the tax additur, by its own tax year. The rollback can't
+#  be calculated before 2018, so those years use the one ODT printed.
+additur_mills <- function() {
+  read_csv("0-data/odt/additur_mills.csv", show_col_types = FALSE) |>
+    mutate(rollback = coalesce(rollback,
+                               1 - mills_after_rollback_odt / mills_odt),
+           additur = 0.35 * mills * (1 - rollback) / 1000)
+}
 
 # One row per calendar year, with what was known that year. NA means not known.
 input_history <- function(last = 2060) {
@@ -43,15 +54,30 @@ input_history <- function(last = 2060) {
   rates <- read_csv("2-calc/cap/ohio_forecast_caprate.csv",
                     show_col_types = FALSE) |>
     transmute(year, loan = interest_rate_25_odt, loan_15 = interest_rate_15_odt,
-              equity = equity_rate_usda,
-              additur = 0.35 * mills_post_rollback_odt / 1000)
+              equity = equity_rate_usda)
+  # By the tax year that uses it, which is the one after the tax rate's
+  additur <- transmute(additur_mills(), year = year + 1, additur)
 
   tibble(year = 1960:last) |>
     left_join(prices, by = "year") |>
     left_join(yields, by = "year") |>
     left_join(acres, by = "year") |>
     left_join(costs, by = "year") |>
-    left_join(rates, by = "year")
+    left_join(rates, by = "year") |>
+    left_join(additur, by = "year")
+}
+
+# The tax additur that 2-calc/2-calc-additur.R would have projected at the end
+#  of past years ("known"), and what it turned out to be. ahead counts tax years
+#  after the last one whose additur was known.
+additur_tests <- function() {
+  mills <- additur_mills()
+  read_csv("2-calc/cap/additur_test.csv", show_col_types = FALSE) |>
+    left_join(transmute(mills, known = year + 1, rollback), by = "known") |>
+    left_join(select(mills, year, additur), by = "year") |>
+    transmute(known, ahead, year = year + 1,
+              projected = 0.35 * projected * (1 - rollback) / 1000,
+              additur, miss = additur - projected)
 }
 
 # How much OSU's first estimate of a budget differed from its final one, as a
@@ -65,19 +91,18 @@ estimate_errors <- function() {
 }
 
 # The change in each input from the year before, one row per year: percent
-#  changes (logs) for prices, costs and acres, points for the loan rate and tax
-#  additur. Equity returns jump around instead of drifting, so those are the
+#  changes (logs) for prices, costs and acres, points for the loan rate. Equity
+#  returns jump around instead of drifting, so those are the
 #  return itself. Years with no price or budget yet are left out.
 past_changes <- function(history, first = 2004) {
   relative <- c(of_crops("price"), of_crops("cost"), of_crops("acres"))
   history |>
     mutate(across(all_of(relative), ~ log(.x / lag(.x))),
            # The 25-year loan rate starts in 2009
-           loan = coalesce(loan - lag(loan), loan_15 - lag(loan_15)),
-           additur = additur - lag(additur)) |>
+           loan = coalesce(loan - lag(loan), loan_15 - lag(loan_15))) |>
     filter(year >= first, !is.na(corn_cost), !is.na(corn_price)) |>
-    select(year, all_of(relative), loan, additur, equity) |>
-    mutate(across(c(all_of(relative), loan, additur),
+    select(year, all_of(relative), loan, equity) |>
+    mutate(across(c(all_of(relative), loan),
                   ~ coalesce(.x - mean(.x, na.rm = TRUE), 0)),
            equity = coalesce(equity, mean(equity, na.rm = TRUE)))
 }
@@ -187,12 +212,13 @@ components <- list(
 # estimate:  OSU's estimated costs for a year with no final budget, if any:
 #            year, corn_cost, soy_cost, wheat_cost
 # errors:    from estimate_errors()
+# tests:     from additur_tests()
 #
 # Returns one row per simulation and tax year. Simulation 0 is the expected one.
 simulate_inputs <- function(history, expected, n = 1000,
                             vary = names(components), estimate = NULL,
-                            errors = NULL, seed = 1) {
-  set.seed(seed)
+                            errors = NULL, tests = additur_tests(),
+                            seed = 1) {
   history <- filter(history, year <= max(expected$year))
   changes <- past_changes(history)
   change_matrix <- as.matrix(select(changes, -year))
@@ -201,6 +227,20 @@ simulate_inputs <- function(history, expected, n = 1000,
     errors <- sweep(errors, 2, colMeans(errors))
   }
 
+  # How far off the projected tax additur was: a row for each past projection
+  #  that all three years are known for, a column for each year ahead
+  misses <- tests |>
+    select(known, ahead, miss) |>
+    pivot_wider(names_from = ahead, values_from = miss, names_sort = TRUE) |>
+    drop_na() |>
+    select(-known) |>
+    as.matrix()
+  misses <- sweep(misses, 2, colMeans(misses))
+  last_additur <- max(history$year[!is.na(history$additur)])
+  set.seed(seed)
+  additur_picks <- sample(nrow(misses), n, replace = TRUE)
+
+  set.seed(seed)
   base <- fill_expected(history, estimate)
   # How far yields were from their trend. The weather is different every year,
   #  so these don't carry over to the next year as the other changes do.
@@ -246,7 +286,8 @@ simulate_inputs <- function(history, expected, n = 1000,
           } else if (column == "loan") {
             max(base[year, column] + total[[column]], 0.02)
           } else if (column == "additur") {
-            base[year, column] + total[[column]]
+            ahead <- min(as.numeric(year) - last_additur, ncol(misses))
+            base[year, column] + misses[additur_picks[sim], ahead]
           } else {
             base[year, column] * exp(total[[column]])
           }

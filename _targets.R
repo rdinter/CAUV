@@ -101,12 +101,14 @@ inputs <- list(
   input_file("odt_explainers", "0-data/odt/explainers",
              "download_explainers"),
   # Manually maintained (see AGENTS.md)
-  # The tax additur, from 0-odt-additur.R and 2-calc-additur.R
-  input_file("additur_mills", "0-data/odt/additur_mills.csv"),
-  input_file("additur_projected", "2-calc/cap/additur_projected.csv"),
-  input_file("additur_test", "2-calc/cap/additur_test.csv"),
-  input_file("additur_fit", "2-calc/cap/additur_fit.csv"),
   input_file("odt_by_hand", "0-data/odt/odt_values_by_hand.csv"),
+  # The tax additur, from 0-odt-additur.R and 0-home-prices.R (run by hand)
+  input_file("additur_mills", "0-data/odt/additur_mills.csv"),
+  input_file("additur_counties", "0-data/odt/additur_counties.csv"),
+  input_file("home_prices", "0-data/home_prices/ohio_home_prices.csv"),
+  input_file("home_prices_county",
+             "0-data/home_prices/ohio_home_prices_county.csv"),
+  input_file("reappraisal_schedule", "0-data/odt/tax_reappraisals.csv"),
   input_file("osu_adjustments",
              "0-data/osu_budget/osu_budgets - odt adjustments.csv"),
   input_file("nonland_overrides", "0-data/odt/odt_nonland_overrides.csv"),
@@ -135,6 +137,7 @@ inputs <- list(
   tar_target(odt_values_script, "0-data/0-odt-values.R", format = "file"),
   tar_target(budgets_script, "0-data/0-osu-budgets.R", format = "file"),
   tar_target(tidy_script, "1-tidy/1-tidy-cauv.R", format = "file"),
+  tar_target(additur_script, "2-calc/2-calc-additur.R", format = "file"),
   tar_target(caprate_script, "2-calc/2-calc-caprate.R", format = "file"),
   tar_target(nonland_script, "2-calc/2-calc-nonland.R", format = "file"),
   tar_target(prices_script, "2-calc/2-calc-prices.R", format = "file"),
@@ -216,11 +219,20 @@ tidy_stage <- list(
 # ---- calc ---------------------------------------------------------------
 
 calc <- list(
+  tar_target(calc_additur,
+             run_script(additur_script,
+                        c("2-calc/cap/additur_projected.csv",
+                          "2-calc/cap/additur_test.csv",
+                          "2-calc/cap/additur_fit.csv"),
+                        additur_mills, additur_counties, home_prices,
+                        home_prices_county, reappraisal_schedule, cauv_soils),
+             format = "file"),
   tar_target(calc_caprate,
              run_script(caprate_script,
                         c(both("2-calc/cap/ohio_forecast_caprate"),
                           "2-calc/cap/caprate_check.csv"),
-                        tidy_caprate, cauv_years_r, proj_years),
+                        tidy_caprate, calc_additur, additur_mills, cauv_years_r,
+                        proj_years),
              format = "file"),
   tar_target(calc_nonland,
              run_script(nonland_script,
@@ -276,7 +288,7 @@ check <- list(
 proj <- list(
   tar_target_raw("projection", substitute(
     run_script(projection_script, outputs,
-               calc_caprate, calc_nonland, calc_prices, calc_rot, calc_yields,
+               calc_additur, additur_mills, calc_caprate, calc_nonland, calc_prices, calc_rot, calc_yields,
                organic, validation, cauv_soils, cauv_index_history,
                cauv_formula_r, cauv_simulate_r, cauv_years_r, proj_years),
     list(outputs = c(
@@ -292,7 +304,6 @@ proj <- list(
   # The data file for the soil lookup page (soil-lookup.md)
   tar_target(lookup_script, "3-proj/3-lookup.R", format = "file"),
   input_file("soil_match", "1-tidy/soils/soil_match.csv"),
-  input_file("reappraisal_schedule", "0-data/odt/tax_reappraisals.csv"),
   tar_target(lookup,
              run_script(lookup_script, "assets/data/soil-lookup.json",
                         projection, cauv_soils, soil_match,
@@ -340,7 +351,7 @@ pages <- if (nzchar(find_quarto())) list(
   tar_target(page_caprate,
              render_quarto(caprate_qmd, "caprate.md",
                            caprate_script, calc_caprate, additur_mills,
-                           additur_projected, additur_test, additur_fit),
+                           calc_additur),
              format = "file"),
   tar_target(page_history,
              render_quarto(history_qmd,
