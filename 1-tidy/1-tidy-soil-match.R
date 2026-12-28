@@ -24,11 +24,11 @@ library("tidyverse")
 local_dir <- "1-tidy/soils"
 if (!file.exists(local_dir)) dir.create(local_dir, recursive = TRUE)
 
-nrcs <- read_rds("0-data/soils/nrcs_map_units.rds")
-cauv <- read_rds("0-data/soils/cauv_soils.rds")
+nrcs <- read_csv("0-data/soils/nrcs_map_units.csv", guess_max = Inf)
+cauv <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf)
 
 # Acres of each soil that grow crops, from satellite maps
-soil_use <- read_rds("0-data/soils/nrcs_soil_use.rds") |>
+soil_use <- read_csv("0-data/soils/nrcs_soil_use.csv", guess_max = Inf) |>
   select(mukey, acres_cropped, acres_hay_pasture)
 
 # The CAUV tables in use. Each county uses the one from its last reappraisal or
@@ -413,7 +413,6 @@ soil_match <- soil_match |>
 stopifnot(nrow(soil_match) == nrow(nrcs), !anyDuplicated(soil_match$mukey))
 
 write_csv(soil_match, paste0(local_dir, "/soil_match.csv"))
-write_rds(soil_match, paste0(local_dir, "/soil_match.rds"), compress = "gz")
 
 # How it went, by acres
 soil_match |>

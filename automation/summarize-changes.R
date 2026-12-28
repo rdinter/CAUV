@@ -68,10 +68,9 @@ real <- csv[!map_lgl(csv, ~ same_numbers(read_old(.x, "HEAD"),
                                         read_text(.x)))]
 new_files <- git("ls-files", "--others", "--exclude-standard")
 
-# Keep the real changes, and the .rds copy of each. The figures and pages are
-#  made from those numbers, so keep them if there is any real change at all.
-rds  <- str_replace(real, "\\.csv$", ".rds")
-keep <- c(real, rds)
+# Keep the real changes. The figures and pages are made from those numbers, so
+#  keep them if there is any real change at all.
+keep <- real
 if (length(real) > 0) {
   keep <- c(keep, str_subset(touched, "\\.(md|png|json)$"))
 }

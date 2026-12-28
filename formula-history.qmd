@@ -21,7 +21,7 @@ library("tidyverse")
 source("R/cauv-woodland.R")
 
 # ODT's value for every soil, tax year 2009 on
-soils <- read_rds("0-data/soils/cauv_soils.rds")
+soils <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf)
 
 # Label runs of tax years that share the same values: "2009-2014", or
 #  "2012 on" for the run that reaches the latest year

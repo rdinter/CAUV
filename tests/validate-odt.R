@@ -4,7 +4,7 @@
 # Inputs:
 #  - 0-data/odt/odt_values_used.csv: ODT's yields, prices, costs, rotation
 #    and capitalization rate for each tax year (from the explainer PDFs)
-#  - 0-data/soils/cauv_soils.rds: ODT's published value for each soil and
+#  - 0-data/soils/cauv_soils.csv: ODT's published value for each soil and
 #    year, with each soil's 1984 yields (corn_base, soy_base, wheat_base)
 #  - 3-proj/3-organic.csv: which soils are organic (50/50 corn-soy rotation)
 #
@@ -24,7 +24,7 @@ odt <- odt_inputs() |>
 organic <- read_csv("3-proj/3-organic.csv", show_col_types = FALSE) |>
   select(id, org_soil)
 
-soils <- read_rds("0-data/soils/cauv_soils.rds") |>
+soils <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf) |>
   filter(!is.na(cropland), year %in% odt$year) |>
   left_join(organic, by = "id") |>
   mutate(org_soil = coalesce(org_soil, FALSE))

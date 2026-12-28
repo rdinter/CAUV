@@ -12,7 +12,7 @@ rot    <- paste0(local_dir, "/rot")
 if (!file.exists(local_dir)) dir.create(local_dir, recursive = T)
 if (!file.exists(rot)) dir.create(rot, recursive = T)
 
-j5 <- read_rds("1-tidy/rot/ohio_rot.rds")
+j5 <- read_csv("1-tidy/rot/ohio_rot.csv")
 
 # Add on two additional years for Rotation:
 rot_proj <- tibble(year = c(max(j5$year) + 1, max(j5$year) + 2)) %>% 
@@ -79,7 +79,6 @@ ohio <- left_join(rot_proj, ohio_rot)
 
 write.csv(ohio, paste0(rot, "/ohio_alternate_rotate.csv"),
           row.names = F)
-write_rds(ohio, paste0(rot, "/ohio_alternate_rotate.rds"))
 
 # ---- corn ---------------------------------------------------------------
 

@@ -3,7 +3,7 @@
 #
 # Inputs: the component projections from 2-calc/ (prices, yields,
 #  rotation, non-land costs, capitalization rate), the soils and ODT's
-#  published values (0-data/soils/cauv_soils.rds), the organic flags
+#  published values (0-data/soils/cauv_soils.csv), the organic flags
 #  (3-proj/3-organic.csv) and the historical averages by productivity
 #  index (0-data/soils/offline/cauv_index_avg.csv, for 1991-2008).
 #
@@ -63,7 +63,7 @@ span       <- paste0(min(proj_years), "-", max(proj_years))
 #  calculation and ODT in the last tax year.
 #  The 2026 corn budget kept TY2025's base yield and fertilizer amounts.
 #  That is an override, so the mistake isn't carried into the projections.
-nonland <- read_rds("2-calc/nonland/ohio_forecast_nonland.rds")
+nonland <- read_csv("2-calc/nonland/ohio_forecast_nonland.csv")
 odt_last <- odt_inputs() |>
   filter(year == max(year))
 nonland_vars <- paste0(rep(c("corn", "soy", "wheat"), each = 3), "_",
@@ -82,16 +82,16 @@ cat("Non-land costs anchored to ODT's", odt_last$year,
     "values; calculated minus ODT:\n")
 print(round(nonland_gap, 2))
 
-ohio <- read_rds("2-calc/prices/ohio_forecast_prices.rds") |>
+ohio <- read_csv("2-calc/prices/ohio_forecast_prices.csv") |>
   select(year, contains("_price_cauv")) |>
-  left_join(select(read_rds("2-calc/yields/ohio_forecast_crops.rds"),
+  left_join(select(read_csv("2-calc/yields/ohio_forecast_crops.csv"),
                    year, corn_yield_cauv, soy_yield_cauv, wheat_yield_cauv),
             by = "year") |>
-  left_join(select(read_rds("2-calc/rot/ohio_forecast_rotate.rds"),
+  left_join(select(read_csv("2-calc/rot/ohio_forecast_rotate.csv"),
                    year, ends_with("_rotate_cauv")),
             by = "year") |>
   left_join(select(nonland, year, contains("_cauv")), by = "year") |>
-  left_join(select(read_rds("2-calc/cap/ohio_forecast_caprate.rds"),
+  left_join(select(read_csv("2-calc/cap/ohio_forecast_caprate.csv"),
                    year, starts_with("cap_rate_cauv")),
             by = "year") |>
   filter(year %in% proj_years)
@@ -162,7 +162,7 @@ simulated |>
 
 # ---- soils --------------------------------------------------------------
 
-soils_all <- read_rds("0-data/soils/cauv_soils.rds")
+soils_all <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf)
 last_year <- max(soils_all$year[!is.na(soils_all$cropland)])
 
 organic <- read_csv("3-proj/3-organic.csv", show_col_types = FALSE) |>

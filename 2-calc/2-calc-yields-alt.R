@@ -12,7 +12,7 @@ yields    <- paste0(local_dir, "/yields")
 if (!file.exists(local_dir)) dir.create(local_dir, recursive = T)
 if (!file.exists(yields)) dir.create(yields, recursive = T)
 
-j5 <- read_rds("1-tidy/yields/ohio_yields.rds")
+j5 <- read_csv("1-tidy/yields/ohio_yields.csv")
 
 # Add on two additional years for Yields:
 yield_proj <- tibble(year = c(max(j5$year) + 1, max(j5$year) + 2)) %>% 
@@ -78,7 +78,6 @@ ohio <- left_join(yield_proj, ohio_yield)
 
 write.csv(ohio, paste0(yields, "/ohio_alternate_crops.csv"),
           row.names = F)
-write_rds(ohio, paste0(yields, "/ohio_alternate_crops.rds"))
 
 # ---- corn ---------------------------------------------------------------
 

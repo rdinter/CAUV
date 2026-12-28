@@ -17,10 +17,10 @@ odt     <- read_csv("0-data/odt/odt_values_used.csv")
 cap_odt <- read_csv("0-data/cap_rate/capitalization_rate.csv") |> 
   rename(year = tax_year)
 
-ohio <- c("0-data/ohio/ohio_prices_annual.rds",
-          "0-data/ohio/ohio_state_crops.rds",
-          "0-data/ohio/ohio_forecast_crops.rds") |> 
-  map(read_rds) |> 
+ohio <- c("0-data/ohio/ohio_prices_annual.csv",
+          "0-data/ohio/ohio_state_crops.csv",
+          "0-data/ohio/ohio_forecast_crops.csv") |> 
+  map(read_csv) |> 
   reduce(full_join) |> 
   arrange(year)
 
@@ -36,7 +36,6 @@ ohio_prices <- odt |>
   arrange(year)
 
 write_csv(ohio_prices, paste0(prices, "/ohio_prices.csv"))
-write_rds(ohio_prices, paste0(prices, "/ohio_prices.rds"))
 
 
 # ---- yields -------------------------------------------------------------
@@ -51,7 +50,6 @@ ohio_yields <- odt |>
   arrange(year)
 
 write_csv(ohio_yields, paste0(yields, "/ohio_yields.csv"))
-write_rds(ohio_yields, paste0(yields, "/ohio_yields.rds"))
 
 
 # ---- rotation -----------------------------------------------------------
@@ -66,7 +64,6 @@ ohio_rot <- odt |>
   arrange(year)
 
 write_csv(ohio_rot, paste0(rot, "/ohio_rot.csv"))
-write_rds(ohio_rot, paste0(rot, "/ohio_rot.rds"))
 
 
 # ---- nonland ------------------------------------------------------------
@@ -82,7 +79,6 @@ ohio_nonland <- odt |>
   arrange(year)
 
 write_csv(ohio_nonland, paste0(nonland, "/ohio_nonland.csv"))
-write_rds(ohio_nonland, paste0(nonland, "/ohio_nonland.rds"))
 
 
 # ---- cap ----------------------------------------------------------------
@@ -94,7 +90,6 @@ if (!file.exists(cap)) dir.create(cap)
 #  Still searching for a better way to download interest rate information.
 
 write_csv(cap_odt, paste0(cap, "/ohio_caprate.csv"))
-write_rds(cap_odt, paste0(cap, "/ohio_caprate.rds"))
 
 
 # ---- all ----------------------------------------------------------------
@@ -108,4 +103,3 @@ ohio_all <- cap_odt |>
   arrange(year)
 
 write_csv(ohio_all, paste0(local_dir, "/ohio_cauv_all.csv"))
-write_rds(ohio_all, paste0(local_dir, "/ohio_cauv_all.rds"))

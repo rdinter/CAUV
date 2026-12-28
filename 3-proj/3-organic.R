@@ -25,7 +25,7 @@ source("R/cauv-formula.R")
 odt <- odt_inputs() |>
   filter(year >= 2010, !(year %in% 2017:2019))
 
-soils <- read_rds("0-data/soils/cauv_soils.rds") |>
+soils <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf) |>
   filter(!is.na(cropland), !is.na(corn_base), year %in% odt$year)
 
 value_as <- function(organic) {
@@ -47,7 +47,7 @@ organic <- value_as(FALSE) |>
   arrange(id)
 
 # Soils without 1984 yields cannot be checked; they are not organic
-all_ids <- read_rds("0-data/soils/cauv_soils.rds") |>
+all_ids <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf) |>
   distinct(id)
 organic <- all_ids |>
   left_join(organic, by = "id") |>

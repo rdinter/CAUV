@@ -3,7 +3,7 @@
 #  ($100 in 2009, $120 in 2010, $200 in 2011, $230 since 2012).
 #
 # Inputs:
-#  - 0-data/soils/cauv_soils.rds: ODT's published cropland and woodland
+#  - 0-data/soils/cauv_soils.csv: ODT's published cropland and woodland
 #    value for each soil and year
 #  - tests/validate-odt-soils.csv (from tests/validate-odt.R): each soil's
 #    formula cropland value before the 2017-2019 phase-in
@@ -36,7 +36,7 @@ formula_values <- read_csv("tests/validate-odt-soils.csv",
 
 round_10 <- function(x) floor(x / 10 + 0.5) * 10
 
-wood <- read_rds("0-data/soils/cauv_soils.rds") |>
+wood <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf) |>
   filter(!is.na(cropland), !is.na(woodland)) |>
   arrange(id, year) |>
   group_by(id) |>
