@@ -108,7 +108,8 @@ old_summary <- read_old(summary_file, base)
 projections <- averages(old_summary, "old") |>
   full_join(averages(read_text(summary_file), "new"),
             by = c("year", "scenario")) |>
-  mutate(scenario = factor(scenario, c("low", "expected", "high")),
+  mutate(scenario = factor(scenario, c("low", "mid_low", "expected",
+                                       "mid_high", "high")),
          cell = case_when(is.na(old) ~ paste(dollars(new), "(new)"),
                           is.na(new) ~ "no longer projected",
                           old == new ~ dollars(new),
@@ -120,8 +121,8 @@ projections_changed <- !isTRUE(all.equal(projections$old, projections$new))
 table <- projections |>
   select(year, scenario, cell) |>
   pivot_wider(names_from = scenario, values_from = cell) |>
-  mutate(row = paste0("| ", year, " | ", low, " | ", expected, " | ", high,
-                      " |")) |>
+  mutate(row = paste0("| ", year, " | ", expected, " | ", mid_low, " to ",
+                      mid_high, " | ", low, " to ", high, " |")) |>
   pull(row)
 
 # Every changed number in the statewide inputs, which have one row per year
@@ -172,7 +173,7 @@ text <- c(
     "The average projections don't change:"
   },
   "",
-  "| Tax year | Low | Expected | High |",
+  "| Tax year | Expected | 50% range | 95% range |",
   "|---:|---:|---:|---:|",
   table,
   "",
