@@ -101,6 +101,11 @@ inputs <- list(
   input_file("odt_explainers", "0-data/odt/explainers",
              "download_explainers"),
   # Manually maintained (see AGENTS.md)
+  # The tax additur, from 0-odt-additur.R and 2-calc-additur.R
+  input_file("additur_mills", "0-data/odt/additur_mills.csv"),
+  input_file("additur_projected", "2-calc/cap/additur_projected.csv"),
+  input_file("additur_test", "2-calc/cap/additur_test.csv"),
+  input_file("additur_fit", "2-calc/cap/additur_fit.csv"),
   input_file("odt_by_hand", "0-data/odt/odt_values_by_hand.csv"),
   input_file("osu_adjustments",
              "0-data/osu_budget/osu_budgets - odt adjustments.csv"),
@@ -328,7 +333,8 @@ pages <- if (nzchar(find_quarto())) list(
   tar_target(yields_qmd, "yields.qmd", format = "file"),
   tar_target(page_caprate,
              render_quarto(caprate_qmd, "caprate.md",
-                           caprate_script, calc_caprate),
+                           caprate_script, calc_caprate, additur_mills,
+                           additur_projected, additur_test, additur_fit),
              format = "file"),
   tar_target(page_history,
              render_quarto(history_qmd,

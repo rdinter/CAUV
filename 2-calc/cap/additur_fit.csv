@@ -1,0 +1,6 @@
+step,term,estimate,r_squared
+value,(Intercept),0.02291,0.8179
+value,home_part,0.8903,0.8179
+value,cauv_part,0.38398,0.8179
+rate,(Intercept),0.013,0.7665
+rate,I(value_growth/(1 + value_growth)),-0.47146,0.7665
