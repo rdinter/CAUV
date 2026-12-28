@@ -21,6 +21,8 @@ The value has even odds of landing in the 50% range. The 95% range also covers b
 
 <!-- projections: end -->
 
+[How accurate past projections were](projection-accuracy) compares the ones we made from 2018 to 2020 with ODT's values.
+
 [![](3-proj/figures/cauv_expected_projections_currently.png)](3-proj/figures/cauv_expected_projections_currently.png)
 
 Recommendations for altering the calculation procedure for CAUV calculations presented on 2020-01-08:
