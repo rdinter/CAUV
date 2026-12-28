@@ -63,11 +63,69 @@ Where $$r$$ is the interest rate and $$n$$ is the term of the loan.
 
 <!--- in addition, --->
 
-And finally, the $${Tax Additur Adjustment}_t$$ needs to be calculated. The tax additur is added onto the capitalization rate as a way to proxy for property taxes as a ratio to market value. The statewide average effective tax rate on agricultural land, as determined through table [DTE27](https://www.tax.ohio.gov/tax_analysis/tax_data_series/publications_tds_property.aspx#Allpropertytaxes), from the previous tax year is used in calculation for the tax additur in question. The statewide average effective tax rate is expressed in terms of mills and the tax additur is then expressed as:
+And finally, the $${Tax Additur Adjustment}_t$$ needs to be calculated. The tax additur is added onto the capitalization rate as a way to proxy for property taxes as a ratio to market value. The statewide average effective tax rate on agricultural land, as determined through table [DTE27](https://dam.assets.ohio.gov/raw/upload/tax.ohio.gov/tax_analysis/tax_data_series/abstracts/tdrates25.xlsx), from the previous tax year is used in calculation for the tax additur in question. The statewide average effective tax rate is expressed in terms of mills and the tax additur is then expressed as:
 
 $$ {Tax Additur Adjustment}_t = \frac{0.35 \times {Statewide Millage}_{t-1} }{1000} $$
 
 <!--- The ODT does not release table DTE27 until around the same time that --->
+
+The statewide millage is after the non-business credit rollback, which was 8.5% for tax year 2025. Prior to 2015, the millage came from two tax years before instead of one.
+
+### Statewide Millage
+
+The ODT prints the statewide millage in its yearly explanation of the calculations but does not say how the districts in DTE27 are averaged. The calculation that gives the ODT’s values is a simple average over the $$N$$ taxing districts with any agricultural property, about 3,790 of them:
+
+$$ {Statewide Millage}_t = \left( \frac{1}{N} \sum_{i=1}^{N} {Effective Rate}_{i,t} \right) \times (1 - {Rollback}_t) $$
+
+The effective rate is DTE27’s rate for residential and agricultural property (Class I), after the reductions required by [R.C. 319.301](https://codes.ohio.gov/ohio-revised-code/section-319.301). Every district counts the same, no matter how much farmland it has. The rollback is averaged over districts in the same way. DTE27 does not show which districts have agricultural property or their rollback, so those come from the [abstract of the tax duplicate](https://dam.assets.ohio.gov/raw/upload/tax.ohio.gov/tax_analysis/tax_data_series/abstracts/rpuabs25.xlsx).
+
+| Tax Year | ODT Millage | Calculated Millage | ODT Tax Additur | Calculated Tax Additur |
+|---:|---:|---:|---:|---:|
+| 2019 | 49.94 | 49.94 | 0.0160 | 0.0159 |
+| 2020 | 49.97 | 49.97 | 0.0160 | 0.0159 |
+| 2021 | 49.11 | 49.11 | 0.0160 | 0.0157 |
+| 2022 | 48.54 | 48.55 | 0.0155 | 0.0155 |
+| 2023 | 47.90 | 47.90 | 0.0153 | 0.0153 |
+| 2024 | 44.58 | 44.58 | 0.0143 | 0.0143 |
+| 2025 | 43.55 | 43.54 | 0.0139 | 0.0139 |
+| 2026 | 43.07 | 43.07 | 0.0140 | 0.0138 |
+
+The millage is before the rollback, for the tax year before. Through 2021 the ODT rounded the tax additur to 1.6%, and in 2026 to 1.4%.
+
+This calculation comes from matching the ODT’s values, not from anything the ODT has published. It matches the statewide millage for tax years 2014 to 2025 to within 0.04 mills, but it does not match the years before. The [administrative rule](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-33) for CAUV calls for a five year average of the state tax rate, while the ODT’s explanations use a single year.
+
+The ODT releases these tables between March and May, so the tax additur can be calculated before the June hearing.
+
+### Projecting the Tax Additur
+
+Beyond the next hearing, the tax additur depends on property values. When a county goes through a reappraisal or update and values rise, R.C. 319.301 reduces the voted levies so that they collect about the same amount. Effective rates fall in those counties and change little in the others. The [schedule](0-data/odt/tax_reappraisals.csv) of which counties are next is known in advance, and the new values follow what home prices and CAUV values did since the last reappraisal or update. This can be projected in two steps, both fitted to every county’s reappraisals and updates since 2012:
+
+$$ {Value Growth}_c = 0.02 + 0.89 \times {Residential Share}_c \times {Home Price Growth}_c + 0.38 \times {Agricultural Share}_c \times {CAUV Growth} $$
+
+$$ {Rate Change}_c = 0.01 - 0.47 \times \frac{ {Value Growth}_c }{1 + {Value Growth}_c} $$
+
+The first explains 82% of the differences in value growth among counties, and the second 77% of the differences in rate changes. Home prices are the [Federal Housing Finance Agency’s indexes](https://www.fhfa.gov/data/hpi/datasets), and most of the home price growth behind the next two years of reappraisals has already happened. The changed rates are then averaged as above.
+
+| Tax Year | Projected Tax Additur | Repeating the Latest |
+|---------:|----------------------:|---------------------:|
+|     2027 |                0.0134 |               0.0138 |
+|     2028 |                0.0133 |               0.0138 |
+|     2029 |                0.0132 |               0.0138 |
+
+As a test, the same steps were run from the end of each year since 2015 with only the years of data available then, though the home prices include later revisions. This is the average miss in the tax additur, compared with repeating the latest value:
+
+| Projected From | Years Ahead | Tests | Projected | Repeating the Latest |
+|:---------------|------------:|------:|----------:|---------------------:|
+| 2015 to 2020   |           1 |     6 |    0.0001 |               0.0001 |
+| 2015 to 2020   |           2 |     6 |    0.0001 |               0.0002 |
+| 2015 to 2020   |           3 |     6 |    0.0002 |               0.0003 |
+| 2021 on        |           1 |     5 |    0.0001 |               0.0004 |
+| 2021 on        |           2 |     4 |    0.0003 |               0.0009 |
+| 2021 on        |           3 |     3 |    0.0005 |               0.0015 |
+
+There are few tests and they overlap. The projection does not account for the property tax laws passed in 2025, which should lower effective rates further by [counting more school levies toward the 20 mill floor](https://codes.ohio.gov/ohio-revised-code/section-319.301) and [limiting unvoted levies to inflation](https://codes.ohio.gov/ohio-revised-code/section-5705.316). The rollback is held at its latest value because [farm property keeps it](https://codes.ohio.gov/ohio-revised-code/section-319.302) while it is phased out for homes.
+
+The projections were too high more often than too low, by 0.0003 on average three years ahead. The capitalization rates projected below use these values.
 
 ## Current Projections
 
@@ -90,6 +148,6 @@ $$ {Tax Additur Adjustment}_t = \frac{0.35 \times {Statewide Millage}_{t-1} }{10
 | 2024 | 8.2%      | 8.2%     | 8.2% | 8.2% |
 | 2025 | 8.4%      | 8.4%     | 8.4% | 8.4% |
 | 2026 | 8.6%      | 8.6%     | 8.6% | 8.6% |
-| 2027 | \-        | 8.9%     | 9.1% | 8.6% |
-| 2028 | \-        | 9.0%     | 9.5% | 8.7% |
-| 2029 | \-        | 9.2%     | 9.8% | 8.7% |
+| 2027 | \-        | 8.8%     | 9.0% | 8.6% |
+| 2028 | \-        | 9.0%     | 9.5% | 8.6% |
+| 2029 | \-        | 9.1%     | 9.7% | 8.6% |
