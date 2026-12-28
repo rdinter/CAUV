@@ -5,9 +5,10 @@
 #  years did. For each unknown year, pick a year from the past at random and
 #  copy how much prices, costs, acres and interest rates changed in it.
 #  Everything comes from the same past year, because these move together: in
-#  2022, for example, prices and costs both jumped. The tax additur has its own
-#  projection (2-calc/2-calc-additur.R), so it is off by as much as that method
-#  was in past years. Do that many times, run each one through the formula, and
+#  2022, for example, prices and costs both jumped. Three inputs have a better
+#  starting point, and are off by as much as it was in past years instead:
+#  USDA's forecast of a price, OSU's first estimate of a budget, and our
+#  projection of the tax additur (2-calc/2-calc-additur.R). Do that many times, run each one through the formula, and
 #  the spread of the results is the range.
 #
 # Two choices keep the middle of the range near the expected projection:
@@ -90,6 +91,30 @@ estimate_errors <- function() {
                 names_glue = "{crop}_cost")
 }
 
+# What to expect for a price that isn't out yet, from USDA's monthly forecast
+#  (2-calc/2-calc-prices.R), and how far off the forecasts of the same month
+#  were in past years, as a log ratio.
+#
+# history: from input_history(), with NA for what isn't known yet
+# as_of:   only use reports up to this date
+# Returns NULL if the newest forecast is for a year whose price is known.
+price_forecast <- function(history, as_of = Sys.Date()) {
+  forecasts <- read_csv("2-calc/prices/ohio_price_forecasts.csv",
+                        show_col_types = FALSE) |>
+    filter(report <= as_of)
+  newest  <- slice_max(forecasts, report)
+  unknown <- history$year[is.na(history$corn_price)]
+  if (!newest$year %in% unknown || is.na(newest$corn_price)) return(NULL)
+  past <- forecasts |>
+    filter(month(report) == month(newest$report), year >= 2004,
+           year < newest$year, !is.na(corn_actual))
+  list(price  = select(newest, year, all_of(of_crops("price"))),
+       errors = transmute(past, year,
+                          corn_price  = log(corn_actual / corn_price),
+                          soy_price   = log(soy_actual / soy_price),
+                          wheat_price = log(wheat_actual / wheat_price)))
+}
+
 # The change in each input from the year before, one row per year: percent
 #  changes (logs) for prices, costs and acres, points for the loan rate. Equity
 #  returns jump around instead of drifting, so those are the
@@ -110,8 +135,9 @@ past_changes <- function(history, first = 2004) {
 # ---- expected -----------------------------------------------------------
 
 # Fill the unknown years the way the 2-calc/ scripts do: 30-year trends for
-#  yields and acres, and the latest value for everything else.
-fill_expected <- function(history, estimate = NULL) {
+#  yields and acres, USDA's forecast for a price that isn't out yet, and the
+#  latest value for everything else.
+fill_expected <- function(history, estimate = NULL, forecast = NULL) {
   trend <- function(value, year) {
     last <- max(year[!is.na(value)])
     fit  <- lm(value ~ year, subset = year > last - 30)
@@ -121,6 +147,10 @@ fill_expected <- function(history, estimate = NULL) {
   if (!is.null(estimate)) {
     history <- history |>
       rows_patch(estimate, by = "year")
+  }
+  if (!is.null(forecast)) {
+    history <- history |>
+      rows_patch(forecast$price, by = "year")
   }
   history |>
     mutate(across(all_of(c(of_crops("yield"), of_crops("acres"))),
@@ -212,12 +242,14 @@ components <- list(
 # estimate:  OSU's estimated costs for a year with no final budget, if any:
 #            year, corn_cost, soy_cost, wheat_cost
 # errors:    from estimate_errors()
+# forecast:  from price_forecast(), if there is a forecast to use
 # tests:     from additur_tests()
 #
 # Returns one row per simulation and tax year. Simulation 0 is the expected one.
 simulate_inputs <- function(history, expected, n = 1000,
                             vary = names(components), estimate = NULL,
-                            errors = NULL, tests = additur_tests(),
+                            errors = NULL, forecast = NULL,
+                            tests = additur_tests(),
                             seed = 1) {
   history <- filter(history, year <= max(expected$year))
   changes <- past_changes(history)
@@ -225,6 +257,10 @@ simulate_inputs <- function(history, expected, n = 1000,
   if (!is.null(errors)) {
     errors <- as.matrix(select(errors, -year))
     errors <- sweep(errors, 2, colMeans(errors))
+  }
+  if (!is.null(forecast)) {
+    price_errors <- as.matrix(select(forecast$errors, -year))
+    price_errors <- sweep(price_errors, 2, colMeans(price_errors))
   }
 
   # How far off the projected tax additur was: a row for each past projection
@@ -241,7 +277,7 @@ simulate_inputs <- function(history, expected, n = 1000,
   additur_picks <- sample(nrow(misses), n, replace = TRUE)
 
   set.seed(seed)
-  base <- fill_expected(history, estimate)
+  base <- fill_expected(history, estimate, forecast)
   # How far yields were from their trend. The weather is different every year,
   #  so these don't carry over to the next year as the other changes do.
   recent <- filter(history, !is.na(corn_yield)) |> slice_max(year, n = 30)
@@ -274,6 +310,11 @@ simulate_inputs <- function(history, expected, n = 1000,
         if (!is.null(estimate) && year %in% estimate$year) {
           change[of_crops("cost")] <-
             errors[sample(nrow(errors), 1), of_crops("cost")]
+        }
+        # A price with a USDA forecast, by as much as past forecasts were off
+        if (!is.null(forecast) && year %in% forecast$price$year) {
+          change[of_crops("price")] <-
+            price_errors[sample(nrow(price_errors), 1), of_crops("price")]
         }
         miss <- yield_misses[sample(nrow(yield_misses), 1), ]
         # Changes add up from the first unknown year on

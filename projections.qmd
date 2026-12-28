@@ -60,20 +60,20 @@ This page explains where the [projected values](README.md) come from, how sure w
 
 1. ODT's CAUV value for a soil comes from [a formula](formula.md), and we use the same one. Given ODT's own inputs, it gives ODT's published values.
 2. The formula's inputs are averages over 5 to 25 years. For the next few tax years, many of the numbers in those averages are already known.
-3. For the numbers that aren't known yet, we mostly assume that things stay as they are. That gives the **expected** value.
+3. For the numbers that aren't known yet, we use USDA's price forecast for the next price and OSU's estimate of the next budget. After that, we mostly assume that things stay as they are. That gives the **expected** value.
 4. Prices and costs won't really stay as they are, so we also work out how far off the expected value could be. When only one year's price is missing, the formula limits how far off we can be. Further ahead, we look at how much the inputs have changed in the past.
 
 ## What we expect
 
 | Input | What we use for numbers that aren't known yet |
 |:---|:---|
-| [Prices](prices.md) | The latest full year's price, unchanged |
+| [Prices](prices.md) | [USDA's forecast](prices.md#what-we-expect) for the next price, then no change |
 | [Non-land costs](nonland.md) | OSU's estimate of next year's budget if there is one, then no change |
 | [Yields](yields.md) | The 30-year trend |
 | [Rotation](rotation.md) | The 30-year trend in acres of each crop |
 | [Capitalization rate](caprate.md) | The latest interest rate and return on farm equity, unchanged, and a [projected tax additur](caprate.md#projecting-the-tax-additur) |
 
-It isn't a forecast of crop prices or of the economy. It's mostly a continuation of the status quo for the inputs we use. The tax additur is the exception, because the counties due for a reappraisal or update are known ahead of time and their tax rates usually fall.
+USDA's forecast covers one marketing year, so we have no forecast of crop prices or of the economy after that. From there, it's mostly a continuation of the status quo for the inputs we use. The tax additur is the exception, because the counties due for a reappraisal or update are known ahead of time and their tax rates usually fall.
 
 ## One price missing: the formula sets limits
 
@@ -107,6 +107,7 @@ Every input has its own release date, and ODT waits for all of them. This is the
 
 | When | What comes out | What it settles |
 |:---|:---|:---|
+| May `r first - 1` to January `r first` | USDA's monthly forecasts of `r first - 1` prices | Prices, roughly |
 | August to November `r first - 1` | USDA's forecasts of the `r first - 1` harvest | Yields and rotation, roughly |
 | October to December `r first - 1` | OSU's first estimate of its `r first` budgets | Non-land costs, roughly |
 | January `r first` | USDA's final `r first - 1` yields, acres and production | [Yields](yields.md), [rotation](rotation.md) and the weights on prices |
@@ -129,9 +130,10 @@ After `r limited`, two or more prices are missing. Only one can be dropped at ea
 
 1. For each year with missing numbers, pick a year since 2004 at random, and copy how much prices, costs, acres and interest rates changed in it. They come from the same past year because they often move together: prices and costs both rose in 2022.
 2. Yields depend on the weather, so they're picked separately, from how far each of the last 30 harvests was from its trend.
-3. If OSU has published an early estimate of a budget, start from that estimate, and change it by about as much as its past estimates were off.
-4. Change the projected tax additur by about as much as the same method was off in past years.
-5. Put the results through the formula, including the dropped years.
+3. If USDA has a price forecast for a year, start from that forecast, and change it by about as much as its forecasts from the same month were off in past years.
+4. If OSU has published an early estimate of a budget, start from that estimate, and change it by about as much as its past estimates were off.
+5. Change the projected tax additur by about as much as the same method was off in past years.
+6. Put the results through the formula, including the dropped years.
 
 We do that 2,000 times. The past is only used for how much things change, not for which way they're headed.
 
@@ -149,7 +151,7 @@ everything |>
   kable(align = "rrrr")
 ```
 
-**Why does the expected value sit low in the ranges?** Prices have come down since 2022, and the latest ones are near the bottom of the seven years. If they fall further, the lowest is dropped and the average hardly moves. If they rise, it goes up. The minimum of \$350 an acre works the same way: a soil that is already there can't fall further.
+**Why isn't the expected value in the middle of the ranges?** Non-land costs are near the top of their seven years. If they rise further, the highest is dropped and the average hardly moves. If they fall, the average falls and CAUV goes up. The minimum of \$350 an acre also leaves more room to go up than down: a soil that is already there can't fall further.
 
 ## Prices matter most
 
@@ -158,7 +160,7 @@ This is how wide the ranges would be if only one of the inputs were uncertain:
 ```{r}
 #| label: fig-inputs
 #| fig-cap: "Ranges of the average cropland value with one input uncertain at a time. The dark bar is the 50% range, the light bar the 95% range, and the line the expected value."
-#| fig-alt: "For each projected tax year, a dark bar for each input's 50% range inside a light bar for its 95% range. Prices have by far the widest bar, then non-land costs. Yields, the capitalization rate and rotation are narrow."
+#| fig-alt: "For each projected tax year, a dark bar for each input's 50% range inside a light bar for its 95% range. Prices have the widest bar, then non-land costs. Yields, the capitalization rate and rotation are narrow."
 #| fig-width: 8
 #| fig-height: 4.5
 #| dpi: 200
@@ -215,9 +217,9 @@ test |>
 
 - **The 50% range caught `r inside_50` of `r nrow(test)`** (`r percent(inside_50 / nrow(test))`), and it's meant to catch about half. **The 95% range caught `r inside_95`** (`r percent(inside_95 / nrow(test))`).
 - **Six months ahead is an easy test.** Only one price is missing, so the formula itself keeps the average close. The 18- and 30-month rows say more about our method, and the 50% range caught `r sum(test$inside_50[test$ahead > 1])` of `r sum(test$ahead > 1)` there.
-- **The biggest misses came from big price swings.** Prices peaked in 2022 and then dropped. We would have expected them to stay high: for `r worst$tax_year`, the expected value from December `r worst$newest` is `r dollars(worst$expected)`, and ODT published `r dollars(worst$published)`.
+- **The biggest misses came from big price swings.** Prices peaked in 2022 and then dropped, and USDA's forecast only covers the next price. After that we would have expected them to stay high: for `r worst$tax_year`, the expected value from December `r worst$newest` is `r dollars(worst$expected)`, and ODT published `r dollars(worst$published)`.
 - **It's a small test.** The projections overlap, so one surprise shows up in several of them. With only about 20 past years to copy, the ends of the 95% range are rough.
-- **It isn't a record of real projections.** Those are on [another page](projection-accuracy.md). This is today's method, run on old years with today's data. That includes USDA's later corrections, and each December's harvest as if it were already final. It doesn't use OSU's early estimates. How far off the tax additur could be also comes from later years, because there are so few.
+- **It isn't a record of real projections.** Those are on [another page](projection-accuracy.md). This is today's method, run on old years with today's data. That includes USDA's later corrections to Ohio's prices and harvests, and each December's harvest as if it were already final. The price forecasts are the ones USDA published that December. It doesn't use OSU's early estimates. How far off the tax additur could be also comes from later years, because there are so few.
 
 Tax years 2018 and 2019 are left out, because ODT was still [phasing in](formula-history.md) the 2017 changes to the formula.
 
