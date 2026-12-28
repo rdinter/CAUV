@@ -136,6 +136,36 @@ formula_averages <- function(yearly, tax_year) {
   out
 }
 
+# ---- limits -------------------------------------------------------------
+
+# How low and high the price averages can go when only one price is missing.
+#  The formula drops the highest and lowest of seven years, so a price outside
+#  the other six is dropped, however extreme it is. With two or more missing
+#  prices there is no such limit.
+#
+# yearly: the yearly data, a matrix with years as row names, with the expected
+#         price filled in for the missing year
+# Returns one row per crop.
+price_limits <- function(yearly, tax_year, missing) {
+  others <- as.character(setdiff(tax_year - 7:1, missing))
+  map(crops, function(crop) {
+    column <- paste0(crop, "_price")
+    known  <- yearly[others, column]
+    # The average only turns where the missing price passes a known one, so
+    #  trying just below and above each of them finds its lowest and highest
+    tries <- c(known * (1 - 1e-9), known * (1 + 1e-9))
+    averages <- map_dbl(tries, function(price) {
+      yearly[as.character(missing), column] <- price
+      formula_averages(yearly, tax_year)[[column]]
+    })
+    tibble(crop, floor = min(averages),
+           expected = formula_averages(yearly, tax_year)[[column]],
+           ceiling = max(averages),
+           lowest_known = min(known), highest_known = max(known))
+  }) |>
+    list_rbind()
+}
+
 # ---- simulate -----------------------------------------------------------
 
 # Which yearly inputs belong to each part of the formula

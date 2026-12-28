@@ -1,8 +1,9 @@
 # Test the projections' ranges on past years
 #
-# For each tax year since the current formula began (2017), pretend it's the
-#  newest one ODT has published, throw away everything that wasn't known yet,
-#  and project the next three. About half of ODT's averages should be inside
+# ODT publishes a tax year's values around June of that year. Our projections
+#  are made in December, about 6, 18 and 30 months before the next three tables.
+#  This does the same for each December since 2017: it uses only the data
+#  through that year, and projects the next three tables. About half of ODT's averages should be inside
 #  the 50 percent range (mid_low to mid_high), and about 95 percent inside the
 #  95 percent range (low to high).
 #
@@ -12,8 +13,13 @@
 # Not quite the same as projecting for real:
 #  - The data are today's, with USDA's later revisions.
 #  - The expected values use the latest budget, not OSU's early estimate.
-#  - ODT's values are worked out from its own inputs, so 2018 and 2019 leave out
-#    the phase-in of the 2017 reform.
+#  - It's today's method, which was written after most of these years.
+#
+# Tax years 2018 and 2019 are left out. ODT was phasing in the 2017 reform, so
+#  its values then don't follow from that year's inputs alone.
+#
+# The next table is an easy test. Only one price is missing, so the formula
+#  itself keeps the average close (see price_limits() in R/cauv-simulate.R).
 #
 # Output: tests/test-range.csv, averages over ODT's soil types, dollars an acre
 
@@ -36,18 +42,20 @@ count_of <- soils |>
                           "org_soil")) |>
   count(kind)
 
-actual <- simulated_values(kinds, mutate(odt, sim = 0) |> filter(year >= 2017)) |>
+actual <- simulated_values(kinds, mutate(odt, sim = 0) |> filter(year >= 2020)) |>
   select(kind, year, actual = value)
 
 # ---- test ---------------------------------------------------------------
 
 project_from <- function(newest) {
-  # Prices for a crop year come out the year after
+  # Prices for a crop year come out the February after, and tax rates later in
+  #  the next year
+  late  <- c(of_crops("price"), "additur")
   known <- history |>
     filter(year <= newest + 3) |>
-    mutate(across(all_of(of_crops("price")),
+    mutate(across(all_of(late),
                   ~ if_else(year > newest - 1, NA, .x)),
-           across(-c(year, all_of(of_crops("price"))),
+           across(-c(year, all_of(late)),
                   ~ if_else(year > newest, NA, .x)))
   # ODT's newest inputs, plus the expected change
   base <- fill_expected(known)
@@ -91,6 +99,7 @@ project_from <- function(newest) {
 results <- 2017:(max(odt$year) - 1) |>
   side_by_side(project_from) |>
   list_rbind() |>
+  filter(year >= 2020) |>
   mutate(inside_50 = published >= mid_low & published <= mid_high,
          inside_95 = published >= low & published <= high,
          across(c(all_of(scenarios), published), round),

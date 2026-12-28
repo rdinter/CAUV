@@ -30,6 +30,8 @@
 #    a low price and a high cost both lower the value.
 #  - projections_range_by_input.csv: the average value's ranges if only one of
 #    the inputs were uncertain
+#  - projections_price_limits.csv: how low and high the price averages, and the
+#    average value, can go in the tax year with one price still missing
 #  - projections_summary.csv: average value by productivity index,
 #    published (1991 on) and projected
 # and 3-proj/figures/cauv_expected_projections_currently.png.
@@ -279,6 +281,52 @@ side_by_side(set_names(names(components)), function(input) {
   mutate(across(all_of(scenarios), round)) |>
   select(input, year, all_of(scenarios)) |>
   write_csv(file.path(future, "projections_range_by_input.csv"))
+
+# ---- price-limits -------------------------------------------------------
+
+# When one of the seven prices is missing, the formula limits how far it can
+#  move the average. Value every soil at both limits, with all else as expected.
+newest_price <- input_history() |>
+  filter(!is.na(corn_price), !is.na(soy_price), !is.na(wheat_price)) |>
+  pull(year) |>
+  max()
+missing_price <- newest_price + 1
+limited_year  <- missing_price + 1
+
+if (limited_year %in% proj_years) {
+  filled <- fill_expected(input_history(), estimate)
+  yearly <- as.matrix(select(filled, -year))
+  rownames(yearly) <- filled$year
+  limits <- price_limits(yearly, limited_year, missing_price)
+  inputs <- filter(expected_inputs, year == limited_year)
+
+  value_at <- function(limit) {
+    for (crop in crops) {
+      column <- paste0(crop, "_price")
+      move   <- limits[[limit]] - limits$expected
+      inputs[[column]] <- round_half_up(inputs[[column]] +
+                                          move[limits$crop == crop], 2)
+    }
+    simulated_values(kinds, mutate(inputs, sim = 0)) |>
+      left_join(count(soils, kind), by = "kind") |>
+      summarise(value = weighted.mean(value, n)) |>
+      pull(value)
+  }
+  limits |>
+    mutate(across(-crop, ~ round_half_up(.x, 2))) |>
+    rename(item = crop) |>
+    add_row(item = "value", floor = round(value_at("floor")),
+            expected = round(value_at("expected")),
+            ceiling = round(value_at("ceiling"))) |>
+    mutate(year = limited_year, missing_price = missing_price, .before = 1) |>
+    write_csv(file.path(future, "projections_price_limits.csv"))
+} else {
+  # No projected year has exactly one price missing
+  tibble(year = integer(), missing_price = integer(), item = character(),
+         floor = double(), expected = double(), ceiling = double(),
+         lowest_known = double(), highest_known = double()) |>
+    write_csv(file.path(future, "projections_price_limits.csv"))
+}
 
 # ---- figure -------------------------------------------------------------
 

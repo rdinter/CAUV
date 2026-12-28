@@ -279,6 +279,7 @@ proj <- list(
       file.path("3-proj/future", paste0("projections_", span, ".csv")),
       "3-proj/future/projections_summary.csv",
       "3-proj/future/projections_range_by_input.csv",
+      "3-proj/future/projections_price_limits.csv",
       "3-proj/figures/cauv_expected_projections_currently.png",
       file.path("3-proj/figures",
                 paste0("cauv_expected_projections_", span, ".png"))))),
