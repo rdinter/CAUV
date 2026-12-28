@@ -11,13 +11,7 @@
 #    (clearing, tile drainage, surface drainage) and woodland minimum, from
 #    the explainer PDFs (2009-2019 read from the OCR text).
 #
-# Drainage cost depends on the soil: surface drainage for the series ODT
-#  lists (heavy, slowly permeable soils; the list was shortened in 2017),
-#  tile drainage for other somewhat poorly to very poorly drained soils
-#  (SWP, P, VP), and none otherwise. The surface cost goes only to soils
-#  named by the series alone ("TOLEDO"). Phases, variants and complexes of a
-#  listed series ("TOLEDO, PONDED PHASE", "CONDIT-BENNINGTON") get the tile
-#  cost. The explainers don't say so, but the published values follow it.
+# Drainage cost depends on the soil: see R/cauv-woodland.R.
 #
 # 2017-2019 phase-in: as for cropland, the published woodland value is the
 #  formula woodland value plus half of any decrease from the previous year's
@@ -32,21 +26,9 @@
 #  leaves out. errata.md describes its misses. Run from the repository root.
 
 suppressPackageStartupMessages(library("tidyverse"))
+source("R/cauv-woodland.R")
 
 wood_costs <- read_csv("tests/woodland_costs.csv", show_col_types = FALSE)
-
-surface_series_2017 <- c("BLANCHESTER", "BONO", "CLERMONT", "CONDIT", "CONNEAUT",
-                    "DARIEN", "FRIES", "GINAT", "ILION", "LATTY", "LORAIN",
-                    "MCGUFFEY", "MILL", "MINER", "MONTGOMERY", "MUSKEGO",
-                    "PAULDING", "PEOGA", "PIOPOLIS", "PURDY", "ROSELMS",
-                    "SHEFFIELD", "TOLEDO", "TRUMBULL", "WABASH", "WABASHA",
-                    "WARNERS", "WAYLAND")
-
-# Through 2016 the list also had nine more series ("Pauling" in the
-#  explainers is Paulding)
-surface_series_2009 <- c(surface_series_2017, "ALLIS", "ATKINS", "CANADICE",
-                         "DELMAR", "FRENCHTOWN", "SWANTON", "VALLEY",
-                         "WILLETTE", "ZIPP")
 
 formula_values <- read_csv("tests/validate-odt-soils.csv",
                            show_col_types = FALSE) |>
@@ -63,11 +45,8 @@ wood <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf) |>
   left_join(formula_values, by = c("id", "year")) |>
   inner_join(wood_costs, by = c("year" = "tax_year")) |>
   mutate(series     = str_squish(str_remove(soil_series, " *\\(.*\\)")),
-         drain_cost = case_when(
-           year <= 2016 & series %in% surface_series_2009 ~ surface_drainage,
-           year >= 2017 & series %in% surface_series_2017 ~ surface_drainage,
-           drainage %in% c("SWP", "P", "VP") ~ tile_drainage,
-           TRUE ~ 0),
+         drain_cost = cauv_drainage_cost(soil_series, drainage, year,
+                                         tile_drainage, surface_drainage),
          phase_in = year %in% 2017:2019,
          base = if_else(phase_in, value_raw, cropland),
          calc = pmax(woodland_min, base - clearing - drain_cost),

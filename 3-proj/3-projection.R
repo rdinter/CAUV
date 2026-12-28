@@ -1,6 +1,5 @@
 # Project CAUV cropland values for each soil for the next three tax years
-#  (R/cauv-years.R; set CAUV_PROJ_YEARS to override), under low, expected
-#  and high scenarios.
+#  (R/cauv-years.R; set CAUV_PROJ_YEARS to override), with two ranges.
 #
 # Inputs: the component projections from 2-calc/ (prices, yields,
 #  rotation, non-land costs, capitalization rate), the soils and ODT's
@@ -12,20 +11,27 @@
 #  reproduces ODT's published values (tests/validate-odt.R). Inputs are
 #  rounded to the precision ODT publishes them at before use.
 #
-# Scenarios: in the 2-calc/ scripts, the low and high projections
-#  replace the newest unknown value in each Olympic average with the one
-#  that would be dropped as lowest or highest; "low" and "high" refer to
-#  the resulting CAUV value. If the newest value is already known (a published
-#  price or a final OSU budget), low and high use the expected value for that
-#  input. Only the newest year changes: when a window has
-#  several unknown years, the others stay at their expected values, and
-#  yields and rotation have no low or high case. So the range is not a
-#  limit on what could happen, especially two or three years ahead.
+# Expected: the inputs nobody knows yet follow the expected projections in
+#  2-calc/ (prices and costs stay at their latest level, for example).
+#
+# Ranges: those unknown inputs are also changed the way they changed in past
+#  years, 2,000 times (R/cauv-simulate.R), and each soil is valued each time.
+#  mid_low to mid_high holds the middle half of the results (50 percent), and
+#  low to high holds 95 percent. tests/test-range.R checks how often past
+#  values landed inside such ranges. These aren't the "low" and
+#  "high" cases in the 2-calc/ scripts and on the component pages, which show
+#  how far a single unknown year can move one average.
 #
 # Outputs, in 3-proj/future/ (YYYY-ZZZZ = the projected tax years):
 #  - projections_YYYY-ZZZZ.csv: each soil's latest published value and
-#    its low, expected and high projections
-#  - projections_inputs_YYYY-ZZZZ.csv: the formula inputs by scenario
+#    its expected projection and both ranges
+#  - projections_inputs_YYYY-ZZZZ.csv: the expected formula inputs, and the
+#    ends of each one's own ranges. The low rows aren't a scenario:
+#    a low price and a high cost both lower the value.
+#  - projections_range_by_input.csv: the average value's ranges if only one of
+#    the inputs were uncertain
+#  - projections_price_limits.csv: how low and high the price averages, and the
+#    average value, can go in the tax year with one price still missing
 #  - projections_summary.csv: average value by productivity index,
 #    published (1991 on) and projected
 # and 3-proj/figures/cauv_expected_projections_currently.png.
@@ -39,6 +45,7 @@ library("tidyverse")
 library("viridis")
 source("R/cauv-formula.R")
 source("R/cauv-years.R")
+source("R/cauv-simulate.R")
 
 future  <- "3-proj/future"
 figures <- "3-proj/figures"
@@ -66,12 +73,10 @@ nonland_gap <- map_dbl(set_names(nonland_vars), function(v) {
     odt_last[[v]]
 })
 for (v in nonland_vars) {
-  for (sfx in c("_cauv", "_cauv_l", "_cauv_h")) {
-    col <- paste0(v, sfx)
-    nonland[[col]] <- if_else(nonland$year > odt_last$year,
-                              nonland[[col]] - nonland_gap[[v]],
-                              nonland[[col]])
-  }
+  col <- paste0(v, "_cauv")
+  nonland[[col]] <- if_else(nonland$year > odt_last$year,
+                            nonland[[col]] - nonland_gap[[v]],
+                            nonland[[col]])
 }
 cat("Non-land costs anchored to ODT's", odt_last$year,
     "values; calculated minus ODT:\n")
@@ -93,45 +98,31 @@ ohio <- read_csv("2-calc/prices/ohio_forecast_prices.csv") |>
 
 # ---- inputs -------------------------------------------------------------
 
-# Formula inputs for one scenario. suffix is the column suffix in the
-#  2-calc/ outputs: prices use "_exp" for the expected scenario, while
-#  non-land costs use no suffix.
-scenario_inputs <- function(scenario, price_sfx, cost_sfx, cap_sfx) {
-  pick <- function(stem, sfx) ohio[[paste0(stem, sfx)]]
-  tibble(
-    year          = ohio$year,
-    scenario      = scenario,
-    corn_yield    = round_half_up(ohio$corn_yield_cauv, 1),
-    soy_yield     = round_half_up(ohio$soy_yield_cauv, 1),
-    wheat_yield   = round_half_up(ohio$wheat_yield_cauv, 1),
-    corn_rotate   = round_half_up(ohio$corn_rotate_cauv, 3),
-    soy_rotate    = round_half_up(ohio$soy_rotate_cauv, 3),
-    wheat_rotate  = round_half_up(ohio$wheat_rotate_cauv, 3),
-    corn_price    = round_half_up(pick("corn_price_cauv", price_sfx), 2),
-    soy_price     = round_half_up(pick("soy_price_cauv", price_sfx), 2),
-    wheat_price   = round_half_up(pick("wheat_price_cauv", price_sfx), 2),
-    corn_cost     = round_half_up(pick("corn_cost_cauv", cost_sfx), 2),
-    soy_cost      = round_half_up(pick("soy_cost_cauv", cost_sfx), 2),
-    wheat_cost    = round_half_up(pick("wheat_cost_cauv", cost_sfx), 2),
-    corn_cost_add = round_half_up(pick("corn_cost_add_cauv", cost_sfx), 2),
-    soy_cost_add  = round_half_up(pick("soy_cost_add_cauv", cost_sfx), 2),
-    wheat_cost_add = round_half_up(pick("wheat_cost_add_cauv", cost_sfx), 2),
-    corn_base     = round_half_up(pick("corn_base_cauv", cost_sfx)),
-    soy_base      = round_half_up(pick("soy_base_cauv", cost_sfx)),
-    wheat_base    = round_half_up(pick("wheat_base_cauv", cost_sfx)),
-    cap_rate      = round_half_up(pick("cap_rate_cauv", cap_sfx), 3)
-  )
-}
+expected_inputs <- tibble(
+  year           = ohio$year,
+  corn_yield     = round_half_up(ohio$corn_yield_cauv, 1),
+  soy_yield      = round_half_up(ohio$soy_yield_cauv, 1),
+  wheat_yield    = round_half_up(ohio$wheat_yield_cauv, 1),
+  corn_rotate    = round_half_up(ohio$corn_rotate_cauv, 3),
+  soy_rotate     = round_half_up(ohio$soy_rotate_cauv, 3),
+  wheat_rotate   = round_half_up(ohio$wheat_rotate_cauv, 3),
+  corn_price     = round_half_up(ohio$corn_price_cauv_exp, 2),
+  soy_price      = round_half_up(ohio$soy_price_cauv_exp, 2),
+  wheat_price    = round_half_up(ohio$wheat_price_cauv_exp, 2),
+  corn_cost      = round_half_up(ohio$corn_cost_cauv, 2),
+  soy_cost       = round_half_up(ohio$soy_cost_cauv, 2),
+  wheat_cost     = round_half_up(ohio$wheat_cost_cauv, 2),
+  corn_cost_add  = round_half_up(ohio$corn_cost_add_cauv, 2),
+  soy_cost_add   = round_half_up(ohio$soy_cost_add_cauv, 2),
+  wheat_cost_add = round_half_up(ohio$wheat_cost_add_cauv, 2),
+  corn_base      = round_half_up(ohio$corn_base_cauv),
+  soy_base       = round_half_up(ohio$soy_base_cauv),
+  wheat_base     = round_half_up(ohio$wheat_base_cauv),
+  cap_rate       = round_half_up(ohio$cap_rate_cauv_exp, 3)
+)
 
-inputs <- bind_rows(
-  scenario_inputs("low",      "_l",   "_l", "_l"),
-  scenario_inputs("expected", "_exp", "",   "_exp"),
-  scenario_inputs("high",     "_h",   "_h", "_h")
-) |>
-  mutate(scenario = factor(scenario, c("low", "expected", "high")))
-
-missing <- inputs |>
-  pivot_longer(-c(year, scenario)) |>
+missing <- expected_inputs |>
+  pivot_longer(-year) |>
   filter(is.na(value))
 if (nrow(missing) > 0) {
   stop("Missing projected inputs: ",
@@ -139,8 +130,35 @@ if (nrow(missing) > 0) {
        ". Check the 2-calc/ outputs reach ", max(proj_years), ".")
 }
 
-write_csv(inputs, file.path(future, paste0("projections_inputs_", span,
-                                           ".csv")))
+# OSU's estimated costs for a year without a final budget, if there are any
+estimate <- read_csv("2-calc/nonland/ohio_budget_costs.csv",
+                     show_col_types = FALSE) |>
+  filter(!final, year <= max(proj_years)) |>
+  select(year, crop, cost) |>
+  pivot_wider(names_from = crop, values_from = cost, names_glue = "{crop}_cost")
+if (nrow(estimate) == 0) estimate <- NULL
+
+# Simulation 0 is the expected one
+simulate <- function(n, vary = names(components)) {
+  simulate_inputs(input_history(), expected_inputs, n = n, vary = vary,
+                  estimate = estimate, errors = estimate_errors())
+}
+simulated <- simulate(2000)
+
+simulated |>
+  filter(sim > 0) |>
+  group_by(year) |>
+  summarise(across(-sim, ranges, .names = "{.col}:{.fn}")) |>
+  pivot_longer(-year, names_to = c(".value", "scenario"), names_sep = ":") |>
+  # To the same number of decimals as the expected inputs
+  mutate(across(ends_with(c("_price", "_cost", "_add")), ~ round_half_up(.x, 2)),
+         across(ends_with("_yield"), ~ round_half_up(.x, 1)),
+         across(c(ends_with("_rotate"), cap_rate), ~ round_half_up(.x, 3))) |>
+  bind_rows(mutate(expected_inputs, scenario = "expected")) |>
+  mutate(scenario = factor(scenario, scenarios)) |>
+  arrange(scenario, year) |>
+  select(year, scenario, all_of(names(expected_inputs))) |>
+  write_csv(file.path(future, paste0("projections_inputs_", span, ".csv")))
 
 # ---- soils --------------------------------------------------------------
 
@@ -156,10 +174,37 @@ soils <- soils_all |>
   select(id, soil_series, texture, slope, erosion, drainage, prod_index,
          indx, corn_base, soy_base, wheat_base, published = cropland) |>
   left_join(organic, by = "id") |>
-  mutate(org_soil = coalesce(org_soil, FALSE)) |>
-  crossing(year = proj_years)
+  mutate(org_soil = coalesce(org_soil, FALSE))
 
-proj <- cauv_values(soils, inputs, by = "year")
+kinds <- soil_kinds(soils)
+soils <- left_join(soils, kinds, by = c("corn_base", "soy_base", "wheat_base",
+                                        "prod_index", "org_soil"))
+
+expected <- soils |>
+  crossing(year = proj_years) |>
+  cauv_values(expected_inputs, by = "year") |>
+  mutate(scenario = "expected")
+
+values <- simulated_values(kinds, simulated)
+
+# With nothing changed, the simulation has to give the expected value
+check <- left_join(select(expected, kind, year, expected = value),
+                   filter(values, sim == 0), by = c("kind", "year"),
+                   relationship = "many-to-many")
+stopifnot(all(check$value == check$expected))
+
+soil_ranges <- values |>
+  value_ranges(by = c("kind", "year")) |>
+  select(-expected) |>
+  pivot_longer(all_of(names(ranges)), names_to = "scenario") |>
+  # To $10, like ODT's values
+  mutate(value = round_half_up(value, -1))
+
+proj <- soils |>
+  left_join(soil_ranges, by = "kind", relationship = "many-to-many") |>
+  bind_rows(expected) |>
+  mutate(scenario = factor(scenario, scenarios)) |>
+  arrange(year, scenario)
 
 # ---- soil-projections ---------------------------------------------------
 
@@ -194,11 +239,23 @@ history <- read_csv("0-data/soils/offline/cauv_index_avg.csv",
   bind_rows(indx_avg(filter(soils_all, !is.na(cropland)), cropland)) |>
   mutate(scenario = "published")
 
-projected <- proj |>
-  group_by(scenario) |>
-  group_modify(~ indx_avg(.x, value)) |>
-  ungroup() |>
-  mutate(scenario = as.character(scenario))
+# The range of an average isn't the average of the soils' ranges, so average
+#  each simulation first
+kind_counts <- count(soils, kind, indx)
+
+average_range <- function(values) {
+  each <- left_join(values, kind_counts, by = "kind",
+                    relationship = "many-to-many")
+  bind_rows(filter(each, !is.na(indx)), mutate(each, indx = "avg_cauv")) |>
+    group_by(year, indx, sim) |>
+    summarise(value = weighted.mean(value, n), .groups = "drop") |>
+    value_ranges(by = c("year", "indx"))
+}
+
+average_all <- average_range(values)
+projected <- average_all |>
+  pivot_longer(all_of(scenarios), names_to = "scenario",
+               values_to = "val")
 
 summary <- bind_rows(history, projected) |>
   mutate(val = round(val)) |>
@@ -211,6 +268,65 @@ summary |>
   select(year, scenario, val) |>
   pivot_wider(names_from = scenario, values_from = val) |>
   print()
+
+# ---- by-input -----------------------------------------------------------
+
+# How much of the range comes from each input? Let only that one vary.
+side_by_side(set_names(names(components)), function(input) {
+  average_range(simulated_values(kinds, simulate(1000, input)))
+}) |>
+  list_rbind(names_to = "input") |>
+  bind_rows(mutate(average_all, input = "all")) |>
+  filter(indx == "avg_cauv") |>
+  mutate(across(all_of(scenarios), round)) |>
+  select(input, year, all_of(scenarios)) |>
+  write_csv(file.path(future, "projections_range_by_input.csv"))
+
+# ---- price-limits -------------------------------------------------------
+
+# When one of the seven prices is missing, the formula limits how far it can
+#  move the average. Value every soil at both limits, with all else as expected.
+newest_price <- input_history() |>
+  filter(!is.na(corn_price), !is.na(soy_price), !is.na(wheat_price)) |>
+  pull(year) |>
+  max()
+missing_price <- newest_price + 1
+limited_year  <- missing_price + 1
+
+if (limited_year %in% proj_years) {
+  filled <- fill_expected(input_history(), estimate)
+  yearly <- as.matrix(select(filled, -year))
+  rownames(yearly) <- filled$year
+  limits <- price_limits(yearly, limited_year, missing_price)
+  inputs <- filter(expected_inputs, year == limited_year)
+
+  value_at <- function(limit) {
+    for (crop in crops) {
+      column <- paste0(crop, "_price")
+      move   <- limits[[limit]] - limits$expected
+      inputs[[column]] <- round_half_up(inputs[[column]] +
+                                          move[limits$crop == crop], 2)
+    }
+    simulated_values(kinds, mutate(inputs, sim = 0)) |>
+      left_join(count(soils, kind), by = "kind") |>
+      summarise(value = weighted.mean(value, n)) |>
+      pull(value)
+  }
+  limits |>
+    mutate(across(-crop, ~ round_half_up(.x, 2))) |>
+    rename(item = crop) |>
+    add_row(item = "value", floor = round(value_at("floor")),
+            expected = round(value_at("expected")),
+            ceiling = round(value_at("ceiling"))) |>
+    mutate(year = limited_year, missing_price = missing_price, .before = 1) |>
+    write_csv(file.path(future, "projections_price_limits.csv"))
+} else {
+  # No projected year has exactly one price missing
+  tibble(year = integer(), missing_price = integer(), item = character(),
+         floor = double(), expected = double(), ceiling = double(),
+         lowest_known = double(), highest_known = double()) |>
+    write_csv(file.path(future, "projections_price_limits.csv"))
+}
 
 # ---- figure -------------------------------------------------------------
 

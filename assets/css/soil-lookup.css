@@ -34,3 +34,5 @@
 #soil-lookup .sl-key i:not(:first-child) { margin-left: 12px; }
 #soil-lookup .sl-key .sl-gray { border-top: 1px solid #8a8a86; }
 #soil-lookup .sl-key .sl-dash { border-top: 2px dashed #2a78d6; }
+#soil-lookup .sl-key .sl-middle, #soil-lookup .sl-key .sl-wide { height: 11px; border: 0; margin-bottom: -1px; background: #a9caf0; }
+#soil-lookup .sl-key .sl-wide { background: #dfeaf8; }
