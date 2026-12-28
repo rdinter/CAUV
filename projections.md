@@ -58,7 +58,7 @@ Every input has its own release date, and ODT waits for all of them. This is the
 | May 2027 | OSU’s final 2027 budgets, in most years | [Non-land costs](nonland) |
 | June 2027 | ODT’s public hearing, with its proposed values, loan rate and tax rate | Everything |
 
-ODT held that hearing in June in eight of the nine years from 2018 to 2026, and on July 12 in 2024. The final tables come out the same day or in July. The hearing slides and ODT’s explainers name the USDA, OSU and Farm Credit releases behind each number.
+ODT held that hearing in June in eight of the nine years from 2018 to 2026, and on July 12 in 2024. The final CAUV values come out the same day or in July. The hearing slides and ODT’s explainers name the USDA, OSU and Farm Credit releases behind each number.
 
 So by the end of May, all that’s left to guess is the loan rate. The tax additur isn’t published until the hearing, but it can be calculated from ODT’s tables. Before January, even last year’s harvest isn’t final. USDA’s January figure for Ohio’s corn yield has differed from its November forecast by 2.5% on average since 2004. Until then we use the November forecast as if it were final, and our ranges don’t include that difference. It’s small, because yields are averaged over ten years.
 
@@ -105,7 +105,7 @@ For 2029, prices alone give a 50% range of \$563 to \$1,058, and costs \$631 to 
 
 ## How it did on past years
 
-We make these projections in December, about 6, 18 and 30 months before ODT publishes the next three tables. To see how well that works, we ran the same method for each December since 2017, using only the years of data that would have been out by then. ODT’s published averages for 2020 to 2026 give 21 comparisons:
+We make these projections in December, about 6, 18 and 30 months before ODT publishes CAUV values for the next three tax years. To see how well that works, we ran the same method for each December since 2017, using only the years of data that would have been out by then. ODT’s published averages for 2020 to 2026 give 21 comparisons:
 
 | Before ODT publishes | Expected value was off by, on average | Inside the 50% range | Inside the 95% range |
 |:---|---:|---:|---:|

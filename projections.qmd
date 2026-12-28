@@ -117,7 +117,7 @@ Every input has its own release date, and ODT waits for all of them. This is the
 | May `r first` | OSU's final `r first` budgets, in most years | [Non-land costs](nonland) |
 | June `r first` | ODT's public hearing, with its proposed values, loan rate and tax rate | Everything |
 
-ODT held that hearing in June in eight of the nine years from 2018 to 2026, and on July 12 in 2024. The final tables come out the same day or in July. The hearing slides and ODT's explainers name the USDA, OSU and Farm Credit releases behind each number.
+ODT held that hearing in June in eight of the nine years from 2018 to 2026, and on July 12 in 2024. The final CAUV values come out the same day or in July. The hearing slides and ODT's explainers name the USDA, OSU and Farm Credit releases behind each number.
 
 So by the end of May, all that's left to guess is the loan rate. The tax additur isn't published until the hearing, but it can be calculated from ODT's tables. Before January, even last year's harvest isn't final. USDA's January figure for Ohio's corn yield has differed from its November forecast by `r scales::percent(corn_revision, accuracy = 0.1)` on average since 2004. Until then we use the November forecast as if it were final, and our ranges don't include that difference. It's small, because yields are averaged over ten years.
 
@@ -198,7 +198,7 @@ inside_95 <- sum(test$inside_95)
 worst <- slice_max(test, abs(expected / published - 1), n = 1)
 ```
 
-We make these projections in December, about 6, 18 and 30 months before ODT publishes the next three tables. To see how well that works, we ran the same method for each December since 2017, using only the years of data that would have been out by then. ODT's published averages for `r min(test$tax_year)` to `r max(test$tax_year)` give `r nrow(test)` comparisons:
+We make these projections in December, about 6, 18 and 30 months before ODT publishes CAUV values for the next three tax years. To see how well that works, we ran the same method for each December since 2017, using only the years of data that would have been out by then. ODT's published averages for `r min(test$tax_year)` to `r max(test$tax_year)` give `r nrow(test)` comparisons:
 
 ```{r}
 #| label: test-table

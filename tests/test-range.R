@@ -1,11 +1,11 @@
 # Test the projections' ranges on past years
 #
 # ODT publishes a tax year's values around June of that year. Our projections
-#  are made in December, about 6, 18 and 30 months before the next three tables.
-#  This does the same for each December since 2017: it uses only the data
-#  through that year, and projects the next three tables. About half of ODT's averages should be inside
-#  the 50 percent range (mid_low to mid_high), and about 95 percent inside the
-#  95 percent range (low to high).
+#  are made in December, about 6, 18 and 30 months before ODT publishes the next
+#  three tax years. This does the same for each December since 2017: it uses
+#  only the data through that year, and projects the next three tax years. About
+#  half of ODT's averages should be inside the 50 percent range (mid_low to
+#  mid_high), and about 95 percent inside the 95 percent range (low to high).
 #
 # This isn't part of automated.R. It takes about a minute. Rerun it when ODT
 #  publishes a new tax year, or after changing R/cauv-simulate.R.
@@ -22,7 +22,7 @@
 # Tax years 2018 and 2019 are left out. ODT was phasing in the 2017 reform, so
 #  its values then don't follow from that year's inputs alone.
 #
-# The next table is an easy test. Only one price is missing, so the formula
+# The next tax year is an easy test. Only one price is missing, so the formula
 #  itself keeps the average close (see price_limits() in R/cauv-simulate.R).
 #
 # Output: tests/test-range.csv, averages over ODT's soil types, dollars an acre
