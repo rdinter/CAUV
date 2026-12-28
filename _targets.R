@@ -293,9 +293,10 @@ proj <- list(
                         projection, cauv_soils, soil_match,
                         reappraisal_schedule, cauv_years_r, proj_years),
              format = "file"),
-  # Fills in the projections section of README.md
+  # Fills in the projections in README.md and projection-notes.md
   tar_target(readme,
-             run_script(readme_script, "README.md", projection,
+             run_script(readme_script, c("README.md", "projection-notes.md"),
+                        projection,
                         odt_values, cauv_years_r, cauv_formula_r, proj_years),
              format = "file")
 )
