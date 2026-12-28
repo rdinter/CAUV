@@ -3,9 +3,9 @@
 
 <!-- formula-history.md is generated from formula-history.qmd. Please edit formula-history.qmd for corrections -->
 
-This page tracks changes to how the Ohio Department of Taxation (ODT) calculates CAUV, by tax year. [The formula page](formula) describes the current method, and the [README](.) lists which years of data each tax year used.
+This page tracks changes to how the Ohio Department of Taxation (ODT) calculates CAUV, by tax year. [The formula page](formula.md) describes the current method, and the [README](README.md) lists which years of data each tax year used.
 
-It covers tax years 2006 to 2026. The source is ODT’s yearly explanation of the calculation, unless noted. Those start with tax year 2009 and are in [0-data/odt/explainers/](0-data/odt/explainers). The one for 2009 and those after it repeat worked examples back to 2006. Pages are PDF pages. ODT rarely says that a rule has changed, so most of these come from comparing one year’s document with the next. Mistakes in ODT’s documents are on the [errata page](errata).
+It covers tax years 2006 to 2026. The source is ODT’s yearly explanation of the calculation, unless noted. Those start with tax year 2009 and are in [0-data/odt/explainers/](0-data/odt/explainers). The one for 2009 and those after it repeat worked examples back to 2006. Pages are PDF pages. ODT rarely says that a rule has changed, so most of these come from comparing one year’s document with the next. Mistakes in ODT’s documents are on the [errata page](errata.md).
 
 ## Average value and the main changes
 
@@ -39,7 +39,7 @@ The chart shows when the formula changed, not how much each change mattered. Val
 | 2017–2019 | **Phase-in of H.B. 49.** Where a soil’s value fell, only half of the drop from the year before was taken. From 2020 the full formula applies. | TY2017–TY2020 p.1 |
 | 2017 | **Conservation land** gets the lowest value of any soil. This covers land in federal conservation programs and land used for conservation practices. | TY2017 p.1 |
 | 2022 | **Tax rate no longer rounded.** The property tax part of the capitalization rate was rounded to a tenth of a percent (1.6%). It is now used with more digits (1.5516% in 2022). | TY2021 p.4, TY2022 p.4 |
-| 2022 | **Rotation averaged differently.** It is the average of the five yearly shares, instead of the shares of the five-year average acres. ODT doesn’t mention this. It moves a share by a tenth of a point at most. | Exhibit B; [errata](errata) |
+| 2022 | **Rotation averaged differently.** It is the average of the five yearly shares, instead of the shares of the five-year average acres. ODT doesn’t mention this. It moves a share by a tenth of a point at most. | Exhibit B; [errata](errata.md) |
 | 2024 | **Woodland clearing cost** goes from \$1,000 to \$4,476 an acre. Every soil’s woodland value falls to the \$230 minimum ([below](#woodland)). | TY2024 pp.5–6 |
 | 2025 | **Woodland clearing cost** goes to \$4,583 an acre. It’s the 2024 figure with one more year of inflation. Values stay at the minimum ([below](#woodland)). | TY2025 p.5 |
 | 2026 | **Woodland clearing cost** goes down to \$3,738 an acre, from a new survey with no inflation added. Values still stay at the minimum ([below](#woodland)). | TY2026 p.5 |
@@ -94,7 +94,7 @@ Costs have been a seven-year average of OSU’s crop budgets, dropping the highe
 
 Since at least 2009 the loan rate has been a seven-year average of Farm Credit Services rates, ending with the current year and dropping the highest and lowest. The property tax part comes from the statewide rate two years before through 2014, and one year before from 2015.
 
-The 2006 to 2008 examples give the final rates (8.5%, 8.4% and 8.3%) but not the terms behind them. This repository’s [capitalization rate page](caprate) lists the 2009 terms for those years.
+The 2006 to 2008 examples give the final rates (8.5%, 8.4% and 8.3%) but not the terms behind them. This repository’s [capitalization rate page](caprate.md) lists the 2009 terms for those years.
 
 ### Minimum values
 
@@ -170,4 +170,4 @@ The comparison keeps each year’s cropland values and drainage costs, and chang
 
 - ODT’s documents for tax years before 2009 aren’t in this repository, so changes before 2006 aren’t covered. For 2006 to 2008 there are only the worked examples and the comparison tables in later documents.
 - ODT doesn’t say which soils got the management factor. The examples use 0.95 for a soil with a productivity index of 100 and 1 for a soil with an index of 76.
-- Small changes in rounding, and in how single budget items are averaged, are on the [errata page](errata), section 2.
+- Small changes in rounding, and in how single budget items are averaged, are on the [errata page](errata.md), section 2.

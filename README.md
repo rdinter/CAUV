@@ -1,6 +1,6 @@
 # CAUV
 
-The purpose of this repository is to have open source documentation of the calculation for Ohio's Current Agricultural Use Value (CAUV) Program. Secondarily, this repository produces projections for future CAUV values for soil types in Ohio. Likely of most interest is the [soil lookup](soil-lookup), which shows the CAUV of any soil in your county and its projected value. Previous versions of the projections are available for [2020, 2021, and 2022](4-presentations/4-projection-may-2020) ([PDF](4-presentations/4-projection-may-2020.pdf), [slideshow](4-presentations/4-projection-may-2020-presentation)) and for [2019 and 2020](4-presentations/4-projections-2019-2020) ([PDF](4-presentations/4-projections-2019-2020.pdf)).
+The purpose of this repository is to have open source documentation of the calculation for Ohio's Current Agricultural Use Value (CAUV) Program. Secondarily, this repository produces projections for future CAUV values for soil types in Ohio. Likely of most interest is the [soil lookup](soil-lookup.md), which shows the CAUV of any soil in your county and its projected value. Previous versions of the projections are available for [2020, 2021, and 2022](https://www.robertdinterman.com/CAUV/4-presentations/4-projection-may-2020) ([PDF](4-presentations/4-projection-may-2020.pdf), [slideshow](https://www.robertdinterman.com/CAUV/4-presentations/4-projection-may-2020-presentation)) and for [2019 and 2020](https://www.robertdinterman.com/CAUV/4-presentations/4-projections-2019-2020) ([PDF](4-presentations/4-projections-2019-2020.pdf)).
 
 The calculations and projections for each soil type in Ohio are based on the [2017 formulation](https://ofbf.org/2017/08/24/cauv-reform-passed/) which substantially changed the methodology for CAUV values from previous years. The Ohio Department of Taxation (ODT) provides an [overview of the calculation for CAUV values](https://tax.ohio.gov/government/real-state/cauv) which are used within this repository.
 
@@ -17,37 +17,37 @@ Average cropland value across Ohio's soil types, in dollars per acre:
 | 2028 | \$973 | \$907 to \$1,267 | \$718 to \$1,710 |
 | 2029 | \$691 | \$575 to \$1,119 | \$404 to \$1,878 |
 
-The value has even odds of landing in the 50% range. The 95% range also covers big swings in prices and costs. [How we project](projections) explains both, and there are more [notes on these projections](projection-notes). Values for every soil are in [3-proj/future/projections_2027-2029.csv](3-proj/future/projections_2027-2029.csv).
+The value has even odds of landing in the 50% range. The 95% range also covers big swings in prices and costs. [How we project](projections.md) explains both, and there are more [notes on these projections](projection-notes.md). Values for every soil are in [3-proj/future/projections_2027-2029.csv](3-proj/future/projections_2027-2029.csv).
 
 <!-- projections: end -->
 
-[How accurate past projections were](projection-accuracy) compares the ones we made from 2018 to 2020 with ODT's values.
+[How accurate past projections were](projection-accuracy.md) compares the ones we made from 2018 to 2020 with ODT's values.
 
 [![](3-proj/figures/cauv_expected_projections_currently.png)](3-proj/figures/cauv_expected_projections_currently.png)
 
 Recommendations for altering the calculation procedure for CAUV calculations presented on 2020-01-08:
 
-- [Presentation](4-presentations/4-recommendations) (and in [PDF format](4-presentations/4-recommendations.pdf))
-- [Write-up](4-presentations/4-recommendations-writeup) (and in [PDF format](4-presentations/4-recommendations-writeup.pdf))
+- [Presentation](https://www.robertdinterman.com/CAUV/4-presentations/4-recommendations) (and in [PDF format](4-presentations/4-recommendations.pdf))
+- [Write-up](https://www.robertdinterman.com/CAUV/4-presentations/4-recommendations-writeup) (and in [PDF format](4-presentations/4-recommendations-writeup.pdf))
 
 
 # Components:
 
-An oversimplified description of how to calculate the CAUV value for a particular soil type is that it is the expected net returns from farming corn, soybeans, and wheat on an acre of land divided by capitalization rate to give a present value for owning a piece of land for commercial agricultural production. Please read the [CAUV formula description](formula) for a more in-depth understanding of the program. The following pages provide description of the data involved with each component:
+An oversimplified description of how to calculate the CAUV value for a particular soil type is that it is the expected net returns from farming corn, soybeans, and wheat on an acre of land divided by capitalization rate to give a present value for owning a piece of land for commercial agricultural production. Please read the [CAUV formula description](formula.md) for a more in-depth understanding of the program. The following pages provide description of the data involved with each component:
 
-1. [Rotation](rotation)
-2. [Yields](yields)
-3. [Prices](prices)
-4. [Non-Land Costs](nonland)
-5. [Capitalization Rate](caprate)
+1. [Rotation](rotation.md)
+2. [Yields](yields.md)
+3. [Prices](prices.md)
+4. [Non-Land Costs](nonland.md)
+5. [Capitalization Rate](caprate.md)
 
 More about CAUV values and where they come from:
 
-- [How we project](projections): the method, the ranges, and when each input is settled
-- [Notes on the current projections](projection-notes)
-- [Soil map](soil-map): CAUV across the state, and how ODT's soils match the ones on NRCS's maps
-- [Formula history](formula-history): how ODT's method has changed since 2006
-- Errors found in [ODT's yearly explainers](errata) and in [its property tax tables](errata-tax-data)
+- [How we project](projections.md): the method, the ranges, and when each input is settled
+- [Notes on the current projections](projection-notes.md)
+- [Soil map](soil-map.md): CAUV across the state, and how ODT's soils match the ones on NRCS's maps
+- [Formula history](formula-history.md): how ODT's method has changed since 2006
+- Errors found in [ODT's yearly explainers](errata.md) and in [its property tax tables](errata-tax-data.md)
 
 The [usdarnass package](https://github.com/rdinter/usdarnass) is used for updating official USDA data and is not on CRAN. To install, a user must run the following command in R:
 
@@ -55,7 +55,7 @@ The [usdarnass package](https://github.com/rdinter/usdarnass) is used for updati
 devtools::install_github("rdinter/usdarnass")
 ```
 
-Afterwards, the user must register a [NASS API Key](https://quickstats.nass.usda.gov/api) through USDA and add it to the `~/.Renviron` file on their local machine as `NASS_KEY='YOUR_KEY'`. The key is only needed to download new data. [Running the code](running) explains how to run everything, and what to do when something fails.
+Afterwards, the user must register a [NASS API Key](https://quickstats.nass.usda.gov/api) through USDA and add it to the `~/.Renviron` file on their local machine as `NASS_KEY='YOUR_KEY'`. The key is only needed to download new data. [Running the code](running.md) explains how to run everything, and what to do when something fails.
 
 # Organization:
 
@@ -68,9 +68,9 @@ The structure of the repository is as follows:
 - [R/](R/) - code shared by the scripts: the per-soil formula (`cauv-formula.R`), the simulation behind the range (`cauv-simulate.R`) and the projection years (`cauv-years.R`).
 - [tests/](tests/) - `validate-odt.R` checks that the formula, applied to ODT's own inputs, reproduces ODT's published cropland value for each soil (every one matches exactly in every tax year 2010-2026).
 - [4-presentations/](4-presentations/)
-    - [Recommendations](4-presentations/4-recommendations)
-    - [Farm Science Review](4-presentations/4-FSR-2018)
-    - [Ohio CAUV Value Projections for 2019 and 2020](4-presentations/4-projections-2019-2020)
+    - [Recommendations](https://www.robertdinterman.com/CAUV/4-presentations/4-recommendations)
+    - [Farm Science Review](https://www.robertdinterman.com/CAUV/4-presentations/4-FSR-2018)
+    - [Ohio CAUV Value Projections for 2019 and 2020](https://www.robertdinterman.com/CAUV/4-presentations/4-projections-2019-2020)
 
 
 ## Years Used in CAUV Calculation

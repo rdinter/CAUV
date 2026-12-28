@@ -23,11 +23,11 @@ $$
 
 where $$c$$ denotes the crop type, which is either corn, soybeans, or wheat and represents the dominant crops in Ohio. The term $$w_{c,t}$$ is a crop's share of state production as represented by acres harvested. $$GOI_{s,c,t}$$ is the gross operating income for a soil type and is calculated for each of the crop types (corn, soybeans, and wheat) based on yields and prices. $$nonland_{s,c,t}$$ is the non-land costs associated with each crop type. Both of these variables are further explained in the following sections.
 
-### [Rotation](rotation)
+### [Rotation](rotation.md)
 
 Each crop's share of state production, $$w_{c,t}$$, is based on a 5-year average of total acres harvested between the three crops -- with weights summing to 1. The values are lagged one year -- the 2018 values for crop rotation percentages are based on the 2013 through 2017. Prior to 2015, all of the values were lagged an additional year -- for example the 2014 tax year used values from 2008-2012 for harvested acreage.
 
-## [Non-Land Costs](nonland)
+## [Non-Land Costs](nonland.md)
 
 The non-land costs are calculated as 7-year Olympic averages[^olympic] for typical costs of producing each crop (corn, soybeans, and wheat). The [Farm Office](https://farmoffice.osu.edu/farm-management-tools/farm-budgets) at The Ohio State University Extension conducts annual surveys for costs of production which serve as the yearly values used in the CAUV formula. 
 
@@ -59,20 +59,20 @@ where $$Yield_{c,Ohio,t}$$ is a 10-year average of state-wide yields in Ohio and
 
 Each soil type has an expected yield for each year, which will impact the expected revenues but is also an important note for the cost section as costs rise with yields.
 
-### [Prices](prices)
+### [Prices](prices.md)
 
 Prices are based on USDA-NASS end of marketing year data and are weighted based on state production of harvested bushels for each commodity as a way to proxy expected revenues. The price used for each commodity is an Olympic average over the previous 7 years, lagged one year so the 2018 prices involve 2011 to 2017 prices. Once the price-year combinations for each commodity are determined, the price for ODT is determined by by the year's with prices in the Olympic average are then weighted by the bushels produced for each of the years used.
 
 USDA will periodically make revisions to their official values, so it is necessary to double check previous year values reflect the official USDA values for prices and bushels. 
 
-### [Yields](yields)
+### [Yields](yields.md)
 
 Each soil type has a corresponding base yield of production for each crop from 1984 -- which is the most recent comprehensive soil survey for the state of Ohio and separate from the base yield of non-land costs. Prior to 2006, ODT did not adjust for yield trends and calculated gross operating income for each soil type via their 1984 yields thus suppressing estimated revenues.
 
 ODT began adjusting for yield trends in 2006 through the current method of taking the 10-year average of state-wide yields (irrespective of soil type), dividing by the state-wide yields for each crop in 1984, then multiplying this value based on the 1984 crop yield for the particular soil type evaluated. Through tax year 2014, the 10-year calculation involved a two year lag: tax year 2014 used yields from calendar years 2003 through 2012. Since tax year 2015, there is only a one year lag: tax year 2015 used yields from calendar years 2005 through 2014. In contrast to most of the other calculated values, the yields are not Olympic averaged.
 
 
-# [Capitalization Rate](caprate)
+# [Capitalization Rate](caprate.md)
 
 The capitalization rate requires the knowledge of an interest rate on a loan and an equity rate as well as the term and debt percentage for determining from the [Mortgage-Equity Method](http://www.commercialappraisalsoftware.dcfsoftware.com/mtgequity.htm). But it can be defined as:
 

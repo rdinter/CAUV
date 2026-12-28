@@ -3,7 +3,7 @@
 
 <!-- projection-accuracy.md is generated from projection-accuracy.qmd. Please edit projection-accuracy.qmd for corrections -->
 
-This page compares the [projections](.) made from 2018 to 2020 with the values the Ohio Department of Taxation (ODT) later published. Each version was saved with its date, so these are the numbers as they stood at the time.
+This page compares the [projections](README.md) made from 2018 to 2020 with the values the Ohio Department of Taxation (ODT) later published. Each version was saved with its date, so these are the numbers as they stood at the time.
 
 **We were spot on for the next tax year, and missed when we looked further ahead.**
 
@@ -11,7 +11,7 @@ This page compares the [projections](.) made from 2018 to 2020 with the values t
 - **Two or three tax years ahead: we missed two out of three.** The average for 2020, projected in spring 2019, was \$83 (12%) too low. The average for 2022, projected in May 2020, was \$117 (12%) too low. The third, 2021, was right to the dollar, but one hit in three isn’t something to count on.
 - **The 2022 miss was a bad one.** 21% of soils came in above our high case, so the range was wrong too. For a typical soil, we did hardly better than assuming nothing would change.
 
-**For the [current projections](.), trust 2027 the most, but not fully until spring.** It was made in December, and our versions for 2020 from October 2019 and January 2020 were still 11% and 8% too low. 2028 and 2029 are two and three tax years ahead, where we missed before. The current projections now come with a 50% range and a much wider 95% range, instead of the low and high cases on this page. [How we project CAUV](projections) explains them, and tests today’s method on tax years 2020 to 2026.
+**For the [current projections](README.md), trust 2027 the most, but not fully until spring.** It was made in December, and our versions for 2020 from October 2019 and January 2020 were still 11% and 8% too low. 2028 and 2029 are two and three tax years ahead, where we missed before. The current projections now come with a 50% range and a much wider 95% range, instead of the low and high cases on this page. [How we project CAUV](projections.md) explains them, and tests today’s method on tax years 2020 to 2026.
 
 ## Projected and published averages
 

@@ -1,38 +1,52 @@
 /* The soil lookup page (soil-lookup.md) */
-#soil-lookup { margin: 0 0 20px; color: #333; }
+/* The colors, for the website's light and dark modes. soil-lookup.js uses them
+   for the chart. */
+:root {
+  --sl-back: #fff; --sl-text: #333; --sl-strong: #222; --sl-soft: #555;
+  --sl-note: #f4f4f2; --sl-border: #767676; --sl-rule: #bbb; --sl-grid: #e4e4e0;
+  --sl-blue: #2a78d6; --sl-gray: #8a8a86; --sl-middle: #a9caf0; --sl-wide: #dfeaf8;
+}
+.quarto-dark {
+  --sl-back: #1c1e21; --sl-text: #dcdee0; --sl-strong: #f2f3f4; --sl-soft: #b0b4b9;
+  --sl-note: #2a2d31; --sl-border: #8d9299; --sl-rule: #5b6068; --sl-grid: #373b40;
+  --sl-blue: #6aaaf2; --sl-gray: #94989e; --sl-middle: #34567d; --sl-wide: #263950;
+  color-scheme: dark; /* for the drop-down list and scroll bars */
+}
+#soil-lookup { margin: 0 0 20px; color: var(--sl-text); }
 #soil-lookup label { display: block; font-weight: bold; margin: 0 0 4px; }
 #soil-lookup .sl-field { margin: 0 0 12px; }
 #soil-lookup select, #soil-lookup input {
   box-sizing: border-box; width: 100%; font: inherit; font-size: 16px;
-  padding: 6px 8px; color: #222; background: #fff;
-  border: 1px solid #767676; border-radius: 4px;
+  padding: 6px 8px; color: var(--sl-strong); background: var(--sl-back);
+  border: 1px solid var(--sl-border); border-radius: 4px;
 }
+#soil-lookup input::placeholder { color: var(--sl-soft); }
 #soil-lookup select[size] { padding: 0; height: 190px; border-top: 0; }
 #soil-lookup select[size] option { padding: 4px 8px; }
-#soil-lookup .sl-hint { font-size: 13px; color: #555; margin: 4px 0 0; }
+#soil-lookup .sl-hint { font-size: 13px; color: var(--sl-soft); margin: 4px 0 0; }
 #soil-lookup h2 { margin: 24px 0 4px; overflow-wrap: anywhere; }
-#soil-lookup .sl-note { background: #f4f4f2; padding: 8px 12px; border-radius: 4px; }
+#soil-lookup .sl-note { background: var(--sl-note); padding: 8px 12px; border-radius: 4px; }
 #soil-lookup .sl-tiles { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 12px 0; }
-#soil-lookup .sl-tiles b { display: block; font-size: 26px; line-height: 1.2; color: #222; }
+#soil-lookup .sl-tiles b { display: block; font-size: 26px; line-height: 1.2; color: var(--sl-strong); }
 #soil-lookup svg { display: block; width: 100%; height: auto; overflow: visible; }
-#soil-lookup svg text { font-size: 12px; fill: #555; }
+#soil-lookup svg text { font-size: 12px; fill: var(--sl-soft); }
 #soil-lookup .sl-chart { position: relative; margin: 8px 0 16px; }
 #soil-lookup .sl-tip {
-  position: absolute; top: 0; pointer-events: none; background: #fff;
-  border: 1px solid #bbb; border-radius: 4px; padding: 4px 8px;
+  position: absolute; top: 0; pointer-events: none; background: var(--sl-back);
+  border: 1px solid var(--sl-rule); border-radius: 4px; padding: 4px 8px;
   font-size: 13px; line-height: 1.35; white-space: nowrap;
 }
 #soil-lookup .sl-table { overflow-x: auto; }
 #soil-lookup th, #soil-lookup td { text-align: right; font-variant-numeric: tabular-nums; }
 #soil-lookup th:first-child, #soil-lookup td:first-child { text-align: left; }
-#soil-lookup .sl-new td { font-weight: bold; color: #222; }
-#soil-lookup .sl-new td, #soil-lookup thead th { border-bottom-color: #bbb; }
+#soil-lookup .sl-new td { font-weight: bold; color: var(--sl-strong); }
+#soil-lookup .sl-new td, #soil-lookup thead th { border-bottom-color: var(--sl-rule); }
 #soil-lookup details { margin: 0 0 20px; }
 #soil-lookup summary { cursor: pointer; margin: 0 0 8px; }
-#soil-lookup .sl-key { font-size: 13px; color: #555; margin: 6px 0 0; }
-#soil-lookup .sl-key i { display: inline-block; width: 18px; margin: 0 6px 3px 0; border-top: 3px solid #2a78d6; }
+#soil-lookup .sl-key { font-size: 13px; color: var(--sl-soft); margin: 6px 0 0; }
+#soil-lookup .sl-key i { display: inline-block; width: 18px; margin: 0 6px 3px 0; border-top: 3px solid var(--sl-blue); }
 #soil-lookup .sl-key i:not(:first-child) { margin-left: 12px; }
-#soil-lookup .sl-key .sl-gray { border-top: 1px solid #8a8a86; }
-#soil-lookup .sl-key .sl-dash { border-top: 2px dashed #2a78d6; }
-#soil-lookup .sl-key .sl-middle, #soil-lookup .sl-key .sl-wide { height: 11px; border: 0; margin-bottom: -1px; background: #a9caf0; }
-#soil-lookup .sl-key .sl-wide { background: #dfeaf8; }
+#soil-lookup .sl-key .sl-gray { border-top: 1px solid var(--sl-gray); }
+#soil-lookup .sl-key .sl-dash { border-top: 2px dashed var(--sl-blue); }
+#soil-lookup .sl-key .sl-middle, #soil-lookup .sl-key .sl-wide { height: 11px; border: 0; margin-bottom: -1px; background: var(--sl-middle); }
+#soil-lookup .sl-key .sl-wide { background: var(--sl-wide); }

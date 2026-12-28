@@ -80,8 +80,8 @@ table <- c(
   "",
   paste0("The value has even odds of landing in the 50% range. The 95% range ",
          "also covers big swings in prices and costs. [How we project]",
-         "(projections) explains both, and there are more [notes on these ",
-         "projections](projection-notes). Values for every soil are in ",
+         "(projections.md) explains both, and there are more [notes on these ",
+         "projections](projection-notes.md). Values for every soil are in ",
          link(soils_file), "."))
 
 # For projection-notes.md

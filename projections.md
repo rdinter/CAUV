@@ -3,11 +3,11 @@
 
 <!-- projections.md is generated from projections.qmd. Please edit projections.qmd for corrections -->
 
-This page explains where the [projected values](.) come from, how sure we are of them, and how the method does on past years. The projections are ours, not ODT’s.
+This page explains where the [projected values](README.md) come from, how sure we are of them, and how the method does on past years. The projections are ours, not ODT’s.
 
 ## The short version
 
-1.  ODT’s CAUV value for a soil comes from [a formula](formula), and we use the same one. Given ODT’s own inputs, it gives ODT’s published values.
+1.  ODT’s CAUV value for a soil comes from [a formula](formula.md), and we use the same one. Given ODT’s own inputs, it gives ODT’s published values.
 2.  The formula’s inputs are averages over 5 to 25 years. For the next few tax years, many of the numbers in those averages are already known.
 3.  For the numbers that aren’t known yet, we mostly assume that things stay as they are. That gives the **expected** value.
 4.  Prices and costs won’t really stay as they are, so we also work out how far off the expected value could be. When only one year’s price is missing, the formula limits how far off we can be. Further ahead, we look at how much the inputs have changed in the past.
@@ -16,11 +16,11 @@ This page explains where the [projected values](.) come from, how sure we are of
 
 | Input | What we use for numbers that aren’t known yet |
 |:---|:---|
-| [Prices](prices) | The latest full year’s price, unchanged |
-| [Non-land costs](nonland) | OSU’s estimate of next year’s budget if there is one, then no change |
-| [Yields](yields) | The 30-year trend |
-| [Rotation](rotation) | The 30-year trend in acres of each crop |
-| [Capitalization rate](caprate) | The latest interest rate and return on farm equity, unchanged, and a [projected tax additur](caprate#projecting-the-tax-additur) |
+| [Prices](prices.md) | The latest full year’s price, unchanged |
+| [Non-land costs](nonland.md) | OSU’s estimate of next year’s budget if there is one, then no change |
+| [Yields](yields.md) | The 30-year trend |
+| [Rotation](rotation.md) | The 30-year trend in acres of each crop |
+| [Capitalization rate](caprate.md) | The latest interest rate and return on farm equity, unchanged, and a [projected tax additur](caprate.md#projecting-the-tax-additur) |
 
 It isn’t a forecast of crop prices or of the economy. It’s mostly a continuation of the status quo for the inputs we use. The tax additur is the exception, because the counties due for a reappraisal or update are known ahead of time and their tax rates usually fall.
 
@@ -50,19 +50,19 @@ Every input has its own release date, and ODT waits for all of them. This is the
 |:---|:---|:---|
 | August to November 2026 | USDA’s forecasts of the 2026 harvest | Yields and rotation, roughly |
 | October to December 2026 | OSU’s first estimate of its 2027 budgets | Non-land costs, roughly |
-| January 2027 | USDA’s final 2026 yields, acres and production | [Yields](yields), [rotation](rotation) and the weights on prices |
-| February 2027 | USDA’s 2026 prices | [Prices](prices) |
-| February 2027 | USDA’s update of the return on farm equity, used through 2025 | Part of the [capitalization rate](caprate) |
+| January 2027 | USDA’s final 2026 yields, acres and production | [Yields](yields.md), [rotation](rotation.md) and the weights on prices |
+| February 2027 | USDA’s 2026 prices | [Prices](prices.md) |
+| February 2027 | USDA’s update of the return on farm equity, used through 2025 | Part of the [capitalization rate](caprate.md) |
 | January to May 2027 | Farm Credit’s loan rates, which ODT averages | Part of the capitalization rate |
-| March to May 2027 | ODT’s tables of 2026 tax rates | [Tax additur](caprate#statewide-millage), in the capitalization rate |
-| May 2027 | OSU’s final 2027 budgets, in most years | [Non-land costs](nonland) |
+| March to May 2027 | ODT’s tables of 2026 tax rates | [Tax additur](caprate.md#statewide-millage), in the capitalization rate |
+| May 2027 | OSU’s final 2027 budgets, in most years | [Non-land costs](nonland.md) |
 | June 2027 | ODT’s public hearing, with its proposed values, loan rate and tax rate | Everything |
 
 ODT held that hearing in June in eight of the nine years from 2018 to 2026, and on July 12 in 2024. The final CAUV values come out the same day or in July. The hearing slides and ODT’s explainers name the USDA, OSU and Farm Credit releases behind each number.
 
 So by the end of May, all that’s left to guess is the loan rate. The tax additur isn’t published until the hearing, but it can be calculated from ODT’s tables. Before January, even last year’s harvest isn’t final. USDA’s January figure for Ohio’s corn yield has differed from its November forecast by 2.5% on average since 2004. Until then we use the November forecast as if it were final, and our ranges don’t include that difference. It’s small, because yields are averaged over ten years.
 
-The [years used for each input](.#years-used-in-cauv-calculation) are listed on the main page.
+The [years used for each input](README.md#years-used-in-cauv-calculation) are listed on the main page.
 
 ## Further ahead: how much things have changed before
 
@@ -117,15 +117,15 @@ We make these projections in December, about 6, 18 and 30 months before ODT publ
 - **Six months ahead is an easy test.** Only one price is missing, so the formula itself keeps the average close. The 18- and 30-month rows say more about our method, and the 50% range caught 6 of 14 there.
 - **The biggest misses came from big price swings.** Prices peaked in 2022 and then dropped. We would have expected them to stay high: for 2026, the expected value from December 2023 is \$2,331, and ODT published \$1,353.
 - **It’s a small test.** The projections overlap, so one surprise shows up in several of them. With only about 20 past years to copy, the ends of the 95% range are rough.
-- **It isn’t a record of real projections.** Those are on [another page](projection-accuracy). This is today’s method, run on old years with today’s data. That includes USDA’s later corrections, and each December’s harvest as if it were already final. It doesn’t use OSU’s early estimates. How far off the tax additur could be also comes from later years, because there are so few.
+- **It isn’t a record of real projections.** Those are on [another page](projection-accuracy.md). This is today’s method, run on old years with today’s data. That includes USDA’s later corrections, and each December’s harvest as if it were already final. It doesn’t use OSU’s early estimates. How far off the tax additur could be also comes from later years, because there are so few.
 
-Tax years 2018 and 2019 are left out, because ODT was still [phasing in](formula-history) the 2017 changes to the formula.
+Tax years 2018 and 2019 are left out, because ODT was still [phasing in](formula-history.md) the 2017 changes to the formula.
 
 ## What the ranges leave out
 
-- **Changes to the formula or the law.** ODT has [changed its method](formula-history) before.
-- **Mistakes in ODT’s inputs.** We [keep a list](errata) of those.
+- **Changes to the formula or the law.** ODT has [changed its method](formula-history.md) before.
+- **Mistakes in ODT’s inputs.** We [keep a list](errata.md) of those.
 - **Anything that hasn’t happened since 2004**, such as a bigger price crash than those years had.
-- **Your county’s timing.** A county only takes new values when it is reappraised or updated. The [soil lookup](soil-lookup) shows when.
+- **Your county’s timing.** A county only takes new values when it is reappraised or updated. The [soil lookup](soil-lookup.md) shows when.
 
 The calculation is in [3-proj/3-projection.R](3-proj/3-projection.R) and [R/cauv-simulate.R](R/cauv-simulate.R), and the test in [tests/test-range.R](tests/test-range.R).

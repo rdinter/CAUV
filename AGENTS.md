@@ -8,7 +8,7 @@ An open-source reproduction of the calculation behind Ohio's **Current Agricultu
 
 In short, a soil's CAUV is the expected net return from a corn–soybean–wheat rotation on an acre of that soil, divided by a capitalization rate. The repository uses the 2017 formula (after the CAUV reform). See [formula.md](formula.md) and the component pages: [rotation](rotation.md), [yields](yields.md), [prices](prices.md), [non-land costs](nonland.md), [capitalization rate](caprate.md).
 
-The root `.md` and `.qmd` files, together with `_config.yml`, `_layouts/` and `_includes/`, make up a GitHub Pages site.
+The root `.md` files are also the pages of the website, https://www.robertdinterman.com/CAUV. See [The website](#the-website).
 
 ## Pipeline
 
@@ -25,7 +25,7 @@ targets::tar_outdated()   # what would rerun, without running it
 - The download scripts (stage 0) call NASS, ODT, ERS and FHFA, so they are left out unless you opt in with `Rscript automated.R --download` or `Sys.setenv(CAUV_DOWNLOAD = "true")`. With downloads on, they run on every `tar_make()`.
 - `tests/validate-odt.R` must pass before the projection runs.
 - The `page_*` targets re-render the component pages (`nonland.md`, `prices.md`, `rotation.md`, `yields.md`, `caprate.md`) when the page's `.qmd`, its `2-calc/` script or that script's outputs change. `page_history` does the same for `formula-history.md`, and `page_projections` for `projections.md`. Edit the `.qmd`, never the `.md`. They need [Quarto](https://quarto.org) (on the PATH, or its location in `QUARTO_PATH`) and are left out without it. The `readme` target (`3-proj/3-readme.R`) fills in the projections table in `README.md` and the details in `projection-notes.md` (cap rates, soils at the minimum and file links). The dated notes in `projection-notes.md` are typed by hand, so rewrite them when the projections change. Keep `README.md` close to the owner's original: put new detail on its own page and link to it.
-- **The soil lookup page** ([soil-lookup.md](soil-lookup.md)) runs in the reader's browser: `assets/js/soil-lookup.js` reads `assets/data/soil-lookup.json`, which `3-proj/3-lookup.R` makes. The pipeline remakes that file when the soil values, projections, soil match or reappraisal schedule change. The page can't be tried from the Markdown preview on GitHub. It works on the website, or locally with `python3 -m http.server` after converting the page to HTML.
+- **The soil lookup page** ([soil-lookup.md](soil-lookup.md)) runs in the reader's browser: `assets/js/soil-lookup.js` reads `assets/data/soil-lookup.json`, which `3-proj/3-lookup.R` makes. The pipeline remakes that file when the soil values, projections, soil match or reappraisal schedule change. The page can't be tried from the Markdown preview on GitHub. It works on the website, or on your own computer after building the site (see [The website](#the-website)). Its colors, for light and dark mode, are at the top of `assets/css/soil-lookup.css`.
 - The `{targets}` store and the stage logs are in `_targets/` (ignored by git; logs in `_targets/user/logs/`).
 
 | Stage | Folder | What it does |
@@ -48,6 +48,20 @@ targets::tar_outdated()   # what would rerun, without running it
 - The job needs the NASS key as a repository secret named `NASS_KEY`.
 - It installs the packages in `renv.lock`, except the ones for the soil maps. If a new package needs a system library, add it to the workflow's list. The R version is also set in the workflow, so change it there when `renv.lock` moves to a new one.
 - GitHub turns off scheduled jobs in public repositories after 60 days without any activity in the repository, and sends an email first. They can be turned back on in the Actions tab.
+
+### The website
+
+[.github/workflows/website.yml](.github/workflows/website.yml) builds the website with Quarto and publishes it each time something is merged into `main`. Settings > Pages > Source has to be "GitHub Actions". To build it on your own computer (about 15 seconds; it needs Quarto but not R):
+
+```sh
+bash website/build.sh
+python3 -m http.server --directory website/_site   # then open localhost:8000
+```
+
+- The menu, theme (Cosmo) and page settings are in `website/_quarto.yml`, and the dark mode colors in `website/dark.scss`. Add a new page to the menu there.
+- `build.sh` copies the `.md` pages to a temporary folder and builds them there. Don't put a `_quarto.yml` at the top of the repository: it would change how the pipeline turns the `.qmd` pages into `.md`.
+- Only the pages, `assets/`, the figures and the talks (`.html` and `.pdf`) are on the website. `website/website.lua` points links to any other file, such as data and scripts, to GitHub.
+- The build stops at a link to a file that doesn't exist.
 
 ### Checks on pull requests
 
@@ -151,12 +165,8 @@ Work on new data happened on the `data-update-2026` branch and the branches stac
 
 ## To do later
 
-- **Turn the site into a Quarto website.** The site is now built by Jekyll from the Markdown files on `main`, and GitHub Pages publishes everything in the repository. A Quarto website would add a menu and search. Wait until the open pull requests and the `cleanup` branch are merged. Things to settle:
-  - Deploy with a GitHub Actions workflow that publishes only the files the site needs. The owner has to change the source under Settings > Pages.
-  - Many pages link to data files and scripts in the repository. Publish those too, or link to them on GitHub.
-  - Keep the web addresses that people already use, such as `/CAUV/prices`.
-  - Decide whether generated pages and data stay in git. Committing them shows in each pull request which numbers changed.
-  - The soil lookup stays in JavaScript.
+- **Check the 2009–2014 exhibit tables cell by cell** for [errata.md](errata.md) (step 8 above).
+- **Use USDA's price forecasts in the projections.** For a year with no price yet, the expected value now repeats the latest one. USDA publishes a forecast for the current marketing year every month.
 
 ## Validation
 
@@ -188,6 +198,7 @@ Woodland is checked separately by `Rscript tests/validate-odt-woodland.R` (the `
 - Raw downloads go in `*/raw/`. Data that can't be downloaded lives in `*/offline/`.
 - Save every output as `.csv` only. The scripts used to write an `.rds` copy too, but those can't be compared in a pull request, and each one held the same values as its `.csv`. When reading a large file, use `read_csv(..., guess_max = Inf)`, so that a column that starts with thousands of blanks still gets the right type. The 2018–2020 talks in `4-presentations/` still read `.rds` files, so they don't run from the current files. `3-proj/archive/rebuild-old-talks.R` rebuilds them, and the projection files behind them, from the git history.
 - Scripts that nothing uses any more go in an `archive/` folder next to the others (`2-calc/archive/`, `3-proj/archive/`). They are kept for reference and, apart from `rebuild-old-talks.R`, won't run as they are.
-- In Markdown pages, write dollar amounts as `\$10`, not `$10`, so `$10 to $30` isn't read as an equation. (Not needed inside code.) GitHub Pages drops the backslash when it builds the site, so MathJax is set up in `_layouts/default.html` to ignore single dollar signs.
-- Write every equation with double dollar signs, also inside a sentence: `$$x_t$$`, not `$x_t$`. GitHub shows both, but on the website `$x_t$` would stay as plain text.
+- In Markdown pages, write dollar amounts as `\$10`, not `$10`, so `$10 to $30` isn't read as an equation. (Not needed inside code.)
+- Write every equation with double dollar signs, also inside a sentence: `$$x_t$$`, not `$x_t$`. `website/website.lua` keeps the ones inside a sentence on the same line.
+- Link to other pages with the `.md`, such as `[Prices](prices.md)`, and to the main page as `README.md`. These work on GitHub and on the website. `[Prices](prices)` gives a 404 on GitHub.
 - Code sections use RStudio `# ---- name ----` headers.
