@@ -98,11 +98,9 @@ Where $$r$$ is the interest rate and $$n$$ is the term of the loan.
 
 <!--- in addition, --->
 
-And finally, the $${Tax Additur Adjustment}_t$$ needs to be calculated. The tax additur is added onto the capitalization rate as a way to proxy for property taxes as a ratio to market value. The statewide average effective tax rate on agricultural land, as determined through table [DTE27](https://www.tax.ohio.gov/tax_analysis/tax_data_series/publications_tds_property.aspx#Allpropertytaxes), from the previous tax year is used in calculation for the tax additur in question. The statewide average effective tax rate is expressed in terms of mills and the tax additur is then expressed as:
+And finally, the $${Tax Additur Adjustment}_t$$ needs to be calculated. The tax additur is added onto the capitalization rate as a way to proxy for property taxes as a ratio to market value. The statewide average effective tax rate on agricultural land from the previous tax year is used in calculation for the tax additur in question. ODT doesn't say where that rate comes from, but [it can be worked out from ODT's tax tables](tax-additur). The statewide average effective tax rate is expressed in terms of mills and the tax additur is then expressed as:
 
 $$ {Tax Additur Adjustment}_t = \frac{0.35 \times {Statewide Millage}_{t-1} }{1000} $$
-
-<!--- The ODT does not release table DTE27 until around the same time that --->
 
 ## Current Projections
 
