@@ -33,16 +33,15 @@ dollars <- function(x) paste0("\\", scales::dollar(x, accuracy = 1))
 published <- summary |>
   filter(scenario == "published") |>
   slice_max(year, n = 1) |>
-  mutate(row = paste0("| ", year, " (published) | | ",
-                      dollars(val), " | |"))
+  mutate(row = paste0("| ", year, " (published) | ", dollars(val), " | | |"))
 
 projected <- summary |>
   filter(scenario != "published") |>
   mutate(val = dollars(val)) |>
   pivot_wider(names_from = scenario, values_from = val) |>
   arrange(year) |>
-  mutate(row = paste0("| ", year, " | ", low, " | ", expected, " | ",
-                      high, " |"))
+  mutate(row = paste0("| ", year, " | ", expected, " | ", mid_low, " to ",
+                      mid_high, " | ", low, " to ", high, " |"))
 
 # ---- minimum ------------------------------------------------------------
 
@@ -75,10 +74,13 @@ section <- c(
          "average of cropland values across Ohio's soil types (not weighted ",
          "by acres), in dollars per acre:"),
   "",
-  "| Tax year | Low | Expected | High |",
-  "|---------:|----:|---------:|-----:|",
+  "| Tax year | Expected | 50% range | 95% range |",
+  "|---------:|---------:|----------:|----------:|",
   published$row,
   projected$row,
+  "",
+  paste0("The value has even odds of landing in the 50% range. The 95% range ",
+         "also covers big swings in prices and costs."),
   "",
   paste0("These averages include soils at the minimum value of ",
          dollars(cauv_minimum(last)), " an acre: ", min_published,
@@ -89,12 +91,13 @@ section <- c(
   "",
   paste0("The capitalization rate goes from ", percent(cap_published),
          " in ", published$year, " to ", percent(cap_last), " in ", last,
-         " in the expected scenario."),
+         " in the expected scenario. ",
+         "[How we project](projections) explains the method and the ranges."),
   "",
   paste0("- Projections for each soil: ", link(soils_file)),
   paste0("- Averages by soil productivity index, published and projected: ",
          link("3-proj/future/projections_summary.csv")),
-  paste0("- Inputs used for each scenario: ", link(inputs_file)))
+  paste0("- Inputs, with the ranges of each: ", link(inputs_file)))
 
 # ---- write --------------------------------------------------------------
 

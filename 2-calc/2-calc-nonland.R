@@ -103,7 +103,8 @@ per_bushel <- function(x) {
     select(-yield_gap)
 }
 
-non_exp <- nonland_proj |>
+yearly_items <- function(budgets) {
+  x <- budgets |>
   select(year, item, crop, level, val) |>
   spread(item, val) |>
   # ODT applies the corn budget's interest rate to all three crops
@@ -135,7 +136,7 @@ non_exp <- nonland_proj |>
   mutate(yield = if_else(crop != "corn" & year <= 2021,
                          round_half_up(yield), yield))
 
-non_exp <- bind_rows(non_exp, per_bushel(non_exp)) |>
+  bind_rows(x, per_bushel(x)) |>
   group_by(crop, level) |>
   arrange(year) |>
   # Fixed miscellaneous starts in the 2015 budgets. Until there are seven
@@ -151,6 +152,8 @@ non_exp <- bind_rows(non_exp, per_bushel(non_exp)) |>
          variable_miscellaneous = ifelse(level == "cost",
                                          1, variable_miscellaneous)) |>
   ungroup()
+}
+non_exp <- yearly_items(nonland_proj)
 
 
 # ---- calc-components -----------------------------------------------------
@@ -342,6 +345,42 @@ calc_costs <- function(x) {
     select(year, crop, cost_cauv = base, cost_add_cauv = add,
            base_cauv = base_yield)
 }
+
+# What each year's budget comes to on its own, before any averaging. ODT
+#  averages item by item, so these aren't in its formula. 3-proj/3-range.R uses
+#  them to see how much costs change from one year to the next, and from OSU's
+#  estimate in the fall to its final budget in May.
+one_year <- function(budgets) {
+  calc_costs(odt_rules(yearly_items(budgets))) |>
+    filter(is.finite(cost_cauv)) |>
+    select(year, crop, cost = cost_cauv)
+}
+
+estimate_costs <- read_csv("0-data/osu_budget/osu_budgets - estimates.csv",
+                           show_col_types = F) |>
+  filter(year <= max(j5$year)) |>
+  # The first estimate for each crop, put in place of that year's final budget
+  #  (2019 to 2021 have only one version, with no date)
+  mutate(released = coalesce(released, make_date(year))) |>
+  group_by(year, crop) |>
+  filter(released == min(released)) |>
+  ungroup() |>
+  split(~year) |>
+  map(function(est) {
+    finals <- anti_join(filter(nonland_proj, year <= max(j5$year)), est,
+                        by = c("year", "crop"))
+    one_year(bind_rows(finals, est[names(nonland_proj)])) |>
+      semi_join(est, by = c("year", "crop"))
+  }) |>
+  bind_rows() |>
+  rename(first_estimate = cost)
+
+one_year(filter(nonland_proj, year <= last_budget)) |>
+  left_join(estimate_costs, by = c("year", "crop")) |>
+  mutate(final = year <= max(j5$year),
+         across(c(cost, first_estimate), ~round(., 2))) |>
+  arrange(crop, year) |>
+  write_csv(paste0(nonland, "/ohio_budget_costs.csv"))
 
 # Spread to one column per crop and measure, with a suffix for the scenario
 spread_costs <- function(x, suffix = "") {
