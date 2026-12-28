@@ -1,6 +1,8 @@
 # Calculation and projection of ODT's capitalization rate.
 #
 # Input:  1-tidy/cap/ohio_caprate.csv (from 0-data/cap_rate/capitalization_rate.csv)
+#         0-data/odt/additur_mills.csv (from 0-data/0-odt-additur.R)
+#         2-calc/cap/additur_projected.csv (from 2-calc/2-calc-additur.R)
 # Output: 2-calc/cap/ohio_forecast_caprate.csv: one row per year, with
 #           ODT's values (*_odt), the reconstruction (*_cauv), and expected,
 #           low-value and high-value projections for the projected tax years
@@ -88,10 +90,26 @@ cap_rate <- function(fcs, equity, additur, year, loan = 0.8, term = 25,
 
 # Future rows carry the last tax year's loan terms. Unknown future FCS rates
 #  and equity returns are set to the last observed value plus the scenario
-#  shift. The tax additur is worked out from the latest mills after the
-#  rollback, plus its shift, rather than carried over from ODT's last printed
-#  additur: for 2026 ODT printed 0.0140 where its own formula gives 0.0138.
+#  shift. The tax additur is the projected one plus its shift.
 last_obs <- function(x) last(x[!is.na(x)])
+
+# The tax additur for years ODT hasn't published: calculated from ODT's tax
+#  tables if they're out, and projected after that. Tax year t uses the rate
+#  from tax year t-1.
+additur_ahead <- bind_rows(
+  read_csv("0-data/odt/additur_mills.csv", show_col_types = FALSE) |>
+    transmute(year = year + 1, additur),
+  read_csv(paste0(cap, "/additur_projected.csv"), show_col_types = FALSE) |>
+    select(year = tax_year, additur)) |>
+  full_join(tibble(year = proj_years), by = "year") |>
+  arrange(year)
+if (any(is.na(additur_ahead$additur))) {
+  cat("No projected tax additur for",
+      toString(additur_ahead$year[is.na(additur_ahead$additur)]),
+      "- repeating the latest. Rerun 0-data/0-odt-additur.R.\n")
+  additur_ahead <- fill(additur_ahead, additur)
+}
+additur_in <- deframe(additur_ahead)
 
 base <- caprate |>
   filter(year <= last_odt | year %in% proj_years) |>
@@ -103,7 +121,6 @@ base <- caprate |>
 scenario <- function(df, s) {
   fcs_last    <- last_obs(df$interest_rate_25_odt)
   equity_last <- last_obs(df$equity_rate_usda)
-  additur_last <- 0.35 * last_obs(df$mills_post_rollback_odt) / 1000
   df |>
     mutate(
       fcs = if_else(is.na(interest_rate_25_odt) & year > last_odt,
@@ -116,7 +133,8 @@ scenario <- function(df, s) {
       equity_rate = ifelse(year >= hb49_year,
                            pmax(mean25_lag2(equity_in), interest_rate),
                            olympic7(equity_rate_bankrate)),
-      additur = if_else(year > last_odt, additur_last + s * additur_shift,
+      additur = if_else(year > last_odt,
+                        additur_in[as.character(year)] + s * additur_shift,
                         tax_additur_odt),
       cap = cap_rate(interest_rate, equity_rate, additur, year,
                      mortgage_pct_odt, mortgage_years_odt, sinking_years_odt)) |>

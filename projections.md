@@ -9,7 +9,7 @@ This page explains where the [projected values](.) come from, how sure we are of
 
 1.  ODT’s CAUV value for a soil comes from [a formula](formula), and we use the same one. Given ODT’s own inputs, it gives ODT’s published values.
 2.  The formula’s inputs are averages over 5 to 25 years. For the next few tax years, many of the numbers in those averages are already known.
-3.  For the numbers that aren’t known yet, we assume that things stay as they are. That gives the **expected** value.
+3.  For the numbers that aren’t known yet, we mostly assume that things stay as they are. That gives the **expected** value.
 4.  Prices and costs won’t really stay as they are, so we also work out how far off the expected value could be. When only one year’s price is missing, the formula limits how far off we can be. Further ahead, we look at how much the inputs have changed in the past.
 
 ## What we expect
@@ -20,9 +20,9 @@ This page explains where the [projected values](.) come from, how sure we are of
 | [Non-land costs](nonland) | OSU’s estimate of next year’s budget if there is one, then no change |
 | [Yields](yields) | The 30-year trend |
 | [Rotation](rotation) | The 30-year trend in acres of each crop |
-| [Capitalization rate](caprate) | The latest interest rate, return on farm equity and tax rate, unchanged |
+| [Capitalization rate](caprate) | The latest interest rate and return on farm equity, unchanged, and a [projected tax additur](caprate#projecting-the-tax-additur) |
 
-It isn’t a forecast of crop prices or of the economy. It’s just a continuation of the status quo for the inputs we use.
+It isn’t a forecast of crop prices or of the economy. It’s mostly a continuation of the status quo for the inputs we use. The tax additur is the exception, because the counties due for a reappraisal or update are known ahead of time and their tax rates usually fall.
 
 ## One price missing: the formula sets limits
 
@@ -38,7 +38,7 @@ That limits what the missing price can do. If it’s higher than the other six, 
 
 The floor, expected and ceiling are averages, after ODT’s 5% deduction for management.
 
-With everything else as expected, the 2026 prices can only put the average cropland value for 2027 between **\$1,128 and \$1,525** an acre. We expect \$1,171.
+With everything else as expected, the 2026 prices can only put the average cropland value for 2027 between **\$1,140 and \$1,542** an acre. We expect \$1,183.
 
 Non-land costs are averaged in the same way, so one missing budget has limits too. Interest and tax rates can still move the value a little further.
 
@@ -54,12 +54,13 @@ Every input has its own release date, and ODT waits for all of them. This is the
 | February 2027 | USDA’s 2026 prices | [Prices](prices) |
 | February 2027 | USDA’s update of the return on farm equity, used through 2025 | Part of the [capitalization rate](caprate) |
 | January to May 2027 | Farm Credit’s loan rates, which ODT averages | Part of the capitalization rate |
+| March to May 2027 | ODT’s tables of 2026 tax rates | [Tax additur](caprate#statewide-millage), in the capitalization rate |
 | May 2027 | OSU’s final 2027 budgets, in most years | [Non-land costs](nonland) |
 | June 2027 | ODT’s public hearing, with its proposed values, loan rate and tax rate | Everything |
 
 ODT held that hearing in June in eight of the nine years from 2018 to 2026, and on July 12 in 2024. The final tables come out the same day or in July. The hearing slides and ODT’s explainers name the USDA, OSU and Farm Credit releases behind each number.
 
-So by the end of May, all that’s left to guess is the loan rate and the tax rate. Before January, even last year’s harvest isn’t final. USDA’s January figure for Ohio’s corn yield has differed from its November forecast by 2.5% on average since 2004. Until then we use the November forecast as if it were final, and our ranges don’t include that difference. It’s small, because yields are averaged over ten years.
+So by the end of May, all that’s left to guess is the loan rate. The tax additur isn’t published until the hearing, but it can be calculated from ODT’s tables. Before January, even last year’s harvest isn’t final. USDA’s January figure for Ohio’s corn yield has differed from its November forecast by 2.5% on average since 2004. Until then we use the November forecast as if it were final, and our ranges don’t include that difference. It’s small, because yields are averaged over ten years.
 
 The [years used for each input](.#years-used-in-cauv-calculation) are listed on the main page.
 
@@ -67,10 +68,11 @@ The [years used for each input](.#years-used-in-cauv-calculation) are listed on 
 
 After 2027, two or more prices are missing. Only one can be dropped at each end, so the formula no longer sets firm limits. Instead, we look at how much the inputs have changed in the past:
 
-1.  For each year with missing numbers, pick a year since 2004 at random, and copy how much prices, costs, acres, interest rates and tax rates changed in it. They come from the same past year because they often move together: prices and costs both rose in 2022.
+1.  For each year with missing numbers, pick a year since 2004 at random, and copy how much prices, costs, acres and interest rates changed in it. They come from the same past year because they often move together: prices and costs both rose in 2022.
 2.  Yields depend on the weather, so they’re picked separately, from how far each of the last 30 harvests was from its trend.
 3.  If OSU has published an early estimate of a budget, start from that estimate, and change it by about as much as its past estimates were off.
-4.  Put the results through the formula, including the dropped years.
+4.  Change the projected tax additur by about as much as the same method was off in past years.
+5.  Put the results through the formula, including the dropped years.
 
 We do that 2,000 times. The past is only used for how much things change, not for which way they’re headed.
 
@@ -81,9 +83,9 @@ This is the average over ODT’s soil types, in dollars per acre:
 
 | Tax year | Expected |          50% range |          95% range |
 |---------:|---------:|-------------------:|-------------------:|
-|     2027 |  \$1,171 | \$1,160 to \$1,311 | \$1,135 to \$1,505 |
-|     2028 |    \$973 |   \$909 to \$1,266 |   \$722 to \$1,705 |
-|     2029 |    \$686 |   \$572 to \$1,115 |   \$404 to \$1,854 |
+|     2027 |  \$1,183 | \$1,170 to \$1,325 | \$1,146 to \$1,521 |
+|     2028 |    \$973 |   \$907 to \$1,267 |   \$718 to \$1,710 |
+|     2029 |    \$691 |   \$575 to \$1,119 |   \$404 to \$1,878 |
 
 **Why does the expected value sit low in the ranges?** Prices have come down since 2022, and the latest ones are near the bottom of the seven years. If they fall further, the lowest is dropped and the average hardly moves. If they rise, it goes up. The minimum of \$350 an acre works the same way: a soil that is already there can’t fall further.
 
@@ -99,7 +101,7 @@ Figure 1: Ranges of the average cropland value with one input uncertain at a ti
 
 </div>
 
-For 2029, prices alone give a 50% range of \$559 to \$1,048, and costs \$627 to \$843. The other three barely matter, because they are averaged over more years or change slowly. An input with no bar has nothing left to guess for that year, apart from USDA’s January update of the harvest. The parts don’t add up to the whole: when prices jump, costs tend to rise too, and that cancels some of it.
+For 2029, prices alone give a 50% range of \$563 to \$1,058, and costs \$631 to \$851. The other three barely matter, because they are averaged over more years or change slowly. An input with no bar has nothing left to guess for that year, apart from USDA’s January update of the harvest. The parts don’t add up to the whole: when prices jump, costs tend to rise too, and that cancels some of it.
 
 ## How it did on past years
 
@@ -107,15 +109,15 @@ We make these projections in December, about 6, 18 and 30 months before ODT publ
 
 | Before ODT publishes | Expected value was off by, on average | Inside the 50% range | Inside the 95% range |
 |:---|---:|---:|---:|
-| About 6 months | 6% | 3 of 7 | 7 of 7 |
+| About 6 months | 6% | 4 of 7 | 7 of 7 |
 | About 18 months | 14% | 2 of 7 | 7 of 7 |
-| About 30 months | 26% | 4 of 7 | 7 of 7 |
+| About 30 months | 27% | 4 of 7 | 7 of 7 |
 
-- **The 50% range caught 9 of 21** (43%), and it’s meant to catch about half. **The 95% range caught 21** (100%).
+- **The 50% range caught 10 of 21** (48%), and it’s meant to catch about half. **The 95% range caught 21** (100%).
 - **Six months ahead is an easy test.** Only one price is missing, so the formula itself keeps the average close. The 18- and 30-month rows say more about our method, and the 50% range caught 6 of 14 there.
-- **The biggest misses came from big price swings.** Prices peaked in 2022 and then dropped. We would have expected them to stay high: for 2026, the expected value from December 2023 is \$2,306, and ODT published \$1,353.
+- **The biggest misses came from big price swings.** Prices peaked in 2022 and then dropped. We would have expected them to stay high: for 2026, the expected value from December 2023 is \$2,331, and ODT published \$1,353.
 - **It’s a small test.** The projections overlap, so one surprise shows up in several of them. With only about 20 past years to copy, the ends of the 95% range are rough.
-- **It isn’t a record of real projections.** This is today’s method, run on old years with today’s data. That includes USDA’s later corrections, and each December’s harvest as if it were already final. It doesn’t use OSU’s early estimates.
+- **It isn’t a record of real projections.** This is today’s method, run on old years with today’s data. That includes USDA’s later corrections, and each December’s harvest as if it were already final. It doesn’t use OSU’s early estimates. How far off the tax additur could be also comes from later years, because there are so few.
 
 Tax years 2018 and 2019 are left out, because ODT was still [phasing in](formula-history) the 2017 changes to the formula.
 

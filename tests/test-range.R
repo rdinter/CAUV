@@ -16,6 +16,8 @@
 #    January.
 #  - The expected values use the latest budget, not OSU's early estimate.
 #  - It's today's method, which was written after most of these years.
+#  - How far off the projected tax additur could be comes from all the other
+#    years, including later ones, because there are so few.
 #
 # Tax years 2018 and 2019 are left out. ODT was phasing in the 2017 reform, so
 #  its values then don't follow from that year's inputs alone.
@@ -32,6 +34,7 @@ source("R/cauv-simulate.R")
 
 odt     <- odt_inputs()
 history <- input_history()
+additur <- additur_tests()
 soils   <- read_csv("0-data/soils/cauv_soils.csv", guess_max = Inf,
                     show_col_types = FALSE) |>
   filter(year == max(year), !is.na(cropland), !is.na(corn_base)) |>
@@ -50,9 +53,8 @@ actual <- simulated_values(kinds, mutate(odt, sim = 0) |> filter(year >= 2020)) 
 # ---- test ---------------------------------------------------------------
 
 project_from <- function(newest) {
-  # Prices for a crop year come out the February after, and tax rates later in
-  #  the next year
-  late  <- c(of_crops("price"), "additur")
+  # Prices for a crop year come out the February after
+  late  <- of_crops("price")
   known <- history |>
     filter(year <= newest + 3) |>
     mutate(across(all_of(late),
@@ -60,7 +62,10 @@ project_from <- function(newest) {
            across(-c(year, all_of(late)),
                   ~ if_else(year > newest, NA, .x)))
   # ODT's newest inputs, plus the expected change
-  base <- fill_expected(known)
+  base <- fill_expected(known) |>
+    rows_update(additur |>
+                  filter(known == newest, year <= newest + 3) |>
+                  select(year, additur = projected), by = "year")
   yearly <- as.matrix(select(base, -year))
   rownames(yearly) <- base$year
   start <- formula_averages(yearly, newest)
@@ -80,7 +85,8 @@ project_from <- function(newest) {
   }) |>
     list_rbind()
 
-  values <- simulate_inputs(known, expected, n = 2000) |>
+  values <- simulate_inputs(known, expected, n = 2000,
+                            tests = filter(additur, known != newest)) |>
     simulated_values(kinds = kinds) |>
     left_join(count_of, by = "kind")
   average <- values |>

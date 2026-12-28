@@ -127,7 +127,8 @@ table <- projections |>
 # Every changed number in the statewide inputs, which have one row per year
 inputs <- c("Prices"              = "0-data/ohio/ohio_prices_annual.csv",
             "Yields and acres"    = "0-data/ohio/ohio_state_crops.csv",
-            "Capitalization rate" = "0-data/cap_rate/capitalization_rate.csv")
+            "Capitalization rate" = "0-data/cap_rate/capitalization_rate.csv",
+            "Tax additur"         = "0-data/odt/additur_mills.csv")
 changed_cells <- function(file, label) {
   long <- function(x, name) {
     if (is.null(x)) return(tibble(year = character(), column = character(),
