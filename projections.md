@@ -30,13 +30,13 @@ The price of each crop is an “Olympic” average: take seven years, drop the h
 
 That limits what the missing price can do. If it’s higher than the other six, it gets dropped. If it’s lower than the other six, it gets dropped too. So however extreme it turns out to be, the average has to land between a floor and a ceiling:
 
-| Crop | The six known prices | Lowest possible average | Expected | Highest possible average |
-|:---|---:|---:|---:|---:|
-| Corn | \$4.28 to \$6.28 | \$4.50 | \$4.52 | \$4.90 |
-| Soybeans | \$10.30 to \$14.40 | \$11.14 | \$11.28 | \$11.99 |
-| Wheat | \$5.19 to \$7.85 | \$5.46 | \$5.46 | \$5.94 |
+| Crop     |       Known prices |   Floor | Expected | Ceiling |
+|:---------|-------------------:|--------:|---------:|--------:|
+| Corn     |   \$4.28 to \$6.28 |  \$4.50 |   \$4.52 |  \$4.90 |
+| Soybeans | \$10.30 to \$14.40 | \$11.14 |  \$11.28 | \$11.99 |
+| Wheat    |   \$5.19 to \$7.85 |  \$5.46 |   \$5.46 |  \$5.94 |
 
-The averages include ODT’s 5% deduction for management.
+The floor, expected and ceiling are averages, after ODT’s 5% deduction for management.
 
 With everything else as expected, the 2026 prices can only put the average cropland value for 2027 between **\$1,128 and \$1,525** an acre. We expect \$1,171.
 

@@ -78,15 +78,14 @@ cents <- function(x) paste0("\\", scales::dollar(x, accuracy = 0.01))
 limits |>
   filter(item != "value") |>
   transmute(Crop = crop_names[item],
-            `The six known prices` = paste(cents(lowest_known), "to",
-                                           cents(highest_known)),
-            `Lowest possible average` = cents(floor),
+            `Known prices` = paste(cents(lowest_known), "to", cents(highest_known)),
+            Floor = cents(floor),
             Expected = cents(expected),
-            `Highest possible average` = cents(ceiling)) |>
+            Ceiling = cents(ceiling)) |>
   kable(align = "lrrrr")
 ```
 
-The averages include ODT's 5% deduction for management.
+The floor, expected and ceiling are averages, after ODT's 5% deduction for management.
 
 With everything else as expected, the `r missing` prices can only put the average cropland value for `r limited` between **`r dollars(value_limits$floor)` and `r dollars(value_limits$ceiling)`** an acre. We expect `r dollars(value_limits$expected)`.
 
