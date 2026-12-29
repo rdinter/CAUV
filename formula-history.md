@@ -3,9 +3,9 @@
 
 <!-- formula-history.md is generated from formula-history.qmd. Please edit formula-history.qmd for corrections -->
 
-This page tracks changes to how the Ohio Department of Taxation (ODT) calculates CAUV, by tax year. [The formula page](formula) describes the current method, and the [README](.) lists which years of data each tax year used.
+This page tracks changes to how the Ohio Department of Taxation (ODT) calculates CAUV, by tax year. [The formula page](formula.md) describes the current method, and the [README](README.md) lists which years of data each tax year used.
 
-It covers tax years 2006 to 2026. The source is ODT’s yearly explanation of the calculation, unless noted. Those start with tax year 2009 and are in [0-data/odt/explainers/](0-data/odt/explainers). The one for 2009 and those after it repeat worked examples back to 2006. Pages are PDF pages. ODT rarely says that a rule has changed, so most of these come from comparing one year’s document with the next. Mistakes in ODT’s documents are on the [errata page](errata).
+It covers tax years 2006 to 2026. The source is ODT’s yearly explanation of the calculation, unless noted. Those start with tax year 2009 and are in [0-data/odt/explainers/](0-data/odt/explainers). The one for 2009 and those after it repeat worked examples back to 2006. Pages are PDF pages. ODT rarely says that a rule has changed, so most of these come from comparing one year’s document with the next. Mistakes in ODT’s documents are on the [errata page](errata.md).
 
 ## Average value and the main changes
 
@@ -34,12 +34,15 @@ The chart shows when the formula changed, not how much each change mattered. Val
 | 2012 | **Crop insurance** is added to the non-land costs. | TY2012 p.2 |
 | 2015 | **Newer data.** Yields, prices, acres and property tax rates are one year old instead of two. OSU’s crop budgets are the current year’s instead of the year before’s. | TY2014 and TY2015 pp.1–3 |
 | 2015 | **Loan terms.** The capitalization rate assumes an 80% loan over 25 years, instead of 60% over 15 years. | TY2014 p.3, TY2015 p.3 |
+| 2015 | **Woodland clearing cost** goes from \$500 to \$1,000 an acre ([below](#woodland)). | TY2014 p.4, TY2015 p.4 |
 | 2017 | **H.B. 49.** The equity rate becomes USDA’s 25-year average return on farm equity, instead of the prime rate plus 2%. Equity builds up over 25 years instead of 5. The deduction for land rising in value (5% over 5 years) ends. The capitalization rate goes from 6.3% to 8.0%. | TY2016 p.3, TY2017 pp.1, 4 |
 | 2017–2019 | **Phase-in of H.B. 49.** Where a soil’s value fell, only half of the drop from the year before was taken. From 2020 the full formula applies. | TY2017–TY2020 p.1 |
 | 2017 | **Conservation land** gets the lowest value of any soil. This covers land in federal conservation programs and land used for conservation practices. | TY2017 p.1 |
 | 2022 | **Tax rate no longer rounded.** The property tax part of the capitalization rate was rounded to a tenth of a percent (1.6%). It is now used with more digits (1.5516% in 2022). | TY2021 p.4, TY2022 p.4 |
-| 2022 | **Rotation averaged differently.** It is the average of the five yearly shares, instead of the shares of the five-year average acres. ODT doesn’t mention this. It moves a share by a tenth of a point at most. | Exhibit B; [errata](errata) |
-| 2024 | **Woodland clearing cost** goes from \$1,000 to \$4,476 an acre (below). | TY2024 pp.5–6 |
+| 2022 | **Rotation averaged differently.** It is the average of the five yearly shares, instead of the shares of the five-year average acres. ODT doesn’t mention this. It moves a share by a tenth of a point at most. | Exhibit B; [errata](errata.md) |
+| 2024 | **Woodland clearing cost** goes from \$1,000 to \$4,476 an acre. Every soil’s woodland value falls to the \$230 minimum ([below](#woodland)). | TY2024 pp.5–6 |
+| 2025 | **Woodland clearing cost** goes to \$4,583 an acre. It’s the 2024 figure with one more year of inflation. Values stay at the minimum ([below](#woodland)). | TY2025 p.5 |
+| 2026 | **Woodland clearing cost** goes down to \$3,738 an acre, from a new survey with no inflation added. Values still stay at the minimum ([below](#woodland)). | TY2026 p.5 |
 | 2026 | **Permanent pasture** is valued like woodland, with a \$230 minimum. Before, it was valued as cropland. | TY2026 p.6 |
 
 ## By component
@@ -91,7 +94,7 @@ Costs have been a seven-year average of OSU’s crop budgets, dropping the highe
 
 Since at least 2009 the loan rate has been a seven-year average of Farm Credit Services rates, ending with the current year and dropping the highest and lowest. The property tax part comes from the statewide rate two years before through 2014, and one year before from 2015.
 
-The 2006 to 2008 examples give the final rates (8.5%, 8.4% and 8.3%) but not the terms behind them. This repository’s [capitalization rate page](caprate) lists the 2009 terms for those years.
+The 2006 to 2008 examples give the final rates (8.5%, 8.4% and 8.3%) but not the terms behind them. This repository’s [capitalization rate page](caprate.md) lists the 2009 terms for those years.
 
 ### Minimum values
 
@@ -122,6 +125,39 @@ Woodland is worth the cropland value less the cost of clearing it, and of draini
 
 The surface drainage cost applies to a list of soil series, cut from 37 to 28 in 2017. Each year’s source is in [tests/woodland_costs.csv](tests/woodland_costs.csv).
 
+**The higher clearing cost since 2024 has put the woodland on every soil at the \$230 minimum.** Before that, woods on better soils were worth more: 47% of soil types were above the minimum in 2023, and the highest was \$2,890.
+
+<div id="fig-woodland">
+
+<img src="formula-history_files/figure-commonmark/fig-woodland-1.png" data-fig-alt="Line chart of the average woodland CAUV across soil types by tax year. It rises to a peak in 2014, falls until 2020, rises until 2023 and is flat at $230 from 2024. A dashed line shows that with a $1,000 clearing cost it would have risen in 2024 and then fallen, staying above $500." alt="Line chart of the average woodland CAUV across soil types by tax year. It rises to a peak in 2014, falls until 2020, rises until 2023 and is flat at $230 from 2024. A dashed line shows that with a $1,000 clearing cost it would have risen in 2024 and then fallen, staying above $500." />
+
+Figure 2: Average woodland CAUV over ODT’s soil types, and what it would have been since 2024 if clearing had stayed at \$1,000 an acre.
+
+</div>
+
+| Tax year | Clearing cost | Average woodland value | With \$1,000 clearing | Soils above \$230 with \$1,000 clearing |
+|:---|---:|---:|---:|---:|
+| 2023 | \$1,000 | \$600 | \$600 | 47% |
+| 2024 | \$4,476 | \$230 | \$714 | 53% |
+| 2025 | \$4,583 | \$230 | \$587 | 47% |
+| 2026 | \$3,738 | \$230 | \$525 | 42% |
+
+The comparison keeps each year’s cropland values and drainage costs, and changes only the clearing cost. As in the chart at the top, every soil type counts the same, however many acres it has.
+
+**Where the clearing cost comes from:**
+
+| Tax years | ODT’s explanation | Source |
+|----|----|----|
+| 2009–2023 | None. The \$500 and \$1,000 have no source. |  |
+| 2024 | The average cost of clearing ten jobs, \$3,659.65, from Ohio Forestry Association members. ODT reviewed it in 2017. It’s raised 22.3% for inflation since then (the GDP deflator). | TY2024 p.6 |
+| 2025 | The same ten jobs, raised 25.23% for inflation. | TY2025 p.5 |
+| 2026 | A new average of thirteen jobs, \$3,738.46, from Ohio Forestry Association and Ohio Farm Bureau members. It isn’t adjusted for inflation. | TY2026 p.5 |
+
+- **The jump in 2024 is mostly a delayed update.** The cost had been \$1,000 since 2015, though ODT had the higher figure in 2017. It doesn’t say why it waited.
+- **The drop in 2026 comes from the new survey.** It doesn’t show that clearing got cheaper. The averages are for ten and thirteen jobs, and ODT doesn’t publish the jobs, so a few unusual ones could account for the difference.
+- **The 2026 drop didn’t change any value.** For any soil to be above the minimum in 2026, clearing would have to cost less than about \$3,550 an acre.
+- **Permanent pasture** has used the woodland value since 2026, so it’s \$230 on every soil too.
+
 ### Pasture
 
 | Tax years | Permanent pasture                                           |
@@ -134,4 +170,4 @@ The surface drainage cost applies to a list of soil series, cut from 37 to 28 in
 
 - ODT’s documents for tax years before 2009 aren’t in this repository, so changes before 2006 aren’t covered. For 2006 to 2008 there are only the worked examples and the comparison tables in later documents.
 - ODT doesn’t say which soils got the management factor. The examples use 0.95 for a soil with a productivity index of 100 and 1 for a soil with an index of 76.
-- Small changes in rounding, and in how single budget items are averaged, are on the [errata page](errata), section 2.
+- Small changes in rounding, and in how single budget items are averaged, are on the [errata page](errata.md), section 2.

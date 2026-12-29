@@ -42,7 +42,6 @@ crp <- j5 %>%
   mutate(RENT_CRP = TOTAL_PAYMENTS_CRP / ACRES_CRP)
 
 write_csv(crp, paste0(local_dir, "/crp_payments.csv"))
-write_rds(crp, paste0(local_dir, "/crp_payments.rds"))
 
 # ---- expires ------------------------------------------------------------
 
@@ -78,7 +77,6 @@ exp_crp <- j5 %>%
 
 
 write_csv(exp_crp, paste0(local_dir, "/crp_expiring.csv"))
-write_rds(exp_crp, paste0(local_dir, "/crp_expiring.rds"))
 
 
 # ---- practices ----------------------------------------------------------
@@ -129,7 +127,6 @@ prac <- mutate_at(prac, vars(-STATE, -COUNTY),
 
 
 write_csv(prac, paste0(local_dir, "/crp_practices.csv"))
-write_rds(prac, paste0(local_dir, "/crp_practices.rds"))
 
 # Practices expiring
 expires <- excel_sheets(prac_exp_file)
@@ -151,4 +148,3 @@ prac_exp <- bind_rows(prac_exp_list)
 
 
 write_csv(prac_exp, paste0(local_dir, "/crp_practices_expiring.csv"))
-write_rds(prac_exp, paste0(local_dir, "/crp_practices_expiring.rds"))

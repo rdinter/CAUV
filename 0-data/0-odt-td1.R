@@ -54,4 +54,3 @@ td1_vals <- bind_rows(td1_vals) |>
   arrange(year, county)
 
 write_csv(td1_vals, paste0(local_dir, "/td1.csv"))
-write_rds(td1_vals, paste0(local_dir, "/td1.rds"))

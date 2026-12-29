@@ -1,31 +1,16 @@
-# Current Projection Figures
+# Projections
 
-Current figures used in our projections, which utilize the [3-projection-viz.R](3-projection-viz.R). These were updated on 18 October 2018.
+This folder turns the projected prices, yields, costs, crop shares and capitalization rates from [2-calc/](../2-calc/) into a projected CAUV value for each soil.
 
-## Expected Projection
+- [3-projection.R](3-projection.R) makes the projections: a low, expected and high value for each soil and year.
+- [3-organic.R](3-organic.R) works out which soils ODT values as organic soils, and saves the list as [3-organic.csv](3-organic.csv).
+- [3-readme.R](3-readme.R) fills in the projections section of the [main README](../README.md).
+- [3-soil-map.R](3-soil-map.R) draws the [soil map](../soil-map.md).
+- [future/](future/) has the projected values, and [figures/](figures/) has the charts.
+- [archive/](archive/) has the scripts behind the 2018–2020 projections. They are kept for reference and won't run as they are, but [rebuild-old-talks.R](archive/rebuild-old-talks.R) reruns them on the data from those dates.
 
-Expected projection for 2019 by soil productivity index:
+## Current projections
 
-![](figures/cauv_expected_projections_2019.png)
+For how to read the low, expected and high cases, see the [main README](../README.md).
 
-Which includes a phase-in period, here is the phase-in adjustment:
-
-![](figures/cauv_expected_phase_in_2019.png)
-
-## Low Projection
-
-Because of the nature of Olympic averages, we can consider the scenarios where the yields and prices turn out to be as low as possible and non-land costs and capitalization rate end up as high as possible. This would result in the lowest possible CAUV value, which at this time would be:
-
-![](figures/cauv_low_projections_2019.png)
-
-This scenario includes a phase-in period, here is the phase-in adjustment:
-
-![](figures/cauv_low_phase_in_2019.png)
-
-## High Projection
-
-In contrast to the low projection, we can also consider the scenario which leads to the highest possible CAUV, which would result in CAUV values by soil productivity type of the following:
-
-![](figures/cauv_high_projections_2019.png)
-
-This scenario would not include a phase-in adjustment.
+![Average CAUV by soil productivity: published values and projections](figures/cauv_expected_projections_currently.png)

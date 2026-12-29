@@ -38,11 +38,37 @@ Prices used in the CAUV formula are based off of an Olympic average of the previ
 
 ## Current Projections
 
-Because of the Olympic averaging nature of the prices, projecting one year into the future for prices has an upper bound and a lower bound even without knowing what the marketing year price will end up being. This is because the highest and lowest values are always discarded in calculating the prices component of CAUV. If the missing year ends up with extremely high price, then that value will be omitted and the previous 6 years of data (minus the lowest price) are then averaged. The reverse can be said if the missing year ends up with extremely low price. Therefore, we can have an upper bound and a lower bound one year ahead. Further ahead, more than one year is missing and the “low” and “high” columns change only the newest one, so actual values can fall outside them. In addition, we construct what we “expect” to be the prices based on carrying forward the previous year’s values in place.
+Because of the Olympic averaging nature of the prices, projecting one year into the future for prices has an upper bound and a lower bound even without knowing what the marketing year price will end up being. This is because the highest and lowest values are always discarded in calculating the prices component of CAUV. If the missing year ends up with extremely high price, then that value will be omitted and the previous 6 years of data (minus the lowest price) are then averaged. The reverse can be said if the missing year ends up with extremely low price. Therefore, we can have an upper bound and a lower bound one year ahead. Further ahead, more than one year is missing and the “low” and “high” columns change only the newest one, so actual values can fall outside them. The range around our [projected values](projections.md) is worked out differently, and covers every unknown year.
+
+### What We Expect
+
+USDA forecasts the national price of each crop every month in its [World Agricultural Supply and Demand Estimates](https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates) (WASDE). ODT uses Ohio’s price, which is a little different. So for the next price, we expect Ohio’s latest price to change by the same percent that USDA expects the national price to change:
+
+$$ {Expected Price}_{Ohio,t} = {Price}_{Ohio,t-1} \times \frac{ {USDA Forecast}_{t} }{ {National Price}_{t-1} } $$
+
+This is what USDA’s December 2026 report gives for 2026, in dollars per bushel:
+
+| Crop | National, 2025 | National, 2026 (USDA’s forecast) | Ohio, 2025 | Ohio, 2026 (expected) |
+|:---|---:|---:|---:|---:|
+| Corn | \$4.16 | \$4.60 | \$4.39 | \$4.85 |
+| Soybeans | \$10.50 | \$12.10 | \$11.00 | \$12.68 |
+| Wheat | \$5.06 | \$6.10 | \$5.19 | \$6.26 |
+
+There is no forecast for the years after that, so those prices stay at the same level. This is how far off December forecasts were on average for 2004 to 2025, compared with repeating the latest price:
+
+| Crop     | Using USDA’s Forecast | Repeating the Latest Price |
+|:---------|----------------------:|---------------------------:|
+| Corn     |                  5.3% |                      16.1% |
+| Soybeans |                  3.7% |                      12.5% |
+| Wheat    |                  6.2% |                      14.0% |
+
+USDA’s forecasts get closer as the marketing year goes on. The first one for each crop comes out in May. The forecasts are downloaded with the [0-data/0-usda-forecasts.R](0-data/0-usda-forecasts.R) script.
+
+### In the CAUV Formula
 
 Our current expectations for the prices of corn, soybeans, and wheat in the CAUV formula, using ODT’s figures through tax year 2026.
 
-### Corn
+#### Corn
 
 | Year | ODT Price | USDA Price | Low Projection | Expected Projection | High Projection |
 |-----:|:----------|:-----------|:---------------|:--------------------|:----------------|
@@ -67,11 +93,11 @@ Our current expectations for the prices of corn, soybeans, and wheat in the CAUV
 | 2024 | \$4.40    | \$4.28     | \$4.21         | \$4.35              | \$4.73          |
 | 2025 | \$4.46    | \$4.39     | \$4.35         | \$4.47              | \$4.85          |
 | 2026 | \$4.49    | \-         | \$4.47         | \$4.51              | \$4.86          |
-| 2027 | \-        | \-         | \$4.51         | \$4.52              | \$4.88          |
-| 2028 | \-        | \-         | \$4.45         | \$4.46              | \$4.81          |
-| 2029 | \-        | \-         | \$4.15         | \$4.17              | \$4.51          |
+| 2027 | \-        | \-         | \$4.51         | \$4.61              | \$4.88          |
+| 2028 | \-        | \-         | \$4.54         | \$4.64              | \$4.90          |
+| 2029 | \-        | \-         | \$4.33         | \$4.44              | \$4.69          |
 
-### Soybeans
+#### Soybeans
 
 | Year | ODT Price | USDA Price | Low Projection | Expected Projection | High Projection |
 |-----:|:----------|:-----------|:---------------|:--------------------|:----------------|
@@ -96,11 +122,11 @@ Our current expectations for the prices of corn, soybeans, and wheat in the CAUV
 | 2024 | \$10.81   | \$10.30    | \$10.01        | \$10.79             | \$11.19         |
 | 2025 | \$10.90   | \$11.00    | \$10.56        | \$10.91             | \$11.73         |
 | 2026 | \$11.11   | \-         | \$10.91        | \$11.19             | \$11.85         |
-| 2027 | \-        | \-         | \$11.19        | \$11.28             | \$11.96         |
-| 2028 | \-        | \-         | \$11.11        | \$11.21             | \$11.87         |
-| 2029 | \-        | \-         | \$10.61        | \$10.72             | \$11.36         |
+| 2027 | \-        | \-         | \$11.19        | \$11.63             | \$11.96         |
+| 2028 | \-        | \-         | \$11.47        | \$11.89             | \$12.22         |
+| 2029 | \-        | \-         | \$11.31        | \$11.73             | \$12.05         |
 
-### Wheat
+#### Wheat
 
 | Year | ODT Price | USDA Price | Low Projection | Expected Projection | High Projection |
 |-----:|:----------|:-----------|:---------------|:--------------------|:----------------|
@@ -125,6 +151,6 @@ Our current expectations for the prices of corn, soybeans, and wheat in the CAUV
 | 2024 | \$5.52    | \$5.46     | \$5.20         | \$5.47              | \$5.79          |
 | 2025 | \$5.53    | \$5.19     | \$5.47         | \$5.52              | \$5.97          |
 | 2026 | \$5.52    | \-         | \$5.52         | \$5.52              | \$5.92          |
-| 2027 | \-        | \-         | \$5.46         | \$5.46              | \$5.92          |
-| 2028 | \-        | \-         | \$5.43         | \$5.43              | \$5.86          |
-| 2029 | \-        | \-         | \$5.20         | \$5.20              | \$5.63          |
+| 2027 | \-        | \-         | \$5.46         | \$5.66              | \$5.92          |
+| 2028 | \-        | \-         | \$5.61         | \$5.82              | \$6.08          |
+| 2029 | \-        | \-         | \$5.56         | \$5.77              | \$6.03          |

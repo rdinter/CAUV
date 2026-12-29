@@ -68,23 +68,94 @@ Prices used in the CAUV formula are based off of an Olympic average of the previ
 
 ## Current Projections
 
-Because of the Olympic averaging nature of the prices, projecting one year into the future for prices has an upper bound and a lower bound even without knowing what the marketing year price will end up being. This is because the highest and lowest values are always discarded in calculating the prices component of CAUV. If the missing year ends up with extremely high price, then that value will be omitted and the previous 6 years of data (minus the lowest price) are then averaged. The reverse can be said if the missing year ends up with extremely low price. Therefore, we can have an upper bound and a lower bound one year ahead. Further ahead, more than one year is missing and the "low" and "high" columns change only the newest one, so actual values can fall outside them. In addition, we construct what we "expect" to be the prices based on carrying forward the previous year's values in place.
+Because of the Olympic averaging nature of the prices, projecting one year into the future for prices has an upper bound and a lower bound even without knowing what the marketing year price will end up being. This is because the highest and lowest values are always discarded in calculating the prices component of CAUV. If the missing year ends up with extremely high price, then that value will be omitted and the previous 6 years of data (minus the lowest price) are then averaged. The reverse can be said if the missing year ends up with extremely low price. Therefore, we can have an upper bound and a lower bound one year ahead. Further ahead, more than one year is missing and the "low" and "high" columns change only the newest one, so actual values can fall outside them. The range around our [projected values](projections.md) is worked out differently, and covers every unknown year.
+
+### What We Expect
+
+USDA forecasts the national price of each crop every month in its [World Agricultural Supply and Demand Estimates](https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates) (WASDE). ODT uses Ohio's price, which is a little different. So for the next price, we expect Ohio's latest price to change by the same percent that USDA expects the national price to change:
+
+$$ {Expected Price}_{Ohio,t} = {Price}_{Ohio,t-1} \times \frac{ {USDA Forecast}_{t} }{ {National Price}_{t-1} } $$
+
+```{r}
+#| label: forecast-numbers
+#| include: false
+report   <- slice_max(usda_forecasts, report)
+national <- read_csv("0-data/usda_forecasts/wasde_prices.csv") |>
+  slice_max(report)
+in_use   <- is.na(report$corn_actual)
+month_name <- format(report$report, "%B")
+
+# The forecasts made in the same month of past years, and how far off they
+#  were, compared with repeating the price from the year before
+past <- usda_forecasts |>
+  filter(month(report) == month(max(report)), year >= 2004,
+         !is.na(corn_actual)) |>
+  select(-report) |>
+  pivot_longer(-year, names_to = c("crop", ".value"), names_sep = "_") |>
+  left_join(transmute(j5, year = year + 1, corn = corn_price, soy = soy_price,
+                      wheat = wheat_price) |>
+              pivot_longer(-year, names_to = "crop", values_to = "before"),
+            by = c("year", "crop"))
+
+cents <- function(x) paste0("\\", scales::dollar(x, accuracy = 0.01))
+crop_names <- c(corn = "Corn", soy = "Soybeans", wheat = "Wheat")
+off <- function(x, actual) {
+  scales::percent(mean(abs(x / actual - 1)), accuracy = 0.1)
+}
+```
+
+This is what USDA's `r format(report$report, "%B %Y")` report gives for `r report$year`, in dollars per bushel:
+
+```{r}
+#| label: forecast-table
+map(names(crop_names), function(crop) {
+  before <- j5[[paste0(crop, "_price")]][j5$year == report$year - 1]
+  tibble(Crop = crop_names[[crop]],
+         a = cents(national[[paste0(crop, "_last")]]),
+         b = cents(national[[paste0(crop, "_price")]]),
+         c = cents(before),
+         d = cents(report[[paste0(crop, "_price")]]))
+}) |>
+  list_rbind() |>
+  kable(align = "lrrrr",
+        col.names = c("Crop", paste("National,", report$year - 1),
+                      paste0("National, ", report$year, " (USDA's forecast)"),
+                      paste("Ohio,", report$year - 1),
+                      paste0("Ohio, ", report$year, " (expected)")))
+```
+
+`r if (!in_use) paste0("USDA has since published Ohio's prices for ", report$year, ", so the projections use those instead.")`
+
+There is no forecast for the years after that, so those prices stay at the same level. This is how far off `r month_name` forecasts were on average for `r min(past$year)` to `r max(past$year)`, compared with repeating the latest price:
+
+```{r}
+#| label: forecast-test
+past |>
+  summarise(a = off(price, actual), b = off(before, actual), .by = crop) |>
+  mutate(crop = crop_names[crop]) |>
+  kable(align = "lrr", col.names = c("Crop", "Using USDA's Forecast",
+                                     "Repeating the Latest Price"))
+```
+
+USDA's forecasts get closer as the marketing year goes on. The first one for each crop comes out in May. The forecasts are downloaded with the [0-data/0-usda-forecasts.R](0-data/0-usda-forecasts.R) script.
+
+### In the CAUV Formula
 
 Our current expectations for the prices of corn, soybeans, and wheat in the CAUV formula, using ODT's figures through tax year `r cauv_last_tax_year()`.
 
-### Corn
+#### Corn
 
 ```{r}
 #| label: corn
 ```
 
-### Soybeans
+#### Soybeans
 
 ```{r}
 #| label: soy
 ```
 
-### Wheat
+#### Wheat
 
 ```{r}
 #| label: wheat

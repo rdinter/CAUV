@@ -25,12 +25,14 @@
 #
 #  0. Downloads, only with --download: ODT soil tables and explainers
 #     (0-data/0-ohio-cauv.R, 0-odt-explanations.R), NASS yields and prices
-#     (0-ohio-nass.R) and cap-rate data (0-cap-rate.R). Without --download
-#     the pipeline uses the files already saved in 0-data/.
+#     (0-ohio-nass.R), cap-rate data (0-cap-rate.R), ODT's tax rates
+#     (0-odt-additur.R), home prices (0-home-prices.R) and USDA's price
+#     forecasts (0-usda-forecasts.R). Without --download the
+#     pipeline uses the files already saved in 0-data/.
 #  1. Read the OSU crop budgets (0-data/0-osu-budgets.R), then organize all
 #     the raw data (1-tidy/1-tidy-cauv.R).
 #  2. Calculate each part of the CAUV formula and project it forward:
-#     2-calc/2-calc-caprate.R, -nonland.R, -prices.R, -rot.R, -yields.R.
+#     2-calc/2-calc-additur.R, -caprate.R, -nonland.R, -prices.R, -rot.R, -yields.R.
 #  3. Work out which soils ODT values as organic (3-proj/3-organic.R), then
 #     check that the formula reproduces ODT's published values
 #     (tests/validate-odt.R for cropland, tests/validate-odt-woodland.R for

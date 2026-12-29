@@ -16,7 +16,7 @@ library("terra")
 library("sf")
 
 grid_dir   <- "0-data/soils/raw/grid"
-soil_match <- read_rds("1-tidy/soils/soil_match.rds")
+soil_match <- read_csv("1-tidy/soils/soil_match.csv", guess_max = Inf)
 map_year   <- 2026
 
 # The same kind of equal-area projection as the grid, centered on Ohio

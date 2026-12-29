@@ -67,7 +67,11 @@ jobs:
           if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv")
           options(renv.consent = TRUE)
           renv::restore(library = .libPaths()[1], repos = getOption("repos"),
-                        exclude = c("sf", "soilDB", "terra"), prompt = FALSE)
+                        exclude = c("sf", "soilDB", "terra",
+                                    # Only needed by sf
+                                    "classInt", "e1071", "proxy", "s2",
+                                    "units", "wk"),
+                        prompt = FALSE)
         env:
           GITHUB_PAT: ${{ github.token }}
 

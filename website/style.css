@@ -1,0 +1,5 @@
+/* Keep wide charts and maps inside the column */
+img { max-width: 100%; height: auto; }
+
+/* Some space between a table and the text below it */
+main table { margin-bottom: 1.25rem; }

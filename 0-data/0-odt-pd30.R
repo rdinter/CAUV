@@ -65,4 +65,3 @@ pd30_vals <- bind_rows(pd30_vals) |>
   arrange(year, county)
 
 write_csv(pd30_vals, paste0(local_dir, "/pd30.csv"))
-write_rds(pd30_vals, paste0(local_dir, "/pd30.rds"))

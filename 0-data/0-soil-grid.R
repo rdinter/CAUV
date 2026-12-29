@@ -103,7 +103,7 @@ get_crops <- function(x, y, year, file) {
 
 # ---- overlay ------------------------------------------------------------
 
-ohio_soils <- read_rds("0-data/soils/nrcs_map_units.rds")$mukey
+ohio_soils <- read_csv("0-data/soils/nrcs_map_units.csv", guess_max = Inf)$mukey
 
 # For each tile, find the squares that were cropped in at least two of the four
 #  years, and the rest that were hay or pasture in at least two
@@ -151,4 +151,3 @@ soil_use <- squares |>
          across(starts_with("acres"), function(x) round(x, 1)))
 
 write_csv(soil_use, paste0(local_dir, "/nrcs_soil_use.csv"))
-write_rds(soil_use, paste0(local_dir, "/nrcs_soil_use.rds"))

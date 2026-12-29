@@ -10,13 +10,13 @@
 #  helper in R/ or one of its input files changes, and its dependents rerun
 #  only if its output files changed. Logs go to _targets/user/logs/.
 #
-# Downloads (stage 0) hit NASS, ODT and ERS and are left out by default; the
+# Downloads (stage 0) hit NASS, ODT, ERS and FHFA and are left out by default; the
 #  files they write are then plain inputs. To include them, set
 #  CAUV_DOWNLOAD=true:
 #
 #   Sys.setenv(CAUV_DOWNLOAD = "true"); targets::tar_make()
 #
-#  With downloads on, the four download stages run on every tar_make(), and
+#  With downloads on, the seven download stages run on every tar_make(), and
 #  later stages rerun only if the downloaded files changed. The NASS stage
 #  needs a Quick Stats key in NASS_KEY and takes 5-10 minutes.
 #
@@ -64,16 +64,14 @@ source("R/cauv-years.R")
 years <- cauv_proj_years()
 span  <- paste0(min(years), "-", max(years))
 
-both <- function(stem) paste0(stem, c(".csv", ".rds"))
-
 # ---- downloads (opt in) ------------------------------------------------
 
 downloads <- if (download) list(
   tar_target(download_cauv,
              run_script("0-data/0-ohio-cauv.R",
-                        c(both("0-data/soils/cauv_soils"),
+                        c("0-data/soils/cauv_soils.csv",
                           "0-data/soils/ohio_cauv_soils_wide.csv",
-                          both("0-data/soils/cauv_unadj"))),
+                          "0-data/soils/cauv_unadj.csv")),
              format = "file", cue = tar_cue("always")),
   tar_target(download_explainers,
              run_script("0-data/0-odt-explanations.R",
@@ -81,16 +79,31 @@ downloads <- if (download) list(
              format = "file", cue = tar_cue("always")),
   tar_target(download_nass,
              run_script("0-data/0-ohio-nass.R",
-                        c(both("0-data/ohio/ohio_prices_annual"),
-                          both("0-data/ohio/ohio_prices_monthly"),
-                          both("0-data/ohio/ohio_state_crops"),
-                          both("0-data/ohio/ohio_forecast_crops"),
-                          both("0-data/ohio/ohio_county_crops"),
-                          both("0-data/ohio/ohio_econ_county"))),
+                        c("0-data/ohio/ohio_prices_annual.csv",
+                          "0-data/ohio/ohio_prices_monthly.csv",
+                          "0-data/ohio/ohio_state_crops.csv",
+                          "0-data/ohio/ohio_forecast_crops.csv",
+                          "0-data/ohio/ohio_county_crops.csv",
+                          "0-data/ohio/ohio_econ_county.csv")),
              format = "file", cue = tar_cue("always")),
   tar_target(download_caprate,
              run_script("0-data/0-cap-rate.R",
                         "0-data/cap_rate/capitalization_rate.csv"),
+             format = "file", cue = tar_cue("always")),
+  tar_target(download_additur,
+             run_script("0-data/0-odt-additur.R",
+                        c("0-data/odt/additur_mills.csv",
+                          "0-data/odt/additur_counties.csv"),
+                        cap_rate),
+             format = "file", cue = tar_cue("always")),
+  tar_target(download_home_prices,
+             run_script("0-data/0-home-prices.R",
+                        c("0-data/home_prices/ohio_home_prices.csv",
+                          "0-data/home_prices/ohio_home_prices_county.csv")),
+             format = "file", cue = tar_cue("always")),
+  tar_target(download_forecasts,
+             run_script("0-data/0-usda-forecasts.R",
+                        "0-data/usda_forecasts/wasde_prices.csv"),
              format = "file", cue = tar_cue("always"))
 )
 
@@ -102,6 +115,17 @@ inputs <- list(
              "download_explainers"),
   # Manually maintained (see AGENTS.md)
   input_file("odt_by_hand", "0-data/odt/odt_values_by_hand.csv"),
+  # The tax additur, from 0-odt-additur.R and 0-home-prices.R
+  input_file("additur_mills", "0-data/odt/additur_mills.csv",
+             "download_additur"),
+  input_file("additur_counties", "0-data/odt/additur_counties.csv",
+             "download_additur"),
+  input_file("home_prices", "0-data/home_prices/ohio_home_prices.csv",
+             "download_home_prices"),
+  input_file("home_prices_county",
+             "0-data/home_prices/ohio_home_prices_county.csv",
+             "download_home_prices"),
+  input_file("reappraisal_schedule", "0-data/odt/tax_reappraisals.csv"),
   input_file("osu_adjustments",
              "0-data/osu_budget/osu_budgets - odt adjustments.csv"),
   input_file("nonland_overrides", "0-data/odt/odt_nonland_overrides.csv"),
@@ -113,21 +137,27 @@ inputs <- list(
   input_file("cauv_index_history", "0-data/soils/offline/cauv_index_avg.csv"),
   input_file("woodland_costs", "tests/woodland_costs.csv"),
   # Written by the download stages
-  input_file("nass_prices_annual", "0-data/ohio/ohio_prices_annual.rds",
+  input_file("nass_prices_annual", "0-data/ohio/ohio_prices_annual.csv",
              "download_nass"),
-  input_file("nass_prices_monthly", "0-data/ohio/ohio_prices_monthly.rds",
+  input_file("nass_prices_monthly", "0-data/ohio/ohio_prices_monthly.csv",
              "download_nass"),
-  input_file("nass_state_crops", "0-data/ohio/ohio_state_crops.rds",
+  input_file("nass_state_crops", "0-data/ohio/ohio_state_crops.csv",
              "download_nass"),
-  input_file("nass_forecast_crops", "0-data/ohio/ohio_forecast_crops.rds",
+  input_file("nass_forecast_crops", "0-data/ohio/ohio_forecast_crops.csv",
              "download_nass"),
-  input_file("cauv_soils", "0-data/soils/cauv_soils.rds", "download_cauv"),
+  # USDA's price forecasts, from 0-usda-forecasts.R
+  input_file("usda_forecasts", "0-data/usda_forecasts/wasde_prices.csv",
+             "download_forecasts"),
+  input_file("cauv_soils", "0-data/soils/cauv_soils.csv", "download_cauv"),
   # Scripts and helpers
   tar_target(cauv_years_r, "R/cauv-years.R", format = "file"),
   tar_target(cauv_formula_r, "R/cauv-formula.R", format = "file"),
+  tar_target(cauv_simulate_r, "R/cauv-simulate.R", format = "file"),
+  tar_target(cauv_woodland_r, "R/cauv-woodland.R", format = "file"),
   tar_target(odt_values_script, "0-data/0-odt-values.R", format = "file"),
   tar_target(budgets_script, "0-data/0-osu-budgets.R", format = "file"),
   tar_target(tidy_script, "1-tidy/1-tidy-cauv.R", format = "file"),
+  tar_target(additur_script, "2-calc/2-calc-additur.R", format = "file"),
   tar_target(caprate_script, "2-calc/2-calc-caprate.R", format = "file"),
   tar_target(nonland_script, "2-calc/2-calc-nonland.R", format = "file"),
   tar_target(prices_script, "2-calc/2-calc-prices.R", format = "file"),
@@ -188,53 +218,64 @@ budgets <- list(
 tidy_stage <- list(
   tar_target(tidy,
              run_script(tidy_script,
-                        c(both("1-tidy/prices/ohio_prices"),
-                          both("1-tidy/yields/ohio_yields"),
-                          both("1-tidy/rot/ohio_rot"),
-                          both("1-tidy/nonland/ohio_nonland"),
-                          both("1-tidy/cap/ohio_caprate"),
-                          both("1-tidy/ohio_cauv_all")),
+                        c("1-tidy/prices/ohio_prices.csv",
+                          "1-tidy/yields/ohio_yields.csv",
+                          "1-tidy/rot/ohio_rot.csv",
+                          "1-tidy/nonland/ohio_nonland.csv",
+                          "1-tidy/cap/ohio_caprate.csv",
+                          "1-tidy/ohio_cauv_all.csv"),
                         odt_values, cap_rate, osu_finals, nass_prices_annual,
                         nass_state_crops, nass_forecast_crops),
              format = "file"),
   # One target per output, so each calc stage reruns only if its own
   #  input changed
-  stage_output("tidy_prices", "tidy", "1-tidy/prices/ohio_prices.rds"),
-  stage_output("tidy_yields", "tidy", "1-tidy/yields/ohio_yields.rds"),
-  stage_output("tidy_rot", "tidy", "1-tidy/rot/ohio_rot.rds"),
-  stage_output("tidy_nonland", "tidy", "1-tidy/nonland/ohio_nonland.rds"),
-  stage_output("tidy_caprate", "tidy", "1-tidy/cap/ohio_caprate.rds")
+  stage_output("tidy_prices", "tidy", "1-tidy/prices/ohio_prices.csv"),
+  stage_output("tidy_yields", "tidy", "1-tidy/yields/ohio_yields.csv"),
+  stage_output("tidy_rot", "tidy", "1-tidy/rot/ohio_rot.csv"),
+  stage_output("tidy_nonland", "tidy", "1-tidy/nonland/ohio_nonland.csv"),
+  stage_output("tidy_caprate", "tidy", "1-tidy/cap/ohio_caprate.csv")
 )
 
 # ---- calc ---------------------------------------------------------------
 
 calc <- list(
+  tar_target(calc_additur,
+             run_script(additur_script,
+                        c("2-calc/cap/additur_projected.csv",
+                          "2-calc/cap/additur_test.csv",
+                          "2-calc/cap/additur_fit.csv"),
+                        additur_mills, additur_counties, home_prices,
+                        home_prices_county, reappraisal_schedule, cauv_soils),
+             format = "file"),
   tar_target(calc_caprate,
              run_script(caprate_script,
-                        c(both("2-calc/cap/ohio_forecast_caprate"),
+                        c("2-calc/cap/ohio_forecast_caprate.csv",
                           "2-calc/cap/caprate_check.csv"),
-                        tidy_caprate, cauv_years_r, proj_years),
+                        tidy_caprate, calc_additur, additur_mills, cauv_years_r,
+                        proj_years),
              format = "file"),
   tar_target(calc_nonland,
              run_script(nonland_script,
-                        both("2-calc/nonland/ohio_forecast_nonland"),
+                        c("2-calc/nonland/ohio_forecast_nonland.csv",
+                          "2-calc/nonland/ohio_budget_costs.csv"),
                         tidy_nonland, osu_estimates, nonland_overrides,
                         cauv_years_r, cauv_formula_r, proj_years),
              format = "file"),
   tar_target(calc_prices,
              run_script(prices_script,
-                        both("2-calc/prices/ohio_forecast_prices"),
-                        tidy_prices, nass_prices_monthly, cauv_years_r,
+                        c("2-calc/prices/ohio_forecast_prices.csv",
+                          "2-calc/prices/ohio_price_forecasts.csv"),
+                        tidy_prices, nass_prices_monthly, usda_forecasts, cauv_years_r,
                         proj_years),
              format = "file"),
   tar_target(calc_rot,
              run_script(rot_script,
-                        both("2-calc/rot/ohio_forecast_rotate"),
+                        "2-calc/rot/ohio_forecast_rotate.csv",
                         tidy_rot, cauv_years_r, cauv_formula_r, proj_years),
              format = "file"),
   tar_target(calc_yields,
              run_script(yields_script,
-                        both("2-calc/yields/ohio_forecast_crops"),
+                        "2-calc/yields/ohio_forecast_crops.csv",
                         tidy_yields, cauv_years_r, proj_years),
              format = "file")
 )
@@ -258,7 +299,8 @@ check <- list(
   tar_target(validation_woodland,
              run_script(woodland_script,
                         "tests/validate-odt-woodland-summary.csv",
-                        validation, cauv_soils, woodland_costs),
+                        validation, cauv_soils, woodland_costs,
+                        cauv_woodland_r),
              format = "file")
 )
 
@@ -267,28 +309,40 @@ check <- list(
 proj <- list(
   tar_target_raw("projection", substitute(
     run_script(projection_script, outputs,
-               calc_caprate, calc_nonland, calc_prices, calc_rot, calc_yields,
+               calc_additur, additur_mills, calc_caprate, calc_nonland, calc_prices, calc_rot, calc_yields,
                organic, validation, cauv_soils, cauv_index_history,
-               cauv_formula_r, cauv_years_r, proj_years),
+               cauv_formula_r, cauv_simulate_r, cauv_years_r, proj_years),
     list(outputs = c(
       file.path("3-proj/future", paste0("projections_inputs_", span, ".csv")),
       file.path("3-proj/future", paste0("projections_", span, ".csv")),
       "3-proj/future/projections_summary.csv",
+      "3-proj/future/projections_range_by_input.csv",
+      "3-proj/future/projections_price_limits.csv",
       "3-proj/figures/cauv_expected_projections_currently.png",
       file.path("3-proj/figures",
                 paste0("cauv_expected_projections_", span, ".png"))))),
     format = "file"),
-  # Fills in the projections section of README.md
+  # The data file for the soil lookup page (soil-lookup.md)
+  tar_target(lookup_script, "3-proj/3-lookup.R", format = "file"),
+  input_file("soil_match", "1-tidy/soils/soil_match.csv"),
+  tar_target(lookup,
+             run_script(lookup_script, "assets/data/soil-lookup.json",
+                        projection, cauv_soils, soil_match,
+                        reappraisal_schedule, cauv_years_r, proj_years),
+             format = "file"),
+  # Fills in the projections in README.md and projection-notes.md
   tar_target(readme,
-             run_script(readme_script, "README.md", projection,
+             run_script(readme_script, c("README.md", "projection-notes.md"),
+                        projection,
                         odt_values, cauv_years_r, cauv_formula_r, proj_years),
              format = "file")
 )
 
 # ---- pages --------------------------------------------------------------
 
-# The website's pages with tables and charts are Quarto pages. GitHub Pages
-#  builds the site from the .md files that Quarto writes. The component pages
+# The website's pages with tables and charts are Quarto pages. The website is
+#  built from the .md files that Quarto writes here (website/build.sh, which
+#  isn't part of the pipeline). The component pages
 #  borrow code from their 2-calc/ scripts to make their tables, so a page is
 #  re-rendered when its text, that script or the script's results change.
 #
@@ -310,19 +364,32 @@ render_quarto <- function(qmd, outputs, ...) {
 
 pages <- if (nzchar(find_quarto())) list(
   tar_target(caprate_qmd, "caprate.qmd", format = "file"),
+  tar_target(accuracy_qmd, "projection-accuracy.qmd", format = "file"),
+  # From 3-proj/3-accuracy.R, which reads the git history and is run by hand
+  input_file("past_projections", "3-proj/past_projections.csv"),
   tar_target(history_qmd, "formula-history.qmd", format = "file"),
   tar_target(nonland_qmd, "nonland.qmd", format = "file"),
   tar_target(prices_qmd, "prices.qmd", format = "file"),
+  tar_target(projections_qmd, "projections.qmd", format = "file"),
+  input_file("range_test", "tests/test-range.csv"),
   tar_target(rotation_qmd, "rotation.qmd", format = "file"),
   tar_target(yields_qmd, "yields.qmd", format = "file"),
+  tar_target(page_accuracy,
+             render_quarto(accuracy_qmd,
+                           c("projection-accuracy.md",
+                             "projection-accuracy_files"),
+                           past_projections),
+             format = "file"),
   tar_target(page_caprate,
              render_quarto(caprate_qmd, "caprate.md",
-                           caprate_script, calc_caprate),
+                           caprate_script, calc_caprate, additur_mills,
+                           calc_additur),
              format = "file"),
   tar_target(page_history,
              render_quarto(history_qmd,
                            c("formula-history.md", "formula-history_files"),
-                           cauv_soils, cauv_index_history, woodland_costs),
+                           cauv_soils, cauv_index_history, woodland_costs,
+                           cauv_woodland_r),
              format = "file"),
   tar_target(page_nonland,
              render_quarto(nonland_qmd, "nonland.md",
@@ -331,6 +398,13 @@ pages <- if (nzchar(find_quarto())) list(
   tar_target(page_prices,
              render_quarto(prices_qmd, "prices.md",
                            prices_script, calc_prices),
+             format = "file"),
+  # How we project, with the size of the range and how it did on past years
+  tar_target(page_projections,
+             render_quarto(projections_qmd,
+                           c("projections.md", "projections_files"),
+                           projection, range_test, cauv_years_r,
+                           nass_state_crops, nass_forecast_crops),
              format = "file"),
   tar_target(page_rotation,
              render_quarto(rotation_qmd, "rotation.md",

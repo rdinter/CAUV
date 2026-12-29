@@ -1,139 +1,77 @@
 # CAUV
 
-The purpose of this repository is to have open source documentation of the calculation for Ohio's Current Agricultural Use Value (CAUV) Program. Secondarily, this repository produces projections for future CAUV values for soil types in Ohio.
+The purpose of this repository is to have open source documentation of the calculation for Ohio's Current Agricultural Use Value (CAUV) Program. Secondarily, this repository produces projections for future CAUV values for soil types in Ohio. Likely of most interest is the [soil lookup](soil-lookup.md), which shows the CAUV of any soil in your county and its projected value. Previous versions of the projections are available for [2020, 2021, and 2022](https://www.robertdinterman.com/CAUV/4-presentations/4-projection-may-2020) ([PDF](4-presentations/4-projection-may-2020.pdf), [slideshow](https://www.robertdinterman.com/CAUV/4-presentations/4-projection-may-2020-presentation)) and for [2019 and 2020](https://www.robertdinterman.com/CAUV/4-presentations/4-projections-2019-2020) ([PDF](4-presentations/4-projections-2019-2020.pdf)).
 
-The calculations and projections for each soil type in Ohio are based on the [2017 formulation](https://ofbf.org/2017/08/24/cauv-reform-passed/) which substantially changed the methodology for CAUV values from previous years. The Ohio Department of Taxation (ODT) provides an [overview of the calculation for CAUV values](https://tax.ohio.gov/government/real-state/cauv) which are used within this repository. Applied to ODT's own inputs, the formula code here reproduces ODT's published cropland value exactly for every soil checked in every tax year from 2010 to 2026 ([tests/validate-odt.R](tests/validate-odt.R)). ODT doesn't publish which soils it treats as organic, so that list (128 soils) is [inferred from the same published values](3-proj/3-organic.R), and for those soils the match is partly built in.
+The calculations and projections for each soil type in Ohio are based on the [2017 formulation](https://ofbf.org/2017/08/24/cauv-reform-passed/) which substantially changed the methodology for CAUV values from previous years. The Ohio Department of Taxation (ODT) provides an [overview of the calculation for CAUV values](https://tax.ohio.gov/government/real-state/cauv) which are used within this repository.
 
 <!-- projections: start -->
 
 ## Current projections: tax years 2027 to 2029
 
-Based on data through tax year 2026. Simple average of cropland values across Ohio's soil types (not weighted by acres), in dollars per acre:
+Average cropland value across Ohio's soil types, in dollars per acre:
 
-| Tax year | Low | Expected | High |
-|---------:|----:|---------:|-----:|
-| 2026 (published) | | \$1,354 | |
-| 2027 | \$982 | \$1,171 | \$1,859 |
-| 2028 | \$787 | \$973 | \$1,598 |
-| 2029 | \$587 | \$686 | \$1,194 |
+| Tax year | Expected | 50% range | 95% range |
+|---------:|---------:|----------:|----------:|
+| 2026 (published) | \$1,354 | | |
+| 2027 | \$1,313 | \$1,295 to \$1,373 | \$1,226 to \$1,459 |
+| 2028 | \$1,215 | \$1,121 to \$1,376 | \$945 to \$1,614 |
+| 2029 | \$1,000 | \$823 to \$1,273 | \$543 to \$1,777 |
 
-These averages include soils at the minimum value of \$350 an acre: 30% of soil types in 2026, and in the expected scenario 33% in 2027, 39% in 2028, 56% in 2029. The more soils reach the minimum, the less the average says about the better soils.
-
-The capitalization rate goes from 8.6% in 2026 to 9.2% in 2029 in the expected scenario.
-
-- Projections for each soil: [3-proj/future/projections_2027-2029.csv](3-proj/future/projections_2027-2029.csv)
-- Averages by soil productivity index, published and projected: [3-proj/future/projections_summary.csv](3-proj/future/projections_summary.csv)
-- Inputs used for each scenario: [3-proj/future/projections_inputs_2027-2029.csv](3-proj/future/projections_inputs_2027-2029.csv)
+The value has even odds of landing in the 50% range. The 95% range also covers big swings in prices and costs. [How we project](projections.md) explains both, and there are more [notes on these projections](projection-notes.md). Values for every soil are in [3-proj/future/projections_2027-2029.csv](3-proj/future/projections_2027-2029.csv).
 
 <!-- projections: end -->
 
-Notes on the 2027–2029 projections, made in December 2026:
-
-- **Expected scenario:** values keep falling from their 2024 peak. Non-land costs rise as the high-cost 2022-2026 OSU budgets replace earlier years in the seven-year averages, prices fall as strong years such as 2022 drop out, and the capitalization rate rises.
-- **Low and high scenarios:** these show a range, not the limits of what could happen. For prices and non-land costs, each scenario changes only the newest unknown year in the average and leaves any other unknown year at its expected value. The cap-rate scenarios shift the unknown interest rates, equity returns and tax rates by fixed amounts. Yields and crop rotation have no low or high case. The uncertainty is therefore wider than the table shows, especially for 2028 and 2029.
-- **Why the range is lopsided:** the high case is much further from the expected case than the low case is. That comes from the averaging; it isn't a forecast that values are more likely to come in high. The expected case repeats 2025 prices for 2026, and those are already near the bottom of the seven-year window. The formula drops the lowest year, so an even lower 2026 price would barely change the average, while a high one would raise it. Non-land costs work in a similar way, because recent budgets are near the top of their window. See [3-proj/3-projection.R](3-proj/3-projection.R).
-- **OSU budgets:** budget year 2027 uses OSU's first estimate of its 2027 budgets (December 10, 2026), which raises fuel, repair and phosphorus costs; ODT will use OSU's final 2027 budget, usually posted in May. Using the estimate rather than repeating the 2026 budget lowers the expected values by \$9, \$41 and \$50 for 2027–2029.
-- **Other inputs:** the expected scenario holds crop prices at their 2025 level, the latest full year. Later budgets, interest rates, equity returns and property tax rates also stay at their latest values. Yields and harvested acres for years with no data yet follow their 30-year trends. The projections will move as new data come out, and prices matter most.
+[How accurate past projections were](projection-accuracy.md) compares the ones we made from 2018 to 2020 with ODT's values.
 
 [![](3-proj/figures/cauv_expected_projections_currently.png)](3-proj/figures/cauv_expected_projections_currently.png)
 
-Earlier projections: [Ohio CAUV Value projections for 2020, 2021, and 2022](4-presentations/4-projection-may-2020) ([PDF](4-presentations/4-projection-may-2020.pdf), [slides](4-presentations/4-projection-may-2020-presentation)) and [Ohio CAUV Value Projections for 2019 and 2020](4-presentations/4-projections-2019-2020) ([PDF](4-presentations/4-projections-2019-2020.pdf)).
-
 Recommendations for altering the calculation procedure for CAUV calculations presented on 2020-01-08:
 
-- [Presentation](4-presentations/4-recommendations) (and in [PDF format](4-presentations/4-recommendations.pdf))
-- [Write-up](4-presentations/4-recommendations-writeup) (and in [PDF format](4-presentations/4-recommendations-writeup.pdf))
+- [Presentation](https://www.robertdinterman.com/CAUV/4-presentations/4-recommendations) (and in [PDF format](4-presentations/4-recommendations.pdf))
+- [Write-up](https://www.robertdinterman.com/CAUV/4-presentations/4-recommendations-writeup) (and in [PDF format](4-presentations/4-recommendations-writeup.pdf))
 
 
 # Components:
 
-An oversimplified description of how to calculate the CAUV value for a particular soil type is that it is the expected net returns from farming corn, soybeans, and wheat on an acre of land divided by capitalization rate to give a present value for owning a piece of land for commercial agricultural production. Please read the [CAUV formula description](formula) for a more in-depth understanding of the program. The following pages provide description of the data involved with each component:
+An oversimplified description of how to calculate the CAUV value for a particular soil type is that it is the expected net returns from farming corn, soybeans, and wheat on an acre of land divided by capitalization rate to give a present value for owning a piece of land for commercial agricultural production. Please read the [CAUV formula description](formula.md) for a more in-depth understanding of the program. The following pages provide description of the data involved with each component:
 
-1. [Rotation](rotation)
-2. [Yields](yields)
-3. [Prices](prices)
-4. [Non-Land Costs](nonland)
-5. [Capitalization Rate](caprate)
+1. [Rotation](rotation.md)
+2. [Yields](yields.md)
+3. [Prices](prices.md)
+4. [Non-Land Costs](nonland.md)
+5. [Capitalization Rate](caprate.md)
 
-The [soil map page](soil-map) matches ODT's values to the soils on NRCS's maps, and shows CAUV across the state. The [county page](county-cauv) shows why ODT's county totals are higher than the value of the soils, and what the soils alone are worth. Two more pages explain [how that is estimated](county-cauv-estimates) and [whether counties used ODT's soil values](county-soil-values).
+More about CAUV values and where they come from:
 
-ODT's yearly explainers contain a number of typos, miscalculations and unannounced changes. They are documented on the [errata page](errata). Errors in ODT's county property tax tables have [their own page](errata-tax-data).
+- [How we project](projections.md): the method, the ranges, and when each input is settled
+- [Notes on the current projections](projection-notes.md)
+- [Soil map](soil-map.md): CAUV across the state, and how ODT's soils match the ones on NRCS's maps
+- [What's in a county's CAUV total](county-cauv.md): why ODT's county totals are higher than the value of the soils, [how we estimate the soils alone](county-cauv-estimates.md), and [whether counties used ODT's soil values](county-soil-values.md)
+- [Formula history](formula-history.md): how ODT's method has changed since 2006
+- Errors found in [ODT's yearly explainers](errata.md) and in [its property tax tables](errata-tax-data.md)
 
-The [formula history](formula-history) lists how ODT's method has changed since 2006, with the source of each change.
-
-# Running the pipeline
-
-The whole calculation, from raw data to projected values, runs with one command. Open `CAUV.Rproj` in RStudio (or set R's working directory to the repository root) and run:
-
-``` r
-source("automated.R")   # or, from a terminal: Rscript automated.R
-```
-
-The first run takes a few minutes. Later runs are usually much faster, because only the steps affected by a change are redone.
-
-## What `{targets}` does here
-
-The repository uses the [`{targets}`](https://docs.ropensci.org/targets/) package to run its scripts in the right order. You don't need to know `{targets}` to use the repository: the numbered scripts are ordinary R scripts, and each one can still be opened and run on its own from the repository root.
-
-What `{targets}` adds is bookkeeping. [`_targets.R`](_targets.R) lists every script, the files it reads and the files it writes. Each piece of that list is called a *target*. After a run, `{targets}` remembers the state of every file. On the next run it compares them and reruns a script only if the script itself or one of the files it reads has changed. Everything downstream of that script reruns too, but only if the script's output actually changed. For example:
-
-- Editing `0-data/odt/odt_values_by_hand.csv` rereads ODT's explainers. If that changes a value in `odt_values_used.csv`, it also reruns the tidy step, the organic-soil step, the validation and every calculation downstream of them, up to the projections.
-- Editing `2-calc/2-calc-prices.R` reruns the price projections and then the soil projections, and nothing else.
-- If nothing changed, nothing runs.
-
-The pipeline also re-renders the website pages for each component (`nonland.md`, `prices.md`, `rotation.md`, `yields.md` and `caprate.md`) when their numbers change. To change the text of a page, edit its `.qmd` file, not the `.md`. The formula history page works the same way, from [`formula-history.qmd`](formula-history.qmd). This step needs [Quarto](https://quarto.org), which comes with RStudio, and is skipped if Quarto isn't found. The projections section at the top of this README (heading, table and file links) is filled in the same way, by [`3-proj/3-readme.R`](3-proj/3-readme.R).
-
-## Automatic updates
-
-Once a week, a job on GitHub downloads new data and reruns the pipeline. If any numbers change, it opens a pull request that shows the projections before and after, and nothing changes until somebody reviews and merges it. A few files have to be added by hand, because ODT and OSU change their names every year. When one of those comes out, the job opens an issue to say so. The job is defined in [`.github/workflows/update-data.yml`](.github/workflows/update-data.yml).
-
-## Everyday commands
-
-Run these in R from the repository root.
-
-| To... | Run |
-|---|---|
-| Run everything that is out of date | `targets::tar_make()` (this is all `automated.R` does) |
-| See what would rerun, without running it | `targets::tar_outdated()` |
-| Draw the pipeline as a graph | `targets::tar_visnetwork()` (needs the `visNetwork` package) |
-| Rerun one step and whatever it depends on | `targets::tar_make(calc_nonland)` |
-| Force a step to rerun even though nothing changed | `targets::tar_invalidate(calc_nonland)`, then `targets::tar_make()` |
-| Start over and rerun everything | `targets::tar_destroy()`, then `targets::tar_make()` |
-
-Step names such as `calc_nonland`, `validation` or `projection` are listed in `_targets.R`, or with `targets::tar_manifest()$name`.
-
-## When something fails
-
-Each script runs in a separate R session, and its printed output goes to a log file in `_targets/user/logs/`, named after the script (for example `2-calc-nonland.log`). When a script fails, `tar_make()` stops and shows the last lines of that log. Fix the problem and run `tar_make()` again: the steps that already finished are not repeated.
-
-Two steps are checks rather than calculations. `validation` (`tests/validate-odt.R`) stops the pipeline if the formula, given ODT's own inputs, reproduces fewer than 99% of ODT's published cropland values in any year since 2010. `validation_woodland` does the same for woodland values. If either one fails, something in the formula or its inputs has changed and should be looked at before trusting the projections.
-
-## Downloading new data
-
-By default the pipeline uses the data already saved in the repository and does not go online. To refresh the data from NASS, ODT and ERS as well, run `Rscript automated.R --download` (or, in R, `Sys.setenv(CAUV_DOWNLOAD = "true")` and then `targets::tar_make()`). The NASS download needs an API key (below) and takes 5–10 minutes.
-
-Some inputs are updated by hand, such as the list of OSU budget files and ODT's capitalization rate details. [`AGENTS.md`](AGENTS.md) lists them, along with known issues.
-
-Package versions are pinned in [`renv.lock`](renv.lock); `renv::restore()` installs them. The [usdarnass package](https://github.com/rdinter/usdarnass), which downloads USDA-NASS data, can also be installed with:
+The [usdarnass package](https://github.com/rdinter/usdarnass) is used for updating official USDA data and is not on CRAN. To install, a user must run the following command in R:
 
 ``` r
 devtools::install_github("rdinter/usdarnass")
 ```
 
-It needs a free [NASS Quick Stats API key](https://quickstats.nass.usda.gov/api), stored in `~/.Renviron` as `NASS_KEY='your-key'`.
+Afterwards, the user must register a [NASS API Key](https://quickstats.nass.usda.gov/api) through USDA and add it to the `~/.Renviron` file on their local machine as `NASS_KEY='YOUR_KEY'`. The key is only needed to download new data. [Running the code](running.md) explains how to run everything, and what to do when something fails.
 
 # Organization:
 
+The structure of the repository is as follows:
+
 - [0-data/](0-data/) - one script per source (`0-ohio-cauv.R` for ODT's soil tables, `0-odt-explanations.R` for ODT's explainer PDFs, `0-odt-values.R` to read the figures in them, `0-ohio-nass.R` for USDA-NASS, `0-cap-rate.R` for ERS and Federal Reserve rates) and their outputs. Raw downloads go in `raw/` folders; data that cannot be downloaded lives in `offline/` folders. ODT's official formula inputs are in `odt/odt_values_used.csv`, and every page they are printed on is in `odt/odt_values_readings.csv`; OSU Extension budgets are in `osu_budget/`.
 - [1-tidy/](1-tidy/) - `1-tidy-cauv.R` joins ODT's official values with the raw data for each component (prices, yields, rotation, non-land costs, capitalization rate).
-- [2-calc/](2-calc/) - one script per component that reproduces ODT's calculation and projects it forward, with low, expected and high cases.
-- [3-proj/](3-proj/) - `3-projection.R` projects each soil's value from the component projections; `3-organic.R` infers which soils ODT values as organic. Outputs are in `future/` and `figures/`. The older `3-projection-2019.R` and `3-projection-2020.R` are kept for reference.
-- [R/](R/) - code shared by the scripts: the per-soil formula (`cauv-formula.R`) and the projection years (`cauv-years.R`).
+- [2-calc/](2-calc/) - one script per component that reproduces ODT's calculation and projects it forward. Its low and high cases show how far one unknown year can move an average.
+- [3-proj/](3-proj/) - `3-projection.R` projects each soil's value from the component projections, and simulates the range around it; `3-organic.R` infers which soils ODT values as organic. Outputs are in `future/` and `figures/`. The scripts behind the 2018–2020 projections are in [archive/](3-proj/archive/), kept for reference.
+- [R/](R/) - code shared by the scripts: the per-soil formula (`cauv-formula.R`), the simulation behind the range (`cauv-simulate.R`) and the projection years (`cauv-years.R`).
 - [tests/](tests/) - `validate-odt.R` checks that the formula, applied to ODT's own inputs, reproduces ODT's published cropland value for each soil (every one matches exactly in every tax year 2010-2026).
 - [4-presentations/](4-presentations/)
-    - [Recommendations](4-presentations/4-recommendations)
-    - [Farm Science Review](4-presentations/4-FSR-2018)
-    - [Ohio CAUV Value Projections for 2019 and 2020](4-presentations/4-projections-2019-2020)
+    - [Recommendations](https://www.robertdinterman.com/CAUV/4-presentations/4-recommendations)
+    - [Farm Science Review](https://www.robertdinterman.com/CAUV/4-presentations/4-FSR-2018)
+    - [Ohio CAUV Value Projections for 2019 and 2020](https://www.robertdinterman.com/CAUV/4-presentations/4-projections-2019-2020)
 
 
 ## Years Used in CAUV Calculation
@@ -193,5 +131,5 @@ Typical timeline, using Tax Year 2019 as example:
 | February 2019  | ERS | ERS finalizes the value for return to equity |
 | March 2019     | Prices | First published marketing year price data on corn, soybeans, and wheat for 2018 |
 | May 2019       | Budgets | unofficial, there is no hard date for this but usually the  |
-| August 2019    | ODT Official Values; FCS Interest Rate for Cap Rate | Rough estimate |
+| June 2019      | ODT Values; FCS Interest Rate for Cap Rate | Public hearing on June 27, 2019. It has been in June every year since 2018 except 2024 (July 12) |
 | November 2019  | Prices | Official marketing year price data on corn, soybeans, and wheat for 2018 |

@@ -74,7 +74,6 @@ stopifnot(!anyDuplicated(nrcs_map_units$mukey),
           n_distinct(nrcs_map_units$areasymbol) == 88)
 
 write_csv(nrcs_map_units, paste0(local_dir, "/nrcs_map_units.csv"))
-write_rds(nrcs_map_units, paste0(local_dir, "/nrcs_map_units.rds"))
 
 
 # ---- simple -------------------------------------------------------------
@@ -90,7 +89,6 @@ res <- SDA_query(q) |>
 glimpse(res)
 
 write_csv(res, paste0(local_dir, "/nrcs_county_soils.csv"))
-write_rds(res, paste0(local_dir, "/nrcs_county_soils.rds"))
 
 #######
 # "SELECT L.areaname, M.mukey, M.musym, M.muname, M.muacres AS mapunit_acres,
@@ -112,7 +110,6 @@ res2 <- SDA_query(q2) |>
 glimpse(res2)
 
 write_csv(res2, paste0(local_dir, "/nrcs_county_soils_wpi.csv"))
-write_rds(res2, paste0(local_dir, "/nrcs_county_soils_wpi.rds"))
 
 # SELECT l.areaname, musym, muname, muacres, farmlndcl, textsubcat AS PI
 # FROM legend AS l
@@ -139,7 +136,6 @@ res3 <- SDA_query(q3) |>
 glimpse(res3)
 
 write_csv(res3, paste0(local_dir, "/nrcs_county_soils_alt.csv"))
-write_rds(res3, paste0(local_dir, "/nrcs_county_soils_alt.rds"))
 
 crops_q <- "SELECT cyield.*, m.*, l.*
             FROM cocropyld AS cyield

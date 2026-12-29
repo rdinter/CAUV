@@ -132,4 +132,3 @@ rpuabs_vals <- bind_rows(rpuabs_vals) |>
   arrange(year, county)
 
 write_csv(rpuabs_vals, paste0(local_dir, "/rpuabs.csv"))
-write_rds(rpuabs_vals, paste0(local_dir, "/rpuabs.rds"))

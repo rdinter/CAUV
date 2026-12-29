@@ -1,6 +1,8 @@
 # FSA Crop Acreage Data
 # https://www.fsa.usda.gov/news-room/efoia/electronic-reading-room/
 #  frequently-requested-information/crop-acreage-data/index
+# Nothing else uses this. The file it writes covers the whole country and is
+#  about 60 MB, so it isn't committed (see acreage/.gitignore).
 
 # ---- start --------------------------------------------------------------
 
@@ -181,4 +183,3 @@ df_summary <- df_all %>%
   ungroup()
 
 write_csv(df_summary, paste0(local_dir, "/acreage/fsa_acreage.csv"))
-write_rds(df_summary, paste0(local_dir, "/acreage/fsa_acreage.rds"))

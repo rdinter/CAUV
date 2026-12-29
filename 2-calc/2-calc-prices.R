@@ -13,7 +13,7 @@ prices    <- paste0(local_dir, "/prices")
 if (!file.exists(local_dir)) dir.create(local_dir, recursive = T)
 if (!file.exists(prices)) dir.create(prices, recursive = T)
 
-j5 <- read_rds("1-tidy/prices/ohio_prices.rds")
+j5 <- read_csv("1-tidy/prices/ohio_prices.csv")
 
 # Add future years through the last projected tax year (R/cauv-years.R)
 price_proj <- tibble(year = cauv_future_years(j5$year)) |> 
@@ -22,6 +22,30 @@ price_proj <- tibble(year = cauv_future_years(j5$year)) |>
 
 
 # ---- calc ---------------------------------------------------------------
+
+# Ohio's price for a marketing year comes out in February, after the harvest.
+#  Until then, expect Ohio's last price to change by the same percent as USDA's
+#  monthly report expects the U.S. price to (0-data/0-usda-forecasts.R). Work
+#  it out for every report, so R/cauv-simulate.R can see how far off it was.
+usda_forecasts <- read_csv("0-data/usda_forecasts/wasde_prices.csv") |>
+  left_join(select(j5, year, corn_actual = corn_price, soy_actual = soy_price,
+                   wheat_actual = wheat_price), by = "year") |>
+  left_join(transmute(j5, year = year + 1, corn_ohio = corn_price,
+                      soy_ohio = soy_price, wheat_ohio = wheat_price),
+            by = "year") |>
+  mutate(corn_price  = round(corn_ohio * corn_price / corn_last, 2),
+         soy_price   = round(soy_ohio * soy_price / soy_last, 2),
+         wheat_price = round(wheat_ohio * wheat_price / wheat_last, 2)) |>
+  select(report, year, corn_price, soy_price, wheat_price,
+         corn_actual, soy_actual, wheat_actual)
+
+write.csv(usda_forecasts, paste0(prices, "/ohio_price_forecasts.csv"),
+          row.names = F)
+
+# The newest one for each marketing year
+newest_forecast <- usda_forecasts |>
+  slice_max(report, by = year) |>
+  select(year, c_f = corn_price, s_f = soy_price, w_f = wheat_price)
 
 # For a tax year, Ohio will use state-wide prices for the previous 8 to 1 years
 #  of official USDA data. For example, the 2019 tax year will use price data 
@@ -59,7 +83,12 @@ price_projection <- price_proj |>
   # Note which prices USDA has published before filling in the rest
   mutate(c_known = !is.na(c_p), s_known = !is.na(s_p),
          w_known = !is.na(w_p)) |> 
-  # This step passes current price and production forward, better way? Maybe.
+  # USDA's forecast for a year with no price yet, then carry the latest price
+  #  and production forward
+  left_join(newest_forecast, by = "year") |>
+  mutate(c_p = coalesce(c_p, c_f), s_p = coalesce(s_p, s_f),
+         w_p = coalesce(w_p, w_f)) |>
+  select(-c_f, -s_f, -w_f) |>
   fill(c_p:w_w) |> 
   mutate(corn_price_cauv = ifelse(year > 2014,
                                   projection_price(lag(c_p), lag(c_w)),
@@ -131,7 +160,6 @@ price_proj <- left_join(price_proj, price_projection)
 
 write.csv(price_proj, paste0(prices, "/ohio_forecast_prices.csv"),
           row.names = F)
-write_rds(price_proj, paste0(prices, "/ohio_forecast_prices.rds"))
 
 # ---- corn ---------------------------------------------------------------
 
@@ -192,7 +220,7 @@ price_proj |>
 # Corn and Soybeans: September through August
 # Wheat: June through May
 
-price_month <- read_rds("0-data/ohio/ohio_prices_monthly.rds") |> 
+price_month <- read_csv("0-data/ohio/ohio_prices_monthly.csv") |> 
   mutate(month = month(date, label = T))
 
 price_month |> 

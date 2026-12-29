@@ -1,0 +1,15 @@
+/*-- scss:defaults --*/
+// The dark version of the Cosmo theme
+$body-bg: #1c1e21;
+$body-color: #dcdee0;
+$link-color: #78b4f5;
+$navbar-bg: #2a2d31;
+$navbar-fg: #dcdee0;
+$footer-fg: #a9adb2;
+$code-color: #e8a5c8;
+$code-bg: #2a2d31;
+$table-border-color: #4a4e54;
+
+/*-- scss:rules --*/
+// The charts and maps have a white background, so give them a small margin
+img { background: #fff; padding: 4px; border-radius: 4px; }

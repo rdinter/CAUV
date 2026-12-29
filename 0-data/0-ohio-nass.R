@@ -109,10 +109,8 @@ monthly <- sales_data |>
   right_join(monthly)
 
 write_csv(annual, paste0(local_dir, "/ohio_prices_annual.csv"))
-write_rds(annual, paste0(local_dir, "/ohio_prices_annual.rds"))
 
 write_csv(monthly, paste0(local_dir, "/ohio_prices_monthly.csv"))
-write_rds(monthly, paste0(local_dir, "/ohio_prices_monthly.rds"))
 
 # ---- crops --------------------------------------------------------------
 
@@ -186,7 +184,6 @@ crops <- crops |>
   select(-contains("winter"))
 
 write_csv(crops, paste0(local_dir, "/ohio_state_crops.csv"))
-write_rds(crops, paste0(local_dir, "/ohio_state_crops.rds"))
 
 # Gather up the forecasted values
 not_all_na <- function(x) any(!is.na(x))
@@ -223,7 +220,6 @@ forecast_crops <- forecast_crops |>
   select_if(not_all_na)
 
 write_csv(forecast_crops, paste0(local_dir, "/ohio_forecast_crops.csv"))
-write_rds(forecast_crops, paste0(local_dir, "/ohio_forecast_crops.rds"))
 
 
 # ---- county -------------------------------------------------------------
@@ -292,7 +288,6 @@ crops <- crops |>
   select(-contains("winter"))
 
 write_csv(crops, paste0(local_dir, "/ohio_county_crops.csv"))
-write_rds(crops, paste0(local_dir, "/ohio_county_crops.rds"))
 
 
 # --- rents ---------------------------------------------------------------
@@ -489,4 +484,3 @@ blerg <- ohio |>
 ohio <- full_join(ohio, blerg)
 
 write_csv(ohio, paste0(local_dir, "/ohio_econ_county.csv"))
-write_rds(ohio, paste0(local_dir, "/ohio_econ_county.rds"))

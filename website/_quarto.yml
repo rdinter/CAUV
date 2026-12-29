@@ -1,0 +1,60 @@
+# Settings for the website: the menu, theme and format. website/build.sh copies
+#  this file next to the pages and builds the site. A new page also has to be
+#  added to the menu below.
+
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Ohio CAUV"
+  description: "How Ohio's Current Agricultural Use Value (CAUV) is calculated, and projections of future values"
+  site-url: https://www.robertdinterman.com/CAUV
+  open-graph: true
+  search: true
+  navbar:
+    left:
+      - {href: soil-lookup.md, text: Soil lookup}
+      - text: Projections
+        menu:
+          - {href: projections.md, text: How we project}
+          - {href: projection-notes.md, text: Notes on the current projections}
+          - {href: projection-accuracy.md, text: How accurate past projections were}
+      - text: The formula
+        menu:
+          - {href: formula.md, text: Overview}
+          - {href: rotation.md, text: Rotation}
+          - {href: yields.md, text: Yields}
+          - {href: prices.md, text: Prices}
+          - {href: nonland.md, text: Non-land costs}
+          - {href: caprate.md, text: Capitalization rate}
+          - {href: formula-history.md, text: Formula history}
+      - text: More
+        menu:
+          - {href: soil-map.md, text: Soil map}
+          - {href: county-cauv.md, text: County CAUV totals}
+          - {href: county-cauv-estimates.md, text: How county values are estimated}
+          - {href: county-soil-values.md, text: Did counties use ODT's values?}
+          - {href: errata.md, text: Errors in ODT's explainers}
+          - {href: errata-tax-data.md, text: Errors in ODT's tax tables}
+          - {href: running.md, text: Running the code}
+    tools:
+      - {icon: github, href: "https://github.com/rdinter/CAUV", text: The repository on GitHub}
+  page-footer:
+    center: "Maintained by [Robert Dinterman](https://github.com/rdinter). Not a website of the Ohio Department of Taxation."
+
+format:
+  html:
+    # The first is the default. The button in the menu switches between them,
+    #  and the first visit follows the reader's own light or dark setting.
+    theme:
+      light: cosmo
+      dark: [cosmo, dark.scss]
+    respect-user-color-scheme: true
+    css: style.css
+    toc: true
+    # Name the headings as GitHub does, so links to them work in both places
+    from: markdown+gfm_auto_identifiers
+
+filters:
+  - website.lua
