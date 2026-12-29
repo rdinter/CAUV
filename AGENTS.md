@@ -161,13 +161,13 @@ The latest published tax year is 2026, so the next projections cover 2027–2029
 5. **Year as an input (done).** One projection script and a shared horizon (`R/cauv-years.R`) replace the per-year scripts. The pipeline now runs with `{targets}` (`_targets.R`), so only the stages whose inputs changed get rerun. `automated.R` is a thin wrapper around `tar_make()`.
 6. **OSU budgets (done).** The whole CSV is now built by `0-data/0-osu-budgets.R` from OSU's final spreadsheets for 2003–2026. `2-calc/2-calc-nonland.R` reproduces ODT's 2011–2026 base costs within $0.80 for every crop and year. For 2026 corn, ODT kept the TY2025 base yield (145 bushels) and fertilizer amounts; these are overrides for 2026 only, so the projections use the correct averages (see `0-data/osu_budget/README.md`). `3-projection.R` therefore anchors projected costs to ODT's latest published values.
 7. **Projections (done).** `3-proj/3-projection.R` projects 2027–2029, with an expected value and two simulated ranges (50% and 95%). The README shows the results, and the component pages (`prices.md`, `yields.md`, `rotation.md`, `nonland.md`, `caprate.md`) are re-rendered by the pipeline. When ODT publishes tax year 2027 (usually July–August), add its PDF to `0-data/0-odt-explanations.R` and its soil table to `0-ohio-cauv.R`, update the remaining manual inputs (such as the ODT columns of `capitalization_rate.csv`) and run `Rscript automated.R --download`. This needs `pdftotext` (poppler-utils) to read the new PDF.
-8. **ODT errata, all years (mostly done).** The 2009–2019 explainers are OCR'd into `0-data/odt/explainers/ocr/`. Their sample calculations confirm every 2009–2019 row of `odt_values_used.csv`, the cap-rate blocks reproduce, and the findings are on [errata.md](errata.md), each tagged with its impact (value error, unstated method, printed error or typo). Still open: a cell-by-cell check of the 2009–2014 exhibit tables.
+8. **ODT errata, all years (done).** The 2009–2019 explainers are OCR'd into `0-data/odt/explainers/ocr/`. Their sample calculations confirm every 2009–2019 row of `odt_values_used.csv`, the cap-rate blocks reproduce, and the findings are on [errata.md](errata.md), each tagged with its impact (value error, unstated method, printed error or typo). The 2009–2014 exhibit tables were read from the page images and recomputed in December 2026.
 
 Work on new data happened on the `data-update-2026` branch and the branches stacked on it; `projections-2027` contains all of it.
 
 ## To do later
 
-- **Check the 2009–2014 exhibit tables cell by cell** for [errata.md](errata.md) (step 8 above).
+Nothing is on the list right now.
 
 ## Validation
 
