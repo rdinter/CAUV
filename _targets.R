@@ -16,7 +16,7 @@
 #
 #   Sys.setenv(CAUV_DOWNLOAD = "true"); targets::tar_make()
 #
-#  With downloads on, the six download stages run on every tar_make(), and
+#  With downloads on, the seven download stages run on every tar_make(), and
 #  later stages rerun only if the downloaded files changed. The NASS stage
 #  needs a Quick Stats key in NASS_KEY and takes 5-10 minutes.
 #
@@ -100,6 +100,10 @@ downloads <- if (download) list(
              run_script("0-data/0-home-prices.R",
                         c("0-data/home_prices/ohio_home_prices.csv",
                           "0-data/home_prices/ohio_home_prices_county.csv")),
+             format = "file", cue = tar_cue("always")),
+  tar_target(download_forecasts,
+             run_script("0-data/0-usda-forecasts.R",
+                        "0-data/usda_forecasts/wasde_prices.csv"),
              format = "file", cue = tar_cue("always"))
 )
 
@@ -141,6 +145,9 @@ inputs <- list(
              "download_nass"),
   input_file("nass_forecast_crops", "0-data/ohio/ohio_forecast_crops.csv",
              "download_nass"),
+  # USDA's price forecasts, from 0-usda-forecasts.R
+  input_file("usda_forecasts", "0-data/usda_forecasts/wasde_prices.csv",
+             "download_forecasts"),
   input_file("cauv_soils", "0-data/soils/cauv_soils.csv", "download_cauv"),
   # Scripts and helpers
   tar_target(cauv_years_r, "R/cauv-years.R", format = "file"),
@@ -256,8 +263,9 @@ calc <- list(
              format = "file"),
   tar_target(calc_prices,
              run_script(prices_script,
-                        "2-calc/prices/ohio_forecast_prices.csv",
-                        tidy_prices, nass_prices_monthly, cauv_years_r,
+                        c("2-calc/prices/ohio_forecast_prices.csv",
+                          "2-calc/prices/ohio_price_forecasts.csv"),
+                        tidy_prices, nass_prices_monthly, usda_forecasts, cauv_years_r,
                         proj_years),
              format = "file"),
   tar_target(calc_rot,

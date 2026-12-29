@@ -47,7 +47,7 @@ Two steps are checks rather than calculations. `validation` (`tests/validate-odt
 
 ## Downloading new data
 
-By default the pipeline uses the data already saved in the repository and does not go online. To refresh the data from NASS, ODT, ERS and FHFA (home prices) as well, run `Rscript automated.R --download` (or, in R, `Sys.setenv(CAUV_DOWNLOAD = "true")` and then `targets::tar_make()`). The NASS download needs an API key (below) and takes 5–10 minutes.
+By default the pipeline uses the data already saved in the repository and does not go online. To refresh the data from NASS, ODT, ERS, FHFA (home prices) and USDA's price forecasts as well, run `Rscript automated.R --download` (or, in R, `Sys.setenv(CAUV_DOWNLOAD = "true")` and then `targets::tar_make()`). The NASS download needs an API key (below) and takes 5–10 minutes.
 
 Some inputs are updated by hand, such as the list of OSU budget files and ODT's capitalization rate details. [`AGENTS.md`](AGENTS.md) lists them, along with known issues.
 

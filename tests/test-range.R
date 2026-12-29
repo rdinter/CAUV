@@ -61,8 +61,10 @@ project_from <- function(newest) {
                   ~ if_else(year > newest - 1, NA, .x)),
            across(-c(year, all_of(late)),
                   ~ if_else(year > newest, NA, .x)))
+  # USDA's December forecast of that year's prices
+  forecast <- price_forecast(known, as_of = make_date(newest, 12, 31))
   # ODT's newest inputs, plus the expected change
-  base <- fill_expected(known) |>
+  base <- fill_expected(known, forecast = forecast) |>
     rows_update(additur |>
                   filter(known == newest, year <= newest + 3) |>
                   select(year, additur = projected), by = "year")
@@ -85,7 +87,7 @@ project_from <- function(newest) {
   }) |>
     list_rbind()
 
-  values <- simulate_inputs(known, expected, n = 2000,
+  values <- simulate_inputs(known, expected, n = 2000, forecast = forecast,
                             tests = filter(additur, known != newest)) |>
     simulated_values(kinds = kinds) |>
     left_join(count_of, by = "kind")

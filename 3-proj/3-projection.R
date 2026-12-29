@@ -12,7 +12,8 @@
 #  rounded to the precision ODT publishes them at before use.
 #
 # Expected: the inputs nobody knows yet follow the expected projections in
-#  2-calc/ (prices and costs stay at their latest level, for example).
+#  2-calc/ (USDA's forecast for the first missing price, for example, and no
+#  change after that).
 #
 # Ranges: those unknown inputs are also changed the way they changed in past
 #  years, 2,000 times (R/cauv-simulate.R), and each soil is valued each time.
@@ -138,10 +139,14 @@ estimate <- read_csv("2-calc/nonland/ohio_budget_costs.csv",
   pivot_wider(names_from = crop, values_from = cost, names_glue = "{crop}_cost")
 if (nrow(estimate) == 0) estimate <- NULL
 
+# USDA's forecast for the prices that aren't out yet, if there is one
+forecast <- price_forecast(input_history())
+
 # Simulation 0 is the expected one
 simulate <- function(n, vary = names(components)) {
   simulate_inputs(input_history(), expected_inputs, n = n, vary = vary,
-                  estimate = estimate, errors = estimate_errors())
+                  estimate = estimate, errors = estimate_errors(),
+                  forecast = forecast)
 }
 simulated <- simulate(2000)
 
@@ -294,7 +299,7 @@ missing_price <- newest_price + 1
 limited_year  <- missing_price + 1
 
 if (limited_year %in% proj_years) {
-  filled <- fill_expected(input_history(), estimate)
+  filled <- fill_expected(input_history(), estimate, forecast)
   yearly <- as.matrix(select(filled, -year))
   rownames(yearly) <- filled$year
   limits <- price_limits(yearly, limited_year, missing_price)
