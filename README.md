@@ -13,9 +13,9 @@ Average cropland value across Ohio's soil types, in dollars per acre:
 | Tax year | Expected | 50% range | 95% range |
 |---------:|---------:|----------:|----------:|
 | 2026 (published) | \$1,354 | | |
-| 2027 | \$1,183 | \$1,170 to \$1,325 | \$1,146 to \$1,521 |
-| 2028 | \$973 | \$907 to \$1,267 | \$718 to \$1,710 |
-| 2029 | \$691 | \$575 to \$1,119 | \$404 to \$1,878 |
+| 2027 | \$1,313 | \$1,295 to \$1,373 | \$1,226 to \$1,459 |
+| 2028 | \$1,215 | \$1,121 to \$1,376 | \$945 to \$1,614 |
+| 2029 | \$1,000 | \$823 to \$1,273 | \$543 to \$1,777 |
 
 The value has even odds of landing in the 50% range. The 95% range also covers big swings in prices and costs. [How we project](projections.md) explains both, and there are more [notes on these projections](projection-notes.md). Values for every soil are in [3-proj/future/projections_2027-2029.csv](3-proj/future/projections_2027-2029.csv).
 

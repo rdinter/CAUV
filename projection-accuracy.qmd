@@ -128,7 +128,7 @@ The next tax year was harder to project early on. For 2020, the versions from Au
 
 **Why 2019 was easy.** This was the easiest year to project. From 2017 to 2019 the new formula was phased in, so only half of any drop counted. The other half came from the 2018 value, which was already known. In three versions from April 2019 the low-to-high range was much narrower, and about 5% of soils fell outside it.
 
-**The cause was the same both times: we expected prices to stay where they were, and they went up.** The expected case repeats the newest price for the years that aren't known yet. By the spring before ODT publishes a tax year's values, nearly every price is known, so it hardly matters. Further ahead, it's a guess. The current projections work the same way, so they can miss for the same reason, in either direction.
+**The cause was the same both times: we expected prices to stay where they were, and they went up.** The expected case repeated the newest price for the years that weren't known yet. By the spring before ODT publishes a tax year's values, nearly every price is known, so it hardly matters. Further ahead, it's a guess. The current projections use [USDA's forecast](prices.md#what-we-expect) for the next price, but still repeat it for the years after that. So they can miss for the same reason, in either direction.
 
 ## What this can't tell us
 
