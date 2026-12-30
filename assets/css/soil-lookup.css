@@ -36,6 +36,22 @@
   border: 1px solid var(--sl-rule); border-radius: 4px; padding: 4px 8px;
   font-size: 13px; line-height: 1.35; white-space: nowrap;
 }
+/* Drag sideways to pick a year, up and down to scroll the page */
+#soil-lookup .sl-chart svg { touch-action: pan-y; cursor: pointer; }
+#soil-lookup .sl-chart:focus { outline: none; }
+/* The picked year's values. Room for five lines, so the page doesn't jump */
+#soil-lookup .sl-picked { display: flex; align-items: flex-start; gap: 12px; margin: 8px 0; }
+#soil-lookup .sl-values {
+  flex: 1; max-width: 300px; min-height: 7.2em; text-align: center;
+  font-size: 14px; line-height: 1.4;
+}
+#soil-lookup .sl-values b { font-size: 16px; color: var(--sl-strong); }
+#soil-lookup .sl-picked button {
+  width: 44px; height: 44px; padding: 0; font-size: 26px; line-height: 1;
+  color: var(--sl-strong); background: var(--sl-back);
+  border: 1px solid var(--sl-border); border-radius: 4px; touch-action: manipulation;
+}
+#soil-lookup .sl-picked button[aria-disabled="true"] { opacity: 0.4; }
 #soil-lookup .sl-table { overflow-x: auto; }
 #soil-lookup th, #soil-lookup td { text-align: right; font-variant-numeric: tabular-nums; }
 #soil-lookup th:first-child, #soil-lookup td:first-child { text-align: left; }
