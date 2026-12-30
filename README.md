@@ -46,6 +46,7 @@ More about CAUV values and where they come from:
 - [How we project](projections.md): the method, the ranges, and when each input is settled
 - [Notes on the current projections](projection-notes.md)
 - [Soil map](soil-map.md): CAUV across the state, and how ODT's soils match the ones on NRCS's maps
+- [What's in a county's CAUV total](county-cauv.md): why ODT's county totals are higher than the value of the soils, [how we estimate the soils alone](county-cauv-estimates.md), and [whether counties used ODT's soil values](county-soil-values.md)
 - [Formula history](formula-history.md): how ODT's method has changed since 2006
 - Errors found in [ODT's yearly explainers](errata.md) and in [its property tax tables](errata-tax-data.md)
 

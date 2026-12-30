@@ -62,7 +62,7 @@ The `farmable` column sorts every map unit into one of five groups. **It describ
 
 ## How good is the match?
 
-[tests/validate-soil-match.R](tests/validate-soil-match.R) makes three checks.
+[tests/validate-soil-match.R](tests/validate-soil-match.R) makes five checks.
 
 **Parcel records.** Twenty-four counties publish the soil, use, acres and value of every CAUV parcel.[^parcels] **The match gives the auditor's own value on 96% of the cropland we could compare, about 2.7 million acres.** It's more than 99% in 11 counties, and lowest, at 81% to 84%, in three.[^lowest] This leaves out cropland where the auditor uses a map symbol that NRCS has since replaced, which is a large share in four counties.[^symbols] It also leaves out one county that has its own soil numbers.[^numbers]
 
@@ -72,7 +72,7 @@ The `farmable` column sorts every map unit into one of five groups. **It describ
 
 [^parcels]: Adams, Belmont, Brown, Carroll, Champaign, Clermont, Clinton, Erie, Fairfield, Fayette, Holmes, Huron, Knox, Logan, Lorain, Medina, Morgan, Ottawa, Pickaway, Richland, Seneca, Tuscarawas, Van Wert and Washington.
 
-[^lowest]: Belmont (81%), where most of the difference is steep land that the auditor values at \$230 instead of \$350; Ottawa (83%), where one common soil differs by \$80; and Brown (84%), where the auditor uses a lower value for one common soil.
+[^lowest]: Belmont (81%), where most of the difference is steep land that the auditor values at \$230 instead of \$350; Ottawa (83%), where one common soil differs by \$80; and Brown (84%), where the auditor uses a lower value for [one common soil](county-soil-values.md#other-differences-in-the-parcel-records).
 
 [^symbols]: 56% of the cropland in Van Wert, 48% in Brown, 41% in Seneca and 27% in Pickaway.
 
@@ -88,13 +88,14 @@ The `farmable` column sorts every map unit into one of five groups. **It describ
 
 **Productivity index.** NRCS has a productivity index for most Ohio map units, on the same scale as ODT's. For exact matches the two are equal 98% of the time. The index was used only to settle ties, and for unlisted series.
 
+**County averages.** ODT reports the total CAUV and acres enrolled in each county ([pd32](0-data/README.md)). These can't be compared directly with the soils, because most totals also include homesites at market price. [What's in a County's CAUV Total](county-cauv.md) explains this, and [Estimating Each County's Soil Value](county-cauv-estimates.md) shows how the soils alone are estimated in every county.
+
 ## Things to know
 
 - **The soil map is NRCS's edition for fiscal year 2027** (from the fall of 2026). Slope, erosion and flooding are as that map has them. NRCS changes them from time to time, and an auditor may use an older map.
 - **Values are per acre of the soil, not of a farm.** A field usually has several soils.
 - **Each county uses the table from its last reappraisal or update,** so the table has values for 2024, 2025 and 2026.
 - **This is not what an auditor must use.** Auditors make their own match, and it can differ, for example on soils that flood. They can also adjust the value of a single field for hazards such as flooding, after seeing it ([rule 5703-25-34](https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-34), paragraph L). Some also use the eroded soil for map symbols that end in 2, like WeC2, when NRCS's name doesn't mention erosion. ODT's [Bulletin 26](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/government/bulletins/Bulletin26.pdf) says to treat those as slightly eroded, so the match does.
-- **Don't compare these values with ODT's county totals.** Total CAUV divided by enrolled acres comes out higher than the value of the soils, because most totals [include homesites at market price](errata-tax-data.md#4-homesites-in-the-cauv-totals).
 - **Conservation land** gets \$230 an acre whatever its soil, which the match can't see.
 - 771 soils in ODT's table don't match any map unit. Most are slope ranges or names that NRCS no longer uses.
 
@@ -107,4 +108,4 @@ From the repository root:
 3. `1-tidy/1-tidy-soil-match.R` makes the match.
 4. `0-data/0-county-soils.R` downloads the counties' records. Six have to be downloaded by hand first.
 5. `tests/validate-soil-match.R` checks the match.
-6. `3-proj/3-soil-map.R` draws the map. It downloads the Census Bureau's county outlines.
+6. `3-proj/3-soil-map.R` draws the map. It downloads the Census Bureau's county outlines. `3-proj/3-county-cauv.R` makes the county estimates.
