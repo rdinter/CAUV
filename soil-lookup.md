@@ -11,6 +11,7 @@ Pick a county and a soil to see the CAUV that county uses, when it changes next,
 
 ## Reading the results
 
+- **To see one year on the chart,** tap or click it, or use the arrows below the chart. Its values are shown between the arrows.
 - **These are CAUV values, not taxes.** Property tax is charged on 35% of the value, at your local rate.
 - **CAUV changes only when the county is reappraised or updated.** ODT publishes new values every year, but each county uses only the ones from its own reappraisal and update years. Those are usually three years apart. In January 2026 ODT [changed the schedule for 16 counties](https://content.govdelivery.com/accounts/OHTAX/bulletins/4048d9f), and each of those waits four years once. The years here are from [ODT's list](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/real_estate/yearofsexennialreappraisalandupdate-2026-2031.pdf) of February 2026.
 - **The cropland value is for land that is farmed.** Woods get the woodland value. Since tax year 2026, ODT gives permanent pasture the woodland value too.

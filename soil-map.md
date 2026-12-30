@@ -17,9 +17,22 @@ The Ohio Department of Taxation (ODT) publishes a CAUV value for 3,517 soils, bu
 
 ODT tells county auditors to look up each soil on their county's map by name, and to use "the most comparable" soil in the table if theirs isn't listed. The match does the same:
 
-1. **Split the names into parts.** NRCS's "Miamian silt loam, 6 to 12 percent slopes, eroded" and ODT's `MIAMIAN`, `SIL`, `6-12`, `M` both give a soil series, texture, slope and erosion. Phases like "till substratum" (`T-SUBST`) or "occasionally flooded" (`OF-PH`) are parts too. NRCS phases that ODT never uses, like "ground moraine", are ignored.
+1. **Split the names into parts.** NRCS's "Miamian silt loam, 6 to 12 percent slopes, eroded" and ODT's `MIAMIAN`, `SIL`, `6-12`, `M` both give a soil series, texture, slope and erosion. Any [phases](#what-a-phase-is) are parts too.
 2. **Pick the closest.** Each ODT soil of the same series gets points for every difference, and the one with the fewest is the match.
 3. **Unlisted series.** For the few series that ODT doesn't list, use the ODT soil of the most similar map unit that did match, by slope, texture, drainage, soil taxonomy and productivity index.
+
+### What a phase is
+
+Soils with the same series name can still differ in ways that matter for farming, such as how often they flood or what lies beneath them. A **phase** is a label added to the name for one of these differences. NRCS writes phases out and ODT shortens them:
+
+- **Flooding or ponding:** "occasionally flooded" is `OF-PH`, "frequently flooded" is `FF-PH` and "ponded" is `PO-PH`.
+- **What is under the soil (the substratum):** "till substratum" is `T-SUBST`, for soil on top of glacial till, and "bedrock substratum" is `BR-SUBST`.
+
+A phase can change the value a lot. In the 2026 table, Shoals silt loam on slopes of 0–2% is worth \$3,230 an acre if it's rarely flooded, \$2,630 if occasionally flooded and \$1,790 if frequently flooded.
+
+Soil scientists also call slope and erosion phases. On this page they're counted separately, because ODT's table has its own columns for them. NRCS phases that ODT never uses, like "ground moraine", are ignored.
+
+### How close the matches are
 
 | `match` | Meaning | Share of acres suited to crops |
 |---|---|---|
@@ -39,9 +52,11 @@ The `farmable` column sorts every map unit into one of five groups. **It describ
 |---|---|---|---|
 | cropland | NRCS land capability class 1 to 4, which NRCS considers suited to crops | 20.5 | 9.30 |
 | pasture or woodland | Class 5 to 8, or no class | 1.1 | 0.03 |
-| too steep | Slopes that start at 25% or go past 35%. ODT's table generally stops at 25%, and its instructions say to use \$230 for steeper land. Most auditors use \$350 where it's farmed, so the match does too. Belmont and Clinton use \$230, and so does Logan for steep pasture | 3.2 | 0.01 |
+| too steep | Slopes that start at 25% or go past 35%. ODT's table generally stops at 25%, and its instructions say to use \$230 for steeper land. Most auditors use \$350 where it's farmed, so the match does too.[^steep] | 3.2 | 0.01 |
 | developed or disturbed | A soil mixed with urban land, fill, pits or quarries | 1.0 | 0.01 |
 | not soil | Water, and map units with no named soil, such as urban land or pits | 0.7 | 0.01 |
+
+[^steep]: Belmont and Clinton use \$230, and so does Logan for steep pasture.
 
 `acres_cropped` is from USDA's Cropland Data Layer: land with crops in at least two years of 2020–2023. Hay and pasture are counted separately, in `acres_hay_pasture`.
 
@@ -49,9 +64,27 @@ The `farmable` column sorts every map unit into one of five groups. **It describ
 
 [tests/validate-soil-match.R](tests/validate-soil-match.R) makes five checks.
 
-**Parcel records.** Twenty-four counties publish the soil, use, acres and value of every CAUV parcel: Adams, Belmont, Brown, Carroll, Champaign, Clermont, Clinton, Erie, Fairfield, Fayette, Holmes, Huron, Knox, Logan, Lorain, Medina, Morgan, Ottawa, Pickaway, Richland, Seneca, Tuscarawas, Van Wert and Washington. **The match gives the auditor's own value on 96% of the cropland we could compare, about 2.7 million acres.** It's more than 99% in 11 counties. The lowest are Belmont (81%), where most of the difference is steep land that the auditor values at \$230 instead of \$350, Ottawa (83%), where one common soil differs by \$80, and Brown (84%), where the auditor uses a lower value for [one common soil](county-soil-values.md#other-differences-in-the-parcel-records). This leaves out cropland where the auditor uses a map symbol that NRCS has since replaced (56% in Van Wert, 48% in Brown, 41% in Seneca and 27% in Pickaway). It also leaves out Washington, which has its own soil numbers. Matched by name instead, 91% of the acres we could compare there have ODT's value.
+**Parcel records.** Twenty-four counties publish the soil, use, acres and value of every CAUV parcel.[^parcels] **The match gives the auditor's own value on 96% of the cropland we could compare, about 2.7 million acres.** It's more than 99% in 11 counties, and lowest, at 81% to 84%, in three.[^lowest] This leaves out cropland where the auditor uses a map symbol that NRCS has since replaced, which is a large share in four counties.[^symbols] It also leaves out one county that has its own soil numbers.[^numbers]
 
-**County auditors.** Six counties publish the values they use for each symbol on their soil maps. The matched soil has the same value for 95% of the farm soils in Ashtabula County (2026), 97% in Seneca (2017), 97% in Williams (2015), 97% in Wyandot (2025), 93% in Hancock (2022) and 93% in Stark (2024). Stark's other soils cover little land, so 96% of its farmed acres get the auditor's value. In the first three, five of the eight differences are soils that flood or have two names, where there's more than one reasonable choice. For its older lists (2011–2017), Ashtabula agrees for only 76–83% of soils. Hancock's 2016 values are all about 2% below ODT's table, and we don't know why. All six counties are in northern Ohio. Of the 24 above, Adams, Belmont, Carroll, Morgan, Tuscarawas and Washington are in the hills of the south and east, and Brown and Clermont are in the southwest.
+**County auditors.** Six counties publish the values they use for each symbol on their soil maps. The matched soil has the same value for 93% to 97% of each county's farm soils.[^auditors] In three of them, most of the differences are soils that flood or have two names, where there's more than one reasonable choice.[^choices] Two counties' older lists agree less well.[^older]
+
+**Where these counties are.** The six counties with lists are all in northern Ohio. Of the 24 with parcel records, six are in the hills of the south and east, and two are in the southwest.[^regions]
+
+[^parcels]: Adams, Belmont, Brown, Carroll, Champaign, Clermont, Clinton, Erie, Fairfield, Fayette, Holmes, Huron, Knox, Logan, Lorain, Medina, Morgan, Ottawa, Pickaway, Richland, Seneca, Tuscarawas, Van Wert and Washington.
+
+[^lowest]: Belmont (81%), where most of the difference is steep land that the auditor values at \$230 instead of \$350; Ottawa (83%), where one common soil differs by \$80; and Brown (84%), where the auditor uses a lower value for [one common soil](county-soil-values.md#other-differences-in-the-parcel-records).
+
+[^symbols]: 56% of the cropland in Van Wert, 48% in Brown, 41% in Seneca and 27% in Pickaway.
+
+[^numbers]: Washington. Matched by name instead, 91% of the acres we could compare there have ODT's value.
+
+[^auditors]: Ashtabula 95% (2026), Seneca 97% (2017), Williams 97% (2015), Wyandot 97% (2025), Hancock 93% (2022) and Stark 93% (2024). Stark's other soils cover little land, so 96% of its farmed acres get the auditor's value.
+
+[^choices]: Five of the eight differences in Ashtabula, Seneca and Williams.
+
+[^older]: For Ashtabula's lists from 2011–2017, only 76–83% of soils agree. Hancock's 2016 values are all about 2% below ODT's table, and we don't know why.
+
+[^regions]: Adams, Belmont, Carroll, Morgan, Tuscarawas and Washington are in the hills. Brown and Clermont are in the southwest.
 
 **Productivity index.** NRCS has a productivity index for most Ohio map units, on the same scale as ODT's. For exact matches the two are equal 98% of the time. The index was used only to settle ties, and for unlisted series.
 

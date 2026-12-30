@@ -394,42 +394,104 @@
       if (past.length) line(path(past), BLUE, 2);
     }
 
-    // Show the year nearest to the pointer
-    var rule = el("line", {y1: top, y2: H - bottom, stroke: "var(--sl-gray)", visibility: "hidden"});
-    var dot = el("circle", {r: 4.5, fill: BLUE, stroke: "var(--sl-back)", "stroke-width": 2, visibility: "hidden"});
-    svg.append(rule, dot);
+    // One year is always picked, and its values are below the chart. Tap, click,
+    // drag sideways, or use the buttons or arrow keys to pick another. A mouse
+    // also shows the values of the year it's over, without picking it.
+    var rule = el("line", {y1: top, y2: H - bottom, stroke: "var(--sl-gray)"});
+    var dot = el("circle", {r: 4.5, fill: BLUE, stroke: "var(--sl-back)", "stroke-width": 2});
     var tip = el("div", {class: "sl-tip", hidden: ""});
+    var box = el("div", {class: "sl-chart", tabindex: "-1"}, svg, tip);
     var targets = steps.length ? steps : points;
-    svg.addEventListener("pointermove", function (e) {
-      if (!targets.length) return;
-      var r = svg.getBoundingClientRect(), at = (e.clientX - r.left) / r.width * W;
-      var d = targets.reduce(function (a, b) {
-        return Math.abs(x(b.year) - at) < Math.abs(x(a.year) - at) ? b : a;
-      });
-      rule.setAttribute("x1", x(d.year)); rule.setAttribute("x2", x(d.year));
-      dot.setAttribute("cx", x(d.year)); dot.setAttribute("cy", y(d.value));
-      rule.setAttribute("visibility", "visible");
-      // No dot on the steps, where it would look like a change in value
-      if (!used) dot.setAttribute("visibility", "visible");
-      tip.replaceChildren(el("b", {}, d.year + (d.projected ? " (projected)" : "")),
-        el("br", {}), dollars(d.value));
-      if (d.projected) tip.append.apply(tip, [el("br", {})].concat(ranges(d)));
+
+    // The middle of a year's step, or its point on the line
+    function middle(d) { return x(d.year + (steps.length ? 0.5 : 0)); }
+    function mark(d) {
+      rule.setAttribute("x1", middle(d)); rule.setAttribute("x2", middle(d));
+      dot.setAttribute("cx", middle(d)); dot.setAttribute("cy", y(d.value));
+    }
+    // What to say about a year, after the year and its value
+    function details(d) {
+      var out = d.projected
+        ? ranges(d).filter(function (r) { return typeof r === "string"; }) : [];
       if (steps.length) {
         var odt = yearly.find(function (e) { return e.year === d.year; });
-        tip.append(el("br", {}), d.isNew ? "new values" : "no change since " + d.table);
+        out.push(d.isNew ? "New values" : "No change since " + d.table);
         if (!d.isNew && odt.value != null) {
-          tip.append(el("br", {}), "ODT's " + d.year + " table: " + dollars(odt.value));
+          out.push("ODT's " + d.year + " table: " + dollars(odt.value) +
+            (odt.projected && !d.projected ? " (projected)" : ""));
         }
       }
-      tip.hidden = false;
-      var px = x(d.year) / W * r.width;
-      tip.style.left = (px > r.width / 2 ? px - tip.offsetWidth - 10 : px + 10) + "px";
-    });
-    svg.addEventListener("pointerleave", function () {
-      tip.hidden = true;
-      [rule, dot].forEach(function (n) { n.setAttribute("visibility", "hidden"); });
-    });
-    var box = el("div", {class: "sl-chart"}, svg, tip);
+      return out;
+    }
+    function title(d) { return d.year + (d.projected ? " (projected)" : ""); }
+
+    if (targets.length) {
+      svg.append(rule, dot);
+      var picked;
+      var back = el("button", {type: "button", "aria-label": "Previous year"}, "\u2039");
+      var forward = el("button", {type: "button", "aria-label": "Next year"}, "\u203a");
+      var values = el("div", {class: "sl-values"});
+      box.append(el("div", {class: "sl-picked"}, back, values, forward));
+
+      var pick = function (i) {
+        if (i === picked || i < 0 || i >= targets.length) return;
+        picked = i;
+        var d = targets[i];
+        mark(d);
+        values.replaceChildren(el("b", {}, title(d) + ": " + dollars(d.value)));
+        details(d).forEach(function (text) { values.append(el("div", {}, text)); });
+        // Not `disabled`, which would drop the keyboard's place at either end
+        back.setAttribute("aria-disabled", i === 0);
+        forward.setAttribute("aria-disabled", i === targets.length - 1);
+      };
+      // The target under the pointer
+      var under = function (e) {
+        var r = svg.getBoundingClientRect(), at = (e.clientX - r.left) / r.width * W;
+        return targets.reduce(function (best, d, i) {
+          return Math.abs(middle(d) - at) < Math.abs(middle(targets[best]) - at) ? i : best;
+        }, 0);
+      };
+      back.addEventListener("click", function () { pick(picked - 1); });
+      forward.addEventListener("click", function () { pick(picked + 1); });
+      box.addEventListener("keydown", function (e) {
+        var step = {ArrowLeft: -1, ArrowRight: 1}[e.key];
+        if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
+        e.preventDefault();
+        pick(picked + step);
+      });
+      svg.addEventListener("click", function (e) {
+        pick(under(e));
+        box.focus({preventScroll: true}); // so the arrow keys work next
+      });
+      var down = null; // where a finger landed
+      svg.addEventListener("pointerdown", function (e) { down = e; });
+      svg.addEventListener("pointermove", function (e) {
+        // A finger or pen covers the chart, so it picks the year instead. The
+        // browser keeps up-and-down drags for scrolling (touch-action in the .css).
+        // Wait until it's clearly sideways, so a scroll doesn't change the year.
+        if (e.pointerType !== "mouse") {
+          var across = down ? Math.abs(e.clientX - down.clientX) : 0;
+          if (across > 8 && across > Math.abs(e.clientY - down.clientY)) pick(under(e));
+          return;
+        }
+        var d = targets[under(e)];
+        mark(d);
+        tip.replaceChildren(el("b", {}, title(d)), el("br", {}), dollars(d.value));
+        details(d).forEach(function (text) { tip.append(el("br", {}), text); });
+        tip.hidden = false;
+        var width = svg.getBoundingClientRect().width, px = middle(d) / W * width;
+        tip.style.left = (px > width / 2 ? px - tip.offsetWidth - 10 : px + 10) + "px";
+      });
+      svg.addEventListener("pointerleave", function () {
+        tip.hidden = true;
+        mark(targets[picked]);
+      });
+
+      // Start at ODT's newest table
+      var newest = 0;
+      targets.forEach(function (d, i) { if (d.year <= data.years[data.years.length - 1]) newest = i; });
+      pick(newest);
+    }
     var key = el("p", {class: "sl-key"});
     if (used) {
       key.append(el("i", {class: "sl-blue"}), "Used in " + county.value + " County ",
